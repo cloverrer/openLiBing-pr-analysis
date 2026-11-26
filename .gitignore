@@ -1,0 +1,41 @@
+# ===== 本机私有凭据：绝不进仓库 =====
+config.local.json
+
+# ===== Python / 编辑器 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# ===== 运行时抓取的流水线 / 任务日志（分析中间产物，每次重建）=====
+out/logs/
+
+# ===== 运行时中间产物 / 状态：每次运行重建，不入库 =====
+# 交付物例外：out/archive（采集归档）、out/html（页面壳）、out/analysis（逐日归因）
+# 与 out/report（分析报告）需入库，供线上页面与报告查阅，故不在此列。
+out/work/
+out/state/
+
+# ===== 开发期无用目录 =====
+out/_samples/
+out/_tmp_ghcheck/
+out/gen/
+out/publish/
+_backup/
+
+# ===== 开发期一次性脚本（探针 / 巡检 / 临时验证）：用完即删，不进仓库 =====
+_tmp_*
+_probe*
+_inspect*
+_verify*
+_dump_*
+_chk_*
+_diag_*
+_patch_*
+
+# ===== 页面样例草稿 =====
+样例_*.html

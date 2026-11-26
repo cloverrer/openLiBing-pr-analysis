@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>社区详情 · PR 执行时长分析看板 · 二、社区详情</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e2e5ea; --line2:#eef1f5;
+    --tx:#1f2328; --tx2:#5b6470; --tx3:#8b95a3;
+    --red:#d93a2b; --red-bg:#fdecea; --red-line:#f4c4bd;
+    --amber:#b07000; --amber-bg:#fff5e2; --amber-line:#f0dcae;
+    --yellow:#8a6d00; --yellow-bg:#fdf9e0; --yellow-line:#ece2a8;
+    --green:#1f7a45; --green-bg:#e9f6ee; --green-line:#c3e2ce;
+    --grey:#6b7280; --grey-bg:#f0f2f5; --grey-line:#dcdfe4;
+    --accent:#2b6cb0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+    font:13px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",Roboto,sans-serif;
+    font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1560px;margin:0 auto;padding:16px 20px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px}
+  h1{font-size:17px;margin:0}
+  h2{font-size:13px;margin:0;font-weight:600}
+  .crumb{font-size:12.5px;color:var(--tx3);margin-bottom:7px}
+  .crumb a{color:var(--accent);text-decoration:none}
+  .crumb a:hover{text-decoration:underline}
+
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:14px 18px;margin-bottom:12px}
+  .top .sub{color:var(--tx2);margin-top:4px;font-size:12.5px}
+  .fresh{text-align:right;font-size:12.5px;color:var(--tx2);white-space:nowrap}
+  .fresh b{color:var(--tx);font-weight:600}
+
+  .note{display:flex;align-items:center;gap:12px;padding:10px 16px;margin-bottom:12px;
+    background:var(--grey-bg);border:1px solid var(--grey-line);border-left:4px solid var(--grey);border-radius:6px;
+    color:var(--tx2);font-size:12.5px}
+  .note .tag{background:var(--grey);color:#fff;border-radius:4px;padding:2px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
+
+  .row-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+  .ccard{padding:13px 15px}
+  .ccard .nm{font-size:12px;color:var(--tx3)}
+  .ccard .num{font-size:22px;font-weight:600;margin-top:6px}
+
+  /* 社区级问题归纳（D 归因横幅）：结论 + 叙事 + 原因 chips，回答「影响整个社区的原因」 */
+  .cprob{padding:13px 16px;margin-bottom:12px;border-left:4px solid var(--grey)}
+  .cprob.lv-red{border-left-color:var(--red)}
+  .cprob.lv-amber{border-left-color:var(--amber)}
+  .cprob.lv-yellow{border-left-color:var(--yellow)}
+  .cprob .pc-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .cprob .pc-tag{background:var(--accent);color:#fff;border-radius:4px;padding:2px 8px;
+    font-size:11.5px;font-weight:600;white-space:nowrap}
+  .cprob .pc-l1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:9px}
+  .cprob .pc-big{font-size:20px;font-weight:600}
+  .cprob .pc-big .u{font-size:12px;font-weight:400;color:var(--tx3);margin-left:2px}
+  .cprob .pc-meta{color:var(--tx2);font-size:12.5px}
+  .cprob .pc-narr{margin-top:7px;color:var(--tx);font-size:12.5px;line-height:1.8}
+  .cprob .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .cprob .chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:16px;
+    font-size:12px;border:1px solid var(--line);background:#fbfcfe;cursor:default}
+  .cprob .chip .k{font-weight:600}
+  .cprob .chip .n{color:var(--tx3);font-size:11.5px}
+  .cprob .chip.lead{border-color:var(--red-line);background:var(--red-bg)}
+  .cprob .chip.lead .k{color:var(--red)}
+  .cprob .chip.grey{border-color:var(--grey-line);background:var(--grey-bg)}
+
+  .thead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 16px;border-bottom:1px solid var(--line)}
+  .thead .hint{color:var(--tx3);font-size:12px;text-align:right}
+  .tools{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line2)}
+  .thead .tools{padding:0;border-bottom:0;flex:1 1 auto;justify-content:flex-end}
+  .search{flex:0 1 280px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:6px;
+    background:#fff;color:var(--tx);font:inherit;font-size:12.5px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .sel{flex:0 0 132px;height:28px;padding:0 8px;border:1px solid var(--line);border-radius:6px;
+    background:#fff;color:var(--tx);font:inherit;font-size:12.5px;cursor:pointer;outline:none}
+  .sel:hover{border-color:var(--tx3)}
+  .sel:focus{border-color:var(--accent)}
+  .tools .lbl{color:var(--tx2);font-size:12.5px}
+  .tools .dayin{flex:0 0 150px;height:28px;padding:0 8px;border:1px solid var(--line);border-radius:6px;
+    background:#fff;color:var(--tx);font:inherit;font-size:12.5px;outline:none}
+  .tools .dayin:focus{border-color:var(--accent)}
+  .tools .cnt{color:var(--tx3);font-size:12px}
+  .tbox{overflow-x:auto;position:relative;min-height:230px}
+  /* 列宽固定，不随数据变化（固定布局 + colgroup 百分比） */
+  .tbox table{width:100%;table-layout:fixed}
+  .tbox table th,.tbox table td{white-space:normal;overflow-wrap:break-word}
+  /* 通用深色 tooltip（表头问号 / 代码仓全称）：hover 显示 */
+  .tbox .tip{display:none;position:absolute;z-index:40;width:max-content;max-width:540px;
+    padding:8px 10px;background:#1f2328;color:#fff;border-radius:6px;text-align:left;
+    font-weight:400;font-size:11.5px;line-height:1.75;white-space:normal;overflow-wrap:anywhere;
+    box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  .tbox .tt{position:relative}
+  .tbox .tt:hover .tip{display:block}
+  .tbox .tip.below{top:150%}      /* 出现在下方（表头用） */
+  .tbox .tip.above{bottom:130%}   /* 出现在上方（数据行用，避免末行被滚动容器裁切） */
+  .tbox .tip.right{right:-4px}
+  .tbox .tip.left{left:0}
+  .tbox .tip .ln{display:block}
+  /* 「异常类型」表头问号图标 */
+  .tbox th .q{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;
+    margin-left:5px;border:1px solid var(--line);border-radius:50%;color:var(--tx3);
+    font-size:10px;font-weight:700;line-height:1;cursor:help;vertical-align:middle}
+  .tbox th .q:hover{border-color:var(--accent);color:var(--accent)}
+  /* 代码仓名：超出列宽用省略号，仅被截断时 hover 弹出全称 */
+  .tbox .rw{position:relative}
+  .tbox .rw .repo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tbox .rw.ovf .repo{cursor:help}
+  .tbox .rw.ovf:hover .tip{display:block}
+  /* 「最近一周」迷你折线 */
+  .tbox th.ctr,.tbox td.ctr{text-align:center}
+  .spark{display:block;margin:0 auto;overflow:visible}
+  .spark .halo{visibility:hidden}
+  .spark .pt:hover .halo{visibility:visible}
+  table{border-collapse:collapse;width:100%}
+  th,td{padding:9px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line2)}
+  th{text-align:center!important}
+  td.r{text-align:center!important}
+  th{font-weight:600;color:var(--tx2);background:#fafbfc;font-size:12px}
+  /* 可排序列：表头可点击，列名可换行；方向标（未排序 ⇅，升序 ▲，降序 ▼）绝对定位在单元格右侧，与文字并列、不随文字换行 */
+  th[data-sort]{cursor:pointer;user-select:none;position:relative;white-space:normal;padding-right:16px}
+  th[data-sort]:hover{color:var(--accent)}
+  th[data-sort]::after{content:"⇅";position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:10px;opacity:.4}
+  th[data-sort][data-dir]{color:var(--accent)}
+  th[data-sort][data-dir="asc"]::after{content:"▲";opacity:1}
+  th[data-sort][data-dir="desc"]::after{content:"▼";opacity:1}
+  td.r,th.r{text-align:right}
+  tbody tr:hover{background:#f8fbff}
+  .repo{font-weight:600}
+  .sub{color:var(--tx3);font-size:11.5px;margin-top:1px}
+  .pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;border:1px solid}
+  .p-grey{color:var(--grey);background:var(--grey-bg);border-color:var(--grey-line)}
+  .p-red{color:var(--red);background:var(--red-bg);border-color:var(--red-line)}
+  .p-amber{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line)}
+  .p-yellow{color:var(--yellow);background:var(--yellow-bg);border-color:var(--yellow-line)}
+  .p-green{color:var(--green);background:var(--green-bg);border-color:var(--green-line)}
+  .c-red{color:var(--red)}.c-amber{color:var(--amber)}
+  .c-yellow{color:var(--yellow)}.c-green{color:var(--green)}
+  .c-grey{color:var(--tx3)}
+  .muted{color:var(--tx3)}
+  /* 空态铺满表格区（表格区高度固定，不随条数增减而变化） */
+  .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:22px 16px;text-align:center;color:var(--tx3);font-size:12.5px}
+  .pager{display:flex;align-items:center;gap:6px;padding:10px 16px;font-size:12.5px;color:var(--tx2)}
+  .pager .info{margin-right:auto;color:var(--tx3)}
+  .pager button{min-width:28px;height:26px;padding:0 8px;border:1px solid var(--line);background:#fff;
+    border-radius:6px;color:var(--tx);cursor:pointer;font:inherit;font-size:12.5px}
+  .pager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  .pager button:disabled{opacity:.45;cursor:not-allowed}
+  .pager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .p90btn{border:0;background:none;padding:0;font:inherit;color:var(--accent);font-weight:600;
+    cursor:pointer;border-bottom:1px dashed var(--accent);line-height:1.3}
+  .p90btn:hover{color:#1b4f85;border-bottom-style:solid}
+  .p90btn:disabled{color:var(--tx3);border-bottom:0;cursor:default;font-weight:400}
+
+  .mask{position:fixed;inset:0;background:rgba(20,24,30,.45);display:none;
+    align-items:center;justify-content:center;padding:24px;z-index:50}
+  .mask.on{display:flex}
+  .modal{background:#fff;border:1px solid var(--line);border-radius:10px;width:min(1360px,96vw);max-height:86vh;
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.28)}
+  .mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+    padding:14px 18px;border-bottom:1px solid var(--line)}
+  .mtitle{font-size:14px;font-weight:600}
+  .msub{color:var(--tx3);font-size:12px;margin-top:4px}
+  .mclose{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 11px;
+    cursor:pointer;font:inherit;font-size:12.5px;color:var(--tx2)}
+  .mclose:hover{border-color:var(--accent);color:var(--accent)}
+  /* 左右各留 18px，与 .mhead 的左右内边距一致 → 表格左边缘与标题/副标题对齐 */
+  .mbody{overflow-y:auto;overflow-x:hidden;padding:0 18px}
+  /* 固定列宽 + 允许换行：列名/时间过长时折行，不出横向滚动条 */
+  .mbody table{width:100%;table-layout:fixed}
+  .mbody th,.mbody td{white-space:normal;overflow-wrap:break-word;padding-left:8px;padding-right:8px}
+  /* 两级表头：分组行 sticky 在顶，子列行贴在分组行下方（偏移由 JS 实测写入 --g1h）
+     sticky + border-collapse 会丢边框，改用 inset 阴影画分隔线 */
+  .mbody thead tr.g1 th{position:sticky;top:0;z-index:2;background:#fafbfc;padding:5px 8px;line-height:1.25;
+    box-shadow:inset 0 -1px 0 var(--line)}
+  .mbody thead tr.g1 th[colspan]{text-align:center}
+  .mbody thead tr.g2 th{position:sticky;top:var(--g1h,37px);z-index:1;background:#fafbfc;
+    font-weight:500;color:var(--tx3);font-size:11.5px;padding:4px 8px;line-height:1.2;
+    box-shadow:inset 0 -1px 0 var(--line)}
+  .mbody td{font-size:12.5px;padding-top:6px;padding-bottom:6px}
+  .minfo{color:var(--tx3)}
+  .mpager{display:flex;align-items:center;gap:6px}
+  .mpager button{min-width:26px;height:24px;padding:0 7px;border:1px solid var(--line);background:#fff;
+    border-radius:5px;color:var(--tx);cursor:pointer;font:inherit;font-size:12px}
+  .mpager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  .mpager button:disabled{opacity:.45;cursor:not-allowed}
+  .mpager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .mname{font-weight:600}
+  .st{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600}
+  .st .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .st-succ{color:var(--green)} .st-succ .dot{background:var(--green)}
+  .st-fail{color:var(--red)} .st-fail .dot{background:var(--red)}
+  .st-other{color:var(--grey)} .st-other .dot{background:var(--grey)}
+  .mfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:8px 18px;border-top:1px solid var(--line);color:var(--tx3);font-size:12px}
+  tr.p90row{background:#fffaf0}
+  tr.p90row td{border-bottom-color:var(--amber-line)}
+  tr.p90row td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+  .p90tag{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line);
+    border-radius:3px;padding:0 4px;font-size:10.5px;margin-left:5px}
+  a.prlink{color:var(--accent);font-weight:600;text-decoration:none}
+  a.prlink:hover{text-decoration:underline}
+  .nb{white-space:nowrap}
+
+  .foot{margin-top:18px;color:var(--tx3);font-size:12px;line-height:1.75}
+  .foot a{color:var(--accent);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+  code{background:#f3f5f8;border:1px solid var(--line2);border-radius:3px;padding:0 4px;font-size:11.5px}
+
+  /* ===== 行点击 · 内联归因分析面板（数据源 out/analysis/<日期>/<组件名>.json） ===== */
+  #rc-host{display:none;margin-top:12px}
+  .rc{overflow:hidden}
+  .rc-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+    padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfcfe}
+  .rc-h-l{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .rc-title{font-size:12.5px;font-weight:600;color:var(--tx2)}
+  .rc-title::before{content:"";display:inline-block;width:3px;height:12px;background:var(--accent);
+    border-radius:2px;margin-right:7px;vertical-align:-1px}
+  .rc-repo{font-size:14.5px;font-weight:700}
+  .rc-meta{font-size:12px;color:var(--tx3)}
+  .rc-meta b{color:var(--tx)}
+  .rc-body{padding:13px 16px 15px}
+  .rc-concl{padding:11px 13px;background:#f2f7fd;border:1px solid #d7e4f4;
+    border-left:4px solid var(--accent);border-radius:6px}
+  .rc-concl-tag{display:inline-block;background:var(--accent);color:#fff;border-radius:4px;
+    padding:2px 7px;font-size:11.5px;font-weight:600;margin-right:7px}
+  .rc-concl-tag.t-warn{background:#d97706}
+  .rc-aitag{display:inline-block;background:#eef4ff;color:#1f6feb;border:1px solid #cfe0ff;
+    border-radius:4px;padding:0 5px;font-size:10.5px;font-weight:600;margin-left:5px;vertical-align:1px}
+  .rc-concl-tx{font-size:12.5px;line-height:1.9}
+  .rc-concl-tx b{font-weight:600}
+  .rc-concl-grp+.rc-concl-grp{margin-top:9px;padding-top:9px;border-top:1px dashed #cddef0}
+  .rc-issues{margin:3px 0 0;padding-left:2px;list-style:none;font-size:12.5px;line-height:1.95}
+  .rc-issues li{margin:2px 0}
+  .rc-issues .no{display:inline-block;min-width:16px;color:var(--tx3)}
+  .rc-issues .prs{font-family:ui-monospace,Consolas,monospace;font-weight:600;margin-right:6px}
+  /* 个别问题：冒号前的问题标题加粗（如「UT 阶段发生重试：」） */
+  .rc-spec-t{font-weight:600;color:var(--tx)}
+  /* 共性成因：分点列举，每条前置共享该成因的执行号 */
+  .rc-commons{margin:3px 0 0;padding-left:2px;list-style:none;font-size:12.5px;line-height:1.95}
+  .rc-commons li{margin:3px 0}
+  .rc-commons .no{display:inline-block;min-width:16px;color:var(--tx3)}
+  .rc-commons .prs{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-weight:600;
+    color:#1f6feb;background:#eef4ff;border:1px solid #cfe0ff;border-radius:3px;
+    padding:0 5px;margin-right:6px;font-size:11.5px}
+  /* 建议：与共性成因同格式的分点列举 */
+  .rc-advlist{margin:3px 0 0;padding-left:2px;list-style:none;font-size:12.5px;line-height:1.95}
+  .rc-advlist li{margin:3px 0}
+  .rc-advlist .no{display:inline-block;min-width:16px;color:var(--tx3)}
+  .rc-adv{color:var(--tx2)}
+  .rc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .rc-kpi{padding:10px 12px;background:#fafbfc;border:1px solid var(--line2);border-radius:6px}
+  .rc-kpi i{display:block;font-style:normal;font-size:11.5px;color:var(--tx3)}
+  .rc-kpi b{display:block;font-size:17px;font-weight:600;margin-top:4px;line-height:1.25}
+  .rc-kpi s{display:block;text-decoration:none;font-size:11.5px;color:var(--tx3);margin-top:4px}
+  .rc-sec{margin-top:15px}
+  .rc-sec-t{font-size:12.5px;font-weight:600;margin-bottom:8px}
+  .rc-sec-s{font-weight:400;color:var(--tx3);font-size:11.5px;margin-left:8px}
+  .rc-bar{display:flex;border-radius:4px;overflow:hidden;border:1px solid var(--line2)}
+  .rc-bar-sm{height:18px}
+  .rc-cmp-row{display:flex;align-items:center;gap:10px;margin:5px 0}
+  .rc-cmp-lb{flex:0 0 96px;font-size:12px;color:var(--tx2);font-family:ui-monospace,Consolas,monospace}
+  .rc-cmp-lb i{font-style:normal;display:inline-block;padding:1px 6px;border-radius:3px;background:#eef1f5}
+  .rc-cmp-lb.base{color:var(--tx);font-weight:700}
+  .rc-cmp-bar{flex:1 1 auto;min-width:0}
+  .rc-cmp-v{flex:0 0 74px;text-align:right;font-size:12px;color:var(--tx2)}
+  .rc-cmp-v b{color:var(--tx)}
+  .rc-cmp-row.base .rc-bar{border-color:#b9c6d6;box-shadow:0 0 0 1px #e6edf6 inset}
+  .rc-cmp-sep{height:1px;background:var(--line2);margin:8px 0}
+  .rc-legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:7px;font-size:11.5px;color:var(--tx2)}
+  .rc-legend i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .rc-seg{display:flex;align-items:center;justify-content:center;min-width:1px;font-size:11px;
+    font-weight:600;white-space:nowrap;overflow:hidden}
+  .s-build{background:#4a72c8;color:#fff}
+  /* 斜纹段（构建排队 / 测试排队）：本页堆叠条已不再分段展示排队，样式保留给同源的样例页使用 */
+  .s-bw{background:#9db9e5;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.72) 0 3px,transparent 3px 6px);color:#17386f}
+  .s-test{background:#2a8f72;color:#fff}
+  .s-tw{background:#82c8ac;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.72) 0 3px,transparent 3px 6px);color:#0a4636}
+  .s-check{background:#c67f2e;color:#fff}
+  .s-oth{background:#8e99a8;color:#fff}
+  /* 堆叠条段块 tooltip：hover 展示该阶段排队时长 + 该阶段下每个任务的时长 */
+  .rc-seg[data-tip]{cursor:help}
+  .rc-tip{position:fixed;left:0;top:0;display:none;z-index:10001;width:max-content;
+    max-width:640px;padding:8px 10px;background:#1f2328;color:#fff;border-radius:6px;
+    box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:11.5px;line-height:1.6;
+    text-align:left;pointer-events:none}
+  .rc-tip .rc-tip-h{font-size:12px;font-weight:600;white-space:nowrap}
+  .rc-tip .rc-tip-s{display:block;font-size:11px;color:#9db0c6;font-weight:400;margin:3px 0 0}
+  .rc-tip .rc-tip-list{margin-top:2px}
+  .rc-tip .rc-tip-r{display:flex;justify-content:space-between;gap:18px;
+    font-family:ui-monospace,Consolas,monospace;color:#d3dbe6}
+  .rc-tip .rc-tip-r.rc-tip-top{font-weight:600}
+  .rc-tip .rc-tip-n{white-space:nowrap}
+  .rc-tip .rc-tip-num{flex:0 0 auto;display:flex;gap:12px;align-items:baseline}
+  .rc-tip .rc-tip-v{flex:0 0 auto;min-width:54px;text-align:right}
+  .rc-tip .rc-tip-p{flex:0 0 auto;min-width:88px;text-align:right;color:#9db0c6;font-weight:400}
+  .rc-tbl{width:100%;table-layout:fixed;border-collapse:collapse}
+  .rc-tbl th,.rc-tbl td{padding:7px 9px;font-size:12.5px;white-space:nowrap;
+    border-bottom:1px solid var(--line2);text-align:left;overflow:hidden;text-overflow:ellipsis}
+  .rc-tbl th{background:#fafbfc;color:var(--tx2);font-weight:600;font-size:11.5px}
+  .rc-tbl th.r,.rc-tbl td.r{text-align:right}
+  .rc-tbl th.ctr,.rc-tbl td.ctr{text-align:center}
+  .rc-tbl td.b{font-weight:600}
+  .rc-tbl tbody tr:hover{background:#f8fbff}
+  .rc-tbl .pill{padding:0 6px;font-size:11px}
+  .btn-ev{background:#fff;border:1px solid #c8d6e8;color:var(--accent);border-radius:4px;
+    padding:2px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
+  .btn-ev:hover{background:#eef5ff;border-color:var(--accent)}
+  .rc-mask{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:9999;display:none;
+    align-items:center;justify-content:center;padding:40px}
+  .rc-mask.on{display:flex}
+  .rc-modal{background:#fff;border-radius:8px;box-shadow:0 18px 48px rgba(15,23,42,.28);
+    width:min(900px,100%);max-height:80vh;display:flex;flex-direction:column;overflow:hidden}
+  .rc-modal-h{display:flex;align-items:center;justify-content:space-between;
+    padding:11px 15px;border-bottom:1px solid var(--line);background:#fbfcfe;font-size:13px;font-weight:600}
+  .rc-modal-b{padding:13px 15px;overflow:auto}
+  .rc-evh{font-weight:600;margin-bottom:8px;font-size:13px}
+  .rc-ev{padding:5px 0;border-bottom:1px dashed var(--line2);font-size:12.5px}
+  .rc-ev .hot{color:var(--red);font-weight:600;margin-left:6px}
+  .rc-ev .ok{color:var(--green);margin-left:6px}
+  .rc-ev .pill{margin-left:6px}
+  .rc-ev-th{color:var(--tx3);font-size:11.5px;margin-top:2px;line-height:1.6}
+  .rc-evtbl{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:12.5px}
+  .rc-evtbl th,.rc-evtbl td{padding:6px 9px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
+  .rc-evtbl th{color:var(--tx3);font-weight:600;background:#f7f9fc}
+  .rc-evtbl td:first-child{color:var(--tx1)}
+  .rc-evtbl .r{text-align:right;font-variant-numeric:tabular-nums}
+  .rc-evtbl .c{text-align:center}
+  .rc-evtbl-s{color:var(--tx3);margin-left:6px;font-size:11.5px}
+  .rc-evnote{margin-top:10px;color:var(--tx3);font-size:12px;line-height:1.7}
+  .rc-conclbox{margin-top:10px;border:1px solid var(--line);border-radius:6px;
+    padding:8px 12px;background:#fbfcfe}
+  .rc-conclt{font-weight:600;color:var(--tx2);font-size:12px;margin-bottom:2px}
+  .rc-concl-ol{margin:2px 0 0;padding:0 0 0 20px;color:var(--tx1);font-size:12.5px;line-height:1.8}
+  .rc-concl-ol li{margin:2px 0}
+  .rc-concl1{color:var(--tx1);font-size:12.5px;line-height:1.8}
+  #tbody tr.clk{cursor:pointer}
+  tr.row-pick{background:#eef5ff!important}
+  tr.row-pick td{border-bottom-color:#cfe0f5}
+  tr.row-pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+  .rc-link{color:var(--accent);cursor:pointer}
+  .rc-link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card top">
+    <div>
+      <div class="crumb"><a href="index.html">← 社区总览</a> / <span id="c-name">社区</span></div>
+      <h1 id="c-title">社区</h1>
+    </div>
+  </div>
+
+  <div class="row-cards" id="cards"></div>
+
+  <!-- 社区级问题归纳（D 归因横幅）：随所选日期切换，仅社区级结论，不逐仓展开 -->
+  <div id="prob"></div>
+
+  <div class="card">
+    <div class="thead">
+      <h2>代码仓</h2>
+      <div class="tools">
+        <span class="lbl">日期</span>
+        <input id="day" class="dayin" type="date">
+        <input id="q" class="search" type="search" placeholder="按代码仓名称搜索…" autocomplete="off">
+        <select id="st" class="sel" title="按状态筛选">
+          <option value="">全部状态</option>
+          <option value="异常">异常</option>
+          <option value="关注">关注</option>
+          <option value="达标">达标</option>
+          <option value="无执行">无执行</option>
+        </select>
+        <span class="cnt" id="cnt"></span>
+      </div>
+    </div>
+    <div class="tbox">
+      <table>
+        <colgroup>
+          <col style="width:11.5%">
+          <col style="width:6%">
+          <col style="width:10%">
+          <col style="width:10%">
+          <col style="width:10%">
+          <col style="width:8%">
+          <col style="width:6%">
+          <col style="width:9%">
+          <col style="width:10%">
+          <col style="width:5.5%">
+          <col style="width:7%">
+          <col style="width:7%">
+        </colgroup>
+        <thead><tr>
+          <th>代码仓</th>
+          <th class="r" data-sort="runs">当日执行</th>
+          <th class="r" data-sort="runP90">PR执行时长<span class="nb">P90 (min)</span></th>
+          <th class="r" data-sort="buildPendP90">PR构建资源排队时长<span class="nb">P90 (min)</span></th>
+          <th class="r" data-sort="dtPendP90">PR测试资源排队时长<span class="nb">P90 (min)</span></th>
+          <th class="r">基线中位数</th>
+          <th class="r">超出基线</th>
+          <th>异常类型<span class="q tt">?<span class="tip below right" id="tip-type"></span></span></th>
+          <th class="ctr">最近一周<span class="nb">P90 vs 基线</span></th>
+          <th class="r">持续</th>
+          <th>状态</th>
+          <th>归因分析</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="tbl-empty" style="display:none"></div>
+    </div>
+    <div class="pager" id="pager"></div>
+  </div>
+
+  <!-- 点击代码仓行：在此内联渲染归因分析面板（图二） -->
+  <div id="rc-host"></div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<!-- 归因面板内的「证据」弹窗：展示该次执行的规则命中依据 -->
+<div class="rc-mask" id="rc-mask">
+  <div class="rc-modal">
+    <div class="rc-modal-h">
+      <span id="rc-mask-title">规则命中依据</span>
+      <button class="mclose" id="rc-mask-close">关闭 (Esc)</button>
+    </div>
+    <div class="rc-modal-b" id="rc-mask-body"></div>
+  </div>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <div class="mhead">
+      <div>
+        <div class="mtitle" id="m-title">—</div>
+        <div class="msub" id="m-sub"></div>
+      </div>
+      <button class="mclose" id="m-close">关闭 (Esc)</button>
+    </div>
+    <div class="mbody">
+      <table>
+        <colgroup>
+          <col style="width:8%">
+          <col style="width:11.5%">
+          <col style="width:11.5%">
+          <col style="width:4%">
+          <col style="width:6.5%">
+          <col span="10" style="width:5.85%">
+        </colgroup>
+        <thead>
+          <tr class="g1">
+            <th rowspan="2">PR编号</th>
+            <th rowspan="2">流水线启动时间</th>
+            <th rowspan="2">流水线结束时间</th>
+            <th rowspan="2">流水线状态</th>
+            <th rowspan="2" class="r">流水线执行<span class="nb">时长(min)</span></th>
+            <th colspan="2">构建任务时长</th>
+            <th colspan="2">构建任务排队时长</th>
+            <th colspan="2">测试任务时长</th>
+            <th colspan="2">测试任务排队时长</th>
+            <th colspan="2">检查任务时长</th>
+          </tr>
+          <tr class="g2">
+            <th class="r">最长(min)</th><th class="r">平均(min)</th>
+            <th class="r">最长(min)</th><th class="r">平均(min)</th>
+            <th class="r">最长(min)</th><th class="r">平均(min)</th>
+            <th class="r">最长(min)</th><th class="r">平均(min)</th>
+            <th class="r">最长(min)</th><th class="r">平均(min)</th>
+          </tr>
+        </thead>
+        <tbody id="m-body"></tbody>
+      </table>
+    </div>
+    <div class="mfoot">
+      <div class="minfo" id="m-info"></div>
+      <div class="mpager" id="m-pager"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 数据区：由 tools/build_view_index.py 注入（三个 P90 取上游看板接口；基线取 baseline.json；执行数取自 out/archive；弹窗明细运行时直读 out/archive），请勿手改 ===== */
+/*<DETAIL-DATA>*/
+const DATA = {"generatedAt":"2026-11-26 10:54:56","range":{"start":"2026-10-25","end":"2026-11-25","days":32},"dayList":["2026-10-25","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-10-31","2026-11-01","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25"],"defaultDay":"2026-11-25","trendDays":7,"windowDays":28,"source":"三个 P90 取上游看板接口（仓级 ops-repo-detail）；基线取 baseline.json","judge":{"kHard":2.0,"kSoft":1.0,"capHard":0.4,"capSoft":0.2,"absHard":10.0,"absSoft":5.0,"pendHard":5.0},"communities":{"openUBMC":{"name":"openUBMC","projectId":2,"repos":10,"rows":[{"repo":"webui","repoId":400030,"repoUrl":"https://gitcode.com/openUBMC/webui.git","platform":"GitCode","baselineMedian":11.07,"hardLine":60,"base":[null,9.84,9.11,9.84,9.47,9.1,8.74,8.74,8.38,8.74,9.1,8.75,9.1,9.38,9.38,9.65,9.75,9.84,9.75,9.84,10.81,10.81,11.79,10.81,9.84,9.75,9.75,9.84,9.84,11.07,11.79,11.07],"mad":[null,0.0,1.08,2.16,1.08,1.1,1.38,1.38,1.07,1.45,1.66,1.45,1.66,2.28,2.28,2.89,3.77,4.36,4.7,4.36,3.66,3.66,5.04,3.96,3.87,4.26,4.26,3.87,3.87,4.45,5.04,4.45],"runs":[0,5,4,7,4,8,3,0,4,3,3,8,11,1,0,9,4,6,16,5,1,0,14,3,3,1,0,2,0,6,11,7],"runP90":[null,9.84,8.38,16.51,9.1,7.98,4.77,null,7.7,9.65,13.05,8.39,12.78,13.32,null,15.06,24.41,27.59,5.64,11.79,12.45,null,15.37,7.74,8.07,5.48,null,11.07,null,12.18,12.83,6.09],"buildPendP90":[null,1.25,1.1,1.02,0.93,1.53,0.71,null,0.87,0.82,3.1,1.17,3.3,2.85,null,3.03,2.72,2.9,1.04,1.03,1.22,null,4.3,1.67,1.52,0.31,0.5,0.5,0.33,0.53,0.78,0.91],"dtPendP90":[null,0.88,0.75,0.68,0.7,0.9,0.78,null,0.73,0.83,2.02,0.88,3.12,2.68,null,1.53,1.18,2.03,0.85,1.14,0.77,null,1.37,0.82,2.3,0.47,0.67,0.79,0.68,1.0,1.71,1.18]},{"repo":"devmon","repoId":401009,"repoUrl":"https://gitcode.com/openUBMC/devmon.git","platform":"GitCode","baselineMedian":23.79,"hardLine":60,"base":[null,null,12.96,13.46,13.97,13.97,14.68,14.68,14.68,13.97,14.68,15.38,15.38,16.44,16.44,17.5,19.74,21.99,22.09,22.18,22.75,22.75,23.33,23.33,23.33,23.33,23.43,23.53,23.53,23.53,23.68,23.79],"mad":[null,null,0.0,0.75,1.5,1.5,1.79,1.79,1.79,2.09,3.37,3.59,3.59,7.69,7.69,8.64,7.52,5.69,5.53,5.37,4.0,4.0,3.07,3.07,3.07,3.07,2.71,2.34,2.31,2.34,2.22,2.39],"runs":[0,0,2,1,1,0,1,0,0,1,6,5,0,2,0,2,2,5,2,3,2,0,5,0,0,0,5,1,1,4,9,11],"runP90":[null,null,12.96,13.97,15.38,null,17.5,null,null,4.95,25.8,23.53,null,23.33,null,25.83,21.99,25.11,22.18,23.79,23.53,null,25.4,null,null,null,24.7,23.68,24.72,27.02,24.4,26.23],"buildPendP90":[null,0.68,1.01,0.37,0.68,null,0.8,0.96,1.87,1.09,26.65,2.02,null,1.32,null,3.39,1.2,2.86,1.33,1.03,1.02,null,4.26,null,0.52,0.35,3.37,0.52,1.65,17.22,2.2,1.3],"dtPendP90":[null,0.82,1.12,0.52,0.7,null,0.92,0.88,1.05,0.82,2.87,3.37,null,1.88,null,1.02,1.77,2.78,0.99,1.7,1.1,null,4.1,null,1.37,1.02,4.69,0.86,1.53,1.22,1.83,1.85]},{"repo":"libmcpp","repoId":401010,"repoUrl":"https://gitcode.com/openUBMC/libmcpp.git","platform":"GitCode","baselineMedian":18.93,"hardLine":60,"base":[10.43,10.43,10.43,10.43,10.13,10.0,10.0,10.0,10.21,10.43,12.04,13.64,14.0,14.35,14.48,14.62,14.62,15.15,15.68,15.9,16.13,16.13,16.46,16.46,16.8,17.18,17.55,17.55,18.18,18.39,18.61,18.93],"mad":[0.0,0.0,0.0,0.0,0.44,0.25,0.25,0.25,0.44,0.89,3.14,4.76,4.23,4.74,3.49,4.34,4.34,4.34,4.34,4.48,3.69,3.69,4.16,4.16,3.63,3.94,4.34,4.34,3.54,3.29,2.91,3.65],"runs":[9,0,0,0,1,1,0,0,12,10,4,4,1,5,3,4,0,5,10,5,1,0,3,0,1,2,7,0,1,7,6,8],"runP90":[10.43,null,null,null,9.83,10.0,null,null,13.64,14.62,16.13,19.93,14.35,17.55,15.68,18.61,null,19.25,19.53,20.57,16.8,null,28.38,null,18.18,22.01,25.56,null,19.48,19.82,20.52,24.0],"buildPendP90":[0.87,null,0.38,null,0.68,1.6,0.53,1.0,1.29,1.42,4.12,4.47,4.02,1.7,0.65,2.38,3.43,2.74,1.02,1.02,254.47,null,4.38,0.69,1.67,1.32,3.41,null,1.36,1.78,2.3,2.01],"dtPendP90":[0.68,null,0.83,null,0.47,0.98,0.7,0.83,1.19,1.57,3.66,8.24,3.85,1.62,4.74,2.27,1.43,2.28,1.15,1.13,2.38,null,6.48,1.4,1.38,1.28,3.37,null,1.8,1.83,3.57,2.32]},{"repo":"component_drivers","repoId":401011,"repoUrl":"https://gitcode.com/openUBMC/component_drivers.git","platform":"GitCode","baselineMedian":26.4,"hardLine":60,"base":[15.13,15.3,15.47,17.34,19.16,19.19,19.21,19.19,19.21,20.45,21.69,21.76,21.82,23.19,23.19,24.55,24.21,24.55,25.09,25.64,25.16,24.68,25.16,25.64,26.02,26.14,25.89,25.64,25.64,26.14,26.14,26.4],"mad":[0.0,0.25,0.5,3.02,5.47,4.71,3.87,3.81,3.87,4.17,4.24,5.95,7.59,6.34,6.34,6.76,7.16,6.57,5.4,5.66,5.4,5.06,5.4,5.66,5.97,5.9,5.15,5.14,5.14,4.4,4.21,3.74],"runs":[9,13,19,25,27,45,24,31,34,19,6,13,12,6,0,6,3,9,7,11,7,2,21,15,9,15,11,15,1,38,45,35],"runP90":[15.13,15.47,29.11,19.21,19.16,21.82,21.69,18.92,24.55,26.94,27.47,31.95,49.6,28.98,null,28.09,23.88,26.4,25.64,34.72,24.68,22.16,30.48,35.33,26.69,26.14,25.53,22.75,20.37,27.07,28.75,28.13],"buildPendP90":[0.08,0.1,0.87,1.09,1.08,2.0,1.1,0.87,1.18,2.55,7.85,4.92,15.26,3.53,null,2.15,1.66,2.08,1.29,6.29,1.44,1.02,2.45,1.27,1.25,1.03,2.15,0.68,1.45,1.88,1.65,1.18],"dtPendP90":[0.12,0.09,0.85,0.94,1.0,1.53,1.76,1.02,1.2,1.72,2.98,2.17,13.18,2.74,null,3.15,1.42,1.78,1.2,3.27,1.7,0.87,1.97,1.51,1.85,1.24,1.68,1.14,1.37,2.18,2.38,1.86]},{"repo":"dcmid","repoId":401651,"repoUrl":"https://gitcode.com/openUBMC/dcmid.git","platform":"GitCode","baselineMedian":6.26,"hardLine":60,"base":[null,3.82,6.38,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.72,7.72,7.3,7.3,7.3,7.3,7.3,7.72,7.3,6.26],"mad":[null,0.0,3.8,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,2.45,1.22,1.22,2.45,2.45,2.45,2.45,2.45,1.22,1.25,2.79],"runs":[0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0],"runP90":[null,3.82,8.95,7.3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,8.14,null,4.38,null,null,null,null,null,null,null],"buildPendP90":[null,4.18,5.88,3.68,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.03,null,46.57,null,1.03,null,null,null,null,null,null,null],"dtPendP90":[null,4.0,6.1,0.67,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.68,null,46.51,null,0.7,null,null,null,null,null,null,null]},{"repo":"libroute_mapper","repoId":402236,"repoUrl":"https://gitcode.com/openUBMC/libroute_mapper.git","platform":"GitCode","baselineMedian":5.56,"hardLine":60,"base":[null,6.04,5.94,5.83,5.33,5.33,4.83,4.83,5.12,5.41,5.12,5.41,5.2,5.41,5.41,5.48,5.56,5.62,5.57,5.57,5.57,5.57,5.62,5.62,5.57,5.62,5.62,5.62,5.62,5.56,5.56,5.56],"mad":[null,0.0,0.16,0.31,0.9,0.9,1.48,1.48,1.21,0.93,1.56,0.93,1.1,0.93,0.93,0.9,1.08,1.56,1.1,1.1,1.1,1.1,1.56,1.56,1.1,1.56,1.56,1.56,1.56,1.56,1.56,0.98],"runs":[0,2,5,3,2,0,1,0,2,6,1,5,4,3,0,3,6,4,2,0,0,0,1,0,2,1,0,0,0,1,7,2],"runP90":[null,6.04,5.83,3.94,4.83,null,3.82,null,5.41,8.82,3.72,5.56,4.98,6.97,null,5.68,6.93,9.27,5.57,null,null,null,24.18,null,5.05,10.05,null,null,null,5.33,5.67,5.03],"buildPendP90":[null,1.63,1.59,0.65,1.0,null,0.52,null,0.67,4.37,0.65,1.58,0.68,0.83,null,2.07,2.43,1.89,0.98,0.68,3.68,null,9.38,1.81,3.11,0.5,0.6,null,0.38,0.71,0.73,0.56],"dtPendP90":[null,1.88,1.58,0.8,1.17,null,0.83,null,0.67,2.52,0.97,0.78,0.97,4.07,null,0.68,2.78,3.18,0.87,0.85,2.52,null,7.57,1.26,2.28,1.44,1.03,null,0.7,1.01,1.23,0.7]},{"repo":"bcal","repoId":402648,"repoUrl":"https://gitcode.com/openUBMC/bcal.git","platform":"GitCode","baselineMedian":3.43,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,2.83,4.67,3.47,3.15,3.47,3.47,3.45,3.47,3.47,3.47,3.45,3.45,3.45,3.43,3.43,3.43,3.43,3.28,3.28,3.28,3.28,3.43,3.43],"mad":[null,null,null,null,null,null,null,null,null,0.0,2.74,0.95,0.72,1.44,1.44,1.16,1.44,1.44,1.44,1.42,1.42,1.42,1.38,1.38,1.38,1.38,0.95,0.95,0.95,0.95,0.96,0.96],"runs":[0,0,0,0,0,0,0,0,0,1,5,1,1,1,0,4,5,0,0,1,0,0,1,0,0,0,1,0,0,0,6,0],"runP90":[null,null,null,null,null,null,null,null,null,2.83,6.52,3.47,2.5,5.85,null,3.43,4.62,null,null,2.48,null,null,2.78,null,null,null,3.13,null,null,null,3.85,null],"buildPendP90":[null,2.32,null,null,null,null,null,null,null,0.37,2.33,1.2,0.35,3.37,null,1.53,1.07,null,null,0.65,0.7,null,47.95,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.96,1.1,null,null,0.8,0.33,null,2.93,null,null,null,0.87,null,null,null,0.95,null]},{"repo":"sensor_mgmt","repoId":404675,"repoUrl":"https://gitcode.com/openUBMC/sensor_mgmt.git","platform":"GitCode","baselineMedian":10.03,"hardLine":60,"base":[null,null,10.63,9.33,9.33,8.86,8.86,8.86,8.45,8.86,9.05,8.86,8.86,8.86,9.05,9.05,9.05,8.86,8.62,8.86,8.86,8.86,9.05,8.86,9.05,9.25,9.25,9.25,9.25,9.64,9.64,10.03],"mad":[null,null,0.0,1.93,1.93,1.23,1.23,1.23,0.7,1.23,1.48,1.41,1.41,1.41,1.61,1.61,1.61,1.41,1.16,1.63,1.63,1.63,1.81,1.63,1.81,2.05,2.05,2.05,2.05,2.68,3.22,3.65],"runs":[0,0,5,1,0,2,0,0,2,5,11,1,0,0,4,0,0,2,2,1,0,0,5,1,3,3,0,0,0,1,2,0],"runP90":[null,null,10.63,8.03,null,8.86,null,null,7.91,9.25,10.03,7.18,null,null,12.49,null,null,8.38,7.76,13.2,null,null,14.51,8.27,19.18,20.27,null,null,null,14.8,15.24,null],"buildPendP90":[null,null,3.71,1.02,null,0.82,null,null,0.68,1.12,8.05,0.38,null,2.68,7.37,null,0.52,0.86,1.42,4.37,0.53,null,1.69,1.2,2.85,4.7,null,null,null,3.22,0.93,null],"dtPendP90":[null,null,1.62,0.7,null,0.65,null,null,0.97,1.12,4.92,0.37,null,1.53,3.68,null,0.87,0.94,1.25,0.85,0.52,null,1.6,0.68,3.38,4.37,null,null,null,1.0,0.67,null]},{"repo":"event_mgmt","repoId":404676,"repoUrl":"https://gitcode.com/openUBMC/event_mgmt.git","platform":"GitCode","baselineMedian":12.5,"hardLine":60,"base":[null,null,null,null,10.3,10.3,10.3,10.3,9.91,9.53,9.25,9.25,9.25,9.25,9.25,9.53,9.85,10.17,10.0,10.0,10.0,10.0,10.17,10.17,10.23,10.3,10.3,10.3,10.3,11.14,11.98,12.5],"mad":[null,null,null,null,0.0,0.0,0.0,0.0,0.57,0.85,0.99,0.99,0.99,0.99,0.99,0.95,0.99,1.79,1.11,1.11,1.11,1.11,1.79,1.79,2.24,2.49,2.49,2.49,2.49,3.01,3.63,4.19],"runs":[0,0,0,0,1,0,0,0,1,3,1,0,0,0,0,2,1,1,2,0,0,0,1,0,1,3,0,0,0,4,4,4],"runP90":[null,null,null,null,10.3,null,null,null,9.53,8.96,7.9,null,null,null,null,10.17,13.42,11.98,9.82,null,null,null,18.2,null,13.02,16.93,null,null,null,14.69,16.77,31.79],"buildPendP90":[null,null,null,2.03,1.12,null,0.7,null,1.02,2.0,0.53,null,null,null,null,2.68,0.68,2.68,1.68,1.05,1.7,null,6.38,null,2.71,2.92,1.52,null,null,0.88,1.67,0.43],"dtPendP90":[null,null,null,0.52,0.7,null,1.02,null,0.87,1.74,0.35,null,null,null,null,3.13,3.2,2.43,0.84,1.55,2.03,null,4.7,null,1.18,2.36,1.35,null,null,4.7,3.95,1.45]},{"repo":"ipmi_mgmt","repoId":404678,"repoUrl":"https://gitcode.com/openUBMC/ipmi_mgmt.git","platform":"GitCode","baselineMedian":16.39,"hardLine":60,"base":[null,11.6,12.24,12.24,12.24,12.88,12.88,12.88,12.88,12.24,12.88,12.91,12.88,12.88,12.88,12.88,12.88,12.88,12.33,12.33,12.33,12.33,12.88,12.88,12.91,12.93,13.6,14.27,14.27,14.32,16.39,16.39],"mad":[null,0.0,0.95,0.95,0.95,0.07,0.07,0.07,0.07,0.99,1.9,1.98,1.9,1.9,1.9,1.9,1.9,1.9,1.05,1.05,1.05,1.05,1.9,1.9,1.98,1.99,2.93,3.96,3.96,4.15,6.92,6.92],"runs":[0,1,5,0,0,1,0,0,0,4,3,1,1,0,0,0,0,0,2,0,0,0,1,0,3,2,6,1,0,0,3,0],"runP90":[null,11.6,12.88,null,null,12.93,null,null,null,11.4,14.38,14.27,11.78,null,null,null,null,null,11.65,null,null,null,23.15,null,22.06,27.35,18.39,19.0,null,null,25.8,null],"buildPendP90":[null,0.68,1.92,null,null,0.97,null,null,null,0.7,2.54,2.35,0.7,null,null,null,null,null,1.1,null,4.07,null,4.9,0.85,1.67,5.41,0.39,0.87,null,null,0.9,null],"dtPendP90":[null,0.7,1.92,null,null,0.8,null,null,null,0.72,4.15,0.67,0.85,null,null,null,null,null,0.8,null,2.35,null,3.93,0.85,2.17,6.54,1.05,1.03,null,null,0.88,null]}],"hardLine":60,"problems":{"2026-11-23":{"level":"达标","p90":26.37,"base":23.91,"over":10.3,"hard":60,"runs":61,"hit":2,"total":7,"narr":"本社区当日 PR 执行时长 P90 26.37 min（基线 23.91 min，+10.3%）整体达标；2/7 仓自身命中异常：测试阶段耗时偏离基线。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"2 仓 · 2 个执行","text":"测试阶段达 13.4~14.1 min（基线 6.85 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"sensor_mgmt","runs":[101]},{"repo":"event_mgmt","runs":[115]}]}]},"2026-11-24":{"level":"达标","p90":26.62,"base":24.0,"over":10.9,"hard":60,"runs":93,"hit":2,"total":9,"narr":"本社区当日 PR 执行时长 P90 26.62 min（基线 24.0 min，+10.9%）整体达标；2/9 仓自身命中异常：测试阶段耗时偏离基线。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"4 仓 · 11 个执行","text":"测试阶段达 13.6~29.6 min（基线 22.2 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"component_drivers","runs":[1013,991,1007,1036]},{"repo":"sensor_mgmt","runs":[104,103]},{"repo":"ipmi_mgmt","runs":[89,90,88]},{"repo":"event_mgmt","runs":[118,121]}]}]},"2026-11-25":{"level":"达标","p90":27.89,"base":24.2,"over":15.2,"hard":60,"runs":67,"hit":2,"total":6,"narr":"本社区当日 PR 执行时长 P90 27.89 min（基线 24.2 min，+15.2%）整体达标；2/6 仓自身命中异常：测试阶段耗时偏离基线。另有 2 项个别问题。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"3 仓 · 5 个执行","text":"测试阶段达 13.4~30.0 min（基线 21.4 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"devmon","runs":[386]},{"repo":"component_drivers","runs":[1098,1086]},{"repo":"event_mgmt","runs":[128,127]}]},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"devmon #386 测试阶段轻度偏离；event_mgmt #128 测试阶段被平台重试 1 次"}]}}},"AscendForPyTorch":{"name":"AscendForPyTorch","projectId":4,"repos":3,"rows":[{"repo":"pytorch","repoId":401430,"repoUrl":"https://gitcode.com/Ascend/pytorch.git","platform":"GitCode","baselineMedian":73.19,"hardLine":90,"base":[44.84,55.61,61.3,62.32,63.34,62.32,62.41,62.88,63.34,63.61,63.87,65.12,66.37,66.66,66.37,66.66,66.95,67.7,68.46,68.16,67.87,67.41,67.87,68.16,68.46,69.1,69.75,69.1,69.85,70.75,72.11,73.19],"mad":[0.0,15.96,7.52,3.76,3.02,4.15,2.16,3.76,4.49,6.18,8.64,6.42,7.52,7.59,7.67,8.43,8.38,8.38,8.33,8.38,8.09,8.43,8.09,8.38,8.33,9.18,9.5,9.87,9.63,10.59,11.81,11.89],"runs":[14,131,120,136,100,137,59,8,94,121,204,175,164,23,23,132,146,151,152,124,45,25,179,195,140,133,131,28,9,150,134,151],"runP90":[44.84,66.37,61.3,63.34,63.87,58.04,62.41,75.72,74.08,79.8,69.96,66.95,73.72,71.54,50.4,72.67,68.46,93.3,76.33,67.87,64.59,58.68,69.75,77.15,89.06,86.52,80.63,50.0,94.95,94.37,88.35,89.77],"buildPendP90":[9.29,8.56,6.73,7.38,7.76,7.17,7.07,8.61,8.22,7.73,8.23,8.23,7.22,1.1,0.3,6.4,7.48,8.27,8.14,7.35,7.32,5.36,7.4,8.27,5.05,4.71,4.63,3.13,4.72,6.26,7.24,6.22],"dtPendP90":[0.92,3.72,0.38,0.8,0.5,0.38,0.38,0.38,17.94,57.85,17.33,11.67,15.95,0.38,0.38,15.42,2.02,43.1,22.97,2.05,0.55,0.54,0.87,3.8,12.62,4.34,3.77,1.7,1.28,27.38,60.32,13.97]},{"repo":"op-plugin","repoId":401431,"repoUrl":"https://gitcode.com/Ascend/op-plugin.git","platform":"GitCode","baselineMedian":66.11,"hardLine":90,"base":[null,55.32,63.49,59.46,58.98,59.46,58.98,59.26,59.36,59.46,61.64,62.85,63.33,63.81,63.33,63.81,63.33,63.81,63.33,63.81,64.03,63.81,64.03,64.25,64.03,64.25,64.22,64.18,64.18,64.25,64.25,66.11],"mad":[null,0.0,12.11,6.14,3.07,6.14,9.93,5.84,6.29,6.45,8.88,6.6,7.57,7.86,7.57,7.28,6.59,7.28,6.59,7.28,7.63,7.86,9.75,8.51,7.63,8.51,7.9,8.41,8.41,8.51,7.4,10.16],"runs":[0,7,15,3,19,12,2,4,20,10,13,9,5,4,1,11,12,17,20,12,6,1,19,13,12,13,5,1,0,22,17,10],"runP90":[null,55.32,71.66,59.46,58.51,68.72,48.27,59.26,63.81,75.16,67.3,62.85,124.73,140.17,61.1,64.25,61.19,90.92,61.83,92.31,76.6,53.88,74.05,66.11,63.13,71.25,64.18,22.17,null,108.63,67.6,78.15],"buildPendP90":[null,8.83,8.96,8.98,8.57,9.67,13.29,9.68,10.14,9.64,9.02,6.18,5.63,0.22,0.22,7.62,8.9,9.25,8.35,8.25,6.32,7.55,11.48,8.1,7.73,7.09,4.14,2.02,0.22,6.11,4.58,4.37],"dtPendP90":[null,2.85,0.38,7.74,0.61,0.44,0.22,0.22,14.97,22.3,5.9,1.96,1.44,0.23,0.2,5.82,0.36,30.74,10.46,63.74,0.55,0.53,0.73,1.67,0.72,4.3,7.51,0.72,3.2,30.48,12.69,8.32]},{"repo":"torchair","repoId":401522,"repoUrl":"https://gitcode.com/Ascend/torchair.git","platform":"GitCode","baselineMedian":23.74,"hardLine":90,"base":[null,22.62,22.45,22.62,22.45,22.62,22.45,22.29,22.45,22.62,22.68,22.73,22.75,22.73,22.68,22.73,22.68,22.73,22.7,22.73,22.75,22.75,22.77,22.9,23.03,23.11,23.19,23.11,23.03,23.19,23.74,23.74],"mad":[null,0.0,0.24,0.49,0.29,0.49,0.4,0.71,1.22,2.22,1.48,2.39,2.82,3.26,3.51,3.75,3.51,3.75,3.51,3.26,2.82,2.82,2.45,2.82,2.83,3.63,4.36,4.28,4.12,4.36,4.94,4.94],"runs":[0,14,9,5,5,10,6,2,2,7,17,5,7,6,11,12,7,9,10,5,5,0,13,18,9,27,25,4,1,29,22,18],"runP90":[null,22.62,22.29,26.15,22.23,22.77,21.12,18.57,29.26,30.02,22.73,31.33,24.93,20.2,19.43,26.13,21.61,40.53,22.66,23.19,23.74,null,23.03,30.69,28.23,27.26,27.07,20.25,22.47,47.01,27.53,24.76],"buildPendP90":[null,5.45,4.82,4.08,4.66,5.77,5.15,3.01,4.15,5.62,4.37,4.1,4.52,4.38,3.88,4.02,4.88,7.05,5.07,5.9,5.07,null,4.78,5.96,6.15,5.08,6.32,3.51,6.07,6.01,5.84,4.97],"dtPendP90":[null,0.72,0.22,0.21,0.24,0.25,0.28,0.2,1.13,14.42,1.63,10.29,4.97,0.28,0.22,1.3,0.57,29.27,1.37,0.37,0.52,null,0.38,0.42,2.71,2.55,1.81,0.52,0.35,13.36,2.19,3.31]}],"hardLine":90,"problems":{"2026-11-22":{"level":"明显偏离","p90":88.96,"base":69.59,"over":27.8,"hard":90,"runs":10,"hit":2,"total":2,"narr":"本社区当日 PR 执行时长 P90 88.96 min（基线 69.59 min，+27.8%），2/2 仓命中异常；主因是测试阶段命中多个 8~12 分钟级长用例；构建资源排队超 5 min 红线（构建最高 6.1 min）。另有 3 项个别问题。","causes":[{"name":"测试阶段命中多个 8~12 分钟级长用例","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 4 个执行","text":"测试阶段每次执行命中 2~3 个长用例（test_reduction_shape、test_native_batch_norm_saved_stats、test_bce_logits_backward、test_kl_div_backward_fallback，各约 8~12 min），4 个执行共现；测试阶段达 66.1~74.3 min（基线 54.85 min），是拉动社区 P90 的主因。","repos":[{"repo":"pytorch","runs":[8342,8308,8300,8307]}]},{"name":"构建资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"2 仓","text":"2 个仓 构建资源排队 P90 超 5 min 红线（pytorch 5.7 min、torchair 6.1 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"pytorch #8342 测试阶段重试；pytorch #8308 测试阶段最深；pytorch #8338 构建 checkout 偏慢"}]},"2026-11-23":{"level":"超阈值","p90":92.82,"base":70.32,"over":32.0,"hard":90,"runs":201,"hit":3,"total":3,"narr":"本社区当日 PR 执行时长 P90 92.82 min（基线 70.32 min，+32.0%），3/3 仓命中异常；主因是测试阶段命中多个 5~30 分钟级长用例；构建/测试资源排队超 5 min 红线（构建最高 6.2 min、测试最高 30.7 min）。另有 12 项个别问题。","causes":[{"name":"测试阶段命中多个 5~30 分钟级长用例","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"2 仓 · 4 个执行","text":"测试阶段每次执行命中 2~3 个长用例（test_utils、test_reduction_shape、test_native_batch_norm_saved_stats、test_bce_logits_backward，各约 5~30 min），4 个执行共现；测试阶段达 60.0~70.5 min（基线 55.8 min），是拉动社区 P90 的主因。","repos":[{"repo":"pytorch","runs":[8589,8692,8474]},{"repo":"op-plugin","runs":[1511]}]},{"name":"构建/测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"3 仓","text":"3 个仓 构建/测试资源排队 P90 超 5 min 红线（pytorch 5.1 min、pytorch 26.6 min、op-plugin 30.7 min、torchair 6.0 min、torchair 14.8 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"pytorch #8589 构建 checkout 偏慢；pytorch #8589 构建阶段重试；pytorch #8589 runner 分配偏慢"}]},"2026-11-24":{"level":"超阈值","p90":84.44,"base":70.7,"over":19.4,"hard":90,"runs":173,"hit":3,"total":3,"narr":"本社区当日 PR 执行时长 P90 84.44 min（基线 70.7 min，+19.4%），3/3 仓命中异常；主因是测试阶段命中多个 12~19 分钟级长用例；构建/测试资源排队超 5 min 红线（构建最高 8.4 min、测试最高 60.2 min）。另有 5 项个别问题。","causes":[{"name":"测试阶段命中多个 12~19 分钟级长用例","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"2 仓 · 7 个执行","text":"测试阶段每次执行命中 2~3 个长用例（test_sum_add.TestSumAdd、test_fault_mode、test_bce_logits_backward、test_native_batch_norm_saved_stats，各约 12~19 min），7 个执行共现；测试阶段达 54.4~73.4 min（基线 56.85 min），是拉动社区 P90 的主因。","repos":[{"repo":"pytorch","runs":[8757,9072,9099,8887,8883]},{"repo":"op-plugin","runs":[1532,1534]}]},{"name":"构建资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 构建资源排队 P90 超 5 min 红线（pytorch 8.4 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"pytorch #8757 测试排队超红线；pytorch #9099 未触发平台重试，时长由测试排队主导；pytorch #8883 测试阶段仅轻度偏离"}]},"2026-11-25":{"level":"超阈值","p90":87.06,"base":70.94,"over":22.7,"hard":90,"runs":179,"hit":2,"total":3,"narr":"本社区当日 PR 执行时长 P90 87.06 min（基线 70.94 min，+22.7%），2/3 仓命中异常；主因是测试阶段命中多个 9~33 分钟级长用例；构建/测试资源排队超 5 min 红线（构建最高 6.0 min、测试最高 14.1 min）。另有 1 项个别问题。","causes":[{"name":"测试阶段命中多个 9~33 分钟级长用例","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"2 仓 · 4 个执行","text":"测试阶段每次执行命中 2~3 个长用例（test_flight_recorder、test_sum_add.TestSumAdd、test_reduction_multi_output.TestReductionMultiOutput、test_codecache，各约 9~33 min），4 个执行共现；测试阶段达 55.4~81.8 min（基线 57.7 min），是拉动社区 P90 的主因。","repos":[{"repo":"pytorch","runs":[9223,9351]},{"repo":"op-plugin","runs":[1565,1548]}]},{"name":"构建/测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"2 仓","text":"2 个仓 构建/测试资源排队 P90 超 5 min 红线（pytorch 5.6 min、pytorch 14.1 min、op-plugin 7.6 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"op-plugin #1564 各阶段达标但存在流水线中段空档"}]}}},"MindIE":{"name":"MindIE","projectId":300036,"repos":2,"rows":[{"repo":"MindIE-SD","repoId":401250,"repoUrl":"https://gitcode.com/Ascend/MindIE-SD.git","platform":"GitCode","baselineMedian":23.46,"hardLine":60,"base":[30.52,27.49,30.52,27.49,24.47,23.57,22.67,22.67,21.25,20.46,20.14,19.83,20.14,20.14,19.83,19.73,19.83,20.14,20.46,21.3,22.13,22.13,22.4,22.67,23.57,24.47,27.49,27.49,24.47,22.67,22.67,23.46],"mad":[0.0,4.48,8.97,7.92,6.88,7.92,5.63,5.63,4.18,3.28,3.85,3.5,3.34,3.34,3.5,3.45,3.5,3.85,4.43,5.19,6.91,6.91,7.5,8.09,9.87,10.76,15.06,15.06,17.35,20.02,8.09,9.27],"runs":[2,6,3,2,8,2,4,0,5,6,5,9,6,0,2,3,6,20,12,8,5,0,4,7,8,9,6,0,0,9,22,20],"runP90":[30.52,24.47,51.18,19.83,22.67,1.86,18.87,null,18.83,20.46,17.47,19.64,22.13,null,17.21,18.46,36.17,54.86,55.63,54.92,54.58,null,47.4,55.26,54.3,55.7,169.74,null,null,22.3,24.4,23.46],"buildPendP90":[2.55,6.45,3.87,4.5,4.91,null,3.07,null,5.05,5.23,4.14,4.98,3.68,null,1.72,4.95,5.1,5.05,5.4,4.4,5.12,null,3.03,5.09,4.37,4.59,143.53,null,null,5.47,4.62,5.67],"dtPendP90":[0.19,2.7,2.78,3.2,2.71,null,2.7,null,3.15,5.35,0.94,0.22,1.68,null,0.22,0.27,0.49,3.77,3.16,1.44,1.61,null,0.32,3.43,2.75,3.35,0.29,null,null,3.44,4.26,3.72]},{"repo":"MindIE-Motor","repoId":405549,"repoUrl":"https://gitcode.com/Ascend/MindIE-Motor.git","platform":"GitCode","baselineMedian":6.0,"hardLine":60,"base":[1.53,3.06,4.6,5.0,5.41,5.02,5.41,5.41,5.31,5.22,4.92,4.62,4.92,4.92,4.92,5.22,4.92,5.22,4.92,5.22,5.31,5.31,5.41,5.43,5.45,5.62,5.78,5.62,5.62,5.8,5.87,6.0],"mad":[0.0,2.28,1.26,0.63,1.2,0.63,1.17,1.17,0.86,0.89,0.76,0.89,0.76,0.76,0.76,0.92,0.76,0.93,0.87,0.96,1.15,1.15,1.25,1.26,1.28,1.51,1.73,1.51,1.51,1.73,1.73,2.07],"runs":[1,5,36,18,22,20,6,0,16,19,9,7,10,0,0,16,12,14,28,25,7,0,15,27,38,26,22,11,1,43,46,30],"runP90":[1.53,4.6,5.45,5.41,7.68,4.62,5.78,null,5.22,4.57,4.22,4.59,6.12,null,null,5.82,4.43,8.8,4.28,6.25,8.19,null,6.95,8.44,6.25,6.61,6.09,4.0,3.8,6.94,5.91,8.64],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,1.22,1.2,1.03,3.77,1.4,1.78,null,1.92,1.53,2.4,1.17,2.6,null,null,1.7,1.37,2.72,2.53,3.19,1.26,null,2.53,1.84,2.19,1.64,3.06,0.7,0.68,2.05,1.75,1.94]}],"hardLine":60,"problems":{"2026-11-23":{"level":"超阈值","p90":18.0,"base":18.34,"over":-1.9,"hard":60,"runs":52,"hit":1,"total":2,"narr":"本社区当日 PR 执行时长 P90 18.0 min（基线 18.34 min，-1.9%），1/2 仓命中异常；构建资源排队超 5 min 红线（构建最高 5.5 min）。","causes":[{"name":"构建资源排队超 5 min 红线","lead":true,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"社区级","text":"社区 构建资源排队 P90 超 5 min 红线（构建 5.5 min）。"}]},"2026-11-25":{"level":"超阈值","p90":22.06,"base":18.85,"over":17.0,"hard":60,"runs":50,"hit":1,"total":2,"narr":"本社区当日 PR 执行时长 P90 22.06 min（基线 18.85 min，+17.0%），1/2 仓命中异常；构建资源排队超 5 min 红线（构建最高 5.7 min）。","causes":[{"name":"构建资源排队超 5 min 红线","lead":true,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 构建资源排队 P90 超 5 min 红线（MindIE-SD 5.4 min），属资源侧排队。"}]}}},"MindStudio":{"name":"MindStudio","projectId":300037,"repos":20,"rows":[{"repo":"msprof-analyze","repoId":401629,"repoUrl":"https://gitcode.com/Ascend/msprof-analyze.git","platform":"GitCode","baselineMedian":12.23,"hardLine":60,"base":[null,13.61,11.33,13.61,13.77,13.92,13.77,13.77,13.61,13.14,12.67,12.45,12.23,12.23,12.23,11.98,11.74,11.86,11.98,12.11,12.11,12.11,12.23,12.25,12.28,12.47,12.67,12.47,12.47,12.25,12.25,12.23],"mad":[null,0.0,3.38,0.46,1.56,1.76,2.45,2.45,3.13,3.37,3.62,4.4,4.27,4.27,4.27,3.92,3.99,3.74,3.48,4.06,4.06,4.06,3.85,4.06,3.93,4.06,3.62,4.06,4.06,4.06,3.86,3.85],"runs":[0,2,1,2,3,3,2,0,1,8,1,4,2,0,0,3,2,6,7,4,0,0,3,4,3,6,9,2,0,4,5,0],"runP90":[null,13.61,9.05,13.92,15.72,15.11,0.66,null,1.17,12.67,12.23,7.84,11.74,null,null,9.63,1.06,11.98,12.28,39.49,null,null,14.03,16.92,14.59,16.48,13.57,9.21,null,9.67,11.71,null],"buildPendP90":[null,0.2,0.85,1.12,0.86,1.05,null,null,null,2.2,0.2,0.2,0.22,null,null,0.55,null,1.26,1.38,1.79,null,null,5.72,1.57,1.14,5.03,2.87,0.2,null,1.4,1.05,null],"dtPendP90":[null,5.65,0.2,4.42,5.1,7.18,null,null,null,3.54,3.22,2.85,3.52,null,null,3.55,null,3.6,64.2,25.9,null,null,3.53,5.72,4.64,3.43,4.14,2.9,null,4.13,5.02,null]},{"repo":"msmonitor","repoId":401636,"repoUrl":"https://gitcode.com/Ascend/msmonitor.git","platform":"GitCode","baselineMedian":9.04,"hardLine":60,"base":[null,8.3,8.3,8.3,8.44,8.3,4.57,4.57,4.57,7.77,8.04,8.3,8.3,8.3,8.3,8.3,8.3,8.3,8.3,8.3,8.3,8.3,8.44,8.44,8.44,8.44,8.44,8.44,8.44,8.43,8.58,9.04],"mad":[null,0.0,0.0,0.0,0.21,0.42,5.75,5.75,5.75,1.2,1.48,1.76,1.76,1.76,1.76,1.76,1.76,1.76,1.76,1.76,1.76,1.76,3.14,3.14,3.14,3.14,3.14,3.14,3.14,3.17,4.52,5.16],"runs":[0,2,0,0,1,1,2,0,0,3,2,1,0,0,0,0,0,0,0,0,0,0,7,0,0,0,0,0,0,1,7,9],"runP90":[null,8.3,null,null,8.58,0.02,0.83,null,null,7.77,9.49,23.4,null,null,null,null,null,null,null,null,null,null,11.63,null,null,null,null,null,null,8.27,13.4,27.88],"buildPendP90":[null,0.49,null,null,0.87,null,null,null,null,3.05,1.55,0.22,null,null,null,null,null,null,null,null,1.4,null,1.95,null,null,null,null,null,null,0.97,1.77,3.22],"dtPendP90":[null,0.8,null,null,0.88,null,null,null,null,0.18,2.74,16.47,null,null,null,null,null,null,null,null,0.34,null,0.69,null,null,null,null,null,null,1.33,1.05,20.55]},{"repo":"msmodeling","repoId":401661,"repoUrl":"https://gitcode.com/Ascend/msmodeling.git","platform":"GitCode","baselineMedian":12.75,"hardLine":60,"base":[null,10.98,10.85,10.98,12.04,12.56,11.77,10.98,10.91,10.98,11.77,10.98,11.77,12.03,11.5,10.98,11.5,12.03,11.5,12.03,12.03,11.5,12.03,12.29,12.56,12.64,12.73,12.64,12.56,12.73,12.75,12.75],"mad":[null,0.0,0.19,0.39,1.76,2.34,1.47,2.34,2.85,2.62,1.76,3.14,1.76,1.76,2.11,3.14,2.57,2.0,2.85,2.25,2.25,2.98,3.54,3.62,2.76,3.0,3.02,3.88,4.49,5.01,5.04,4.77],"runs":[0,16,24,19,18,10,6,9,17,21,16,12,16,2,1,30,27,23,25,18,0,2,28,18,8,21,7,4,1,24,8,9],"runP90":[null,10.98,10.72,21.12,13.1,12.56,10.84,6.77,8.51,12.75,13.55,8.07,12.73,12.03,3.48,8.57,13.38,14.42,9.53,17.41,null,7.23,23.23,18.86,12.79,14.77,17.02,9.35,8.1,17.78,14.86,15.93],"buildPendP90":[null,0.87,1.43,2.61,2.16,1.1,1.63,0.85,1.05,1.66,3.93,0.37,1.3,0.21,0.22,0.85,0.85,1.88,1.37,2.43,0.22,0.73,4.64,1.4,1.62,2.04,1.81,0.2,0.22,3.42,2.77,1.83],"dtPendP90":[null,1.28,1.1,1.5,1.21,1.02,0.85,0.21,0.37,0.7,0.22,1.4,0.87,0.21,0.2,0.37,0.38,1.27,0.5,0.22,0.21,0.45,1.37,1.11,1.02,1.04,0.46,0.56,0.18,0.69,0.24,1.18]},{"repo":"msserviceprofiler","repoId":401685,"repoUrl":"https://gitcode.com/Ascend/msserviceprofiler.git","platform":"GitCode","baselineMedian":1.17,"hardLine":60,"base":[null,5.69,3.29,3.29,2.46,2.46,2.46,2.46,2.46,4.08,4.08,4.08,2.46,2.46,2.46,1.67,0.88,0.88,0.88,0.88,0.88,0.88,0.88,0.88,0.88,0.89,0.9,0.9,0.9,0.89,1.68,1.17],"mad":[null,0.0,3.57,3.57,2.34,2.34,2.34,2.34,2.34,3.16,3.16,3.16,2.43,2.43,2.43,1.35,0.27,0.27,0.27,0.27,0.27,0.27,0.21,0.21,0.18,0.24,0.3,0.3,0.3,0.24,1.41,0.7],"runs":[0,2,1,0,2,0,0,0,0,1,0,0,2,0,0,2,1,0,0,0,0,0,3,0,2,1,1,0,0,0,3,1],"runP90":[null,5.69,0.88,null,2.46,null,null,null,null,6.72,null,null,0.82,null,null,0.7,0.87,null,null,null,null,null,0.76,null,0.9,13.02,4.15,null,null,null,12.61,1.17],"buildPendP90":[null,0.8,null,null,null,null,null,null,null,1.65,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.35,0.18,null,null,1.17,0.97,null],"dtPendP90":[null,0.65,null,null,null,null,null,null,null,1.17,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.27,0.22,null,null,0.77,0.92,null]},{"repo":"msprof","repoId":401704,"repoUrl":"https://gitcode.com/Ascend/msprof.git","platform":"GitCode","baselineMedian":11.31,"hardLine":60,"base":[null,16.1,13.61,15.38,13.25,13.36,12.23,12.23,13.36,12.23,11.11,11.05,11.11,11.05,10.99,11.0,11.0,11.05,11.11,12.23,11.11,11.95,11.11,11.95,12.31,11.71,11.11,11.32,11.11,11.11,11.54,11.31],"mad":[null,0.0,3.7,1.07,3.46,3.34,2.05,2.05,3.51,3.23,2.54,2.44,2.54,2.94,3.51,2.94,3.5,3.71,4.09,5.2,4.09,4.85,3.37,4.85,4.55,3.84,3.34,2.94,3.2,3.2,3.17,2.83],"runs":[0,6,4,8,7,8,6,0,6,4,10,3,12,2,2,14,12,4,3,3,3,2,16,13,13,23,14,12,1,12,13,3],"runP90":[null,16.1,11.11,15.38,10.71,13.36,10.99,null,29.17,9.4,10.61,9.41,51.15,8.32,8.35,11.0,17.57,40.76,21.6,25.21,8.84,12.78,10.97,20.51,12.31,10.06,11.07,11.54,8.95,14.4,12.57,11.31],"buildPendP90":[null,0.86,0.93,1.86,0.97,1.38,1.67,null,0.96,0.2,2.01,0.26,0.22,0.2,0.2,0.72,1.68,2.55,0.85,3.07,3.12,0.22,1.35,2.11,1.4,1.08,1.21,2.96,0.2,1.04,1.04,2.4],"dtPendP90":[null,7.92,0.86,2.25,0.89,1.19,0.32,null,24.91,0.35,11.07,16.11,42.56,0.2,0.59,63.9,8.79,63.81,5.62,19.79,0.37,0.52,0.98,3.7,2.27,0.61,1.55,0.62,0.35,12.26,0.81,21.73]},{"repo":"msprobe","repoId":401705,"repoUrl":"https://gitcode.com/Ascend/msprobe.git","platform":"GitCode","baselineMedian":30.85,"hardLine":60,"base":[11.15,14.83,15.32,15.59,15.32,15.04,14.76,14.76,14.18,14.76,15.04,14.76,14.76,14.76,14.76,15.04,15.32,15.59,15.85,15.59,15.85,15.85,17.18,18.51,21.91,25.32,26.27,26.27,27.23,27.45,27.45,30.85],"mad":[0.0,5.46,4.73,2.36,0.83,3.17,5.35,5.35,3.48,5.35,5.46,5.56,5.56,5.56,5.56,6.25,7.15,10.99,14.04,14.84,15.64,15.64,16.26,18.3,16.44,15.66,16.66,16.66,17.66,18.81,18.81,19.08],"runs":[1,4,3,1,5,3,2,0,5,13,8,6,0,0,0,6,12,17,6,9,2,0,12,7,10,11,13,0,0,9,11,0],"runP90":[11.15,18.51,15.32,15.85,14.76,10.5,5.19,null,13.59,67.93,62.59,0.92,null,null,null,25.32,34.54,43.72,41.52,5.3,30.85,null,27.23,35.23,31.71,27.45,31.14,null,null,43.98,27.08,46.54],"buildPendP90":[0.88,1.12,3.51,1.68,1.51,1.05,1.02,null,1.03,1.03,1.37,null,null,null,null,2.84,2.97,1.03,0.86,1.97,0.94,null,2.52,2.77,3.18,1.11,2.85,null,null,2.2,1.9,2.18],"dtPendP90":[0.88,5.98,1.02,0.35,1.01,0.85,0.33,null,3.23,53.29,37.93,null,null,null,null,2.44,11.26,42.9,23.82,0.89,0.82,null,0.88,6.49,2.92,1.65,3.1,null,null,17.4,2.6,29.04]},{"repo":"msoptuner","repoId":401708,"repoUrl":"https://gitcode.com/Ascend/msoptuner.git","platform":"GitCode","baselineMedian":12.05,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05,12.05],"mad":[null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"runs":[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"runP90":[null,null,null,null,null,null,null,null,null,12.05,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,1.75,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,0.72,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"mskpp","repoId":401709,"repoUrl":"https://gitcode.com/Ascend/mskpp.git","platform":"GitCode","baselineMedian":0.71,"hardLine":60,"base":[null,null,null,null,0.78,0.78,0.78,0.78,0.78,0.39,0.39,0.39,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.71,0.71,0.71,0.71,0.71,0.71,0.71,0.71,0.71],"mad":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.58,0.58,0.58,0.12,0.12,0.12,0.12,0.12,0.12,0.12,0.12,0.12,0.12,0.12,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06],"runs":[0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0],"runP90":[null,null,null,null,0.78,null,null,null,null,0.0,null,null,0.7,null,null,null,null,null,null,null,null,null,null,0.72,null,null,null,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"msopgen","repoId":401710,"repoUrl":"https://gitcode.com/Ascend/msopgen.git","platform":"GitCode","baselineMedian":0.8,"hardLine":60,"base":[null,null,null,4.73,2.77,2.77,2.77,2.77,2.77,0.8,0.8,0.77,0.73,0.73,0.73,0.73,0.77,0.77,0.77,0.77,0.77,0.77,0.8,0.8,0.8,0.86,0.86,0.86,0.86,0.86,0.86,0.8],"mad":[null,null,null,0.0,2.91,2.91,2.91,2.91,2.91,1.19,1.19,0.59,0.1,0.1,0.1,0.1,0.62,0.62,0.62,0.62,0.62,0.62,1.19,1.19,1.19,0.76,0.76,0.76,0.76,0.76,0.76,0.19],"runs":[0,0,0,1,1,0,0,0,0,1,0,1,1,0,0,0,1,0,0,0,0,0,3,0,0,1,0,0,0,0,0,0],"runP90":[null,null,null,4.73,0.8,null,null,null,null,0.0,null,0.73,0.7,null,null,null,4.07,null,null,null,null,null,3.74,null,null,0.93,null,null,null,null,null,null],"buildPendP90":[null,null,null,4.18,null,null,null,null,null,null,null,null,null,null,null,null,0.18,null,null,null,null,null,0.8,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,1.02,null,null,null,null,null,null,null,null,null,null,null,null,0.18,null,null,null,null,null,0.2,null,null,null,null,null,null,null,null,null]},{"repo":"msopcom","repoId":401711,"repoUrl":"https://gitcode.com/Ascend/msopcom.git","platform":"GitCode","baselineMedian":13.35,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.52,11.54,11.57,13.35],"mad":[null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04,0.07,2.68],"runs":[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,5,0],"runP90":[null,null,null,null,null,null,null,null,null,11.52,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11.57,16.75,15.13],"buildPendP90":[null,null,null,null,null,null,null,null,null,0.98,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1.45,4.5,1.72],"dtPendP90":[null,null,null,null,null,null,null,null,null,1.1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,6.12,7.22,6.5]},{"repo":"msdebug","repoId":401712,"repoUrl":"https://gitcode.com/Ascend/msdebug.git","platform":"GitCode","baselineMedian":20.41,"hardLine":60,"base":[null,null,null,31.07,31.07,31.07,31.07,31.07,23.16,15.26,10.84,10.84,15.26,15.26,15.26,10.84,10.84,10.84,10.84,15.26,15.26,15.26,11.79,11.79,11.79,15.26,17.84,17.84,17.84,17.84,20.41,20.41],"mad":[null,null,null,0.0,0.0,0.0,0.0,0.0,11.72,22.59,11.3,11.3,13.12,13.12,13.12,10.38,10.38,10.38,10.38,13.12,13.12,13.12,10.38,10.38,10.38,13.12,17.81,17.81,17.81,17.81,16.46,17.87],"runs":[0,0,0,1,0,0,0,0,3,1,5,0,4,0,0,1,0,0,0,4,0,0,1,0,0,4,3,0,0,0,2,3],"runP90":[null,null,null,31.07,null,null,null,null,15.26,0.02,6.41,null,20.41,null,null,6.42,null,null,null,30.74,null,null,8.32,null,null,30.43,32.46,null,null,null,31.51,37.06],"buildPendP90":[null,null,null,0.94,null,null,null,null,null,null,null,null,0.18,null,null,null,null,null,null,0.98,null,null,null,null,null,0.7,0.88,null,null,0.2,0.38,1.0],"dtPendP90":[null,null,null,6.02,null,null,null,null,null,null,null,null,0.22,null,null,null,null,null,null,4.3,null,null,null,null,null,5.46,5.4,null,null,10.3,5.12,7.37]},{"repo":"mskl","repoId":401713,"repoUrl":"https://gitcode.com/Ascend/mskl.git","platform":"GitCode","baselineMedian":0.02,"hardLine":60,"base":[null,null,null,null,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02],"mad":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"runs":[0,0,0,0,1,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"runP90":[null,null,null,null,0.02,0.02,null,null,null,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"msopprof","repoId":401714,"repoUrl":"https://gitcode.com/Ascend/msopprof.git","platform":"GitCode","baselineMedian":23.78,"hardLine":60,"base":[null,null,0.18,12.04,23.89,20.57,17.25,17.25,16.82,16.39,16.82,16.39,16.82,17.25,17.25,17.98,17.25,17.98,17.98,18.71,18.71,18.71,21.3,23.35,23.09,23.35,23.62,23.62,23.62,23.62,23.62,23.78],"mad":[null,null,0.0,17.58,0.65,5.25,9.84,9.84,7.61,11.12,10.81,11.77,10.81,10.32,10.32,9.33,10.32,9.33,9.33,8.33,8.33,8.33,9.93,11.52,10.54,10.32,10.08,10.08,10.08,10.08,8.87,9.43],"runs":[0,0,2,2,6,1,2,0,2,1,4,2,4,2,0,1,2,3,0,3,0,0,3,2,4,1,3,0,0,0,4,1],"runP90":[null,null,0.18,23.89,24.33,17.25,16.39,null,13.62,0.02,24.4,0.89,18.71,24.21,null,63.3,15.58,50.73,null,47.62,null,null,35.42,23.35,22.84,25.3,29.21,null,null,null,22.57,29.97],"buildPendP90":[null,null,1.03,1.54,1.06,0.86,0.2,null,0.2,1.48,1.35,2.4,0.22,0.2,null,0.21,0.21,1.79,null,0.99,null,null,0.25,0.37,1.93,3.19,1.41,null,null,null,1.7,3.69],"dtPendP90":[null,null,6.05,6.53,7.5,6.15,7.1,null,6.03,null,5.81,15.28,0.35,0.22,null,1.02,0.22,30.37,null,0.64,null,null,0.53,0.59,0.52,1.1,0.91,null,null,null,1.14,0.57]},{"repo":"mssanitizer","repoId":401715,"repoUrl":"https://gitcode.com/Ascend/mssanitizer.git","platform":"GitCode","baselineMedian":24.36,"hardLine":60,"base":[27.18,25.39,27.12,25.37,26.13,26.13,26.62,26.62,26.13,26.12,26.12,26.12,25.24,24.36,24.36,23.98,23.61,23.98,24.36,24.36,24.36,24.36,24.36,24.36,24.36,24.36,24.36,24.36,24.36,24.36,24.36,24.36],"mad":[0.0,2.65,0.09,2.65,1.56,1.56,2.65,2.65,3.74,2.65,3.72,3.72,2.83,4.09,4.09,3.91,4.28,3.91,4.09,4.14,4.14,4.09,4.14,4.18,4.14,4.14,4.09,3.36,2.62,3.44,2.92,3.44],"runs":[1,3,3,3,6,0,1,0,1,8,11,0,2,1,0,11,3,4,3,12,0,1,11,5,7,0,2,2,0,3,6,4],"runP90":[27.18,23.61,27.12,23.19,26.13,null,31.8,null,20.53,26.12,20.72,null,24.36,15.97,null,23.07,19.22,24.36,31.46,28.48,null,24.18,28.03,27.49,23.61,null,23.4,24.74,null,26.68,22.39,43.03],"buildPendP90":[0.2,0.73,1.09,1.2,5.05,null,0.2,null,0.85,1.2,1.61,null,1.53,0.18,null,1.02,0.33,2.58,1.52,0.98,null,1.02,3.05,0.78,0.66,null,3.68,0.2,null,2.3,3.08,2.1],"dtPendP90":[0.2,4.66,5.95,6.15,6.03,null,16.62,null,6.55,6.15,5.88,null,5.88,0.2,null,5.77,4.65,5.73,7.79,8.78,null,5.73,7.36,7.15,7.61,null,0.81,7.62,null,5.17,5.87,8.22]},{"repo":"mstx","repoId":401716,"repoUrl":"https://gitcode.com/Ascend/mstx.git","platform":"GitCode","baselineMedian":0.86,"hardLine":60,"base":[null,null,0.65,0.65,0.75,0.75,0.75,0.75,0.75,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.85,0.86],"mad":[null,null,0.0,0.0,0.15,0.15,0.15,0.15,0.15,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,1.23,0.64],"runs":[0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1],"runP90":[null,null,0.65,null,0.85,null,null,null,null,0.02,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,6.5,0.88],"buildPendP90":[null,null,null,null,null,null,null,null,null,1.55,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.22,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.87,null]},{"repo":"msinsight","repoId":401717,"repoUrl":"https://gitcode.com/Ascend/msinsight.git","platform":"GitCode","baselineMedian":21.16,"hardLine":60,"base":[null,20.82,24.48,20.82,23.73,20.82,20.73,20.73,20.65,20.73,20.65,20.73,20.82,20.82,20.82,20.73,20.82,20.92,20.82,20.92,20.82,20.73,20.65,20.73,20.82,20.73,20.82,20.82,20.73,20.84,20.84,21.16],"mad":[null,0.0,5.42,10.84,5.42,8.61,6.06,6.06,3.25,3.37,3.23,3.05,3.48,3.48,3.48,3.05,2.89,3.32,2.89,2.88,2.89,2.88,2.61,2.61,2.86,2.61,2.36,2.36,2.38,2.23,2.23,2.26],"runs":[0,11,7,1,5,10,7,0,4,13,4,13,3,0,0,7,1,12,10,6,1,1,16,11,7,7,9,0,5,20,7,3],"runP90":[null,20.82,28.13,12.95,26.63,18.46,20.65,null,18.47,21.44,18.89,21.02,26.06,null,null,19.6,22.77,25.25,19.41,22.41,18.28,19.73,20.17,22.27,26.47,20.11,22.1,null,19.68,22.18,22.99,21.31],"buildPendP90":[null,2.17,3.6,null,2.69,1.78,2.58,null,2.45,1.32,1.48,1.25,2.45,null,null,0.61,2.87,1.26,1.21,3.69,1.24,1.7,2.46,1.88,3.01,1.84,2.27,null,1.11,2.2,1.99,2.63],"dtPendP90":[null,1.02,1.31,null,1.94,1.73,0.9,null,1.48,0.88,0.59,1.37,1.7,null,null,0.83,0.22,1.54,0.81,0.96,0.65,0.87,2.28,1.83,0.87,1.58,2.12,null,0.71,1.05,0.8,0.87]},{"repo":"msmemscope","repoId":401718,"repoUrl":"https://gitcode.com/Ascend/msmemscope.git","platform":"GitCode","baselineMedian":0.73,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.38,0.38,0.73],"mad":[null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.53,0.53,1.05],"runs":[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2],"runP90":[null,null,null,null,null,null,null,null,null,0.02,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.73,null,7.47],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1.52],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1.33]},{"repo":"mspti","repoId":401720,"repoUrl":"https://gitcode.com/Ascend/mspti.git","platform":"GitCode","baselineMedian":10.41,"hardLine":60,"base":[null,null,null,null,11.75,14.18,11.75,11.75,11.75,6.36,7.81,7.43,7.81,7.81,7.81,7.43,7.43,7.81,9.3,10.8,11.01,11.01,11.22,11.01,11.22,11.22,11.01,10.8,10.8,10.61,10.41,10.41],"mad":[null,null,null,null,0.0,3.6,7.19,7.19,7.19,8.14,10.16,8.0,10.16,10.16,10.16,9.74,9.74,10.16,7.22,8.6,7.07,7.07,7.98,7.07,7.98,7.98,7.69,7.56,7.56,7.55,6.98,6.98],"runs":[0,0,0,0,1,5,2,0,0,2,2,2,3,0,0,1,0,1,1,9,1,0,8,6,7,0,1,2,0,4,3,0],"runP90":[null,null,null,null,11.75,16.6,0.96,null,null,0.77,7.81,7.06,36.46,null,null,0.73,null,11.22,10.8,54.82,11.83,null,17.26,10.41,16.9,null,6.23,5.7,null,5.32,7.28,null],"buildPendP90":[null,null,null,null,4.05,3.14,null,null,null,null,0.22,0.22,1.39,null,null,null,null,2.7,2.87,0.93,0.2,null,2.78,2.3,2.06,null,0.22,0.22,null,0.92,0.87,null],"dtPendP90":[null,null,null,null,1.02,6.45,null,null,null,null,51.83,0.35,28.42,null,null,null,null,0.35,0.33,45.83,3.67,null,1.29,2.06,9.4,null,0.55,0.46,null,0.88,0.35,null]},{"repo":"msagent","repoId":403106,"repoUrl":"https://gitcode.com/Ascend/msagent.git","platform":"GitCode","baselineMedian":0.02,"hardLine":60,"base":[null,null,null,null,null,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02],"mad":[null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"runs":[0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0],"runP90":[null,null,null,null,null,0.02,0.02,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.97,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"msboost","repoId":404047,"repoUrl":"https://gitcode.com/Ascend/msboost.git","platform":"GitCode","baselineMedian":2.33,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.33,2.28,2.33],"mad":[null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.07,0.15,0.24],"runs":[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,3],"runP90":[null,null,null,null,null,null,null,null,null,2.38,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.28,1.99,2.6],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}],"hardLine":60,"problems":{"2026-11-23":{"level":"达标","p90":21.96,"base":23.06,"over":-4.8,"hard":60,"runs":84,"hit":5,"total":12,"narr":"本社区当日 PR 执行时长 P90 21.96 min（基线 23.06 min，-4.8%）整体达标；5/12 仓自身命中异常：测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 20.5 min）。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"1 仓 · 2 个执行","text":"测试阶段达 12.3~12.6 min（基线 7.2 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"msmodeling","runs":[1459,1451]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"2 仓","text":"2 个仓 测试资源排队 P90 超 5 min 红线（msprobe 20.5 min、msopcom 6.1 min），属资源侧排队。"}]},"2026-11-24":{"level":"超阈值","p90":23.36,"base":23.06,"over":1.3,"hard":60,"runs":79,"hit":6,"total":14,"narr":"本社区当日 PR 执行时长 P90 23.36 min（基线 23.06 min，+1.3%），6/14 仓命中异常；主因是测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 6.5 min）。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"2 仓 · 2 个执行","text":"测试阶段达 12.6~13.0 min（基线 7.3 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"msmodeling","runs":[1475]},{"repo":"msopcom","runs":[197]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"2 仓","text":"2 个仓 测试资源排队 P90 超 5 min 红线（mssanitizer 5.8 min、msopcom 6.5 min），属资源侧排队。"}]},"2026-11-25":{"level":"超阈值","p90":32.74,"base":23.23,"over":40.9,"hard":60,"runs":39,"hit":6,"total":11,"narr":"本社区当日 PR 执行时长 P90 32.74 min（基线 23.23 min，+40.9%），6/11 仓命中异常；主因是测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 17.0 min）。另有 3 项个别问题。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"2 仓 · 2 个执行","text":"测试阶段达 13.3~17.2 min（基线 7.3 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"msmodeling","runs":[1507]},{"repo":"msopprof","runs":[129]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"3 仓","text":"3 个仓 测试资源排队 P90 超 5 min 红线（msmonitor 17.0 min、mssanitizer 5.2 min、msdebug 6.6 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"msmodeling #1507 测试阶段轻度偏离；msopprof #129 测试阶段轻度偏离；msdebug #93 无单一偏离阶段，由多阶段叠加构成"}]}}},"MindCluster":{"name":"MindCluster","projectId":300038,"repos":7,"rows":[{"repo":"ascend-deployer","repoId":401281,"repoUrl":"https://gitcode.com/Ascend/ascend-deployer.git","platform":"GitCode","baselineMedian":5.75,"hardLine":60,"base":[null,6.49,6.12,5.75,5.36,4.97,5.36,5.36,5.75,6.12,5.75,6.12,5.75,5.36,5.36,4.97,4.72,4.97,4.87,4.76,4.62,4.62,4.76,4.87,4.97,5.36,4.97,4.97,4.97,4.97,4.97,5.75],"mad":[null,0.0,0.55,1.1,1.05,0.95,1.42,1.42,1.45,1.43,1.7,1.85,1.9,1.85,1.85,1.91,1.62,2.06,1.83,1.6,1.46,1.46,1.6,1.83,2.06,2.21,2.06,2.06,2.06,2.06,2.61,2.54],"runs":[0,6,5,2,4,4,5,0,11,8,4,3,3,1,0,5,3,6,13,1,1,0,6,4,2,7,4,0,0,5,4,4],"runP90":[null,6.49,5.75,4.33,4.97,4.47,7.72,null,6.73,6.9,4.41,7.46,3.68,3.58,null,4.47,3.13,7.5,4.76,3.92,4.15,null,7.36,8.17,8.44,12.94,4.18,null,null,8.46,7.56,5.75],"buildPendP90":[null,0.79,2.35,1.6,0.97,1.28,0.71,null,2.93,2.26,0.75,0.63,0.55,0.08,null,0.73,0.54,1.5,1.02,1.39,0.68,null,1.34,0.57,1.12,1.82,0.83,null,null,1.16,0.65,0.2],"dtPendP90":[null,0.38,1.37,1.32,0.32,0.87,1.57,null,0.76,1.6,0.76,0.44,0.32,0.06,null,1.07,0.31,0.84,0.7,1.06,1.03,null,0.87,1.64,0.51,0.63,0.77,null,null,1.13,0.96,0.18]},{"repo":"mind-cluster","repoId":401282,"repoUrl":"https://gitcode.com/Ascend/mind-cluster.git","platform":"GitCode","baselineMedian":15.08,"hardLine":60,"base":[26.91,26.23,26.91,32.45,35.22,36.6,37.98,37.98,36.6,35.22,34.41,33.6,30.26,26.91,26.91,26.23,25.55,23.89,22.23,19.71,17.2,16.14,17.0,16.77,17.0,16.77,16.54,15.95,15.22,15.22,15.22,15.08],"mad":[0.0,1.01,2.02,9.21,12.32,9.01,9.55,9.55,8.02,12.32,12.13,11.93,12.48,17.54,17.54,17.62,18.43,17.7,16.86,13.25,11.18,9.32,10.05,9.0,8.63,8.46,8.44,7.78,6.7,5.87,5.61,5.26],"runs":[5,6,23,17,20,12,9,0,26,31,17,21,32,4,0,35,61,52,12,13,1,5,32,64,65,75,30,6,1,19,16,0],"runP90":[26.91,25.55,46.35,37.98,35.22,39.06,44.42,null,33.6,22.23,11.34,15.08,9.66,14.21,null,9.53,10.22,17.2,14.74,13.32,13.37,11.18,17.0,16.54,22.59,14.61,15.36,11.53,10.02,17.39,16.18,null],"buildPendP90":[2.21,2.95,3.35,3.88,4.38,3.38,5.02,0.2,3.98,3.98,3.37,6.49,1.86,1.3,null,2.51,4.21,3.37,4.48,4.22,5.1,3.2,5.42,2.88,3.47,2.57,2.85,1.86,0.87,3.6,1.87,null],"dtPendP90":[6.16,6.72,11.16,18.05,9.1,9.87,15.29,5.9,9.74,9.49,6.89,10.41,5.98,5.31,null,5.52,5.89,6.9,6.73,8.62,7.02,7.73,10.12,7.95,8.95,6.55,6.02,5.54,1.88,8.76,5.75,null]},{"repo":"RecSDK","repoId":401286,"repoUrl":"https://gitcode.com/Ascend/RecSDK.git","platform":"GitCode","baselineMedian":21.59,"hardLine":60,"base":[null,22.73,19.02,15.3,19.02,19.02,15.3,15.3,19.02,22.73,26.85,30.97,30.97,30.97,30.97,28.63,28.63,26.3,24.52,22.73,22.73,22.73,22.73,19.43,19.43,16.12,18.86,18.86,18.86,18.86,20.26,21.59],"mad":[null,0.0,5.51,11.02,14.33,14.33,11.02,11.02,12.04,12.22,17.55,22.42,22.42,22.42,22.42,14.26,14.26,16.31,14.08,12.22,12.22,12.22,12.22,17.12,17.12,18.18,17.96,17.96,17.96,19.44,17.37,13.91],"runs":[0,8,6,4,3,0,3,0,1,4,5,3,0,0,0,1,0,2,8,13,0,0,0,4,0,2,6,0,0,5,8,0],"runP90":[null,22.73,15.3,3.4,52.93,null,14.73,null,30.97,32.97,46.09,30.97,null,null,null,26.3,null,3.86,4.16,16.12,null,null,null,15.3,null,3.68,21.59,null,null,34.62,18.92,null],"buildPendP90":[null,8.29,7.17,null,9.3,8.42,15.37,null,6.25,8.6,8.08,7.69,null,null,null,9.14,null,null,null,6.2,null,null,null,8.79,7.8,null,8.33,null,null,8.08,9.32,null],"dtPendP90":[null,9.67,8.26,null,12.32,10.57,14.84,null,19.47,64.77,25.74,19.7,null,null,null,11.4,null,null,null,7.83,null,null,null,8.82,9.33,null,9.34,null,null,14.23,10.72,null]},{"repo":"AgentSDK","repoId":401675,"repoUrl":"https://gitcode.com/Ascend/AgentSDK.git","platform":"GitCode","baselineMedian":14.13,"hardLine":60,"base":[null,null,null,null,30.93,30.93,22.6,22.6,15.42,14.84,14.84,14.84,14.84,14.84,14.84,14.84,14.84,15.42,14.84,15.42,15.42,15.42,14.84,15.42,14.84,14.84,14.27,14.27,14.27,14.27,14.13,14.13],"mad":[null,null,null,null,0.0,0.0,12.35,12.35,1.7,2.8,2.8,2.8,2.8,2.8,2.8,2.8,2.8,5.6,7.95,10.3,10.3,10.3,12.16,10.3,7.95,7.95,5.44,5.44,5.44,5.44,7.45,7.45],"runs":[0,0,0,0,5,0,5,0,7,6,0,0,0,0,0,0,0,1,2,3,0,0,4,2,1,0,2,0,0,0,2,0],"runP90":[null,null,null,null,30.93,null,14.27,null,15.42,11.64,null,null,null,null,null,null,null,22.37,3.12,24.29,null,null,5.97,17.94,14.0,null,11.8,null,null,null,7.89,null],"buildPendP90":[null,0.21,null,null,8.41,null,7.98,null,7.23,7.22,null,null,null,null,null,null,null,8.42,7.07,7.7,null,null,null,8.63,6.57,null,7.65,null,null,null,0.55,null],"dtPendP90":[null,8.9,null,null,9.1,null,7.93,null,8.57,7.5,null,null,null,null,null,null,null,9.93,63.75,11.82,null,null,null,6.82,6.05,null,4.7,null,null,null,1.6,null]},{"repo":"IndexSDK","repoId":401676,"repoUrl":"https://gitcode.com/Ascend/IndexSDK.git","platform":"GitCode","baselineMedian":18.59,"hardLine":60,"base":[30.22,29.4,29.1,29.66,30.22,30.22,29.66,29.66,29.1,29.08,29.1,29.59,29.1,29.1,29.1,29.08,29.05,28.81,28.58,27.92,27.92,27.92,27.92,27.27,27.92,27.27,27.27,25.23,23.18,18.59,18.59,18.59],"mad":[0.0,1.22,0.77,1.22,2.43,2.43,1.25,1.25,1.66,2.19,2.71,2.47,2.71,2.71,2.71,5.71,8.7,10.19,12.38,13.6,13.6,13.6,13.6,14.32,15.63,16.44,16.44,14.14,11.74,12.87,12.14,9.34],"runs":[4,22,17,29,13,0,1,0,8,5,4,5,1,0,0,4,10,13,1,2,0,0,0,1,2,2,0,2,0,3,3,1],"runP90":[30.22,28.58,29.1,40.22,57.78,null,29.05,null,27.27,23.18,36.93,30.08,10.4,null,null,16.18,15.26,18.59,16.12,3.48,null,null,null,1.93,58.43,13.78,null,12.29,null,15.61,22.24,18.93],"buildPendP90":[5.49,10.58,11.02,8.08,12.28,4.88,18.12,5.96,7.38,5.27,7.13,11.14,3.8,4.58,4.7,5.56,4.17,4.15,4.95,null,null,5.35,12.08,3.72,3.02,2.82,5.65,4.73,4.55,2.64,5.37,6.29],"dtPendP90":[11.27,11.51,12.93,11.25,19.95,0.2,19.97,13.92,15.03,11.72,14.71,19.29,10.78,0.2,0.18,4.47,2.95,3.96,5.09,null,null,5.71,4.03,5.89,7.3,2.62,5.13,2.12,1.62,2.62,6.93,8.75]},{"repo":"RAGSDK","repoId":401677,"repoUrl":"https://gitcode.com/Ascend/RAGSDK.git","platform":"GitCode","baselineMedian":17.55,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,18.27,18.27,18.27,18.27,18.27,18.27,17.2,17.55,17.55],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,1.59,1.07,1.07],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,3,3,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,18.27,null,null,null,null,null,16.12,17.55,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,20.02,null,null,null,null,null,null,16.3,15.7,null,null,null,1.71,null,null,null,null,null,2.96,2.27,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,13.5,null,null,null,null,null,null,15.76,6.23,null,null,null,1.45,null,null,null,null,null,3.69,2.18,null]},{"repo":"MultimodalSDK","repoId":405131,"repoUrl":"https://gitcode.com/Ascend/MultimodalSDK.git","platform":"GitCode","baselineMedian":9.3,"hardLine":60,"base":[null,9.86,9.86,9.86,9.86,6.62,6.62,6.62,6.62,3.52,3.52,6.46,9.3,9.3,9.3,9.3,9.3,9.35,9.35,9.3,8.36,8.36,9.3,9.35,9.3,8.62,8.62,8.62,8.62,8.62,9.3,9.3],"mad":[null,0.0,0.0,0.0,0.0,4.8,4.8,4.8,4.8,0.21,0.21,4.46,0.83,0.83,0.83,0.83,0.83,4.7,4.7,8.57,4.7,4.7,7.84,5.32,2.79,5.25,5.25,5.25,5.25,5.25,4.51,4.51],"runs":[0,9,0,0,0,2,0,0,0,3,0,3,5,0,0,0,0,2,0,1,1,0,2,5,5,1,0,0,0,1,7,0],"runP90":[null,9.86,null,null,null,3.38,null,null,null,3.52,null,9.4,9.3,null,null,null,null,43.73,null,2.03,7.42,null,14.59,10.6,7.95,1.75,null,null,null,9.77,12.34,null],"buildPendP90":[null,3.66,null,null,null,null,null,null,null,null,null,4.33,3.86,null,null,null,null,5.06,null,null,3.33,null,3.41,5.05,4.25,null,null,null,null,3.55,5.98,null],"dtPendP90":[null,5.34,null,null,null,null,null,null,null,null,null,4.65,3.63,null,null,null,null,35.05,null,null,3.05,null,3.85,5.16,4.09,null,null,null,null,3.72,6.33,null]}],"hardLine":60,"problems":{"2026-11-23":{"level":"超阈值","p90":17.34,"base":16.54,"over":4.8,"hard":60,"runs":36,"hit":2,"total":6,"narr":"本社区当日 PR 执行时长 P90 17.34 min（基线 16.54 min，+4.8%），2/6 仓命中异常；构建/测试资源排队超 5 min 红线（构建最高 7.6 min、测试最高 8.6 min）。","causes":[{"name":"构建/测试资源排队超 5 min 红线","lead":true,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"2 仓","text":"2 个仓 构建/测试资源排队 P90 超 5 min 红线（mind-cluster 7.9 min、RecSDK 7.6 min、RecSDK 7.5 min），属资源侧排队。"}]},"2026-11-24":{"level":"超阈值","p90":16.73,"base":16.54,"over":1.1,"hard":60,"runs":43,"hit":4,"total":7,"narr":"本社区当日 PR 执行时长 P90 16.73 min（基线 16.54 min，+1.1%），4/7 仓命中异常；构建/测试资源排队超 5 min 红线（构建最高 9.0 min、测试最高 10.0 min）。","causes":[{"name":"构建/测试资源排队超 5 min 红线","lead":true,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"3 仓","text":"3 个仓 构建/测试资源排队 P90 超 5 min 红线（mind-cluster 5.7 min、RecSDK 9.0 min、RecSDK 10.0 min、MultimodalSDK 5.7 min、MultimodalSDK 6.3 min），属资源侧排队。"}]},"2026-11-25":{"level":"超阈值","p90":13.66,"base":16.32,"over":-16.3,"hard":60,"runs":5,"hit":1,"total":2,"narr":"本社区当日 PR 执行时长 P90 13.66 min（基线 16.32 min，-16.3%），1/2 仓命中异常；主因是测试阶段耗时偏离基线；构建资源排队超 5 min 红线（构建最高 5.8 min）。另有 1 项个别问题。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 1 个执行","text":"测试阶段达 13.2~13.2 min（基线 7.2 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"IndexSDK","runs":[1438]}]},{"name":"构建资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"社区级","text":"社区 构建资源排队 P90 超 5 min 红线（构建 5.8 min）。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"IndexSDK #1438 测试阶段轻度偏离"}]}}},"Ascend-CANN":{"name":"Ascend-CANN","projectId":300057,"repos":7,"rows":[{"repo":"ascend-transformer-boost","repoId":401403,"repoUrl":"https://gitcode.com/cann/ascend-transformer-boost.git","platform":"GitCode","baselineMedian":57.03,"hardLine":60,"base":[null,76.26,77.01,76.82,76.54,76.82,76.54,76.26,76.54,76.26,76.54,76.82,76.54,76.26,74.44,74.44,76.26,74.44,72.61,72.4,72.4,72.61,74.44,72.61,74.44,76.26,76.54,76.26,76.26,72.61,72.19,57.03],"mad":[null,0.0,1.11,0.83,1.11,1.39,2.24,3.08,2.43,3.08,15.8,16.04,11.14,16.87,12.68,12.68,8.73,15.51,22.28,22.69,22.69,22.28,17.33,22.28,17.33,12.38,10.14,12.38,12.38,22.28,22.91,37.24],"runs":[0,8,23,1,3,23,4,5,10,7,6,6,17,5,8,0,46,1,17,2,0,1,48,10,22,3,31,6,0,23,23,2],"runP90":[null,76.26,77.76,76.82,13.9,78.34,22.84,57.03,78.02,26.1,110.06,87.64,72.61,31.3,72.19,null,82.15,5.4,46.59,13.25,null,76.93,84.61,28.24,80.6,82.04,78.33,15.88,null,41.96,33.95,15.83],"buildPendP90":[null,0.22,0.21,0.2,0.35,0.22,0.21,0.2,0.22,0.2,13.13,0.22,0.22,4.47,5.33,0.18,0.24,0.2,5.1,0.2,null,0.35,0.22,0.29,0.29,0.5,2.31,0.2,null,0.22,0.29,0.22],"dtPendP90":[null,0.69,25.16,0.22,0.32,7.84,0.28,0.22,8.44,7.6,64.03,0.21,4.69,21.91,30.52,0.2,28.67,0.2,19.55,0.35,null,0.2,31.92,8.99,23.82,1.31,41.13,2.56,null,19.93,0.78,0.2]},{"repo":"catlass","repoId":401405,"repoUrl":"https://gitcode.com/cann/catlass.git","platform":"GitCode","baselineMedian":19.26,"hardLine":60,"base":[null,null,null,null,null,null,19.26,25.88,32.51,25.88,19.26,20.48,21.69,21.69,20.48,21.69,20.48,19.26,17.87,16.48,17.87,16.48,16.15,16.48,17.87,19.26,20.48,21.69,25.98,21.69,20.48,19.26],"mad":[null,null,null,null,null,null,0.0,9.82,19.64,17.84,16.03,17.58,19.13,19.13,17.84,19.63,17.84,16.03,13.71,11.91,17.68,19.7,15.93,19.7,21.55,19.33,18.45,20.86,25.75,25.47,21.36,20.25],"runs":[0,0,0,0,0,0,9,5,31,25,29,39,23,0,2,24,42,41,42,48,6,3,34,43,43,56,53,41,4,67,134,84],"runP90":[null,null,null,null,null,null,19.26,32.51,48.38,8.45,8.79,21.69,54.91,null,2.6,39.5,15.51,15.82,16.48,3.19,32.3,2.67,7.62,55.52,57.52,30.28,56.13,57.3,40.75,4.51,10.25,5.6],"buildPendP90":[null,null,null,null,null,null,0.2,0.21,0.21,0.2,0.2,0.21,0.2,null,0.21,0.22,0.22,0.22,0.22,0.2,0.2,0.2,0.21,4.88,0.2,0.43,0.22,0.2,0.21,0.22,0.22,0.31],"dtPendP90":[null,null,null,null,null,null,0.2,0.22,0.22,0.21,0.22,0.22,0.22,null,0.22,0.2,0.22,0.22,0.22,0.22,0.22,0.2,0.22,0.36,0.22,0.22,0.24,0.22,0.21,0.22,0.22,0.28]},{"repo":"sip","repoId":401429,"repoUrl":"https://gitcode.com/cann/sip.git","platform":"GitCode","baselineMedian":18.98,"hardLine":60,"base":[null,14.56,14.46,14.37,14.46,14.56,15.2,14.56,14.46,14.37,14.37,14.36,14.37,14.37,14.46,14.56,15.2,15.2,15.83,16.3,16.76,16.8,16.84,17.16,17.49,17.99,18.49,18.59,18.69,18.78,18.79,18.98],"mad":[null,0.0,0.14,0.01,0.15,0.3,1.23,1.88,2.24,2.31,2.31,2.24,2.31,2.31,2.62,2.92,3.19,3.19,4.24,3.62,3.37,3.31,3.25,3.31,4.34,3.76,3.51,3.04,2.86,2.88,2.89,2.79],"runs":[0,9,6,4,6,6,5,3,6,7,0,13,7,0,3,12,9,0,10,4,9,3,5,9,18,18,11,14,11,2,14,40],"runP90":[null,14.56,14.37,14.36,15.83,16.84,16.76,12.81,12.59,12.56,null,13.28,18.98,null,28.14,18.69,21.1,null,18.78,17.49,19.03,18.49,18.79,20.88,20.86,20.19,20.38,19.79,20.17,19.41,21.34,20.86],"buildPendP90":[0.18,0.2,0.2,0.21,0.23,0.2,0.2,0.22,0.2,0.21,0.2,0.2,0.2,null,1.06,0.2,0.29,0.2,0.2,0.21,0.21,0.2,0.22,0.22,0.2,0.22,0.21,0.2,0.2,0.2,0.36,0.22],"dtPendP90":[0.2,0.35,0.22,0.22,0.35,0.35,0.2,0.35,0.25,0.41,0.2,0.74,0.22,null,2.81,0.37,0.22,0.93,0.37,0.22,31.2,0.21,0.74,0.35,0.23,0.34,0.39,0.22,0.22,0.37,0.63,0.22]},{"repo":"ascend-boost-comm","repoId":401492,"repoUrl":"https://gitcode.com/cann/ascend-boost-comm.git","platform":"GitCode","baselineMedian":2.84,"hardLine":60,"base":[null,null,null,null,null,null,3.81,3.2,3.81,3.2,3.81,4.96,6.12,6.12,6.12,6.32,6.32,6.12,6.12,6.32,6.32,6.32,6.12,6.32,6.12,4.96,3.81,3.33,2.85,2.85,2.84,2.84],"mad":[null,null,null,null,null,null,0.0,0.91,1.82,1.1,2.21,3.64,2.59,2.59,2.59,3.01,3.01,3.42,3.42,4.27,4.27,4.27,4.85,4.27,4.85,3.49,2.21,1.3,0.79,0.79,0.62,0.62],"runs":[0,0,0,0,0,0,6,2,5,1,3,1,5,0,0,2,0,3,0,9,0,0,2,4,5,2,2,2,1,0,1,0],"runP90":[null,null,null,null,null,null,3.81,2.58,7.87,2.32,7.49,6.12,6.52,null,null,9.57,null,2.64,null,11.83,null,null,2.85,8.8,2.65,2.83,2.66,2.62,2.53,null,2.52,null],"buildPendP90":[null,null,null,null,null,null,0.2,0.21,0.2,0.2,0.28,0.34,0.21,null,null,8.18,null,0.21,null,0.2,null,null,0.2,0.22,0.29,0.2,0.2,0.21,0.22,null,0.21,null],"dtPendP90":[null,null,null,null,null,null,0.43,0.36,0.41,0.2,0.41,0.2,0.36,null,null,0.35,null,0.23,null,9.55,null,null,0.28,0.38,4.71,0.22,0.22,0.21,0.22,null,0.22,null]},{"repo":"AscendNPU-IR","repoId":401497,"repoUrl":"https://gitcode.com/Ascend/AscendNPU-IR.git","platform":"GitCode","baselineMedian":24.31,"hardLine":60,"base":[12.97,14.35,15.72,16.89,18.06,17.52,16.99,16.77,16.99,17.01,17.03,17.55,17.3,17.16,17.3,17.68,18.06,18.09,18.13,18.31,18.49,18.55,18.62,18.7,18.77,18.84,18.92,20.52,22.6,23.18,23.55,24.31],"mad":[0.0,2.04,4.08,2.05,1.05,1.64,1.88,2.22,1.88,1.79,1.94,1.64,1.76,2.05,2.18,1.75,1.59,1.96,2.33,3.22,4.11,5.46,6.61,5.8,6.39,6.43,6.48,6.5,7.7,7.55,7.7,8.42],"runs":[10,46,64,55,58,50,27,2,51,56,49,73,50,23,18,87,63,53,41,44,45,6,57,52,68,71,41,19,6,51,54,55],"runP90":[12.97,15.72,18.49,18.06,18.77,16.99,16.56,10.93,18.13,17.03,27.69,23.29,17.3,12.83,18.92,23.08,18.62,28.52,30.75,56.41,30.46,28.42,23.8,22.13,33.54,27.53,27.32,27.01,29.98,24.82,30.85,32.51],"buildPendP90":[0.13,0.1,0.13,0.12,0.22,0.12,0.1,0.08,0.1,0.13,0.15,0.13,0.12,0.11,0.1,0.1,0.1,0.12,0.12,0.17,0.12,0.1,0.15,0.1,0.19,0.12,0.11,0.1,0.1,0.1,2.35,0.13],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"shmem","repoId":402107,"repoUrl":"https://gitcode.com/cann/shmem.git","platform":"GitCode","baselineMedian":34.59,"hardLine":60,"base":[null,44.49,53.0,44.49,41.41,39.01,38.67,38.33,37.38,37.38,36.63,37.48,36.95,37.18,36.95,36.79,36.95,36.79,36.63,36.53,36.53,36.53,36.43,36.13,35.83,35.47,35.43,35.27,35.43,35.11,34.59,34.59],"mad":[null,0.0,12.61,12.84,6.42,4.71,5.53,6.35,3.68,3.68,3.53,3.77,3.05,2.36,3.05,3.54,3.05,3.28,3.1,3.18,3.18,3.18,3.1,2.82,2.37,2.2,2.15,2.02,2.15,1.78,1.26,1.25],"runs":[0,9,9,13,9,6,9,1,4,0,6,5,8,2,5,4,13,6,8,9,0,0,20,9,10,6,21,1,5,19,77,7],"runP90":[null,44.49,61.5,35.83,38.33,39.01,34.05,33.68,36.43,null,36.63,42.06,36.95,37.41,33.98,34.23,38.03,34.59,34.54,33.91,null,null,34.34,34.25,35.11,33.74,35.43,5.43,36.1,34.34,34.47,35.2],"buildPendP90":[null,0.2,0.2,0.2,0.21,0.2,0.22,0.2,3.9,null,3.98,0.2,2.3,0.2,2.2,0.2,0.25,0.22,0.22,0.2,null,0.22,0.21,0.22,0.2,0.22,0.21,0.22,0.2,0.2,0.2,0.2],"dtPendP90":[null,1.92,1.55,0.38,0.43,0.37,0.37,0.2,0.32,0.22,0.38,0.22,0.39,5.47,0.37,0.28,0.53,0.47,0.38,0.48,null,63.87,0.4,0.38,0.38,0.37,0.37,0.21,0.31,0.39,0.4,0.37]},{"repo":"catccos","repoId":402420,"repoUrl":"https://gitcode.com/cann/catccos.git","platform":"GitCode","baselineMedian":28.41,"hardLine":60,"base":[null,29.59,30.85,29.59,30.01,30.43,31.27,31.8,31.12,31.12,30.43,31.12,31.8,31.12,31.12,30.43,30.43,30.37,30.31,29.95,29.95,29.95,29.59,29.33,29.07,29.07,28.77,28.77,28.77,28.41,28.41,28.41],"mad":[null,0.0,1.88,2.65,1.88,2.51,2.96,2.64,2.96,2.96,3.9,4.28,3.28,3.35,3.35,3.9,3.9,3.4,3.72,3.33,3.33,3.33,2.95,2.55,2.15,2.15,2.03,2.03,2.03,1.5,1.25,1.31],"runs":[0,4,2,1,1,1,1,5,1,0,1,2,6,2,0,6,0,4,2,1,0,0,3,2,3,0,1,0,0,2,5,3],"runP90":[null,29.59,32.12,27.8,30.43,37.52,33.58,31.8,27.63,null,27.6,35.39,33.17,29.07,null,30.31,null,28.35,27.27,27.62,null,null,27.54,28.48,28.03,null,27.13,null,null,27.76,28.56,27.52],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,1.38,0.22,0.23,2.36,0.21,0.22,0.32,0.2,null,3.37,1.8,0.22,0.35,null,0.81,null,3.11,0.2,0.22,null,40.02,0.37,3.03,0.22,null,2.45,null,null,1.75,3.19,0.31]}],"hardLine":60,"problems":{"2026-11-22":{"level":"达标","p90":35.97,"base":34.01,"over":5.8,"hard":60,"runs":27,"hit":2,"total":5,"narr":"本社区当日 PR 执行时长 P90 35.97 min（基线 34.01 min，+5.8%）整体达标；2/5 仓自身命中异常：构建阶段耗时偏离基线。","causes":[{"name":"构建阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"2 仓 · 2 个执行","text":"构建阶段达 27.3~56.3 min（基线 18.700000000000003 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"AscendNPU-IR","runs":[9449]},{"repo":"catlass","runs":[924]}]}]},"2026-11-23":{"level":"达标","p90":34.05,"base":34.05,"over":0.0,"hard":60,"runs":164,"hit":1,"total":6,"narr":"本社区当日 PR 执行时长 P90 34.05 min（基线 34.05 min，+0.0%）整体达标；1/6 仓自身命中异常：测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 19.9 min）。另有 2 项个别问题。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"3 仓 · 8 个执行","text":"测试阶段达 24.9~69.7 min（基线 20.2 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"ascend-transformer-boost","runs":[1326]},{"repo":"AscendNPU-IR","runs":[9469,9489,9470,9498]},{"repo":"catlass","runs":[998,979,945]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（ascend-transformer-boost 19.9 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"ascend-transformer-boost #1324 构建排队超红线；ascend-transformer-boost #1326 测试执行耗时偏离"}]},"2026-11-24":{"level":"达标","p90":34.12,"base":34.05,"over":0.2,"hard":60,"runs":308,"hit":1,"total":7,"narr":"本社区当日 PR 执行时长 P90 34.12 min（基线 34.05 min，+0.2%）整体达标；1/7 仓自身命中异常：构建阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 12.3 min）。另有 4 项个别问题。","causes":[{"name":"构建阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"3 仓 · 10 个执行","text":"构建阶段达 8.9~65.5 min（基线 20.8 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"AscendNPU-IR","runs":[9553,9563,9562,9598]},{"repo":"shmem","runs":[964]},{"repo":"catlass","runs":[1085,1046,1083,1037,1098]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（ascend-transformer-boost 12.3 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"AscendNPU-IR #9553 构建排队偏离最深；AscendNPU-IR #9598 构建执行偏离最深；catlass #1085 其他阶段偏离最深"}]},"2026-11-25":{"level":"达标","p90":29.58,"base":34.01,"over":-13.0,"hard":60,"runs":191,"hit":1,"total":6,"narr":"本社区当日 PR 执行时长 P90 29.58 min（基线 34.01 min，-13.0%）整体达标；1/6 仓自身命中异常：构建阶段耗时偏离基线。另有 2 项个别问题。","causes":[{"name":"构建阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"2 仓 · 8 个执行","text":"构建阶段达 28.3~32.4 min（基线 21.950000000000003 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"AscendNPU-IR","runs":[9623,9616,9615]},{"repo":"catlass","runs":[1212,1200,1184,1252,1183]}]},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"AscendNPU-IR #9639 构建阶段中段空闲；AscendNPU-IR #9640 构建阶段中段空闲叠加产物上传/归档空档"}]}}},"boostkit":{"name":"boostkit","projectId":300059,"repos":5,"rows":[{"repo":"KAE","repoId":401546,"repoUrl":"https://gitcode.com/boostkit/KAE.git","platform":"GitCode","baselineMedian":4.72,"hardLine":60,"base":[null,null,4.55,4.55,4.55,4.06,4.06,4.06,4.55,4.55,4.06,4.06,4.06,4.06,4.06,4.06,4.06,3.75,3.99,4.23,4.23,4.23,4.23,4.23,4.39,4.55,4.62,4.7,4.7,4.71,4.72,4.72],"mad":[null,null,0.0,0.0,0.0,0.73,0.73,0.73,0.47,0.47,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.56,0.73,0.92,0.92,0.92,0.92,0.92,0.7,0.47,0.47,0.25,0.25,0.37,0.49,0.49],"runs":[0,0,1,0,0,2,0,0,1,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,1,1,6,3,0,4,0,0],"runP90":[null,null,4.55,null,null,3.57,null,null,4.87,null,3.37,null,null,null,null,null,null,3.75,4.23,4.85,null,null,null,null,4.7,4.75,5.05,4.72,null,6.28,null,null],"buildPendP90":[null,null,0.0,null,null,0.0,null,null,0.0,null,0.02,null,null,null,null,null,0.79,0.17,0.2,0.2,null,null,null,null,1.02,0.19,0.36,0.18,null,0.19,null,null],"dtPendP90":[null,null,0.0,null,null,0.0,null,null,0.0,null,0.02,null,null,null,null,null,0.92,0.17,0.2,0.2,null,null,null,null,1.02,0.18,0.36,0.2,null,0.21,null,null]},{"repo":"kqmalloc","repoId":402234,"repoUrl":"https://gitcode.com/boostkit/kqmalloc.git","platform":"GitCode","baselineMedian":19.03,"hardLine":60,"base":[null,null,null,15.4,15.4,15.4,18.82,18.82,18.82,15.4,15.38,15.38,15.38,15.38,15.38,15.4,15.4,15.4,15.4,15.4,15.4,15.4,16.4,17.4,18.21,18.21,18.21,18.21,18.21,18.21,18.21,19.03],"mad":[null,null,null,0.0,0.0,0.0,5.06,5.06,5.06,2.27,1.13,1.13,1.13,1.13,1.13,2.27,2.27,2.27,2.27,2.27,2.27,2.27,2.64,3.01,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.74],"runs":[0,0,0,2,0,0,2,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0],"runP90":[null,null,null,15.4,null,null,22.23,null,null,13.87,15.37,null,null,null,null,19.03,null,null,null,null,null,null,17.4,35.72,19.37,null,null,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,0.03,null,null,0.03,null,null,0.02,0.05,null,null,null,null,0.02,null,null,null,null,null,null,0.0,4.32,0.02,null,null,null,null,null,null,null]},{"repo":"KTAG","repoId":404348,"repoUrl":"https://gitcode.com/boostkit/KTAG.git","platform":"GitCode","baselineMedian":9.13,"hardLine":60,"base":[null,null,3.7,3.7,18.91,18.91,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,4.56,5.43,6.28,6.28,6.28,6.28,5.43,6.28,7.12,7.12,7.12,7.12,7.12,9.13,9.13],"mad":[null,null,0.0,0.0,22.55,22.55,1.01,1.01,1.01,1.01,1.01,1.01,1.01,1.01,1.01,1.01,1.01,1.79,2.56,4.31,4.31,4.31,4.31,2.56,4.31,4.4,4.4,4.4,4.4,4.4,2.98,2.98],"runs":[0,0,1,0,2,0,1,0,0,0,0,0,0,0,0,0,0,1,3,3,0,0,0,2,3,1,0,0,0,0,4,0],"runP90":[null,null,3.7,null,34.12,null,3.02,null,null,null,null,null,null,null,null,null,null,5.43,7.12,9.52,null,null,null,5.35,10.09,10.25,null,null,null,null,9.13,null],"buildPendP90":[null,null,0.0,0.02,19.08,null,0.02,null,0.02,0.03,null,null,null,null,null,null,null,0.85,0.19,0.2,null,null,null,0.61,0.21,0.18,0.18,null,null,null,0.19,null],"dtPendP90":[null,null,0.1,0.02,0.02,null,0.02,null,0.02,0.03,null,null,null,null,null,null,null,0.83,0.2,0.18,null,null,null,0.6,0.2,0.18,0.22,null,null,null,0.2,null]},{"repo":"Ultrascan","repoId":405360,"repoUrl":"https://gitcode.com/boostkit/Ultrascan.git","platform":"GitCode","baselineMedian":11.05,"hardLine":60,"base":[null,2.68,2.7,2.68,2.68,2.68,2.68,2.68,2.68,2.7,2.72,2.72,3.48,3.48,3.48,3.48,3.48,3.03,3.63,4.23,4.23,4.23,4.23,7.08,9.92,9.93,9.94,10.23,10.23,10.71,10.98,11.05],"mad":[null,0.0,0.03,0.06,0.06,0.06,0.06,0.06,0.06,0.25,0.5,0.5,1.4,1.4,1.4,1.4,1.4,0.96,1.63,2.74,2.74,2.74,2.74,6.43,8.44,6.92,5.38,3.34,3.34,1.16,1.55,1.65],"runs":[0,1,1,2,0,0,0,0,0,5,1,0,2,0,0,0,0,1,2,1,0,0,0,4,2,3,3,1,0,1,1,0],"runP90":[null,2.68,2.72,2.38,null,null,null,null,null,27.63,4.23,null,9.94,null,null,null,null,3.03,10.52,11.4,null,null,null,13.57,9.92,11.05,11.25,10.9,null,11.23,13.52,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,0.18,null,null,null,null,0.53,0.18,0.18,null,null,null,0.41,0.18,0.19,0.2,0.17,null,0.2,0.2,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,0.2,null,null,null,null,null,0.52,0.18,null,null,null,0.2,0.52,0.19,0.22,0.18,null,0.68,0.18,null]},{"repo":"Megascan","repoId":405515,"repoUrl":"https://gitcode.com/boostkit/Megascan.git","platform":"GitCode","baselineMedian":2.67,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.45,2.7,2.6,2.6,2.6,2.63,2.56,2.56,2.63,2.63,2.63,2.63,2.63,2.63,2.67],"mad":[null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.37,0.74,0.37,0.37,0.37,0.19,0.24,0.24,0.39,0.39,0.39,0.39,0.39,0.39,0.56],"runs":[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,2,2,0,0,3,1,0,2,0,0,0,0,0,2],"runP90":[null,null,null,null,null,null,null,null,null,2.7,null,null,null,null,null,null,null,2.2,34.62,2.5,null,null,2.63,2.37,null,4.03,null,null,null,null,null,6.99],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}],"hardLine":60,"problems":{}},"HPCKit":{"name":"HPCKit","projectId":300073,"repos":7,"rows":[{"repo":"kupl","repoId":403142,"repoUrl":"https://gitcode.com/kunpengcompute/kupl.git","platform":"GitCode","baselineMedian":2.47,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,2.56,2.56,2.56,2.47,2.47,2.47,2.47,2.47,2.47,2.47,2.47,2.47,2.47,2.47,2.56,2.56,2.56,2.47,2.47,2.47],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.13,0.25,0.25,0.25,0.13,0.13,0.13],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,6,0,0,0,0,0,0,0,0,0,0,4,0,0,1,0,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,2.56,null,null,2.38,null,null,null,null,null,null,null,null,null,null,2.73,null,null,2.38,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,0.03,null,null,0.03,null,null,null,null,null,null,null,null,null,null,0.03,null,null,0.02,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,0.03,null,null,0.02,null,null,null,null,null,null,null,null,null,null,0.02,null,null,0.02,null,null]},{"repo":"hmpi","repoId":403144,"repoUrl":"https://gitcode.com/kunpengcompute/hmpi.git","platform":"GitCode","baselineMedian":12.56,"hardLine":60,"base":[null,null,null,null,null,null,null,null,19.57,15.06,18.55,18.55,18.55,18.55,18.55,18.55,14.55,10.9,10.9,10.9,10.9,10.9,11.73,11.73,11.73,11.73,11.73,11.73,11.73,11.73,11.73,12.56],"mad":[null,null,null,null,null,null,null,null,0.0,6.69,1.51,1.51,1.51,1.51,1.51,1.51,6.06,0.77,0.77,0.77,0.77,0.77,1.88,1.88,1.88,1.88,1.88,1.88,1.88,1.88,1.88,2.98],"runs":[0,0,0,0,0,0,0,0,1,2,1,0,0,0,0,0,1,2,0,0,0,0,2,0,0,0,0,0,0,0,0,1],"runP90":[null,null,null,null,null,null,null,null,19.57,10.55,18.55,null,null,null,null,null,10.38,10.9,null,null,null,null,12.56,null,null,null,null,null,null,null,null,13.08],"buildPendP90":[null,null,null,0.03,null,null,null,null,0.02,0.02,0.02,null,null,0.02,null,0.02,3.38,0.03,null,0.02,null,null,0.02,null,null,null,0.02,null,null,0.03,0.02,0.02],"dtPendP90":[null,null,null,0.0,null,null,null,null,0.02,0.0,0.0,null,null,0.0,null,0.0,2.39,0.03,null,0.0,null,null,0.03,null,null,null,0.02,null,null,0.03,0.03,0.02]},{"repo":"hucx","repoId":403145,"repoUrl":"https://gitcode.com/kunpengcompute/hucx.git","platform":"GitCode","baselineMedian":10.46,"hardLine":60,"base":[null,null,null,null,11.38,11.38,11.38,11.38,11.38,10.71,10.37,10.37,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.37,10.37,10.37,10.37,10.37,10.37,10.37,10.46,10.46],"mad":[null,null,null,null,0.0,0.0,0.0,0.0,0.0,1.0,0.5,0.5,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.64,0.64],"runs":[0,0,0,0,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0],"runP90":[null,null,null,null,11.38,null,null,null,null,10.03,10.37,null,10.03,null,null,null,null,null,null,null,null,null,null,10.55,null,null,null,null,null,null,11.53,null],"buildPendP90":[null,null,null,null,0.03,null,null,null,null,0.03,0.03,null,0.03,null,null,null,null,null,null,null,null,null,null,0.0,null,null,null,null,null,null,0.03,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"xucg","repoId":403146,"repoUrl":"https://gitcode.com/kunpengcompute/xucg.git","platform":"GitCode","baselineMedian":10.45,"hardLine":60,"base":[null,null,null,null,null,10.94,10.94,10.94,10.94,10.94,10.94,10.94,10.94,10.94,10.94,10.94,10.57,10.7,10.7,10.7,10.7,10.7,10.7,10.7,10.45,10.45,10.45,10.45,10.45,10.45,10.45,10.45],"mad":[null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,0.36,0.36,0.36,0.36,0.36,0.36,0.36,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runs":[0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0],"runP90":[null,null,null,null,null,10.94,null,null,null,null,null,null,null,null,null,null,10.2,10.7,null,null,null,null,null,null,10.03,null,null,null,null,null,null,null],"buildPendP90":[null,null,0.03,0.03,null,0.03,null,null,null,null,0.0,null,null,null,null,null,0.03,0.01,null,null,null,null,null,null,0.02,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"kudnn","repoId":403148,"repoUrl":"https://gitcode.com/kunpengcompute/kudnn.git","platform":"GitCode","baselineMedian":2.22,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.22,2.22,2.22,2.22,2.22,2.22,2.22],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.22,null,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"kuqcd","repoId":403149,"repoUrl":"https://gitcode.com/kunpengcompute/kuqcd.git","platform":"GitCode","baselineMedian":2.37,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37,2.37],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.37,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.02,null,null,null,null,null,null,null,null,null,0.0,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"kunpeng-extension-for-pytorch","repoId":403150,"repoUrl":"https://gitcode.com/kunpengcompute/kunpeng-extension-for-pytorch.git","platform":"GitCode","baselineMedian":2.44,"hardLine":60,"base":[null,null,null,2.38,2.38,2.38,2.38,2.38,2.38,2.3,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.44],"mad":[null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.12,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.24,0.32],"runs":[0,0,0,4,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"runP90":[null,null,null,2.38,null,null,null,null,null,2.22,2.65,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"buildPendP90":[null,null,0.02,0.03,null,null,null,null,null,0.0,0.03,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}],"hardLine":60,"problems":{}},"MindSpeed":{"name":"MindSpeed","projectId":300091,"repos":9,"rows":[{"repo":"MindSpeed","repoId":402334,"repoUrl":"https://gitcode.com/Ascend/MindSpeed.git","platform":"GitCode","baselineMedian":29.0,"hardLine":60,"base":[null,42.73,33.05,24.66,24.01,23.36,23.36,23.36,23.36,24.01,24.66,26.83,26.83,26.83,26.83,24.66,24.66,26.83,29.0,30.54,29.0,29.0,26.83,29.0,26.83,29.0,29.0,29.0,29.0,29.0,29.0,29.0],"mad":[null,0.0,14.36,1.93,14.36,28.72,28.72,28.72,28.72,30.9,26.79,23.29,23.29,23.29,23.29,26.23,26.23,22.14,20.36,17.79,20.36,20.36,23.29,24.48,23.29,20.36,20.36,20.36,20.36,21.62,21.62,21.62],"runs":[0,1,2,6,2,2,0,0,0,1,1,1,0,0,0,6,0,2,3,3,4,0,1,8,5,3,0,0,0,8,6,4],"runP90":[null,42.73,23.36,24.66,1.04,1.02,null,null,null,51.62,42.35,29.0,null,null,null,12.49,null,32.08,55.45,32.79,5.73,null,8.25,82.86,17.88,31.73,null,null,null,43.58,22.56,26.95],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,20.12,8.35,12.82,0.35,null,null,null,null,48.75,25.8,0.37,null,null,null,0.37,null,13.6,38.19,49.85,5.23,null,2.47,28.88,1.98,22.19,null,null,null,33.61,6.59,18.47]},{"repo":"MindSpeed-LLM","repoId":402336,"repoUrl":"https://gitcode.com/Ascend/MindSpeed-LLM.git","platform":"GitCode","baselineMedian":4.52,"hardLine":60,"base":[null,42.38,22.98,3.57,2.69,3.57,3.97,4.38,4.62,4.62,4.85,23.62,42.38,42.38,42.38,46.43,42.38,46.43,50.48,46.43,46.43,42.38,46.43,42.38,23.62,4.85,4.75,4.75,4.65,4.38,4.38,4.52],"mad":[null,0.0,28.77,3.6,1.8,3.6,3.71,3.83,4.66,4.66,5.5,32.83,35.11,35.11,35.11,44.19,55.64,60.46,53.27,60.46,60.46,55.94,60.46,55.94,33.47,5.8,5.54,5.54,5.5,4.89,4.89,5.2],"runs":[0,5,3,2,1,2,1,1,1,0,3,2,1,0,0,3,2,4,5,7,0,2,2,5,2,2,2,0,1,1,1,0],"runP90":[null,42.38,3.57,1.14,1.8,66.06,4.38,4.85,50.82,null,52.59,50.48,52.25,null,null,86.41,0.94,91.53,60.25,3.02,null,4.65,63.68,4.06,1.14,1.08,1.38,null,0.92,1.18,1.2,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,40.92,0.37,null,0.35,15.62,16.53,0.37,0.35,64.3,32.5,5.0,0.35,null,null,39.23,null,43.86,57.41,0.53,null,0.53,19.26,41.82,50.37,7.36,10.61,null,null,13.2,60.98,61.27]},{"repo":"MindSpeed-MM","repoId":402339,"repoUrl":"https://gitcode.com/Ascend/MindSpeed-MM.git","platform":"GitCode","baselineMedian":48.66,"hardLine":60,"base":[null,65.26,43.88,22.5,28.12,26.81,24.66,24.66,26.81,30.28,33.75,41.41,34.95,34.95,34.95,42.01,49.07,49.47,49.07,49.47,49.07,47.88,49.07,48.05,47.03,46.86,47.03,46.86,46.86,46.86,47.64,48.66],"mad":[null,0.0,31.7,4.14,10.41,10.29,7.67,7.67,10.53,16.0,21.48,24.84,22.59,22.59,22.59,24.77,21.13,22.38,21.13,22.38,22.71,24.25,22.71,21.92,19.69,22.11,19.69,22.11,22.11,22.11,19.71,21.03],"runs":[0,5,4,2,9,6,2,0,9,12,3,13,7,0,0,9,18,22,9,7,13,1,6,16,4,13,7,3,0,20,8,18],"runP90":[null,65.26,22.5,19.71,33.75,26.81,19.26,null,55.84,63.32,50.74,49.07,34.95,null,null,60.22,49.87,65.14,46.68,76.47,26.14,19.78,51.23,47.03,37.65,29.09,48.26,23.75,null,64.48,52.28,64.17],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,22.76,0.36,8.13,20.88,6.63,0.35,null,34.18,60.88,27.82,33.62,31.29,null,null,49.13,33.99,42.21,27.78,39.82,7.86,0.37,16.76,21.32,0.43,1.27,29.86,0.56,0.38,54.95,23.08,61.25]},{"repo":"DrivingSDK","repoId":402340,"repoUrl":"https://gitcode.com/Ascend/DrivingSDK.git","platform":"GitCode","baselineMedian":24.58,"hardLine":60,"base":[null,12.9,12.12,12.9,15.8,18.69,20.23,20.23,21.78,21.78,24.01,24.58,23.18,23.18,21.78,20.43,19.07,20.43,21.78,20.43,19.07,19.07,18.88,18.69,18.88,18.69,17.78,17.78,18.69,19.07,21.78,24.58],"mad":[null,0.0,1.15,2.3,5.44,8.58,9.89,9.89,11.67,11.67,9.44,8.73,10.67,10.67,11.67,9.89,9.15,10.13,11.67,10.13,9.15,9.15,8.66,8.58,8.66,8.58,7.05,7.05,8.58,8.78,10.19,13.88],"runs":[0,8,3,3,5,14,3,0,5,0,4,3,1,0,1,3,4,18,6,14,4,0,4,7,5,13,9,0,2,7,3,1],"runP90":[null,12.9,11.35,21.78,18.69,29.65,26.24,null,35.22,null,31.11,24.58,15.22,null,11.22,19.07,14.29,34.22,84.65,15.5,14.59,null,14.91,15.19,25.76,16.87,13.15,null,25.18,31.59,48.42,52.3],"buildPendP90":[null,4.36,3.03,3.11,2.87,4.11,6.55,null,3.04,null,2.66,4.2,5.55,null,2.2,3.15,3.88,7.83,3.31,3.37,4.12,null,3.14,2.95,4.1,4.72,4.7,null,4.67,3.09,3.27,2.37],"dtPendP90":[null,0.2,0.18,10.92,6.77,0.35,0.2,null,17.29,null,1.5,0.2,0.18,null,0.2,8.97,0.3,27.81,0.43,0.54,0.37,null,3.11,3.62,12.49,0.9,0.53,null,0.53,16.13,30.85,40.53]},{"repo":"MindSpeed-Ops","repoId":403113,"repoUrl":"https://gitcode.com/Ascend/MindSpeed-Ops.git","platform":"GitCode","baselineMedian":23.36,"hardLine":60,"base":[null,22.58,20.44,18.3,17.75,18.3,18.3,18.3,17.75,18.3,18.93,19.55,20.29,20.29,20.29,20.38,20.7,21.03,21.04,21.04,21.59,21.59,21.04,21.59,22.14,22.14,22.36,22.36,22.36,22.7,23.36,23.36],"mad":[null,0.0,3.17,1.65,4.0,1.85,1.85,1.85,3.54,5.23,5.09,3.84,3.17,3.17,3.17,3.08,3.17,3.62,3.83,4.06,5.7,5.7,5.71,5.7,7.34,7.34,6.84,6.84,6.84,7.34,8.18,6.43],"runs":[0,5,5,3,1,2,0,0,4,2,4,3,4,0,0,6,8,5,6,7,1,0,6,3,8,0,1,0,0,3,4,2],"runP90":[null,22.58,18.3,17.19,1.28,19.55,null,null,14.77,22.14,23.47,21.04,21.03,null,null,20.38,45.4,48.54,62.05,79.34,28.23,null,1.1,23.5,33.25,null,23.25,null,null,26.82,86.24,21.52],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,0.22,0.22,0.37,null,0.65,null,null,6.92,0.35,0.2,0.38,0.33,null,null,2.06,0.3,7.89,4.75,9.44,7.73,null,null,0.8,0.7,null,0.8,null,null,1.01,41.95,0.78]},{"repo":"MindSpeed-Bridge","repoId":403114,"repoUrl":"https://gitcode.com/Ascend/MindSpeed-Bridge.git","platform":"GitCode","baselineMedian":41.59,"hardLine":60,"base":[null,56.2,64.38,64.38,64.38,56.2,56.2,56.2,56.2,56.2,49.24,42.28,42.28,42.28,42.28,39.01,35.74,39.01,35.74,38.09,35.74,35.74,38.09,40.44,41.03,41.54,41.59,41.63,41.63,41.54,41.54,41.59],"mad":[null,0.0,12.12,12.12,12.12,20.64,20.64,20.64,20.64,20.64,22.44,20.64,20.64,20.64,20.64,37.61,45.01,37.61,45.01,37.67,45.01,45.01,37.67,23.37,15.17,8.6,10.71,12.69,12.69,12.82,8.6,10.71],"runs":[0,4,1,0,0,1,0,0,0,0,3,3,0,0,0,2,2,3,4,6,2,0,6,6,2,4,7,0,0,2,11,5],"runP90":[null,56.2,72.55,null,null,42.28,null,null,null,null,5.38,35.74,null,null,null,0.73,0.75,45.79,1.32,40.44,0.77,null,44.15,41.63,45.02,41.54,50.19,59.77,null,1.35,43.32,73.17],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,20.77,40.52,null,null,9.38,10.07,null,null,0.35,null,8.85,0.35,null,null,null,null,29.96,23.36,51.96,null,null,2.46,10.11,0.4,0.55,39.67,0.57,null,42.68,23.09,60.35]},{"repo":"MegatronAdaptor","repoId":403117,"repoUrl":"https://gitcode.com/Ascend/MegatronAdaptor.git","platform":"GitCode","baselineMedian":7.97,"hardLine":60,"base":[null,null,34.92,20.36,5.8,5.67,5.62,5.62,5.71,5.8,15.67,14.72,20.12,14.72,14.72,20.12,14.72,20.12,14.72,11.35,11.35,11.35,14.72,11.35,14.72,14.72,11.35,11.35,7.97,6.95,6.95,7.97],"mad":[null,null,0.0,21.59,0.99,0.5,0.27,0.27,0.56,0.99,15.32,14.22,21.78,14.26,14.26,21.78,16.03,22.08,16.03,11.13,11.13,11.13,14.26,9.24,14.26,14.26,9.77,9.77,8.01,5.13,5.13,8.01],"runs":[0,0,4,1,2,4,2,0,3,5,7,1,6,1,0,10,3,4,6,6,0,0,5,2,13,0,4,0,1,2,3,0],"runP90":[null,null,34.92,5.8,5.13,5.54,5.62,null,46.75,41.73,25.53,14.72,58.33,5.1,null,31.7,2.57,57.31,5.52,7.97,null,null,16.51,5.93,29.29,null,4.41,null,5.0,5.23,50.51,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,28.18,0.37,0.35,0.37,1.27,null,64.2,37.0,14.79,8.66,54.18,0.38,null,31.07,null,64.09,64.18,0.53,null,null,11.0,0.42,29.91,null,0.35,null,0.38,19.33,60.83,null]},{"repo":"TransformerEngineNPU","repoId":403118,"repoUrl":"https://gitcode.com/Ascend/TransformerEngineNPU.git","platform":"GitCode","baselineMedian":32.69,"hardLine":60,"base":[null,26.65,29.18,26.65,25.73,24.95,24.91,24.91,24.95,25.8,26.65,29.18,31.72,29.18,29.18,28.83,28.98,28.83,28.98,29.12,29.12,29.12,29.13,29.15,30.43,29.15,29.13,29.13,29.13,29.13,29.13,32.69],"mad":[null,0.0,3.76,2.73,3.62,2.52,1.36,1.36,2.52,3.73,7.25,8.75,14.77,9.71,9.71,7.89,7.14,7.89,9.4,10.54,10.54,10.54,9.43,10.5,9.75,10.96,10.73,10.73,10.73,11.05,14.29,15.27],"runs":[0,5,12,2,2,1,1,0,4,3,6,6,3,4,0,7,9,1,5,1,0,0,1,3,2,6,4,0,0,1,7,8],"runP90":[null,26.65,31.72,24.81,21.76,24.95,24.88,null,42.03,46.88,54.37,46.03,77.27,23.51,null,28.83,29.12,0.77,47.49,36.23,null,null,29.15,48.2,36.66,17.38,28.67,null,null,13.67,67.31,42.36],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,9.96,30.75,0.37,0.48,0.37,0.37,null,63.73,52.14,58.98,30.28,53.85,0.37,null,64.22,3.64,64.7,46.64,57.38,null,null,0.38,20.16,9.64,0.77,2.71,null,null,6.1,2.65,16.08]},{"repo":"slime-ascend","repoId":403151,"repoUrl":"https://gitcode.com/Ascend/slime-ascend.git","platform":"GitCode","baselineMedian":34.93,"hardLine":60,"base":[null,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,78.22,39.45,33.82,33.82,33.82,35.06,33.98,34.93,34.93,35.88,35.88,35.88,34.93,34.93,34.93],"mad":[null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,57.48,49.13,49.13,49.13,26.41,3.45,1.85,1.85,3.05,3.05,3.05,1.85,1.85,1.85],"runs":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,2,1,3,0,1,0,0,0,0,0],"runP90":[null,78.22,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.68,33.82,null,null,36.31,33.98,35.88,null,50.53,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,37.01,0.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.18,24.79,1.85,null,13.37,0.52,1.89,null,15.08,null,null,null,null,null]}],"hardLine":60,"problems":{"2026-11-22":{"level":"达标","p90":22.71,"base":41.67,"over":-45.5,"hard":60,"runs":4,"hit":1,"total":3,"narr":"本社区当日 PR 执行时长 P90 22.71 min（基线 41.67 min，-45.5%）整体达标；1/3 仓自身命中异常：测试阶段耗时偏离基线。另有 1 项个别问题。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"仓级偏离 · 社区整体达标","scope":"1 仓 · 1 个执行","text":"测试阶段达 14.8~14.8 min（基线 1.5 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"DrivingSDK","runs":[244]}]},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"DrivingSDK #244 测试阶段单条 UT 任务异常拉长"}]},"2026-11-23":{"level":"超阈值","p90":58.67,"base":41.67,"over":40.8,"hard":60,"runs":44,"hit":7,"total":8,"narr":"本社区当日 PR 执行时长 P90 58.67 min（基线 41.67 min，+40.8%），7/8 仓命中异常；主因是测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 45.2 min）。另有 4 项个别问题。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"4 仓 · 5 个执行","text":"测试阶段达 15.4~24.8 min（基线 15.3 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"MindSpeed","runs":[209,216]},{"repo":"MindSpeed-MM","runs":[831]},{"repo":"DrivingSDK","runs":[255]},{"repo":"MindSpeed-Ops","runs":[331]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"4 仓","text":"4 个仓 测试资源排队 P90 超 5 min 红线（MindSpeed 12.6 min、MindSpeed-MM 40.1 min、DrivingSDK 16.0 min、TransformerEngineNPU 6.1 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"MindSpeed #209 ST_pool 排队最重；MindSpeed #216 两池排队较另一执行缓解；MindSpeed-MM #822 测试阶段重试"}]},"2026-11-24":{"level":"超阈值","p90":65.21,"base":43.53,"over":49.8,"hard":60,"runs":43,"hit":8,"total":8,"narr":"本社区当日 PR 执行时长 P90 65.21 min（基线 43.53 min，+49.8%），8/8 仓命中异常；主因是检查阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 44.9 min）。","causes":[{"name":"检查阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"3 仓 · 6 个执行","text":"检查阶段达 6.3~56.5 min（基线 0.9 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"MindSpeed","runs":[218]},{"repo":"MindSpeed-MM","runs":[840,837]},{"repo":"MindSpeed-Ops","runs":[340,337,338]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"5 仓","text":"5 个仓 测试资源排队 P90 超 5 min 红线（MindSpeed-MM 8.0 min、DrivingSDK 12.8 min、MindSpeed-Ops 30.0 min、MindSpeed-Bridge 15.0 min、MegatronAdaptor 44.0 min），属资源侧排队。"}]},"2026-11-25":{"level":"超阈值","p90":65.65,"base":43.97,"over":49.3,"hard":60,"runs":38,"hit":5,"total":6,"narr":"本社区当日 PR 执行时长 P90 65.65 min（基线 43.97 min，+49.3%），5/6 仓命中异常；执行时长 P90 超过社区阈值 60 min；测试资源排队超 5 min 红线（测试最高 61.3 min）。","causes":[{"name":"执行时长超社区阈值 60 min","lead":true,"kind":"hard","tag":"超阈值","scope":"5 仓命中","text":"社区 PR 执行时长 P90 65.65 min 超过社区阈值 60 min（相对基线 43.97 min 未偏离）。"},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"5 仓","text":"5 个仓 测试资源排队 P90 超 5 min 红线（MindSpeed 18.5 min、MindSpeed-MM 35.2 min、DrivingSDK 40.5 min、TransformerEngineNPU 16.0 min、MindSpeed-Bridge 33.6 min），属资源侧排队。"}]}}},"BeiMing-I":{"name":"BeiMing-I","projectId":300122,"repos":7,"rows":[{"repo":"ubs-engine","repoId":408667,"repoUrl":"https://gitcode.com/openeuler/ubs-engine.git","platform":"GitCode","baselineMedian":1.88,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3.14,1.88],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,1.87],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,5,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3.14,0.62],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"ubs-mem","repoId":408668,"repoUrl":"https://gitcode.com/openeuler/ubs-mem.git","platform":"GitCode","baselineMedian":null,"hardLine":null,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"ubs-io","repoId":408669,"repoUrl":"https://gitcode.com/openeuler/ubs-io.git","platform":"GitCode","baselineMedian":21.93,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,14.4,21.93],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,11.16],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,19,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,14.4,29.46],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.5,1.02],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.2,0.31]},{"repo":"ubs-comm","repoId":408670,"repoUrl":"https://gitcode.com/openeuler/ubs-comm.git","platform":"GitCode","baselineMedian":null,"hardLine":null,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},{"repo":"ubs-virt","repoId":408671,"repoUrl":"https://gitcode.com/openeuler/ubs-virt.git","platform":"GitCode","baselineMedian":19.67,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,10.79,19.67],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,13.17],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,10.79,28.55],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.54,1.17],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.56,0.95]},{"repo":"ubs-atomic","repoId":408672,"repoUrl":"https://gitcode.com/openeuler/ubs-atomic.git","platform":"GitCode","baselineMedian":6.17,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,6.5,6.17],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.48],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,6.5,5.85],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.58,1.01],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.45,0.2]},{"repo":"ubturbo","repoId":408673,"repoUrl":"https://gitcode.com/openeuler/ubturbo.git","platform":"GitCode","baselineMedian":11.84,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,7.79,11.84],"mad":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,6.0],"runs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6,0],"runP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,7.79,15.88],"buildPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3.72,1.95],"dtPendP90":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.2,0.2]}],"hardLine":60,"problems":{}},"vllm-ascend":{"name":"vllm-ascend","projectId":300127,"repos":1,"rows":[{"repo":"vllm-ascend","repoId":405682,"repoUrl":"https://github.com/vllm-project/vllm-ascend.git","platform":"GitHub","baselineMedian":86.63,"hardLine":60,"base":[92.97,85.26,77.55,74.56,77.55,85.26,81.47,87.22,92.97,93.04,93.11,94.42,93.11,93.04,92.97,90.82,88.67,88.59,88.5,84.98,81.47,79.51,77.55,79.51,81.47,84.98,81.47,79.51,76.56,78.52,84.98,86.63],"mad":[0.0,11.43,8.85,13.57,22.86,15.96,17.05,13.48,17.05,20.06,19.88,21.88,23.07,24.78,22.86,21.48,25.34,25.9,26.72,26.99,29.8,25.48,25.57,27.69,31.39,29.49,29.8,29.26,27.05,30.21,32.84,29.43],"runs":[40,149,106,157,147,87,117,47,145,164,145,178,79,18,10,109,123,108,123,83,26,22,53,50,69,96,86,16,2,58,76,94],"runP90":[92.97,77.55,71.58,59.25,112.72,93.11,81.47,95.74,103.23,110.98,106.52,111.64,56.38,51.57,88.67,88.5,57.04,68.36,66.82,61.37,54.08,75.57,60.3,115.28,118.43,101.15,72.28,54.78,62.22,104.53,94.88,84.76],"buildPendP90":[1.18,1.18,0.9,1.22,2.27,2.3,1.2,1.19,1.54,1.85,1.64,3.08,2.12,1.18,1.18,1.4,1.3,1.52,1.97,1.62,1.18,1.18,15.44,20.22,19.84,17.53,0.9,0.98,0.98,0.97,0.98,0.98],"dtPendP90":[4.84,28.99,18.41,216.24,128.73,68.93,20.46,16.44,94.2,146.76,35.72,170.76,24.48,2.91,49.38,34.13,6.9,6.41,3.74,6.14,8.44,11.07,11.14,14.28,47.63,23.4,17.02,27.23,4.25,46.22,56.5,65.7]}],"hardLine":60,"problems":{"2026-11-22":{"level":"超阈值","p90":62.22,"base":76.56,"over":-18.7,"hard":60,"runs":2,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 62.22 min（基线 76.56 min，-18.7%），1/1 仓命中异常；执行时长 P90 超过社区阈值 60 min。另有 1 项个别问题。","causes":[{"name":"执行时长超社区阈值 60 min","lead":true,"kind":"hard","tag":"超阈值","scope":"1 仓命中","text":"社区 PR 执行时长 P90 62.22 min 超过社区阈值 60 min（相对基线 76.56 min 未偏离）。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"vllm-ascend #63312 e2e 长耗时用例主导（各阶段均达标）"}]},"2026-11-23":{"level":"超阈值","p90":104.53,"base":78.52,"over":33.1,"hard":60,"runs":58,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 104.53 min（基线 78.52 min，+33.1%），1/1 仓命中异常；主因是构建阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 46.2 min）。另有 1 项个别问题。","causes":[{"name":"构建阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 4 个执行","text":"构建阶段达 78.4~79.6 min（基线 16.9 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"vllm-ascend","runs":[63404,63399,63958,63604]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（vllm-ascend 45.2 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"vllm-ascend #63879 测试排队明显偏离"}]},"2026-11-24":{"level":"超阈值","p90":94.88,"base":84.98,"over":11.6,"hard":60,"runs":76,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 94.88 min（基线 84.98 min，+11.6%），1/1 仓命中异常；主因是构建阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 56.5 min）。","causes":[{"name":"构建阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 1 个执行","text":"构建阶段达 23.2~23.2 min（基线 16.0 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"vllm-ascend","runs":[64230]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（vllm-ascend 44.9 min），属资源侧排队。"}]},"2026-11-25":{"level":"超阈值","p90":84.76,"base":86.63,"over":-2.2,"hard":60,"runs":94,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 84.76 min（基线 86.63 min，-2.2%），1/1 仓命中异常；主因是测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 65.7 min）。另有 5 项个别问题。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 3 个执行","text":"测试阶段达 76.6~82.2 min（基线 66.2 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"vllm-ascend","runs":[64839,64628,64415]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（vllm-ascend 49.6 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"vllm-ascend #64839 测试阶段轻度偏离；vllm-ascend #64628 构建阶段明显偏离；vllm-ascend #64628 流水线被平台重跑"}]}}},"Triton_Ascend":{"name":"Triton_Ascend","projectId":300130,"repos":1,"rows":[{"repo":"triton-ascend","repoId":406603,"repoUrl":"https://github.com/triton-lang/triton-ascend.git","platform":"GitHub","baselineMedian":39.63,"hardLine":60,"base":[null,null,null,null,null,null,null,null,null,28.33,28.33,24.05,26.41,24.49,22.57,24.49,26.41,27.37,28.33,29.07,29.82,34.72,37.99,38.8,39.61,43.38,39.65,39.63,39.61,38.8,39.61,39.63],"mad":[null,null,null,null,null,null,null,null,null,0.0,0.0,6.35,2.85,4.27,5.69,6.35,9.84,9.19,12.69,14.69,14.9,18.98,17.17,21.22,25.26,28.18,25.32,22.45,19.57,17.34,19.57,22.45],"runs":[0,0,0,0,0,0,0,0,0,1,0,1,2,22,1,30,29,50,31,28,42,10,35,51,36,32,30,20,5,33,39,42],"runP90":[null,null,null,null,null,null,null,null,null,28.33,null,19.77,26.41,22.57,18.57,47.87,60.58,29.82,79.95,141.55,39.61,47.16,37.99,99.42,81.94,69.61,39.65,27.8,33.72,31.26,68.62,66.8],"buildPendP90":[null,null,null,null,null,null,null,null,null,0.05,null,0.05,0.05,0.05,0.05,0.05,0.07,0.05,0.18,1.2,1.19,0.05,0.2,0.07,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05],"dtPendP90":[null,null,null,null,null,null,null,null,null,1.0,null,1.02,0.54,0.88,0.48,14.82,21.28,2.33,38.1,112.85,5.49,1.22,8.7,63.39,63.31,49.14,17.46,4.0,1.38,8.23,47.63,16.33]}],"hardLine":60,"problems":{"2026-11-23":{"level":"超阈值","p90":31.26,"base":38.8,"over":-19.4,"hard":60,"runs":33,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 31.26 min（基线 38.8 min，-19.4%），1/1 仓命中异常；主因是测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 8.2 min）。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 1 个执行","text":"测试阶段达 29.6~29.6 min（基线 24.5 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"triton-ascend","runs":[1037]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（triton-ascend 8.2 min），属资源侧排队。"}]},"2026-11-24":{"level":"超阈值","p90":68.62,"base":39.61,"over":73.2,"hard":60,"runs":39,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 68.62 min（基线 39.61 min，+73.2%），1/1 仓命中异常；主因是测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 47.6 min）。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 1 个执行","text":"测试阶段达 150.4~150.4 min（基线 24.8 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"triton-ascend","runs":[1133]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（triton-ascend 42.0 min），属资源侧排队。"}]},"2026-11-25":{"level":"超阈值","p90":66.8,"base":39.63,"over":68.6,"hard":60,"runs":42,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 66.8 min（基线 39.63 min，+68.6%），1/1 仓命中异常；执行时长 P90 超过社区阈值 60 min；测试资源排队超 5 min 红线（测试最高 16.3 min）。","causes":[{"name":"执行时长超社区阈值 60 min","lead":true,"kind":"hard","tag":"超阈值","scope":"1 仓命中","text":"社区 PR 执行时长 P90 66.8 min 超过社区阈值 60 min（相对基线 39.63 min 未偏离）。"},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（triton-ascend 15.7 min），属资源侧排队。"}]}}},"SgLang":{"name":"SgLang","projectId":300134,"repos":1,"rows":[{"repo":"sglang","repoId":406601,"repoUrl":"https://github.com/sgl-project/sglang.git","platform":"GitHub","baselineMedian":92.4,"hardLine":60,"base":[null,57.17,75.22,67.02,76.67,86.09,86.2,86.09,86.2,86.32,89.52,92.72,93.0,93.27,93.0,93.27,94.49,95.71,98.16,100.6,98.16,95.71,94.49,93.27,93.0,92.72,92.4,92.08,89.2,89.2,89.2,92.4],"mad":[null,0.0,26.76,14.6,19.46,10.65,19.46,10.65,10.07,10.3,8.75,11.68,12.35,13.02,13.45,13.88,14.26,17.49,19.5,22.25,23.5,27.0,22.58,23.38,28.25,33.94,36.02,37.15,41.13,41.13,48.08,43.34],"runs":[0,3,28,11,19,14,14,5,25,23,15,22,22,6,6,10,13,28,24,13,5,1,20,40,93,88,68,45,29,11,13,28],"runP90":[null,57.17,93.27,67.02,86.32,86.09,107.96,83.91,92.72,130.46,95.71,100.6,102.05,103.14,50.86,148.14,124.98,118.28,184.28,115.61,77.5,31.28,92.08,39.57,34.33,0.82,0.8,0.73,0.75,0.85,136.82,92.89],"buildPendP90":[0.05,0.06,0.07,0.07,0.07,0.07,0.12,0.05,0.25,0.22,0.1,0.1,0.1,0.05,0.05,0.05,0.05,0.05,0.05,0.83,0.05,0.1,0.06,0.05,0.05,0.07,0.05,0.05,0.05,0.05,1.46,0.07],"dtPendP90":[4.56,9.57,21.39,22.75,21.48,14.34,30.2,3.83,18.06,30.04,20.44,16.32,36.49,11.85,0.97,26.23,16.35,30.23,37.29,8.97,9.55,9.05,10.29,5.31,18.99,13.85,19.66,15.87,0.98,8.48,23.58,8.76]}],"hardLine":60,"problems":{"2026-11-24":{"level":"超阈值","p90":136.82,"base":89.2,"over":53.4,"hard":60,"runs":13,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 136.82 min（基线 89.2 min，+53.4%），1/1 仓命中异常；主因是测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 24.1 min）。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 4 个执行","text":"测试阶段达 43.5~56.5 min（基线 36.8 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"sglang","runs":[185765,185660,185214,185431]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（sglang 24.1 min），属资源侧排队。"}]},"2026-11-25":{"level":"超阈值","p90":92.89,"base":92.4,"over":0.5,"hard":60,"runs":28,"hit":1,"total":1,"narr":"本社区当日 PR 执行时长 P90 92.89 min（基线 92.4 min，+0.5%），1/1 仓命中异常；主因是测试阶段耗时偏离基线；测试资源排队超 5 min 红线（测试最高 8.8 min）。另有 6 项个别问题。","causes":[{"name":"测试阶段耗时偏离基线","lead":true,"kind":"dur","tag":"主导社区 P90","scope":"1 仓 · 2 个执行","text":"测试阶段达 42.3~52.2 min（基线 36.8 min），偏离该阶段自身基线，是拉动社区 P90 的主因。","repos":[{"repo":"sglang","runs":[186281,186276]}]},{"name":"测试资源排队超 5 min 红线","lead":false,"kind":"queue","tag":"资源侧 · 不影响时长 P90","scope":"1 仓","text":"1 个仓 测试资源排队 P90 超 5 min 红线（sglang 5.6 min），属资源侧排队。"},{"name":"个别问题（不构成社区级共性）","lead":false,"kind":"ind","text":"sglang #186281 测试阶段明显偏离；sglang #186244 测试 runner 资源排队超红线；sglang #186769 各阶段均在基线内，由其他任务叠加"}]}}}}};
+/*</DETAIL-DATA>*/
+
+const $ = s => document.querySelector(s);
+const NA = "—";
+const PAGE_SIZE = 10;
+const slash = s => String(s || "").replace(/-/g,"/");
+const num = n => (n == null ? NA : Number(n).toLocaleString());
+const esc = s => String(s == null ? "" : s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+/* 分钟值，保留 2 位小数，末尾多余的 0 去掉 */
+const min2 = v => String(Math.round(v * 100) / 100);
+const cell = v => (v == null ? `<span class="muted">${NA}</span>` : min2(v));
+
+/* ---- 基线 + k×MAD 判据（与 build_view_index.py 对齐）---- */
+const DL = (DATA && DATA.dayList) || [];
+/* 归因分析起始日：此前的日期无分析数据，不允许在日期组件中选择 */
+const ANALYSIS_START = "2026-11-22";
+const TREND = (DATA && DATA.trendDays) || 7;
+const J = (DATA && DATA.judge) || {};
+const K_HARD = J.kHard || 2, K_SOFT = J.kSoft || 1;
+const CAP_HARD = J.capHard || 0.4, CAP_SOFT = J.capSoft || 0.2;
+const ABS_HARD = J.absHard || 10, ABS_SOFT = J.absSoft || 5;
+const PEND_HARD = J.pendHard || 5;   /* 构建 / 测试资源排队时长 P90 绝对红线（分钟） */
+
+function classify(v, base, mad, hard, pend){
+  const ph = (pend || []).some(p => p != null && p > PEND_HARD);
+  if (v == null) return ph ? "超阈值" : null;
+  if ((hard != null && v > hard) || ph) return "超阈值";
+  if (base == null) return null;
+  if (v > base + Math.max(Math.min(K_HARD * mad, CAP_HARD * base), ABS_HARD)) return "明显偏离";
+  if (v > base + Math.max(Math.min(K_SOFT * mad, CAP_SOFT * base), ABS_SOFT)) return "轻度偏离";
+  return "达标";
+}
+
+const TYPE_CLS = {"超阈值":"c-red","明显偏离":"c-amber","轻度偏离":"c-yellow","达标":"c-green"};
+const TYPE_PILL = {"超阈值":"p-red","明显偏离":"p-amber","轻度偏离":"p-yellow","达标":"p-green"};
+function excessCell(r){
+  if (r.overBase == null) return `<span class="muted">${NA}</span>`;
+  const pct = r.overBase;
+  const cls = r.hitType && r.hitType !== "达标" ? (TYPE_CLS[r.hitType] || "") : "muted";
+  return `<span class="${cls}">${pct > 0 ? "+" : ""}${pct}%</span>`;
+}
+function typeCell(r){
+  if (r.hitType == null) return `<span class="muted">${NA}</span>`;
+  return `<span class="${TYPE_CLS[r.hitType] || "muted"}">${r.hitType}</span>`;
+}
+/* 状态归并（与「状态」列一致）：超阈值 → 异常；明显偏离 / 轻度偏离 → 关注 */
+function statusOf(r){
+  if (r.hitType == null) return "无执行";
+  if (r.hitType === "达标") return "达标";
+  return r.hitType === "超阈值" ? "异常" : "关注";
+}
+function statusPill(r){
+  if (r.hitType == null) return `<span class="pill p-grey">无执行</span>`;
+  if (r.hitType === "达标") return `<span class="pill p-green">达标</span>`;
+  return `<span class="pill ${TYPE_PILL[r.hitType]}">${r.hitType === "超阈值" ? "异常" : "关注"}</span>`;
+}
+/* 「最近一周」迷你折线（以所选日结尾）：逐日 P90（蓝实线+圆点）与滚动基线（橙虚线）共用同一纵轴；
+   不带坐标轴，每个点位可 hover 查看当日数值 */
+function spark(arr, base, idx){
+  const i0 = Math.max(0, idx - (TREND - 1));
+  const pts = [];
+  for (let i = i0; i <= idx; i++)
+    if (arr[i] != null) pts.push({i: i - i0, v: arr[i], d: DL[i]});
+  if (!pts.length) return `<span class="muted">${NA}</span>`;
+  const vals = pts.map(o => o.v).concat(base != null ? [base] : []);
+  let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+  if (hi - lo < 1e-6){ hi = lo + 1; lo -= 1; }
+  const W = 92, H = 26, P = 3, slots = idx - i0 + 1;
+  const px = i => P + (W - 2 * P) * i / Math.max(slots - 1, 1);
+  const py = v => H - P - (H - 2 * P) * (v - lo) / (hi - lo);
+  const md = d => String(d || "").slice(5);
+  const baseLine = base == null ? "" :
+    `<line x1="${P}" y1="${py(base).toFixed(1)}" x2="${W - P}" y2="${py(base).toFixed(1)}" stroke="#b07000" stroke-width="1" stroke-dasharray="3 2"/>`;
+  const line = pts.map(o => px(o.i).toFixed(1) + "," + py(o.v).toFixed(1)).join(" ");
+  const dots = pts.map(o => {
+    const cx = px(o.i).toFixed(1), cy = py(o.v).toFixed(1);
+    return `<g class="pt"><title>${md(o.d)} · P90 ${min2(o.v)}${base == null ? "" : " · 基线 " + min2(base)}</title>`
+      + `<circle cx="${cx}" cy="${cy}" r="4.6" fill="transparent" pointer-events="all"/>`
+      + `<circle class="halo" cx="${cx}" cy="${cy}" r="3.4" fill="#2b6cb0" opacity=".22"/>`
+      + `<circle cx="${cx}" cy="${cy}" r="1.7" fill="#2b6cb0"/></g>`;
+  }).join("");
+  return `<svg class="spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${baseLine}`
+    + `<polyline points="${line}" fill="none" stroke="#2b6cb0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
+}
+
+const hhmmss = t => {
+  const s = String(t || "");
+  return s.length >= 19 ? s.slice(11, 19) : (s ? esc(s) : NA);
+};
+
+const params = new URLSearchParams(location.search);
+const name = params.get("c") || "社区";
+document.title = name + " · PR 执行时长分析看板 · 二、社区详情";
+$("#c-name").textContent = name;
+$("#c-title").textContent = name;
+
+let sel = DL.length ? DL.length - 1 : -1;
+const qd = params.get("d");
+if (qd && qd >= ANALYSIS_START && DL.indexOf(qd) >= 0) sel = DL.indexOf(qd);
+
+const C = DATA && DATA.communities ? DATA.communities[name] : null;
+/* 社区级执行时长红线（= 接口 targetMinutes）：用于文案直接展示具体数值 */
+const TGT = C ? (C.hardLine != null ? C.hardLine : (((C.rows || [])[0] || {}).hardLine)) : null;
+const TGT_TXT = TGT != null ? `${TGT} min` : "社区 targetMinutes";
+let allRows = [], rows = [], page = 1, keyword = "", stFilter = "";
+let sortKey = null, sortDir = -1;   // -1=降序、1=升序；null=默认顺序（按 repoId 升序，由 build_view_index.py 给出）
+const rowKey = r => (r.repoId != null ? "i" + r.repoId : "n" + r.repo);
+let byKey = {};
+
+/* ===================================================================
+   行点击 · 内联归因分析面板（规则定性版 + 非业务根因日志取证）
+   数据源：out/analysis/<日期>/<组件名>.json（tools/build_analysis_detail.py 生成）
+   =================================================================== */
+/* 堆叠条只画四个阶段：构建 / 测试 / 检查 / 其他。
+   每段取该阶段内最长单任务的执行时长；排队不再单独占段宽，改为 hover 段块时展示。 */
+const RC_STAGES = [["build","构建","s-build"],["dt","测试","s-test"],
+                   ["check","检查","s-check"],["oth","其他","s-oth"]];
+const RC_NAME = {}, RC_CLS = {};
+RC_STAGES.forEach(s => { RC_NAME[s[0]] = s[1]; RC_CLS[s[0]] = s[2]; });
+/* 阶段 → 该阶段排队量字段（仅构建 / 测试有排队指标，检查 / 其他无） */
+const RC_SEG_PEND = {build: "build_pend", dt: "dt_pend"};
+/* 瓶颈阶段名 → 基线键（排队类不在堆叠条里，但基线仍要按构建排队 / 测试排队查） */
+const RC_NAME_KEY = {"构建":"build","构建排队":"build_pend","测试":"dt",
+                     "测试排队":"dt_pend","检查":"check"};
+const RC_TAIL = {"①":"（资源排队超时）","②":"（排队 + 阶段偏离）",
+                 "③":"（阶段耗时偏离基线）","⑤":"（未纳入指标的其他任务）",
+                 "⑦":"（未纳入指标的其他任务主导）"};
+const ANALYSIS_BY_DAY = {};   // 日期 -> {repoId: res}；null 表示加载失败
+let rcRes = null, rcKey = null, rcEv = {};
+/* 段块 tooltip：本次渲染的 tooltip 内容注册表（key -> html），随每次渲染重置 */
+let rcTipMap = {}, rcTipCur = null;
+/* 阶段 → 任务分组（jobType, 取值字段） */
+const RC_SEG_JOB = {
+  build: ["BUILD", "durationMinutes"],
+  dt:    ["DT",    "durationMinutes"],
+  check: ["CHECK", "durationMinutes"],
+  /* 「其他」段的 tooltip 对照列出 jobType=OTHER 任务 */
+  oth:   ["OTHER", "durationMinutes"],
+};
+
+/* 该阶段内「执行时长 + 排队时长」最大的那个任务（无任务明细时返回 null） */
+function rcMaxJob(jobs, type){
+  let hit = null;
+  (jobs || []).forEach(j => {
+    if (!j || j.jobType !== type) return;
+    const v = (Number(j.durationMinutes) || 0) + (Number(j.pendingMinutes) || 0);
+    if (!hit || v > hit.v) hit = { v: v, n: j.jobName || NA };
+  });
+  return hit;
+}
+
+/* 阶段清晰样本（cls.logRca.stageDisp.clear=true）→ 各段直接用 GitCode 阶段「显示时长」
+   （span − pause，与 GitCode 页面一致：扣掉平台重试暂停的净时长）；阶段不清晰时返回 null 回退旧口径。 */
+function rcStageDisp(s){
+  const d = s && s.cls && s.cls.logRca && s.cls.logRca.stageDisp;
+  return (d && d.clear) ? d : null;
+}
+
+/* 各段分钟值：阶段清晰时用 GitCode 阶段显示时长（与总时长同源，四段之和≈执行时长）；
+   否则回退「该阶段内执行+排队最大任务」（其他段取 jobType=OTHER 任务，无任务明细时回退归档阶段值）。 */
+function rcSegVals(s){
+  const disp = rcStageDisp(s);
+  if (disp) return {build: disp.build, dt: disp.dt, check: disp.check, oth: disp.oth};
+  const g = s.seg || {};
+  const v = {};
+  RC_STAGES.forEach(st => {
+    const m = RC_SEG_JOB[st[0]];
+    const hit = m ? rcMaxJob(s.jobs, m[0]) : null;
+    v[st[0]] = hit ? hit.v
+      : (st[0] === "oth" ? 0 : (g[st[0]] || 0) + (g[st[0] + "_pend"] || 0));
+  });
+  return v;
+}
+
+/* 分钟值：保留 1 位小数，末尾 .0 省略（与后端 analyze_repo_day.r1 一致） */
+function rcR1(v){
+  if (v == null || isNaN(v)) return NA;
+  return String(Math.round(v * 10) / 10);
+}
+
+function rcLoad(day, cb){
+  if (ANALYSIS_BY_DAY[day] !== undefined) return cb();
+  fetch("../analysis/" + day + "/" + encodeURIComponent(safeName(name)) + ".json")
+    .then(r => {
+      if (r.status === 404) return { repos: {} };   /* 该日未生成归因（仅每日生成前一日） */
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(dc => { ANALYSIS_BY_DAY[day] = (dc && dc.repos) || {}; cb(); })
+    .catch(() => { ANALYSIS_BY_DAY[day] = null; cb(); });   /* 网络 / 协议失败 */
+}
+
+function rcClose(){
+  const host = document.getElementById("rc-host");
+  if (window.rcTipHide) window.rcTipHide();
+  if (!host) return;
+  host.style.display = "none";
+  host.innerHTML = "";
+  rcRes = null; rcKey = null;
+  document.querySelectorAll("#tbody tr.row-pick").forEach(tr => tr.classList.remove("row-pick"));
+}
+
+function rcShell(repo, body){
+  return `<div class="card rc"><div class="rc-h"><div class="rc-h-l">
+      <span class="rc-title">代码仓分析</span><span class="rc-repo">${esc(repo)}</span></div>
+      <button class="mclose" id="rc-close">关闭 (Esc)</button></div>
+    <div class="rc-body">${body}</div></div>`;
+}
+
+function rcPick(key){
+  const r = byKey[key];
+  if (!r || !r.runs) return;
+  if (rcKey === key){ rcClose(); return; }
+  const host = document.getElementById("rc-host");
+  const day = DL[sel];
+  rcKey = key; rcRes = null;
+  host.style.display = "block";
+  host.innerHTML = rcShell(r.repo, `<span class="muted">正在加载 ${esc(r.repo)} 的归因数据…</span>`);
+  document.querySelectorAll("#tbody tr[data-k]").forEach(tr =>
+    tr.classList.toggle("row-pick", tr.dataset.k === key));
+  rcLoad(day, () => {
+    if (rcKey !== key) return;                       // 期间已切换 / 已关闭
+    const bucket = ANALYSIS_BY_DAY[day];
+    if (bucket === null){
+      host.innerHTML = rcShell(r.repo,
+        `<span class="muted">归因数据加载失败：需通过 http(s) 访问（本地请起静态服务，file:// 无法读取 analysis）。</span>`);
+    } else {
+      const res = bucket ? bucket[String(r.repoId)] : null;
+      if (res){ res.repoUrl = r.repoUrl; res.platform = r.platform; rcRes = res; host.innerHTML = rcHtml(res); }
+      else host.innerHTML = rcShell(r.repo,
+        `<span class="muted">该仓当日（${slash(day)}）执行正常（达标），无需归因分析。</span>`);
+    }
+    const btn = document.getElementById("rc-close");
+    if (btn) btn.addEventListener("click", rcClose);
+    if (rcRes) host.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  });
+}
+
+/* 段块 tooltip 内容：标题 + 该阶段下每个任务的执行时长与排队时长（逐条列举） */
+function rcTipList(stageKey, jobs, segVal, dispNote){
+  const m = RC_SEG_JOB[stageKey] || null;
+  let h = `<div class="rc-tip-h">${RC_NAME[stageKey]} `
+    + `<b>${rcR1(segVal)}</b> min</div>`;
+  if (dispNote) h += `<div class="rc-tip-s">GitCode 阶段显示时长（已扣除平台重试暂停）</div>`;
+  const list = m ? (jobs || [])
+    .filter(j => j && j.jobType === m[0])
+    .map(j => ({ n: j.jobName || NA, v: Number(j[m[1]]) || 0,
+                 p: Number(j.pendingMinutes) || 0 })) : [];
+  if (!list.length) return h + `<div class="rc-tip-s">该阶段无任务明细</div>`;
+  if (stageKey === "oth") h += `<div class="rc-tip-s">其中 jobType=OTHER 任务：</div>`;
+  list.sort((a, b) => b.v - a.v);
+  /* 加粗行 = 执行时长 + 排队时长 最大者 */
+  const topI = list.reduce((bi, it, i) =>
+    (it.v + it.p > list[bi].v + list[bi].p ? i : bi), 0);
+  h += `<div class="rc-tip-list">` + list.map((it, i) =>
+    `<div class="rc-tip-r${i === topI ? " rc-tip-top" : ""}">`
+    + `<span class="rc-tip-n">${esc(it.n)}</span>`
+    + `<span class="rc-tip-num"><span class="rc-tip-v">${rcR1(it.v)} min</span>`
+    + `<span class="rc-tip-p">排队 ${rcR1(it.p)} min</span></span></div>`).join("") + `</div>`;
+  return h;
+}
+
+/* 基线行段块 tooltip：该阶段基线中位数 + 偏离阈值（构建 / 测试另附排队红线与排队基线） */
+function rcTipBase(stageKey, segVal, bl){
+  if (stageKey === "oth"){
+    return `<div class="rc-tip-h">其他基线 <b>${rcR1(segVal)}</b> min</div>`;
+  }
+  const e = (bl || {})[stageKey] || {};
+  let h = `<div class="rc-tip-h">${RC_NAME[stageKey]}基线 `
+    + `<b>${rcR1(segVal)}</b> min</div>`;
+  const th = [];
+  if (e.soft != null) th.push(`轻度偏离阈值 ${rcR1(e.soft)} min`);
+  if (e.hard != null) th.push(`明显偏离阈值 ${rcR1(e.hard)} min`);
+  const pk = RC_SEG_PEND[stageKey];
+  const pv = pk ? ((bl || {})[pk] || {}).base : null;
+  if (pv != null) th.push(`排队红线 ${PEND_HARD} min（排队基线 ${rcR1(pv)} min）`);
+  if (th.length) h += `<div class="rc-tip-s">${th.join(" · ")}</div>`;
+  return h;
+}
+
+/* 堆叠条：四段（构建 / 测试 / 检查 / 其他）。
+   段值见 rcSegVals（每段 = 该阶段内「执行+排队」最大任务），条宽 = 本条四段之和 / 全样本最长。
+   opt.seq  样本序号（用于注册段块 tooltip 内容）；opt.jobs 任务明细；
+   opt.base 基线行（配 opt.bl 基线字典），有基线行时不再画均值行 */
+function rcBar(vals, scale, opt){
+  opt = opt || {};
+  const max = Math.max(scale || 0, 0.001);
+  const total = RC_STAGES.reduce((a, s) => a + Math.max(vals[s[0]] || 0, 0), 0);
+  if (total <= 0) return `<div class="rc-bar rc-bar-sm" style="width:0"></div>`;
+  const segs = RC_STAGES.map(s => {
+    const v = vals[s[0]] || 0;
+    if (v <= 0) return "";
+    const pct = v / max * 100;                  /* 占同一比例尺 → 决定段内还能不能容下文字 */
+    const lb = pct >= 12 ? `${RC_NAME[s[0]]} ${rcR1(v)}` : (pct >= 2.5 ? rcR1(v) : "");
+    let tip = "";
+    if (opt.seq != null || opt.base){
+      const tk = "ct" + (opt.base ? "base" : opt.seq) + "_" + s[0];
+      rcTipMap[tk] = opt.base ? rcTipBase(s[0], v, opt.bl)
+        : rcTipList(s[0], opt.jobs, v, opt.disp);
+      tip = ` data-tip="${tk}"`;
+    }
+    return `<span class="rc-seg ${RC_CLS[s[0]]}" style="width:${(v / total * 100).toFixed(3)}%"`
+      + tip + `>${lb}</span>`;
+  }).join("");
+  const box = Math.min(total / max, 1) * 100;
+  return `<div class="rc-bar rc-bar-sm" style="width:${box.toFixed(2)}%">${segs}</div>`;
+}
+
+function rcLegend(){
+  return `<div class="rc-legend">` + RC_STAGES.map(s =>
+    `<span><i class="sw ${RC_CLS[s[0]]}"></i>${RC_NAME[s[0]]}</span>`).join("") + `</div>`;
+}
+
+/* 执行号单元格：显示 #runNumber，点击跳转到该次流水线详情页。
+   链接规则与 prHref 一致：GitCode/GitHub = repoUrl + /actions/runs/<pipelineRunId>。
+   repoUrl/platform 由 rcPick 在渲染前从当日行数据挂到 res 上。 */
+function runCell(res, s){
+  const label = "#" + esc(String(s.runNumber));
+  const base = String((res && res.repoUrl) || "").replace(/\.git$/, "");
+  const plat = String((res && res.platform) || "").toLowerCase();
+  const href = ((plat === "gitcode" || plat === "github") && base && s.pipelineRunId)
+    ? base + "/actions/runs/" + s.pipelineRunId : "";
+  return href
+    ? `<a class="prlink" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`
+    : `<span class="mname">${label}</span>`;
+}
+
+/* 单条执行的规则命中依据（证据弹窗内容） */
+function rcEvidence(s, res){
+  const seg = s.seg || {}, bl = res.baseline || {}, c = s.cls || {};
+  const ctx = c.ctx || {};
+  const sv = rcSegVals(s);
+  const num = m => (m || 0).toFixed(1).replace(/\.0$/, "");
+  const numOr = m => (m == null ? "—" : num(m));
+  const ge = m => (m == null ? "—" : "≥ " + num(m));
+  const rows = [];
+  [["build","构建",0],["build_pend","构建排队",1],["dt","测试",0],
+   ["dt_pend","测试排队",1],["check","检查",0]].forEach(m => {
+    const v = m[2] ? seg[m[0]] : sv[m[0]];   /* 耗时类走 GitCode 显示时长；排队类仍取归档排队值 */
+    if (v == null) return;
+    const b = bl[m[0]] || {};
+    if (m[2]){                                   // 排队类：5 min 绝对红线 + 与自身基线的偏离分档
+      const pills = [];
+      if (v > PEND_HARD) pills.push(`<span class="pill p-red">超 5 min 红线</span>`);
+      const lvq = (b.hard != null && v > b.hard) ? ["明显偏离", "p-red"]
+                : (b.soft != null && v > b.soft ? ["轻度偏离", "p-yellow"] : null);
+      if (lvq) pills.push(`<span class="pill ${lvq[1]}">${lvq[0]}</span>`);
+      if (!pills.length) pills.push(`<span class="pill p-green">正常</span>`);
+      rows.push([m[1], num(v), numOr(b.base), ge(b.soft), ge(b.hard), pills.join(""), false]);
+    } else {                                     // 耗时类：比自身滚动基线（soft=轻度偏离线，hard=明显偏离线）
+      const lv = (b.hard != null && v > b.hard) ? ["明显偏离", "p-red"]
+               : (b.soft != null && v > b.soft ? ["轻度偏离", "p-yellow"] : ["达标", "p-green"]);
+      rows.push([m[1], num(v), numOr(b.base), ge(b.soft), ge(b.hard),
+        `<span class="pill ${lv[1]}">${lv[0]}</span>`, false]);
+    }
+  });
+  // 「其他」：当前值取 jobType=OTHER 任务的关键路径值（无任务明细时回退派生值）；
+  // 经验值因取不到阶段独立时长，由「执行时长 − max(构建+排队) − max(测试+排队) − 检查」逐日派生后同法算基线。
+  const othHit = rcMaxJob(s.jobs, "OTHER");
+  const othDerived = (s.duration != null)
+    ? Math.max(0, s.duration - (((seg.build||0)+(seg.build_pend||0))
+      + ((seg.dt||0)+(seg.dt_pend||0)) + (seg.check||0))) : null;
+  const othV = rcStageDisp(s) ? rcStageDisp(s).oth : (othHit ? othHit.v : othDerived);
+  const ob = bl.oth || {};
+  const lvO = (ob.hard != null && othV != null && othV > ob.hard) ? ["明显偏离", "p-red"]
+            : (ob.soft != null && othV != null && othV > ob.soft ? ["轻度偏离", "p-yellow"]
+            : ["达标", "p-green"]);
+  rows.push(["其他", othV == null ? NA : rcR1(othV), numOr(ob.base), ge(ob.soft), ge(ob.hard),
+    `<span class="pill ${lvO[1]}">${lvO[0]}</span>`,
+    false]);
+
+  let out = "";
+  out += `<table class="rc-evtbl"><thead><tr><th>项目</th><th class="r">时长</th>`
+    + `<th class="r">基线</th><th class="r">轻度偏离</th><th class="r">明显偏离</th>`
+    + `<th class="c">状态</th></tr></thead><tbody>`
+    + rows.map(r => `<tr><td>${esc(r[0])}</td><td class="r">${esc(r[1])}</td>`
+        + `<td class="r">${esc(r[2])}</td><td class="r">${esc(r[3])}</td>`
+        + `<td class="r">${esc(r[4])}</td><td class="c">${r[5]}</td></tr>`).join("")
+    + `</tbody></table>`;
+  if (c.code === "⑦"){                          // ⑦ 已定性为其他任务主导，补充其他任务证据
+    const o = ctx.other || {}, t = o.top || {};
+    out += `<div class="rc-ev"><b>其他任务</b> ${o.n || 0} 条，净跨度 ${num(o.span)} min，`
+      + `最长「${esc(String(t.name || "—"))}」${num(t.dur)} min`
+      + `<span class="hot">各阶段最长任务均达标</span></div>`;
+  }
+  out += `<div class="rc-ev muted">命中标记：${(c.flags || []).filter(f => f !== "存在未覆盖耗时").join(" · ") || "无"}</div>`;
+  /* 结论：把「规则判定」（cls.points / cls.text）、「日志取证」（cls.logRca.nonBusiness）
+     与「GitCode 真阶段重试对齐」（cls.logRca.stageAlign）归纳成一处。 */
+  const lr = c.logRca;
+  let concl;
+  if (lr){
+    const nb = lr.nonBusiness || [];
+    const aligns = (lr.stageAlign || []).filter(a => a.deviating);
+    const secs = t => { const h = /(\d+)h/.exec(t), m = /(\d+)m/.exec(t), s = /(\d+)s/.exec(t);
+      return (h ? +h[1] * 3600 : 0) + (m ? +m[1] * 60 : 0) + (s ? +s[1] : 0); };
+    const stripPH = p => String(p)
+      .replace(/[：:]\s*AI 分析结果（待接入）。?/g, "")
+      .split(/[；。]/).filter(g => g.trim() && !/后续接入|待接入/.test(g)).join("；");
+    // 资源申请→就绪 = 等 runner 的资源排队耗时，与排队红线是同一事实，不重复计为非业务异常
+    const ph = nb.filter(x => x.kind === "phase_slow" && !/^资源申请→就绪/.test(x.label));
+    const hasInfra = ph.length > 0;
+    const sb = ctx.stage_bad || [];
+    const rule = [];
+    ((c.points && c.points.length) ? c.points : (c.text ? [c.text] : []))
+      .forEach(p => {
+        let t = stripPH(p);
+        if (!t) return;
+        const mm = /^(.+?)时长明显偏离$/.exec(t);   // 规则只点到「明显偏离」时，补上实测值与基线
+        const st = mm && sb.find(x => x.name === mm[1]);
+        if (st) t += `（实测 ${num(st.value)} min，基线 ${num(st.base)} min）`;
+        rule.push(t);
+      });
+    concl = rule.slice();
+    // 真阶段重试已解释「中段空档」的成因（重试即空档来源），有重试时不重复单列空档结论
+    if (aligns.length) concl = concl.filter(t => !/空档|未能覆盖/.test(t));
+    if (hasInfra){
+      // 异常清单按名称合并同名项（如两次 checkout偏慢 → 一条；同名同值 → ×N）
+      const grp = {};
+      ph.forEach(x => { const nm = String(x.label).replace(/\s*[\dhms]+$/, ""), dv = (String(x.label).match(/[\dhms]+$/) || [""])[0];
+        (grp[nm] = grp[nm] || []).push(dv); });
+      if (Object.keys(grp).length)
+        concl.push("非业务异常：" + Object.keys(grp).map(n => {
+          const u = [...new Set(grp[n])];
+          return n + " " + (u.length === 1 && grp[n].length > 1 ? u[0] + "×" + grp[n].length : u.join(" / "));
+        }).join("；"));
+    }
+    // GitCode 真阶段对齐：阶段内任务被平台重新执行（重试），是纯非业务耗时
+    aligns.forEach(a => {
+      const nm = RC_NAME[a.key] || a.stage;
+      const core = a.retries ? `${nm}阶段被平台重试 ${a.retries} 次` : `${nm}阶段发生重试`;
+      concl.push(core + "，属非业务耗时");
+    });
+    if (!hasInfra && !aligns.length){
+      // 无基础设施异常 / 无重试：保留规则拆出的「排队超时 / 任务执行超时」两条，补一条「未发现基础设施异常」
+      const biz = lr.business || "";
+      let tail = "未发现资源/下载/镜像类基础设施异常";
+      // 已有「用例/改动范围」这类具体业务侧原因时，不再泛泛提示精确测试
+      if (!biz && (concl.length || sb.length)) tail += "，建议检查是否采用精确测试";
+      concl.push(tail + "。");
+      // 与已判定阶段偏慢同源的空档不单列
+      const known = ph.map(x => secs(x.label));
+      const gv = nb.filter(x => x.kind === "long_gap").filter(x => {
+        const v = secs(x.label);
+        return !known.some(k => Math.abs(k - v) <= 20);
+      }).map(x => (String(x.label).match(/[\dhms]+/) || [""])[0]).filter(Boolean);
+      if (gv.length) concl.push(`步骤内长空档：${gv.join("、")}`);
+    }
+    // 用例/改动范围：CI 依据改动文件选定的用例集，是耗时偏离最可解释的业务侧原因
+    const bizText = lr.business || "";
+    if (bizText && !concl.some(t => String(t).indexOf(bizText) >= 0)) concl.push(bizText);
+  } else {
+    concl = (c.points && c.points.length) ? c.points : (c.text ? [c.text] : []);
+  }
+  // AI 整合结论：把「规则判定（排队超时/任务执行超时/未发现异常/用例范围）+ 日志取证」归纳成逐点结论，
+  // 优先于规则逐条展示（喂给 AI 的输入里同时含日志与规则结论，由 AI 整合后返回）
+  const ai = (c.ai && ((c.ai.points && c.ai.points.length) || c.ai.conclusion)) ? c.ai : null;
+  if (ai) concl = (c.ai.points && c.ai.points.length) ? c.ai.points.slice() : [c.ai.conclusion];
+  if (concl.length)
+    out += `<div class="rc-conclbox"><div class="rc-conclt">结论`
+      + (ai ? ` <span class="rc-aitag">AI 整合` + (ai.confidence ? " · 置信度" + esc(ai.confidence) : "") + `</span>` : ``)
+      + `</div>`
+      + (concl.length > 1
+          ? `<ol class="rc-concl-ol">${concl.map(p => `<li>${esc(p)}</li>`).join("")}</ol>`
+          : `<div class="rc-concl1">${esc(concl[0])}</div>`)
+      + `</div>`;
+  if (!lr && c.needAi && !ai)
+    out += `<div class="rc-evnote">日志原文证据（正则命中片段）待 AI 阶段接入后填充。</div>`;
+  return out;
+}
+
+function rcHtml(res){
+  const dv = res.dayVerdict || {}, sm = res.summary || {}, samp = res.samples || [];
+  const blAll = res.baseline || {};
+  const lvl = dv.level || NA;
+  const over = (dv.durationP90 != null && dv.durationBase)
+    ? (dv.durationP90 / dv.durationBase - 1) * 100 : null;
+  const overHtml = over == null ? `<span class="muted">${NA}</span>`
+    : `<b class="${over > 0 ? "c-amber" : ""}">${over > 0 ? "+" : ""}`
+      + `${Math.round(over * 10) / 10}%</b>`;
+
+  let h = `<div class="rc-h"><div class="rc-h-l">
+      <span class="rc-title">代码仓分析</span>
+      <span class="rc-repo">${esc(res.repo)}</span>
+      <span class="pill ${TYPE_PILL[lvl] || "p-grey"}">${esc(lvl)}</span>
+      <span class="rc-meta">执行时长 P90 <b>${rcR1(dv.durationP90)} min</b>
+        · 基线 <b>${rcR1(dv.durationBase)} min</b> · 超出 ${overHtml}
+        · 样本 当日 ${(res.counts || {}).runs || 0} 次执行中取未达标 Top2 + 其余未达标随机 3 条</span>
+    </div><button class="mclose" id="rc-close">关闭 (Esc)</button></div>`;
+
+  /* 共性成因 / 个别问题 / 建议 —— 有 AI 汇总（res.aiSummary）时优先用 AI 版本；
+     AI 汇总会把当日全部样本一次性汇总，共性里点明共享该成因的执行号，
+     个别问题只列「已被共性覆盖之外」的内容 */
+  const aiSum = res.aiSummary || null;
+  const useAi = !!(aiSum && ((aiSum.commons || []).length || aiSum.common
+    || (aiSum.specials || []).length || aiSum.advice));
+  const common = sm.common;
+  /* 建议文本 → 分点数组：剥离「建议：」前缀与 ①/1. 之类序号，返回纯条目 */
+  const splitAdvice = s => {
+    if (Array.isArray(s)) return s.map(x => String(x).trim()).filter(Boolean);
+    const t = String(s || "").replace(/^\s*建议\s*[:：]\s*/, "").trim();
+    if (!t) return [];
+    const parts = /[\u2460-\u2473]/.test(t)
+      ? t.split(/(?=[\u2460-\u2473])/)
+      : t.split(/(?:^|[\s；;])(?=\d+\s*[.、)）])/);
+    return parts.map(p => p
+      .replace(/^[\u2460-\u2473]\s*/, "")
+      .replace(/^\d+\s*[.、)）]\s*/, "")
+      .replace(/[；;\s]+$/, "")
+      .trim()).filter(Boolean);
+  };
+  h += `<div class="rc-body"><div class="rc-concl">`;
+  if (useAi){
+    /* 共性成因：分点列举，每条前置共享该成因的执行号（蓝标） */
+    const commons = (aiSum.commons && aiSum.commons.length) ? aiSum.commons
+      : (aiSum.common ? [{ runs: aiSum.commonRuns || [], text: aiSum.common }] : []);
+    h += `<div class="rc-concl-grp"><span class="rc-concl-tag">共性成因</span><span class="rc-aitag">AI 汇总</span>`;
+    if (commons.length){
+      h += `<ul class="rc-commons">` + commons.map((t, i) =>
+        `<li><span class="no">${i + 1}.</span>`
+        + ((t.runs || []).map(rr => `<span class="prs">#${esc(String(rr))}</span>`).join(""))
+        + `<span class="rc-concl-tx">${esc(t.text)}</span></li>`).join("") + `</ul>`;
+    } else {
+      h += `<span class="rc-concl-tx">本次样本未见共性成因。</span>`;
+    }
+    h += `</div>`;
+    /* 个别问题：冒号前的问题标题加粗（rc-spec-t） */
+    h += `<div class="rc-concl-grp"><span class="rc-concl-tag t-warn">个别问题</span>`;
+    if ((aiSum.specials || []).length){
+      h += `<ul class="rc-issues">` + aiSum.specials.map((t, i) =>
+        `<li><span class="no">${i + 1}.</span>`
+        + `<span class="prs">#${esc(String(t.runNumber))}</span>`
+        + (t.title ? `<span class="rc-spec-t">${esc(t.title)}：</span>` : ``)
+        + `${esc(t.text)}</li>`).join("") + `</ul>`;
+    } else {
+      h += `<span class="rc-concl-tx">各执行号问题均已被共性覆盖。</span>`;
+    }
+    h += `</div>`;
+    const advAi = splitAdvice(aiSum.advice);
+    h += `<div class="rc-concl-grp"><span class="rc-concl-tag">建议</span>`;
+    if (advAi.length){
+      h += `<ul class="rc-advlist">` + advAi.map((t, i) =>
+        `<li><span class="no">${i + 1}.</span><span class="rc-concl-tx rc-adv">${esc(t)}</span></li>`).join("") + `</ul>`;
+    } else {
+      h += `<span class="rc-concl-tx rc-adv">—</span>`;
+    }
+    h += `</div></div>`;
+  } else {
+  h += `<div class="rc-concl-grp"><span class="rc-concl-tag">共性成因</span>
+    <span class="rc-concl-tx">${common ? esc(common.text)
+      : "本次样本均在基线范围内，无共性成因。"}</span></div>`;
+  h += `<div class="rc-concl-grp"><span class="rc-concl-tag t-warn">个别问题</span>`;
+  if ((sm.specials || []).length){
+    h += `<ul class="rc-issues">` + sm.specials.map((t, i) =>
+      `<li><span class="no">${i + 1}.</span>`
+      + `<span class="prs">#${esc(String(t.runNumber))}</span>`
+      + `${esc(t.text)}</li>`).join("") + `</ul>`;
+  } else {
+    h += `<span class="rc-concl-tx">样本定性一致，无个别问题。</span>`;
+  }
+  h += `</div>`;
+  const advSm = splitAdvice(sm.advice);
+  h += `<div class="rc-concl-grp"><span class="rc-concl-tag">建议</span>`;
+  if (advSm.length){
+    h += `<ul class="rc-advlist">` + advSm.map((t, i) =>
+      `<li><span class="no">${i + 1}.</span><span class="rc-concl-tx rc-adv">${esc(t)}</span></li>`).join("") + `</ul>`;
+  } else {
+    h += `<span class="rc-concl-tx rc-adv">—</span>`;
+  }
+  h += `</div></div>`;
+  }
+
+  /* 三张卡 */
+  const bnCnt = {};
+  samp.forEach(s => ((s.cls || {}).bottleneck || []).forEach(b => {
+    if (b[0] && b[0] !== "—") bnCnt[b[0]] = (bnCnt[b[0]] || 0) + 1;
+  }));
+  let bnTop = null, bnN = 0;
+  for (const k in bnCnt) if (bnCnt[k] > bnN){ bnN = bnCnt[k]; bnTop = k; }
+  const bnKey = RC_NAME_KEY[bnTop] || null;
+  const bnBase = bnKey ? (blAll[bnKey] || {}).base : null;
+  const cardBn = bnTop
+    ? `<b>${esc(bnTop)}阶段</b><s>该阶段基线 ${rcR1(bnBase)} min</s>`
+    : `<b class="muted">${NA}</b><s>样本无明确瓶颈</s>`;
+  const cardCommon = common
+    ? `<b class="c-amber">${esc(common.name + (RC_TAIL[common.code] || ""))}</b>`
+      + `<s>${common.count}/${samp.length} 条样本命中 · ${esc(common.range)}</s>`
+    : `<b class="muted">无共性成因</b><s>样本均在基线范围内</s>`;
+  const lg = res.longest || {};
+  h += `<div class="rc-kpis">
+    <div class="rc-kpi"><i>主瓶颈阶段</i>${cardBn}</div>
+    <div class="rc-kpi"><i>共性成因</i>${cardCommon}</div>
+    <div class="rc-kpi"><i>最长单次</i><b>${rcR1(lg.duration)} min</b>
+      <s>#${esc(String(lg.runNumber))} · ${esc(lg.startTime || NA)}</s></div>
+  </div>`;
+
+  /* 样本对比 · 基线对比（基线行取各阶段基线中位数，与样本条共用同一比例尺） */
+  rcTipMap = {};                       /* 段块 tooltip 内容随本次渲染重建 */
+  const sumOf = s => {                 /* 本条四段之和 = 各阶段关键路径之和（其他段取 jobType=OTHER 任务值） */
+    const v = rcSegVals(s);
+    return RC_STAGES.reduce((a, st) => a + Math.max(v[st[0]] || 0, 0), 0);
+  };
+  const scale = Math.max.apply(null, samp.map(sumOf).concat([0.001]));
+  let bars = samp.map(s =>
+    `<div class="rc-cmp-row"><span class="rc-cmp-lb"><i>#${esc(String(s.runNumber))}</i></span>`
+    + `<div class="rc-cmp-bar">${rcBar(rcSegVals(s), scale, {seq: s.seq, jobs: s.jobs, disp: !!rcStageDisp(s)})}</div>`
+    + `</div>`).join("");
+  /* 基线行同样口径：构建 / 测试 / 检查 = 该阶段执行基线 + 该阶段排队基线（其他阶段无基线，不画） */
+  const bv = k => (blAll[k] || {}).base || 0;
+  const baseVals = {build: bv("build") + bv("build_pend"),
+                    dt: bv("dt") + bv("dt_pend"), check: bv("check"), oth: 0};
+  if (baseVals.build > 0 || baseVals.dt > 0 || baseVals.check > 0 || bv("duration") > 0){
+    bars += `<div class="rc-cmp-sep"></div>
+      <div class="rc-cmp-row base"><span class="rc-cmp-lb base"><i>当日基线</i></span>
+      <div class="rc-cmp-bar">${rcBar(baseVals, scale, {base: true, bl: blAll})}</div>
+      </div>`;
+  }
+  h += `<div class="rc-sec"><div class="rc-sec-t">样本对比 · 基线对比</div>
+    ${bars}${rcLegend()}</div>`;
+
+  /* 抓取样本明细 */
+  rcEv = {};
+  samp.forEach(s => { rcEv[s.seq] = rcEvidence(s, res); });
+  const COLS = ["#","执行号","流水线","启动 → 结束","执行时长","构建","构建排队","测试",
+                "测试排队","检查","瓶颈阶段","证据"];
+  const rowsHtml = samp.map(s => {
+    const seg = s.seg || {};
+    const sv = rcSegVals(s);
+    const bnItems = (s.cls || {}).bottleneck || [];
+    const bn = bnItems.map(b =>
+      `<span class="pill ${b[1] === "排队" ? "p-red" : "p-amber"}">${esc(b[0])}</span>`).join(" ");
+    const bnText = bnItems.map(b => b[0]).join("、");
+    return `<tr>
+      <td class="ctr">${s.seq}</td>
+      <td class="b ctr">${runCell(res, s)}</td>
+      <td title="${esc(s.pipelineName || "")}">${esc(String(s.pipelineName || NA).replace(/^PR-pipeline_/, "PR:"))}</td>
+      <td data-dtip="${esc(String(s.startTime || "") + " → " + String(s.endTime || ""))}">${esc(String(s.startTime || "").slice(5, 16))} → ${esc(String(s.endTime || "").slice(5, 16))}</td>
+      <td class="r b">${rcR1(s.duration)}</td>
+      <td class="r">${rcR1(sv.build)}</td>
+      <td class="r">${rcR1(seg.build_pend)}</td>
+      <td class="r">${rcR1(sv.dt)}</td>
+      <td class="r">${rcR1(seg.dt_pend)}</td>
+      <td class="r">${rcR1(sv.check)}</td>
+      <td${bnText ? ` data-bntip="${esc(bnText)}"` : ""}>${bn || `<span class="muted">${NA}</span>`}</td>
+      <td class="ctr"><button class="btn-ev" data-ev="${s.seq}">证据</button></td>
+    </tr>`;
+  }).join("");
+  h += `<div class="rc-sec"><div class="rc-sec-t">抓取样本明细
+      <span class="rc-sec-s">点击行末「证据」查看该次执行的定性依据（未达标 Top2 + 其余未达标随机 3 条）</span></div>
+    <table class="rc-tbl"><colgroup>
+      <col style="width:3%"><col style="width:8%"><col style="width:14%"><col style="width:14%">
+      <col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%">
+      <col style="width:7%"><col style="width:6%"><col style="width:15%"><col style="width:5%">
+    </colgroup><thead><tr>${COLS.map((c, i) =>
+      `<th class="${i === 0 || i === COLS.length - 1 ? "ctr" : (i >= 4 && i <= 9 ? "r" : "")}">${c}</th>`
+    ).join("")}</tr></thead><tbody>`
+    + (rowsHtml || `<tr><td colspan="${COLS.length}" class="muted">无样本</td></tr>`)
+    + `</tbody></table></div></div>`;
+
+  return `<div class="card rc" id="rc">${h}</div>`;
+}
+
+function rcMaskOpen(seq){
+  const t = document.getElementById("rc-mask-title"), b = document.getElementById("rc-mask-body");
+  if (!t || !b) return;
+  const s = ((rcRes && rcRes.samples) || []).find(x => String(x.seq) === String(seq));
+  t.textContent = "规则命中依据 · #" + (s ? s.runNumber : seq);
+  b.innerHTML = rcEv[seq] || "";
+  document.getElementById("rc-mask").classList.add("on");
+}
+function rcMaskClose(){
+  const m = document.getElementById("rc-mask");
+  if (m) m.classList.remove("on");
+}
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const b = t.closest("button.btn-ev");
+  if (b && b.closest("#rc-host")){ e.stopPropagation(); rcMaskOpen(b.dataset.ev); return; }
+  if (t.id === "rc-mask-close" || t.id === "rc-mask"){ rcMaskClose(); }
+});
+
+if (!DATA){
+  fallback("尚未注入数据：先跑 python tools/build_view_index.py --start 2026-10-19 --end 2026-11-17");
+} else {
+  init();
+}
+
+function fallback(msg){
+  $("#cards").innerHTML = "";
+  $("#prob").innerHTML = "";
+  const prog = document.getElementById("prog-note");
+  if (prog) prog.style.display = "none";   /* 无社区级分析 → 不展示「进行中」模块 */
+  $("#pager").innerHTML = "";
+  $("#cnt").textContent = "";
+  $("#tbl-empty").style.display = "";
+  $("#tbl-empty").textContent = msg;
+  $("#foot").innerHTML = foot();
+}
+
+function init(){
+  /* 日期选择器 */
+  const day = $("#day");
+  day.min = ANALYSIS_START; day.max = DL[DL.length - 1] || "";
+  day.value = DL[sel] || "";
+  day.addEventListener("change", () => {
+    const i = DL.indexOf(day.value);
+    if (i >= 0){ sel = i; page = 1; renderAll(); }
+    else day.value = DL[sel] || "";
+  });
+
+  /* 「异常类型」表头问号 tooltip：按当前 judge 参数填充判据，每条指标一行 */
+  const tipEl = document.getElementById("tip-type");
+  if (tipEl) tipEl.innerHTML = [
+    `超阈值：执行时长 P90 > ${TGT_TXT}（社区阈值），或构建 / 测试资源排队 P90 > ${PEND_HARD}min（绝对红线）`,
+    `明显偏离：当日 P90 > 基线 + max(min(${K_HARD}×MAD, 基线×${(CAP_HARD * 100).toFixed(0)}%), ${ABS_HARD}min)`,
+    `轻度偏离：当日 P90 > 基线 + max(min(${K_SOFT}×MAD, 基线×${(CAP_SOFT * 100).toFixed(0)}%), ${ABS_SOFT}min)`,
+    `达标：当日 P90 未超以上任一阈值`
+  ].map(t => `<span class="ln">${t}</span>`).join("");
+
+  /* 堆叠条段块 tooltip：跟随光标的浮层（避免被 .rc-bar 的 overflow 裁切） */
+  const rcTipEl = document.createElement("div");
+  rcTipEl.className = "rc-tip";
+  document.body.appendChild(rcTipEl);
+  window.rcTipHide = () => { rcTipEl.style.display = "none"; rcTipCur = null; };
+  const rcTipMove = e => {
+    const pad = 14, w = rcTipEl.offsetWidth, h = rcTipEl.offsetHeight;
+    let x = e.clientX + pad, y = e.clientY + pad;
+    if (x + w > innerWidth - 8) x = Math.max(8, e.clientX - w - pad);
+    if (y + h > innerHeight - 8) y = Math.max(8, e.clientY - h - pad);
+    rcTipEl.style.left = x + "px";
+    rcTipEl.style.top = y + "px";
+  };
+  document.addEventListener("mouseover", e => {
+    const t = e.target;
+    let el = t && t.closest ? t.closest(".rc-seg[data-tip]") : null;
+    let html = el ? rcTipMap[el.getAttribute("data-tip")] : null;
+    if (!el){   /* 单元格内容被列宽裁切时，复用同一黑框浮层展示完整内容 */
+      const c = t && t.closest ? t.closest("td[data-bntip],td[data-dtip]") : null;
+      if (c && c.scrollWidth > c.clientWidth + 1){
+        el = c;
+        const btx = c.getAttribute("data-bntip");
+        html = btx != null
+          ? `<div class="rc-tip-h">瓶颈阶段</div><div>${esc(btx)}</div>`
+          : `<div class="rc-tip-h">启动 → 结束</div><div>${esc(c.getAttribute("data-dtip"))}</div>`;
+      }
+    }
+    if (el === rcTipCur) return;
+    rcTipCur = el;
+    if (!html){ rcTipEl.style.display = "none"; return; }
+    rcTipEl.innerHTML = html;
+    rcTipEl.style.display = "block";
+    rcTipMove(e);
+  });
+  document.addEventListener("mousemove", e => { if (rcTipCur) rcTipMove(e); });
+  window.addEventListener("scroll", () => { if (rcTipCur) window.rcTipHide(); }, true);
+
+  $("#q").addEventListener("input", e => { keyword = e.target.value || ""; applyFilter(); });
+  $("#st").addEventListener("change", e => { stFilter = e.target.value || ""; applyFilter(); });
+  $("#pager").addEventListener("click", e => {
+    const b = e.target.closest("button[data-p]");
+    if (!b || b.disabled) return;
+    page = Number(b.dataset.p);
+    renderTable();
+  });
+  $("#tbody").addEventListener("click", e => {
+    const b = e.target.closest("button.p90btn");
+    if (b){ openModal(byKey[b.dataset.k]); return; }
+    const tr = e.target.closest("#tbody tr[data-k]");
+    if (tr) rcPick(tr.dataset.k);
+  });
+  document.querySelectorAll("thead th[data-sort]").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      if (sortKey === k) sortDir = -sortDir;      // 同列再点：升降序互换
+      else { sortKey = k; sortDir = -1; }         // 换列：默认降序（时长类指标大值在前）
+      applyFilter();
+    });
+  });
+  $("#m-pager").addEventListener("click", e => {
+    const b = e.target.closest("button[data-mp]");
+    if (!b || b.disabled) return;
+    mpage = Number(b.dataset.mp);
+    renderModal();
+  });
+  $("#m-close").addEventListener("click", closeModal);
+  $("#mask").addEventListener("click", e => { if (e.target.id === "mask") closeModal(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape"){ closeModal(); rcMaskClose(); rcClose(); }
+  });
+
+  renderAll();
+  openRepoFromParam();
+}
+
+/* 从首页 Top 问题榜跳转：?repo=<repoId 或仓名> → 定位到该仓并自动展开当日分析 */
+function openRepoFromParam(){
+  const q = params.get("repo");
+  if (!q) return;
+  let key = /^\d+$/.test(q) ? "i" + q : null;
+  if (!key || !byKey[key]){
+    const hit = allRows.find(r => String(r.repoId) === q || String(r.repo) === q);
+    if (hit) key = rowKey(hit);
+  }
+  const r = key ? byKey[key] : null;
+  if (!r || !r.runs) return;
+  const idx = rows.findIndex(x => rowKey(x) === key);
+  if (idx >= 0) page = Math.floor(idx / PAGE_SIZE) + 1;   /* 翻到该仓所在页，保证行高亮可见 */
+  renderTable();
+  rcPick(key);
+}
+
+/* 把逐仓全区间序列按所选日拍平为标量（判据 / 超出比例在此重算） */
+function buildRows(){
+  return (C.rows || []).map(r => {
+    const b = r.base[sel], m = r.mad[sel] || 0.0;
+    const row = {
+      repo: r.repo, repoId: r.repoId, repoUrl: r.repoUrl, platform: r.platform,
+      hardLine: r.hardLine, baselineMedian: b, mad: r.mad[sel],
+      runs: r.runs[sel], runP90: r.runP90[sel],
+      buildPendP90: r.buildPendP90[sel], dtPendP90: r.dtPendP90[sel],
+      arr: r.runP90
+    };
+    /* 当日该仓无执行：不参与异常判定（无执行即不显示异常），状态归为「无执行」 */
+    row.hitType = row.runs ? classify(row.runP90, b, m, r.hardLine, [row.buildPendP90, row.dtPendP90]) : null;
+    row.overBase = (row.runP90 != null && b)
+      ? Math.round((row.runP90 / b - 1) * 1000) / 10 : null;
+    return row;
+  });
+}
+
+/* 社区级问题归纳（D 归因横幅）：读 C.problems[所选日]，展示社区级结论 + 叙事 + 原因 chips。
+   数据由 tools/build_view_index.py 每日规则生成（out/analysis/<日期>/<社区>.json 聚合）。 */
+function renderProblem(){
+  const LV = {
+    "超阈值":  ["lv-red",    "c-red",    "p-red"],
+    "明显偏离": ["lv-amber",  "c-amber",  "p-amber"],
+    "轻度偏离": ["lv-yellow", "c-yellow", "p-yellow"],
+    "达标":    ["",          "c-green",  "p-green"]
+  };
+  const host = $("#prob");
+  if (!host) return;
+  const P = C && C.problems ? C.problems[DL[sel]] : null;
+  /* 无社区级分析（当日无社区问题归纳）→ 不展示「进行中」模块 */
+  const prog = document.getElementById("prog-note");
+  if (prog) prog.style.display = P ? "" : "none";
+  if (!P){ host.innerHTML = ""; return; }
+  const lv = LV[P.level] || ["", "c-amber", "p-amber"];
+  const over = P.over == null ? NA : (P.over > 0 ? "+" : "") + P.over + "%";
+  const pills = [`<span class="pill ${lv[2]}">${P.hit}/${P.total} 仓命中异常</span>`];
+  if (P.runs) pills.push(`<span class="pill p-grey">当日 ${P.runs} 次执行</span>`);
+  const chips = (P.causes || []).map(x => {
+    const cls = x.kind === "ind" ? "grey" : (x.lead ? "lead" : "");
+    const note = x.scope || x.tag || "";
+    return `<span class="chip ${cls}"${x.text ? ` title="${esc(x.text)}"` : ""}>`
+         + `<span class="k">${esc(x.name)}</span>`
+         + (note ? `<span class="n">${esc(note)}</span>` : "") + `</span>`;
+  }).join("");
+  host.innerHTML =
+    `<div class="card cprob ${lv[0]}">
+      <div class="pc-head"><span class="pc-tag">社区问题归纳</span>
+        <span class="muted" style="font-size:11.5px">影响本社区执行时长 P90 的原因（社区级）</span></div>
+      <div class="pc-l1">
+        <span class="pc-big ${lv[1]}">${P.p90 == null ? NA : min2(P.p90)}<span class="u">min</span></span>
+        <span class="pc-meta">社区 PR 执行时长 P90 · 基线 ${P.base == null ? NA : min2(P.base)} min ·
+          <span class="${lv[1]}">${over}</span> · ${esc(P.level)}</span>
+        ${pills.join("")}
+      </div>
+      <div class="pc-narr">${esc(P.narr || "")}</div>
+      ${chips ? `<div class="chips">${chips}</div>` : ""}
+    </div>`;
+}
+
+function renderAll(){
+  const day = DL[sel];
+  $("#day").value = day;
+  $("#foot").innerHTML = foot();
+
+  if (!C){
+    fallback(`「${name}」不在本次采集范围内。`);
+    return;
+  }
+  allRows = buildRows();
+  /* 所选日该社区无流水线执行 → 不支持下钻（首页已不给入口，此处兜底） */
+  if (!allRows.some(r => r.runs > 0)){
+    fallback(`「${name}」当日（${slash(day)}）无流水线执行，不支持下钻。`);
+    return;
+  }
+
+  byKey = {};
+  allRows.forEach(r => { byKey[rowKey(r)] = r; });
+
+  const withRuns = allRows.filter(r => r.runs > 0).length;
+  const hitRepos = allRows.filter(r => r.hitType && r.hitType !== "达标").length;
+  const hardRepos = allRows.filter(r => r.hitType === "超阈值").length;
+  const cards = [
+    ["仓",  C.repos, ""],
+    ["有执行的仓", withRuns, "当日"],
+    ["异常仓", hitRepos, "当日 · 命中任一阈值"],
+    ["超阈值仓", hardRepos, `当日 · 执行时长 或 排队 ${PEND_HARD}min`]
+  ];
+  $("#cards").innerHTML = cards.map(k => `
+    <div class="card ccard"><div class="nm">${k[0]}</div>
+      <div class="num ${k[1]===NA?"c-grey":""}">${typeof k[1]==="number"?num(k[1]):k[1]}</div>
+      <div class="sub">${k[2]}</div></div>`).join("");
+
+  renderProblem();
+  applyFilter();
+}
+
+function applyFilter(){
+  const k = keyword.trim().toLowerCase();
+  rows = allRows.filter(r =>
+    (!k || String(r.repo || "").toLowerCase().includes(k)) &&
+    (!stFilter || statusOf(r) === stFilter));
+  sortRows();
+  page = 1;
+  renderTable();
+}
+
+/* 表头排序：空值（无当日执行）恒排最后，不受升降序影响 */
+function sortRows(){
+  syncSortHead();
+  if (!sortKey) return;
+  const dir = sortDir;
+  rows.sort((a, b) => {
+    const x = a[sortKey], y = b[sortKey];
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return dir * (x - y);
+  });
+}
+
+/* 同步表头方向标：仅当前排序列带 data-dir（asc/desc），其余清除 */
+function syncSortHead(){
+  document.querySelectorAll("thead th[data-sort]").forEach(th => {
+    if (sortKey && th.dataset.sort === sortKey)
+      th.setAttribute("data-dir", sortDir > 0 ? "asc" : "desc");
+    else
+      th.removeAttribute("data-dir");
+  });
+}
+
+function renderTable(){
+  rcClose();
+  const total = rows.length;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (page > pages) page = pages;
+  const start = (page - 1) * PAGE_SIZE;
+  const slice = rows.slice(start, start + PAGE_SIZE);
+
+  $("#tbody").innerHTML = slice.map(r => {
+    const k = esc(rowKey(r));
+    /* 状态为「达标」的仓不做根因分析：不给行点击、不给手型光标、不展示「查看分析」入口 */
+    const canAnalyze = !!(r.runs && r.hitType && r.hitType !== "达标");
+    return `
+    <tr class="${canAnalyze ? "clk" : ""}"${canAnalyze ? ` data-k="${k}"` : ""}>
+      <td><div class="rw"><div class="repo">${esc(r.repo)}</div><span class="tip above left">${esc(r.repo)}</span></div></td>
+      <td class="r">${r.runs ? num(r.runs) : `<span class="muted">${NA}</span>`}</td>
+      <td class="r">${r.runP90 == null
+          ? `<span class="muted">${NA}</span>`
+          : `<button class="p90btn" data-k="${k}" title="查看当日 ${r.runs} 条执行明细">${min2(r.runP90)}</button>`}</td>
+      <td class="r">${r.buildPendP90 == null ? `<span class="muted">${NA}</span>` : min2(r.buildPendP90)}</td>
+      <td class="r">${r.dtPendP90 == null ? `<span class="muted">${NA}</span>` : min2(r.dtPendP90)}</td>
+      <td class="r">${cell(r.baselineMedian)}</td>
+      <td class="r">${excessCell(r)}</td>
+      <td>${typeCell(r)}</td>
+      <td class="ctr">${spark(r.arr, r.baselineMedian, sel)}</td>
+      <td class="r muted">${NA}</td>
+      <td>${statusPill(r)}</td>
+      <td class="ctr">${canAnalyze ? `<span class="rc-link">查看分析</span>` : `<span class="muted">${NA}</span>`}</td>
+    </tr>`;
+  }).join("");
+
+  // 代码仓名被截断时才挂 tooltip（未截断的不弹）
+  document.querySelectorAll("#tbody .rw").forEach(el => {
+    const nm = el.querySelector(".repo");
+    el.classList.toggle("ovf", !!nm && nm.scrollWidth > nm.clientWidth + 1);
+  });
+
+  $("#cnt").textContent = keyword.trim()
+    ? `匹配 ${total} / ${allRows.length} 个仓`
+    : `共 ${total} 个仓`;
+
+  $("#tbl-empty").style.display = total ? "none" : "";
+  $("#tbl-empty").textContent = total ? "" : "没有匹配的代码仓。";
+
+  $("#pager").innerHTML = total ? pager(total, pages) : "";
+  lockTableHeight();
+}
+
+/* 表格区高度锁定为「表头 + 每页行数」的固定高：切页 / 筛选导致行数变少时区域不塌陷 */
+function lockTableHeight(){
+  const tb = document.querySelector(".tbox");
+  const th = tb.querySelector("thead tr");
+  const tr = tb.querySelector("tbody tr");
+  if (!th || !tr) return;   // 无数据行时沿用上一次锁定高度
+  const h = th.getBoundingClientRect().height + PAGE_SIZE * tr.getBoundingClientRect().height;
+  tb.style.minHeight = Math.ceil(h) + "px";
+}
+
+function pager(total, pages){
+  const nums = [];
+  for (let p = 1; p <= pages; p++){
+    if (pages > 7 && p > 2 && p < pages - 1 && Math.abs(p - page) > 1){
+      if (nums[nums.length - 1] !== "…") nums.push("…");
+      continue;
+    }
+    nums.push(p);
+  }
+  const btn = (label, p, dis, on) =>
+    `<button data-p="${p}" ${dis?"disabled":""} class="${on?"on":""}">${label}</button>`;
+  return `<span class="info">共 ${total} 条 · 第 ${page} / ${pages} 页</span>`
+    + btn("上一页", page - 1, page <= 1, false)
+    + nums.map(p => p === "…" ? `<span class="muted">…</span>` : btn(p, p, false, p === page)).join("")
+    + btn("下一页", page + 1, page >= pages, false);
+}
+
+/* ---------- 弹窗：单仓当日流水线执行明细（运行时直读 out/archive/<日期>/<组件名>.json） ---------- */
+const MPAGE_SIZE = 20;
+let mrow = null, mrows = [], mpage = 1;
+const DETAIL_BY_DAY = {};   // 日期 -> {repoId: [弹窗行]}；null 表示加载失败
+
+/* 组件名 -> 文件名（与后端 lib/paths.safe_name 同一规则：保留中文，替换非法字符、合并下划线） */
+function safeName(s){
+  return String(s == null ? "" : s).trim()
+    .replace(/[\\/:*?"<>|\r\n\t]+/g, "_").replace(/^[ .]+|[ .]+$/g, "")
+    .replace(/_{2,}/g, "_").slice(0, 120) || "unknown";
+}
+
+/* 弹窗列 -> archive metrics 字段（与 build_view_index.py 的 DETAIL_METRICS 一致） */
+const DETAIL_FIELDS = {
+  run:"durationMinutes", bldmax:"buildMaxDurationMinutes", bldavg:"buildAvgDurationMinutes",
+  bqmax:"buildMaxPendingMinutes", bqavg:"buildAvgPendingMinutes",
+  dtmax:"dtMaxDurationMinutes", dtavg:"dtAvgDurationMinutes",
+  dqmax:"dtMaxPendingMinutes", dqavg:"dtAvgPendingMinutes",
+  chkmax:"checkMaxDurationMinutes", chkavg:"checkAvgDurationMinutes"
+};
+
+/* archive 的原始 run（identity/metrics）-> 弹窗行 */
+function toRows(runs){
+  return (runs || []).map(x => {
+    const it = x.identity || {}, m = x.metrics || {};
+    const row = {rn: it.runNumber != null ? it.runNumber : x.runNumber,
+                 prid: it.pipelineRunId, pid: it.pipelineId,
+                 t: it.startTime, et: it.endTime, s: it.status};
+    for (const k in DETAIL_FIELDS) row[k] = m[DETAIL_FIELDS[k]];
+    return row;
+  });
+}
+
+/* 加载某天某社区的逐条明细（archive/<日期>/<组件名>.json），同一日期只加载一次 */
+function ensureDay(day, cb){
+  if (DETAIL_BY_DAY[day] !== undefined) return cb();
+  fetch("../archive/" + day + "/" + encodeURIComponent(safeName(name)) + ".json")
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(dc => {
+      const bucket = {}, repos = (dc && dc.repos) || {};
+      for (const rid in repos) bucket[rid] = toRows(repos[rid].runs);
+      DETAIL_BY_DAY[day] = bucket;
+      cb();
+    })
+    .catch(() => { DETAIL_BY_DAY[day] = null; cb(); });
+}
+
+const dt2 = t => {
+  const s = String(t || "");
+  return s.length >= 19 ? s.slice(0, 19) : (s ? esc(s) : NA);
+};
+
+function stBadge(s){
+  const v = String(s || "").toUpperCase();
+  if (v === "COMPLETED" || v === "SUCCESS" || v === "SUCCEEDED")
+    return `<span class="st st-succ"><span class="dot"></span>成功</span>`;
+  if (v === "FAILED" || v === "FAIL" || v === "ERROR")
+    return `<span class="st st-fail"><span class="dot"></span>失败</span>`;
+  return `<span class="st st-other"><span class="dot"></span>${esc(s || NA)}</span>`;
+}
+
+/* PR编号单元格：显示 #runNumber，点击跳转到该 PR（与看板同款规则） */
+function prHref(repo, p){
+  const base = String(repo.repoUrl || "").replace(/\.git$/, "");
+  const plat = String(repo.platform || "").toLowerCase();
+  if ((plat === "gitcode" || plat === "github") && base && p.prid)
+    return base + "/actions/runs/" + p.prid;
+  const proj = C && C.projectId;
+  if (p.pid && proj != null)
+    return "https://www.openlibing.com/apps/pipelineDetail?pipelineId=" + encodeURIComponent(p.pid)
+      + "&projectId=" + encodeURIComponent(proj)
+      + (p.prid ? "&pipelineRunId=" + encodeURIComponent(p.prid) : "");
+  return "";
+}
+
+function prCell(repo, p){
+  if (p.rn == null) return `<span class="muted">${NA}</span>`;
+  const label = "#" + esc(p.rn);
+  const href = prHref(repo, p);
+  return href
+    ? `<a class="prlink" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`
+    : `<span class="mname">${label}</span>`;
+}
+
+function openModal(r){
+  if (!r) return;
+  mrow = r; mpage = 1; mrows = [];
+  const day = DL[sel];
+  $("#m-title").textContent = `${name} / ${r.repo} 流水线执行明细`;
+  $("#m-sub").innerHTML = `当日 ${r.runs} 次执行 · 加载明细中…`;
+  $("#m-body").innerHTML = `<tr><td colspan="15" class="muted" style="text-align:center;padding:24px">加载中…</td></tr>`;
+  $("#m-info").innerHTML = `当日 ${slash(day)}`;
+  $("#m-pager").innerHTML = "";
+  $("#mask").classList.add("on");
+  ensureDay(day, () => {
+    const payload = DETAIL_BY_DAY[day];
+    if (payload == null){
+      $("#m-body").innerHTML = `<tr><td colspan="15" class="muted" style="text-align:center;padding:24px">明细加载失败：需通过 http(s) 访问（本地请起静态服务，file:// 无法读取 archive）</td></tr>`;
+      $("#m-sub").innerHTML = `当日 ${r.runs} 次执行`;
+      return;
+    }
+    const list = payload[String(r.repoId)] || payload[name + "/" + r.repo] || [];
+    mrows = list.slice().sort((a, b) => {
+      const x = a.run == null ? -1 : a.run, y = b.run == null ? -1 : b.run;
+      return y - x;   // 执行时长降序，无值排在最后（P90 行靠近顶部）
+    });
+    renderModal();
+  });
+}
+
+function renderModal(){
+  const r = mrow, list = mrows, n = list.length;
+  const day = (DL[sel] || "").replace(/-/g,"/");
+  const nonNull = list.filter(p => p.run != null).length;
+  const k = nonNull ? Math.max(1, Math.ceil(0.9 * nonNull)) : 0;
+  const p90idx = (k && nonNull - k >= 0) ? nonNull - k : -1;   // 降序列表中的下标
+
+  const pages = Math.max(1, Math.ceil(n / MPAGE_SIZE));
+  if (mpage > pages) mpage = pages;
+  const start = (mpage - 1) * MPAGE_SIZE;
+  const slice = list.slice(start, start + MPAGE_SIZE);
+
+  $("#m-title").textContent = `${name} / ${r.repo} 流水线执行明细`;
+  $("#m-sub").innerHTML = `当日 ${n} 次执行 · PR执行时长P90 = <b>${r.runP90 == null ? NA : min2(r.runP90)} min</b>`
+    + `<span class="muted"> · 取升序第 ⌈0.9×${nonNull}⌉ = 第 ${k} 个</span>`;
+
+  $("#m-body").innerHTML = slice.map((p, i) => {
+    const gi = start + i;
+    return `
+    <tr class="${gi === p90idx ? "p90row" : ""}">
+      <td>${prCell(r, p)}${gi === p90idx ? `<span class="p90tag">P90</span>` : ""}</td>
+      <td>${dt2(p.t)}</td>
+      <td>${dt2(p.et)}</td>
+      <td>${stBadge(p.s)}</td>
+      <td class="r"><b>${cell(p.run)}</b></td>
+      <td class="r">${cell(p.bldmax)}</td>
+      <td class="r">${cell(p.bldavg)}</td>
+      <td class="r">${cell(p.bqmax)}</td>
+      <td class="r">${cell(p.bqavg)}</td>
+      <td class="r">${cell(p.dtmax)}</td>
+      <td class="r">${cell(p.dtavg)}</td>
+      <td class="r">${cell(p.dqmax)}</td>
+      <td class="r">${cell(p.dqavg)}</td>
+      <td class="r">${cell(p.chkmax)}</td>
+      <td class="r">${cell(p.chkavg)}</td>
+    </tr>`;
+  }).join("");
+
+  $("#m-info").innerHTML = `共 ${n} 条 · ${MPAGE_SIZE} 条/页 · 当日 ${day} · 按执行时长降序，高亮行为参与 P90 的那一次`;
+  $("#m-pager").innerHTML = mPager(pages);
+  syncModalHead();
+}
+
+function mPager(pages){
+  const btn = (t, p, dis, on) => `<button data-mp="${p}"${dis ? " disabled" : ""}${on ? ' class="on"' : ""}>${t}</button>`;
+  const nums = [];
+  for (let p = 1; p <= pages; p++){
+    if (pages > 7 && p > 2 && p < pages - 1 && Math.abs(p - mpage) > 1){
+      if (nums[nums.length - 1] !== "…") nums.push("…");
+      continue;
+    }
+    nums.push(p);
+  }
+  return btn("‹", mpage - 1, mpage <= 1, false)
+    + nums.map(p => p === "…" ? `<span class="muted">…</span>` : btn(p, p, false, p === mpage)).join("")
+    + btn("›", mpage + 1, mpage >= pages, false);
+}
+
+/* 两级表头：把分组行的实测高度写入 --g1h，供第二行 sticky 偏移使用 */
+function syncModalHead(){
+  const g1 = document.querySelector(".mbody thead tr.g1");
+  if (!g1) return;
+  document.documentElement.style.setProperty("--g1h", Math.ceil(g1.getBoundingClientRect().height) + "px");
+}
+
+function closeModal(){
+  $("#mask").classList.remove("on");
+}
+
+function foot(){
+  if (!DATA) return "";
+  return ``;
+}
+</script>
+</body>
+</html>

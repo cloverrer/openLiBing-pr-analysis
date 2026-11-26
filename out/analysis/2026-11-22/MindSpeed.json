@@ -1,0 +1,361 @@
+{
+  "community": "MindSpeed",
+  "date": "2026-11-22",
+  "repos": {
+    "402340": {
+      "community": "MindSpeed",
+      "repo": "DrivingSDK",
+      "repoId": "402340",
+      "date": "2026-11-22",
+      "window": {
+        "start": "2026-10-26",
+        "end": "2026-11-22",
+        "days": 28
+      },
+      "counts": {
+        "runs": 2,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 14.5,
+          "mad": 2.5,
+          "soft": 19.5,
+          "hard": 24.5,
+          "activeDays": 23
+        },
+        "build": {
+          "name": "构建",
+          "base": 4.0,
+          "mad": 0.10000000000000009,
+          "soft": 9.0,
+          "hard": 14.0,
+          "activeDays": 23
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 3.1,
+          "mad": 0.6000000000000001,
+          "soft": 8.1,
+          "hard": 13.1,
+          "activeDays": 23
+        },
+        "dt": {
+          "name": "测试",
+          "base": 1.5,
+          "mad": 0.7,
+          "soft": 6.5,
+          "hard": 11.5,
+          "activeDays": 23
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.4,
+          "mad": 0.2,
+          "soft": 5.4,
+          "hard": 10.4,
+          "activeDays": 23
+        },
+        "check": {
+          "name": "检查",
+          "base": 0.8,
+          "mad": 0.10000000000000009,
+          "soft": 5.8,
+          "hard": 10.8,
+          "activeDays": 23
+        },
+        "oth": {
+          "name": "其他",
+          "base": 2.8000000000000007,
+          "mad": 0.4999999999999991,
+          "soft": 7.800000000000001,
+          "hard": 12.8,
+          "activeDays": 23
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 14.1,
+        "durationBase": 14.5,
+        "durationSoft": 19.5,
+        "durationHard": 24.5,
+        "pendP90": {
+          "build_pend": 4.2,
+          "dt_pend": 0.4
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 244,
+        "startTime": "2026-11-22 09:45:24",
+        "duration": 26.4
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 244,
+          "pipelineRunId": "b66980810ae745f5b4c02eaf96d2edf1",
+          "pipelineName": "PR-pipeline_DrivingSDK",
+          "status": "COMPLETED",
+          "startTime": "2026-11-22 09:45:24",
+          "endTime": "2026-11-22 10:11:49",
+          "pickedBy": "偏离Top2",
+          "duration": 26.4,
+          "seg": {
+            "build": 3.8,
+            "build_pend": 4.2,
+            "dt": 14.8,
+            "dt_pend": 0.4,
+            "check": 0.7,
+            "oth": 2.5
+          },
+          "jobs": [
+            {
+              "jobName": "Build_arm/Compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.8,
+              "pendingMinutes": 4.2,
+              "startTime": "2026-11-22 09:48:21",
+              "endTime": "2026-11-22 09:56:20",
+              "scheduleTime": "2026-11-22 09:52:34"
+            },
+            {
+              "jobName": "Build_x86/Compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-22 09:48:21",
+              "endTime": "2026-11-22 09:51:21",
+              "scheduleTime": "2026-11-22 09:48:33"
+            },
+            {
+              "jobName": "sca-pr",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-22 09:45:54",
+              "endTime": "2026-11-22 09:46:33",
+              "scheduleTime": "2026-11-22 09:46:06"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-22 09:45:54",
+              "endTime": "2026-11-22 09:46:48",
+              "scheduleTime": "2026-11-22 09:46:05"
+            },
+            {
+              "jobName": "UT/UT",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 14.8,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-22 09:56:20",
+              "endTime": "2026-11-22 10:11:31",
+              "scheduleTime": "2026-11-22 09:56:43"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-22 09:45:25",
+              "endTime": "2026-11-22 09:45:54",
+              "scheduleTime": "2026-11-22 09:45:36"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-22 09:45:25",
+              "endTime": "2026-11-22 09:45:46",
+              "scheduleTime": "2026-11-22 09:45:38"
+            },
+            {
+              "jobName": "API-SCAN",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-22 09:45:54",
+              "endTime": "2026-11-22 09:48:21",
+              "scheduleTime": "2026-11-22 09:46:06"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-22 10:11:32",
+              "endTime": "2026-11-22 10:11:49",
+              "scheduleTime": "2026-11-22 10:11:43"
+            },
+            {
+              "jobName": "malicious-scan",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-22 09:45:54",
+              "endTime": "2026-11-22 09:46:24",
+              "scheduleTime": "2026-11-22 09:46:05"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 14.8 min（基线 1.5 min，超出 +887%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 14.8 min（基线 1.5 min，超出 +887%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 26.4,
+              "seg": {
+                "build": 3.8,
+                "build_pend": 4.2,
+                "dt": 14.8,
+                "dt_pend": 0.4,
+                "check": 0.7
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 14.8,
+                  "base": 1.5,
+                  "soft": 6.5,
+                  "hard": 11.5
+                }
+              ],
+              "gaps": [],
+              "otherVal": 2.5,
+              "otherN": 5
+            },
+            "logRca": {
+              "runId": "b66980810ae745f5b4c02eaf96d2edf1",
+              "project": "Ascend/DrivingSDK",
+              "runNumber": 244,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "UT/UT"
+              ],
+              "jobs": [
+                {
+                  "jobName": "UT/UT",
+                  "parent": "UT",
+                  "jobId": "22fbfe79a98441138f4825e65699a262",
+                  "gitcodeCostMin": 14.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "UT__22fbfe79a98441138f4825e65699a262__s1_checkout DrivingSDK.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "UT__22fbfe79a98441138f4825e65699a262__s4_UT.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-25 12:47:12"
+            },
+            "ai": {
+              "points": [
+                "测试阶段 14.8 min 明显偏离基线 1.5 min（+887%）：该阶段只有 1 条测试任务（UT/UT，14.8 min），同仓同日另一次执行（#245）同一 UT 任务仅 1.4 min，本次为该 UT 任务自身异常拉长；构建 3.8 min / 检查 0.7 min / 其他 2.5 min 均在自身基线内。",
+                "该阶段未发生重试：构建（Build_x86 2.8 min、Build_arm 3.8 min）与测试（UT 14.8 min）任务入队时刻一致、无重新入队的情况；此前可见的 8.0 min 入队差异是同一真实阶段「Buld and UT」内先构建、后测试的天然顺延，非重试、非资源排队（测试排队 0.4 min 达标）。",
+                "未命中镜像 / 网络 / 资源申请等非业务异常证据；本次 UT 任务各 step 日志抓取失败（GitCode 返回 401，会话 / 权限问题），暂无法从日志定位 14.8 min 的内部成因，待日志可获取后复核。"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本因「测试阶段耗时偏离基线」导致：阶段耗时 14.8 ~ 14.8 min，基线 1.5 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "14.8 ~ 14.8 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 测试 阶段耗时（14.8 ~ 14.8 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [],
+        "specials": [
+          {
+            "runNumber": 244,
+            "title": "测试阶段单条 UT 任务异常拉长",
+            "text": "测试阶段 14.8 min 明显偏离基线 1.5 min（+887%），阶段内仅 1 条测试任务 UT/UT，14.8 min 为该任务自身异常拉长；同仓同日另一次执行的同一 UT 任务仅 1.4 min。该 UT 各 step 日志抓取返回 401，暂无可定位内部成因的日志证据。"
+          }
+        ],
+        "advice": "① 关注 DrivingSDK 测试阶段单条 UT 任务由常态 1.4 min 拉长到 14.8 min 的原因，待日志可获取后核对用例范围 / 运行环境；② 该 run 的 job 日志抓取返回 401（会话 / 权限问题），建议恢复登录态后重取以补齐证据。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-22",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

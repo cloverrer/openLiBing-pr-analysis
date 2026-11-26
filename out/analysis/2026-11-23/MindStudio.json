@@ -1,0 +1,2884 @@
+{
+  "community": "MindStudio",
+  "date": "2026-11-23",
+  "repos": {
+    "401661": {
+      "community": "MindStudio",
+      "repo": "msmodeling",
+      "repoId": "401661",
+      "date": "2026-11-23",
+      "window": {
+        "start": "2026-10-27",
+        "end": "2026-11-23",
+        "days": 28
+      },
+      "counts": {
+        "runs": 24,
+        "samples": 2
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 12.6,
+          "mad": 4.199999999999999,
+          "soft": 17.6,
+          "hard": 22.6,
+          "activeDays": 27
+        },
+        "build": {
+          "name": "构建",
+          "base": 0.5,
+          "mad": 0.0,
+          "soft": 5.5,
+          "hard": 10.5,
+          "activeDays": 27
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.1,
+          "mad": 0.5999999999999999,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 27
+        },
+        "dt": {
+          "name": "测试",
+          "base": 7.2,
+          "mad": 2.499999999999999,
+          "soft": 12.2,
+          "hard": 17.2,
+          "activeDays": 27
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.1,
+          "mad": 0.19999999999999996,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 27
+        },
+        "oth": {
+          "name": "其他",
+          "base": 1.2,
+          "mad": 0.3000000000000007,
+          "soft": 6.2,
+          "hard": 11.2,
+          "activeDays": 27
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 16.7,
+        "durationBase": 12.6,
+        "durationSoft": 17.6,
+        "durationHard": 22.6,
+        "pendP90": {
+          "build_pend": 1.1,
+          "dt_pend": 0.9
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 1464,
+        "startTime": "2026-11-23 17:00:37",
+        "duration": 20.6
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1459,
+          "pipelineRunId": "ce9eadf1bd6b42e4b5adee32bc9ab649",
+          "pipelineName": "PR-pipeline_msmodeling",
+          "status": "COMPLETED",
+          "startTime": "2026-11-23 15:43:11",
+          "endTime": "2026-11-23 15:59:36",
+          "pickedBy": "偏离Top2",
+          "duration": 16.4,
+          "seg": {
+            "build": 0.7,
+            "build_pend": 1.1,
+            "dt": 12.6,
+            "dt_pend": 0.2,
+            "check": 0.8,
+            "oth": 0.6
+          },
+          "jobs": [
+            {
+              "jobName": "Build_msmodeling_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 1.1,
+              "startTime": "2026-11-23 15:44:47",
+              "endTime": "2026-11-23 15:46:31",
+              "scheduleTime": "2026-11-23 15:45:50"
+            },
+            {
+              "jobName": "Build_msmodeling_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:44:47",
+              "endTime": "2026-11-23 15:45:28",
+              "scheduleTime": "2026-11-23 15:45:00"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:43:47",
+              "endTime": "2026-11-23 15:44:18",
+              "scheduleTime": "2026-11-23 15:43:58"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:43:47",
+              "endTime": "2026-11-23 15:44:35",
+              "scheduleTime": "2026-11-23 15:43:58"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:43:47",
+              "endTime": "2026-11-23 15:44:46",
+              "scheduleTime": "2026-11-23 15:43:58"
+            },
+            {
+              "jobName": "UT_msmodeling/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 12.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:46:32",
+              "endTime": "2026-11-23 15:59:18",
+              "scheduleTime": "2026-11-23 15:46:43"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:59:18",
+              "endTime": "2026-11-23 15:59:36",
+              "scheduleTime": "2026-11-23 15:59:29"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 15:43:13",
+              "endTime": "2026-11-23 15:43:43",
+              "scheduleTime": "2026-11-23 15:43:34"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 15:43:13",
+              "endTime": "2026-11-23 15:43:46",
+              "scheduleTime": "2026-11-23 15:43:35"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 12.6 min（基线 7.2 min，超出 +75%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 12.6 min（基线 7.2 min，超出 +75%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 16.4,
+              "seg": {
+                "build": 0.7,
+                "build_pend": 1.1,
+                "dt": 12.6,
+                "dt_pend": 0.2,
+                "check": 0.8
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 12.6,
+                  "base": 7.2,
+                  "soft": 12.2,
+                  "hard": 17.2
+                }
+              ],
+              "gaps": [],
+              "otherVal": 0.6,
+              "otherN": 3
+            },
+            "logRca": {
+              "runId": "ce9eadf1bd6b42e4b5adee32bc9ab649",
+              "project": "Ascend/msmodeling",
+              "runNumber": 1459,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "UT_msmodeling/JOB_UT_mindstudio"
+              ],
+              "jobs": [
+                {
+                  "jobName": "UT_msmodeling/JOB_UT_mindstudio",
+                  "parent": "UT_msmodeling",
+                  "jobId": "2c55adcded7c4a089b65af2c0f73b38d",
+                  "gitcodeCostMin": 12.6,
+                  "jobLog": {
+                    "bytes": 4131,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 15:46:32",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 5778af3495344aee98212dca52c13a09, builtin_id: 14c6bdf7b63e48ca9548a74",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-build:26.1.0"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.3,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 15:46:42",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 5778af3495344aee98212dca52c13a09, builtin_id: 14c6bdf7b63e48ca9548a74",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 15:46:44",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__2c55adcded7c4a089b65af2c0f73b38d__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 619681,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-25 19:04:55"
+            },
+            "ai": {
+              "points": [
+                "判定：测试阶段 12.6 min 轻度偏离基线 7.2 min（+75%），测试排队仅 0.2 min，与资源排队无关，耗时来自唯一测试 job 的用例执行。",
+                "构成：测试阶段仅 UT_msmodeling/JOB_UT_mindstudio 一个 job，执行 12.6 min 即阶段关键路径，无其他并行分片可分摊。",
+                "未见：日志未命中资源/下载/镜像类非业务异常，未检出阶段重试；构建 0.7 min、检查 0.8 min、其他 0.6 min 均达标。"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1451,
+          "pipelineRunId": "6332b2bb60044e9ca88d1560b5b8045d",
+          "pipelineName": "PR-pipeline_msmodeling",
+          "status": "COMPLETED",
+          "startTime": "2026-11-23 15:16:06",
+          "endTime": "2026-11-23 15:31:35",
+          "pickedBy": "偏离Top2",
+          "duration": 15.5,
+          "seg": {
+            "build": 0.6,
+            "build_pend": 0.2,
+            "dt": 12.3,
+            "dt_pend": 0.2,
+            "check": 0.8,
+            "oth": 0.5
+          },
+          "jobs": [
+            {
+              "jobName": "Build_msmodeling_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:17:50",
+              "endTime": "2026-11-23 15:18:37",
+              "scheduleTime": "2026-11-23 15:18:02"
+            },
+            {
+              "jobName": "Build_msmodeling_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:17:50",
+              "endTime": "2026-11-23 15:18:37",
+              "scheduleTime": "2026-11-23 15:18:02"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:16:39",
+              "endTime": "2026-11-23 15:17:28",
+              "scheduleTime": "2026-11-23 15:16:50"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:16:39",
+              "endTime": "2026-11-23 15:17:09",
+              "scheduleTime": "2026-11-23 15:16:50"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.8,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 15:16:39",
+              "endTime": "2026-11-23 15:17:50",
+              "scheduleTime": "2026-11-23 15:17:00"
+            },
+            {
+              "jobName": "UT_msmodeling/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 12.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:18:38",
+              "endTime": "2026-11-23 15:31:05",
+              "scheduleTime": "2026-11-23 15:18:50"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:16:08",
+              "endTime": "2026-11-23 15:16:39",
+              "scheduleTime": "2026-11-23 15:16:20"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:16:08",
+              "endTime": "2026-11-23 15:16:30",
+              "scheduleTime": "2026-11-23 15:16:20"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 15:31:06",
+              "endTime": "2026-11-23 15:31:35",
+              "scheduleTime": "2026-11-23 15:31:27"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 12.3 min（基线 7.2 min，超出 +71%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 12.3 min（基线 7.2 min，超出 +71%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 15.5,
+              "seg": {
+                "build": 0.6,
+                "build_pend": 0.2,
+                "dt": 12.3,
+                "dt_pend": 0.2,
+                "check": 0.8
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 12.3,
+                  "base": 7.2,
+                  "soft": 12.2,
+                  "hard": 17.2
+                }
+              ],
+              "gaps": [],
+              "otherVal": 0.5,
+              "otherN": 3
+            },
+            "logRca": {
+              "runId": "6332b2bb60044e9ca88d1560b5b8045d",
+              "project": "Ascend/msmodeling",
+              "runNumber": 1451,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "UT_msmodeling/JOB_UT_mindstudio"
+              ],
+              "jobs": [
+                {
+                  "jobName": "UT_msmodeling/JOB_UT_mindstudio",
+                  "parent": "UT_msmodeling",
+                  "jobId": "6cd679e7a67f4e19acc0189bbc55f61c",
+                  "gitcodeCostMin": 12.2,
+                  "jobLog": {
+                    "bytes": 4131,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 15:18:38",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 94c32a78ac6f4159880de3b2128692ad, builtin_id: fd404d721db14d338863732",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-build:26.1.0"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 1.1,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 15:18:49",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 94c32a78ac6f4159880de3b2128692ad, builtin_id: fd404d721db14d338863732",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 15:18:51",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__6cd679e7a67f4e19acc0189bbc55f61c__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 625808,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-25 19:05:38"
+            },
+            "ai": {
+              "points": [
+                "判定：测试阶段 12.3 min 轻度偏离基线 7.2 min（+71%），测试排队仅 0.2 min，与资源排队无关。",
+                "构成：同 #1459，测试阶段仅 UT_msmodeling/JOB_UT_mindstudio 一个 job，执行 12.3 min 即阶段关键路径。",
+                "未见：日志未命中资源/下载/镜像类非业务异常，未检出阶段重试；构建 0.6 min、检查 0.8 min、其他 0.5 min 均达标。"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 2,
+          "total": 2,
+          "text": "抽样调查后发现，2 条样本因「测试阶段耗时偏离基线」导致：阶段耗时 12.3 ~ 12.6 min，基线 7.2 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "12.3 ~ 12.6 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 测试 阶段耗时（12.3 ~ 12.6 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1459,
+              1451
+            ],
+            "text": "两次执行的测试阶段耗时接近且同源（测试 12.6 / 12.3 min，均轻度偏离基线 7.2 min，+75% / +71%），均由唯一测试 job UT_msmodeling/JOB_UT_mindstudio 构成，排队仅 0.2 min，属该 UT job 用例执行本身。"
+          },
+          {
+            "runs": [
+              1459,
+              1451
+            ],
+            "text": "两次执行日志均未命中资源/下载/镜像类非业务异常，也未检出阶段重试；构建、检查、其他阶段均达标，偏离仅集中在单一 UT job。"
+          }
+        ],
+        "specials": [],
+        "advice": "① 核查 UT_msmodeling/JOB_UT_mindstudio 内用例集是否存在长尾用例、能否切分或并行以缩短关键路径；② 测试排队仅 0.2 min、其余阶段均达标，无需从资源侧处置。"
+      }
+    },
+    "401704": {
+      "community": "MindStudio",
+      "repo": "msprof",
+      "repoId": "401704",
+      "date": "2026-11-23",
+      "window": {
+        "start": "2026-10-27",
+        "end": "2026-11-23",
+        "days": 28
+      },
+      "counts": {
+        "runs": 12,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 10.6,
+          "mad": 1.4000000000000004,
+          "soft": 15.6,
+          "hard": 20.6,
+          "activeDays": 27
+        },
+        "build": {
+          "name": "构建",
+          "base": 1.7,
+          "mad": 0.09999999999999987,
+          "soft": 6.7,
+          "hard": 11.7,
+          "activeDays": 27
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.9,
+          "mad": 0.4999999999999999,
+          "soft": 5.9,
+          "hard": 10.9,
+          "activeDays": 27
+        },
+        "dt": {
+          "name": "测试",
+          "base": 4.9,
+          "mad": 0.20000000000000018,
+          "soft": 9.9,
+          "hard": 14.9,
+          "activeDays": 27
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.6,
+          "mad": 0.39999999999999997,
+          "soft": 5.6,
+          "hard": 10.6,
+          "activeDays": 27
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.0,
+          "mad": 0.19999999999999996,
+          "soft": 6.0,
+          "hard": 11.0,
+          "activeDays": 27
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.9999999999999994,
+          "mad": 0.09999999999999998,
+          "soft": 5.999999999999999,
+          "hard": 11.0,
+          "activeDays": 27
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 12.1,
+        "durationBase": 10.6,
+        "durationSoft": 15.6,
+        "durationHard": 20.6,
+        "pendP90": {
+          "build_pend": 0.9,
+          "dt_pend": 4.1
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 1237,
+        "startTime": "2026-11-23 11:27:06",
+        "duration": 21.9
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1237,
+          "pipelineRunId": "ba73521f4a3c4892a52a9993a6b915df",
+          "pipelineName": "PR-pipeline_msprof",
+          "status": "COMPLETED",
+          "startTime": "2026-11-23 11:27:06",
+          "endTime": "2026-11-23 11:49:00",
+          "pickedBy": "偏离Top2",
+          "duration": 21.9,
+          "seg": {
+            "build": 1.6,
+            "build_pend": 1.2,
+            "dt": 4.8,
+            "dt_pend": 14.3,
+            "check": 1.0,
+            "oth": 0.6
+          },
+          "jobs": [
+            {
+              "jobName": "Build_msprof_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.6,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 11:28:54",
+              "endTime": "2026-11-23 11:30:51",
+              "scheduleTime": "2026-11-23 11:29:16"
+            },
+            {
+              "jobName": "Build_msprof_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.6,
+              "pendingMinutes": 1.2,
+              "startTime": "2026-11-23 11:28:55",
+              "endTime": "2026-11-23 11:31:44",
+              "scheduleTime": "2026-11-23 11:30:07"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:27:46",
+              "endTime": "2026-11-23 11:28:54",
+              "scheduleTime": "2026-11-23 11:27:57"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:27:46",
+              "endTime": "2026-11-23 11:28:16",
+              "scheduleTime": "2026-11-23 11:27:57"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.9,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:27:46",
+              "endTime": "2026-11-23 11:28:50",
+              "scheduleTime": "2026-11-23 11:27:58"
+            },
+            {
+              "jobName": "PreSmoke_msprof/JOB_smoke",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.6,
+              "pendingMinutes": 14.3,
+              "startTime": "2026-11-23 11:31:45",
+              "endTime": "2026-11-23 11:48:42",
+              "scheduleTime": "2026-11-23 11:46:04"
+            },
+            {
+              "jobName": "UT_msprof/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:31:45",
+              "endTime": "2026-11-23 11:36:45",
+              "scheduleTime": "2026-11-23 11:31:56"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:48:42",
+              "endTime": "2026-11-23 11:49:00",
+              "scheduleTime": "2026-11-23 11:48:53"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:27:08",
+              "endTime": "2026-11-23 11:27:28",
+              "scheduleTime": "2026-11-23 11:27:19"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:27:08",
+              "endTime": "2026-11-23 11:27:45",
+              "scheduleTime": "2026-11-23 11:27:19"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 14.3 min（超 5 min 红线 9.3 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 14.3 min（超 5 min 红线 9.3 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 21.9,
+              "seg": {
+                "build": 1.6,
+                "build_pend": 1.2,
+                "dt": 4.8,
+                "dt_pend": 14.3,
+                "check": 1.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 14.3
+                }
+              ],
+              "stage_bad": [],
+              "gaps": [],
+              "otherVal": 0.6,
+              "otherN": 3
+            },
+            "logRca": {
+              "runId": "ba73521f4a3c4892a52a9993a6b915df",
+              "project": "Ascend/msprof",
+              "runNumber": 1237,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "UT_msprof/JOB_UT_mindstudio",
+                "PreSmoke_msprof/JOB_smoke"
+              ],
+              "jobs": [
+                {
+                  "jobName": "UT_msprof/JOB_UT_mindstudio",
+                  "parent": "UT_msprof",
+                  "jobId": "29c49ec1091e4020b0f379a53eb89b99",
+                  "gitcodeCostMin": 4.8,
+                  "jobLog": {
+                    "bytes": 4115,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 11:31:45",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 2af35f6db7534658838a7ba3aa3b3ce8, builtin_id: e561357387384f31a96c008",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-build:26.1.0"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.5,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 11:31:56",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 2af35f6db7534658838a7ba3aa3b3ce8, builtin_id: e561357387384f31a96c008",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 11:31:57",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__29c49ec1091e4020b0f379a53eb89b99__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 727144,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                },
+                {
+                  "jobName": "PreSmoke_msprof/JOB_smoke",
+                  "parent": "PreSmoke_msprof",
+                  "jobId": "274056eeb68b4651b6586d46608b2dfe",
+                  "gitcodeCostMin": 2.6,
+                  "jobLog": {
+                    "bytes": 6214,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 858.1,
+                          "human": "14m18s",
+                          "level": "bad",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 11:31:45",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: f09fc6494c3a45c7bb79a6013f4051c6, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 97f5f024a3674a29b0ca1e7dd9f53665, builtin_id: 5816b76f11f7438097e6019",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-st-msprof:26.1.0-0708-test3"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.5,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 11:46:03",
+                          "start_line": 11,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 97f5f024a3674a29b0ca1e7dd9f53665, builtin_id: 5816b76f11f7438097e6019",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: f09fc6494c3a45c7bb79a6013f4051c6, runner_set_name: default-npu-2, runner_group_id: 79f1d5"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.1,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 11:46:05",
+                          "start_line": 31,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_smoke__274056eeb68b4651b6586d46608b2dfe__s2_PreSmoke.step.log",
+                      "bytes": 19125,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "runRetry": null,
+              "scope": {
+                "buildObjects": 425,
+                "buildLinks": 7
+              },
+              "business": "用例/改动范围：构建编译单元 425 个(入链接 7)。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例/改动范围：构建编译单元 425 个(入链接 7)。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-25 19:06:24"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 14.3 ~ 14.3 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "14.3 ~ 14.3 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    },
+    "401705": {
+      "community": "MindStudio",
+      "repo": "msprobe",
+      "repoId": "401705",
+      "date": "2026-11-23",
+      "window": {
+        "start": "2026-10-27",
+        "end": "2026-11-23",
+        "days": 28
+      },
+      "counts": {
+        "runs": 9,
+        "samples": 2
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 27.2,
+          "mad": 13.799999999999999,
+          "soft": 32.64,
+          "hard": 38.08,
+          "activeDays": 21
+        },
+        "build": {
+          "name": "构建",
+          "base": 3.0,
+          "mad": 0.10000000000000009,
+          "soft": 8.0,
+          "hard": 13.0,
+          "activeDays": 20
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.0,
+          "mad": 0.10000000000000009,
+          "soft": 6.0,
+          "hard": 11.0,
+          "activeDays": 20
+        },
+        "dt": {
+          "name": "测试",
+          "base": 17.4,
+          "mad": 3.6000000000000014,
+          "soft": 22.4,
+          "hard": 27.4,
+          "activeDays": 20
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 1.0,
+          "mad": 0.7,
+          "soft": 6.0,
+          "hard": 11.0,
+          "activeDays": 20
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.3,
+          "mad": 0.19999999999999996,
+          "soft": 6.3,
+          "hard": 11.3,
+          "activeDays": 20
+        },
+        "oth": {
+          "name": "其他",
+          "base": 1.0999999999999996,
+          "mad": 0.2999999999999996,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 21
+        }
+      },
+      "dayVerdict": {
+        "level": "明显偏离",
+        "hits": [
+          "执行时长 P90 43.8 min 明显偏离基线 27.2 min",
+          "测试排队 P90 20.5 min 超过 5 min 红线"
+        ],
+        "durationP90": 43.8,
+        "durationBase": 27.2,
+        "durationSoft": 32.64,
+        "durationHard": 38.08,
+        "pendP90": {
+          "build_pend": 1.1,
+          "dt_pend": 20.5
+        },
+        "label": "执行时长 P90 43.8 min 明显偏离基线 27.2 min、测试排队 P90 20.5 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 436,
+        "startTime": "2026-11-23 11:08:19",
+        "duration": 44.8
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 436,
+          "pipelineRunId": "8628b10197b94afaaa450de0cab9f2d9",
+          "pipelineName": "PR-pipeline_msprobe",
+          "status": "COMPLETED",
+          "startTime": "2026-11-23 11:08:19",
+          "endTime": "2026-11-23 11:53:04",
+          "pickedBy": "偏离Top2",
+          "duration": 44.8,
+          "seg": {
+            "build": 3.0,
+            "build_pend": 0.2,
+            "dt": 16.5,
+            "dt_pend": 22.7,
+            "check": 1.1,
+            "oth": 0.6
+          },
+          "jobs": [
+            {
+              "jobName": "Build_msprobe_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:10:21",
+              "endTime": "2026-11-23 11:12:50",
+              "scheduleTime": "2026-11-23 11:10:32"
+            },
+            {
+              "jobName": "Build_msprobe_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:10:21",
+              "endTime": "2026-11-23 11:13:32",
+              "scheduleTime": "2026-11-23 11:10:33"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:08:56",
+              "endTime": "2026-11-23 11:09:30",
+              "scheduleTime": "2026-11-23 11:09:07"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.1,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 11:08:56",
+              "endTime": "2026-11-23 11:10:21",
+              "scheduleTime": "2026-11-23 11:09:17"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:08:56",
+              "endTime": "2026-11-23 11:10:07",
+              "scheduleTime": "2026-11-23 11:09:07"
+            },
+            {
+              "jobName": "PreSmoke_msprobe/JOB_smoke",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 16.5,
+              "pendingMinutes": 22.7,
+              "startTime": "2026-11-23 11:13:33",
+              "endTime": "2026-11-23 11:52:44",
+              "scheduleTime": "2026-11-23 11:36:14"
+            },
+            {
+              "jobName": "UT_msprobe/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 7.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:13:33",
+              "endTime": "2026-11-23 11:20:58",
+              "scheduleTime": "2026-11-23 11:13:44"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:08:21",
+              "endTime": "2026-11-23 11:08:56",
+              "scheduleTime": "2026-11-23 11:08:32"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:52:46",
+              "endTime": "2026-11-23 11:53:04",
+              "scheduleTime": "2026-11-23 11:52:57"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 11:08:21",
+              "endTime": "2026-11-23 11:08:44",
+              "scheduleTime": "2026-11-23 11:08:33"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 22.7 min（超 5 min 红线 17.7 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 22.7 min（超 5 min 红线 17.7 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 44.8,
+              "seg": {
+                "build": 3.0,
+                "build_pend": 0.2,
+                "dt": 16.5,
+                "dt_pend": 22.7,
+                "check": 1.1
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 22.7
+                }
+              ],
+              "stage_bad": [],
+              "gaps": [],
+              "otherVal": 0.6,
+              "otherN": 3
+            },
+            "logRca": {
+              "runId": "8628b10197b94afaaa450de0cab9f2d9",
+              "project": "Ascend/msprobe",
+              "runNumber": 436,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "PreSmoke_msprobe/JOB_smoke",
+                "UT_msprobe/JOB_UT_mindstudio"
+              ],
+              "jobs": [
+                {
+                  "jobName": "PreSmoke_msprobe/JOB_smoke",
+                  "parent": "PreSmoke_msprobe",
+                  "jobId": "a12ba51c457145bcb7060bc6a133cbe9",
+                  "gitcodeCostMin": 16.5,
+                  "jobLog": {
+                    "bytes": 5066,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 1360.9,
+                          "human": "22m41s",
+                          "level": "bad",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 11:13:33",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 50cdc994600446ffae3080518459da41, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: a6a9d7dbd09b4bfa9a52e1c9d10f922a, builtin_id: 467e60dd831241a28b40cfa",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-st-msporbe:26.2.0-1020"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.4,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 11:36:14",
+                          "start_line": 10,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: a6a9d7dbd09b4bfa9a52e1c9d10f922a, builtin_id: 467e60dd831241a28b40cfa",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 50cdc994600446ffae3080518459da41, runner_set_name: default-npu-4, runner_group_id: 79f1d5"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 11:36:15",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_smoke__a12ba51c457145bcb7060bc6a133cbe9__s2_PreSmoke.step.log",
+                      "bytes": 257750,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [
+                        {
+                          "kind": "Traceback",
+                          "at": "11:46:02",
+                          "text": "Traceback (most recent call last):"
+                        },
+                        {
+                          "kind": "RuntimeError",
+                          "at": "11:46:02",
+                          "text": "RuntimeError: exchangeDevice:../torch_npu/csrc/core/npu/impl/NPUGuardImpl.cpp:38 NPU function error: c10_npu::SetDevice(d.index()), error code is 107001"
+                        },
+                        {
+                          "kind": "Traceback",
+                          "at": "11:46:04",
+                          "text": "Traceback (most recent call last):"
+                        },
+                        {
+                          "kind": "RuntimeError",
+                          "at": "11:46:04",
+                          "text": "RuntimeError: exchangeDevice:../torch_npu/csrc/core/npu/impl/NPUGuardImpl.cpp:38 NPU function error: c10_npu::SetDevice(d.index()), error code is 107001"
+                        },
+                        {
+                          "kind": "Traceback",
+                          "at": "11:46:06",
+                          "text": "Traceback (most recent call last):"
+                        },
+                        {
+                          "kind": "RuntimeError",
+                          "at": "11:46:06",
+                          "text": "RuntimeError: exchangeDevice:../torch_npu/csrc/core/npu/impl/NPUGuardImpl.cpp:38 NPU function error: c10_npu::SetDevice(d.index()), error code is 107001"
+                        }
+                      ],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                },
+                {
+                  "jobName": "UT_msprobe/JOB_UT_mindstudio",
+                  "parent": "UT_msprobe",
+                  "jobId": "b1e0e026f5264645b16a4f54c01b2882",
+                  "gitcodeCostMin": 7.2,
+                  "jobLog": {
+                    "bytes": 4119,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 11:13:33",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 8b83ffd0deb1467799058bb891a23b0a, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 6c432e64caf44488802ac333b7499c41, builtin_id: 2cf4e7599b424f3590b4da3",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-build:26.1.0"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.5,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 11:13:43",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 6c432e64caf44488802ac333b7499c41, builtin_id: 2cf4e7599b424f3590b4da3",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 8b83ffd0deb1467799058bb891a23b0a, runner_set_name: x86-cpu-16, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 11:13:45",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__b1e0e026f5264645b16a4f54c01b2882__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 670770,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-25 19:07:27"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 450,
+          "pipelineRunId": "9d40a4679d3d42e39c91236a697b2f79",
+          "pipelineName": "PR-pipeline_msprobe",
+          "status": "COMPLETED",
+          "startTime": "2026-11-23 21:04:28",
+          "endTime": "2026-11-23 21:48:15",
+          "pickedBy": "偏离Top2",
+          "duration": 43.8,
+          "seg": {
+            "build": 3.1,
+            "build_pend": 2.5,
+            "dt": 15.1,
+            "dt_pend": 20.5,
+            "check": 1.1,
+            "oth": 0.8
+          },
+          "jobs": [
+            {
+              "jobName": "Build_msprobe_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-23 21:06:42",
+              "endTime": "2026-11-23 21:09:59",
+              "scheduleTime": "2026-11-23 21:07:00"
+            },
+            {
+              "jobName": "Build_msprobe_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.1,
+              "pendingMinutes": 2.5,
+              "startTime": "2026-11-23 21:06:42",
+              "endTime": "2026-11-23 21:12:17",
+              "scheduleTime": "2026-11-23 21:09:11"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 21:05:21",
+              "endTime": "2026-11-23 21:06:08",
+              "scheduleTime": "2026-11-23 21:05:43"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 21:05:21",
+              "endTime": "2026-11-23 21:06:26",
+              "scheduleTime": "2026-11-23 21:05:43"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 21:05:21",
+              "endTime": "2026-11-23 21:06:40",
+              "scheduleTime": "2026-11-23 21:05:35"
+            },
+            {
+              "jobName": "PreSmoke_msprobe/JOB_smoke",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 15.1,
+              "pendingMinutes": 20.5,
+              "startTime": "2026-11-23 21:12:18",
+              "endTime": "2026-11-23 21:47:55",
+              "scheduleTime": "2026-11-23 21:32:50"
+            },
+            {
+              "jobName": "UT_msprobe/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.9,
+              "pendingMinutes": 2.3,
+              "startTime": "2026-11-23 21:12:18",
+              "endTime": "2026-11-23 21:19:27",
+              "scheduleTime": "2026-11-23 21:14:33"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 21:47:57",
+              "endTime": "2026-11-23 21:48:15",
+              "scheduleTime": "2026-11-23 21:48:08"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 21:04:29",
+              "endTime": "2026-11-23 21:05:08",
+              "scheduleTime": "2026-11-23 21:04:51"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-23 21:04:29",
+              "endTime": "2026-11-23 21:05:15",
+              "scheduleTime": "2026-11-23 21:05:06"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 20.5 min（超 5 min 红线 15.5 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 20.5 min（超 5 min 红线 15.5 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 43.8,
+              "seg": {
+                "build": 3.1,
+                "build_pend": 2.5,
+                "dt": 15.1,
+                "dt_pend": 20.5,
+                "check": 1.1
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 20.5
+                }
+              ],
+              "stage_bad": [],
+              "gaps": [],
+              "otherVal": 0.8,
+              "otherN": 3
+            },
+            "logRca": {
+              "runId": "9d40a4679d3d42e39c91236a697b2f79",
+              "project": "Ascend/msprobe",
+              "runNumber": 450,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "PreSmoke_msprobe/JOB_smoke",
+                "UT_msprobe/JOB_UT_mindstudio"
+              ],
+              "jobs": [
+                {
+                  "jobName": "PreSmoke_msprobe/JOB_smoke",
+                  "parent": "PreSmoke_msprobe",
+                  "jobId": "4f7e7a785ce3484bbff85fe9d09d9170",
+                  "gitcodeCostMin": 15.1,
+                  "jobLog": {
+                    "bytes": 10199,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 1228.4,
+                          "human": "20m28s",
+                          "level": "bad",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 21:12:18",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 50cdc994600446ffae3080518459da41, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: edbf0093cb4848fba7f25e416685dd15, builtin_id: 08d081e407cb46bb924ae17",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-st-msporbe:26.2.0-1020"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 3.6,
+                          "human": "4s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 21:32:47",
+                          "start_line": 14,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: edbf0093cb4848fba7f25e416685dd15, builtin_id: 08d081e407cb46bb924ae17",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 50cdc994600446ffae3080518459da41, runner_set_name: default-npu-4, runner_group_id: 79f1d5"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 2.4,
+                          "human": "2s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 21:32:51",
+                          "start_line": 34,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_smoke__4f7e7a785ce3484bbff85fe9d09d9170__s2_PreSmoke.step.log",
+                      "bytes": 251704,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [
+                        {
+                          "kind": "Traceback",
+                          "at": "21:43:26",
+                          "text": "Traceback (most recent call last):"
+                        },
+                        {
+                          "kind": "RuntimeError",
+                          "at": "21:43:26",
+                          "text": "RuntimeError: exchangeDevice:../torch_npu/csrc/core/npu/impl/NPUGuardImpl.cpp:38 NPU function error: c10_npu::SetDevice(d.index()), error code is 107001"
+                        },
+                        {
+                          "kind": "Traceback",
+                          "at": "21:47:14",
+                          "text": "Traceback (most recent call last):"
+                        }
+                      ],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                },
+                {
+                  "jobName": "UT_msprobe/JOB_UT_mindstudio",
+                  "parent": "UT_msprobe",
+                  "jobId": "5c149fa6f58d48d2a52ed717accf14ae",
+                  "gitcodeCostMin": 4.9,
+                  "jobLog": {
+                    "bytes": 4678,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 133.9,
+                          "human": "2m14s",
+                          "level": "warn",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 21:12:18",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 8b83ffd0deb1467799058bb891a23b0a, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 498fa62919a44af1a1dc5408fd66b8d3, builtin_id: f61aa00393a143329925484",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-build:26.1.0"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 1.3,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 21:14:32",
+                          "start_line": 9,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 498fa62919a44af1a1dc5408fd66b8d3, builtin_id: f61aa00393a143329925484",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 8b83ffd0deb1467799058bb891a23b0a, runner_set_name: x86-cpu-16, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 21:14:34",
+                          "start_line": 29,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__5c149fa6f58d48d2a52ed717accf14ae__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 673290,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-25 19:08:34"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 2,
+          "total": 2,
+          "text": "抽样调查后发现，2 条样本全部因「资源排队超时」导致：测试排队 20.5 ~ 22.7 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "20.5 ~ 22.7 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    },
+    "401715": {
+      "community": "MindStudio",
+      "repo": "mssanitizer",
+      "repoId": "401715",
+      "date": "2026-11-23",
+      "window": {
+        "start": "2026-10-27",
+        "end": "2026-11-23",
+        "days": 28
+      },
+      "counts": {
+        "runs": 3,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 21.9,
+          "mad": 2.1000000000000014,
+          "soft": 26.9,
+          "hard": 31.9,
+          "activeDays": 21
+        },
+        "build": {
+          "name": "构建",
+          "base": 14.0,
+          "mad": 1.0,
+          "soft": 19.0,
+          "hard": 24.0,
+          "activeDays": 21
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.7,
+          "mad": 0.49999999999999994,
+          "soft": 5.7,
+          "hard": 10.7,
+          "activeDays": 21
+        },
+        "dt": {
+          "name": "测试",
+          "base": 2.0,
+          "mad": 0.30000000000000004,
+          "soft": 7.0,
+          "hard": 12.0,
+          "activeDays": 21
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 5.7,
+          "mad": 0.5,
+          "soft": 10.7,
+          "hard": 15.7,
+          "activeDays": 21
+        },
+        "check": {
+          "name": "检查",
+          "base": 0.8,
+          "mad": 0.20000000000000007,
+          "soft": 5.8,
+          "hard": 10.8,
+          "activeDays": 21
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 21
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 20.8,
+        "durationBase": 21.9,
+        "durationSoft": 26.9,
+        "durationHard": 31.9,
+        "pendP90": {
+          "build_pend": 0.2,
+          "dt_pend": 4.9
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 232,
+        "startTime": "2026-11-23 15:56:30",
+        "duration": 28.2
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 232,
+          "pipelineRunId": "4b9c8842f01845dfa4b1e4cd1cde5909",
+          "pipelineName": "PR-pipeline_mssanitizer",
+          "status": "COMPLETED",
+          "startTime": "2026-11-23 15:56:30",
+          "endTime": "2026-11-23 16:24:39",
+          "pickedBy": "偏离Top2",
+          "duration": 28.2,
+          "seg": {
+            "build": 19.0,
+            "build_pend": 0.2,
+            "dt": 2.8,
+            "dt_pend": 5.5,
+            "check": 0.9,
+            "oth": 1.0
+          },
+          "jobs": [
+            {
+              "jobName": "Build_mssanitizer_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 19,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:59:07",
+              "endTime": "2026-11-23 16:18:20",
+              "scheduleTime": "2026-11-23 15:59:20"
+            },
+            {
+              "jobName": "Build_mssanitizer_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 17.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:59:07",
+              "endTime": "2026-11-23 16:16:49",
+              "scheduleTime": "2026-11-23 15:59:19"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:57:32",
+              "endTime": "2026-11-23 15:58:20",
+              "scheduleTime": "2026-11-23 15:57:43"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.9,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-23 15:57:32",
+              "endTime": "2026-11-23 15:59:07",
+              "scheduleTime": "2026-11-23 15:58:14"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:57:32",
+              "endTime": "2026-11-23 15:58:01",
+              "scheduleTime": "2026-11-23 15:57:43"
+            },
+            {
+              "jobName": "PreSmoke_mssanitizer/JOB_smoke",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 5.5,
+              "startTime": "2026-11-23 16:18:21",
+              "endTime": "2026-11-23 16:24:08",
+              "scheduleTime": "2026-11-23 16:23:48"
+            },
+            {
+              "jobName": "UT_mssanitizer/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.8,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-23 16:18:21",
+              "endTime": "2026-11-23 16:21:37",
+              "scheduleTime": "2026-11-23 16:18:48"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:56:32",
+              "endTime": "2026-11-23 15:57:31",
+              "scheduleTime": "2026-11-23 15:56:43"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 16:24:21",
+              "endTime": "2026-11-23 16:24:39",
+              "scheduleTime": "2026-11-23 16:24:32"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 15:56:32",
+              "endTime": "2026-11-23 15:56:52",
+              "scheduleTime": "2026-11-23 15:56:43"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 5.5 min（超 5 min 红线 0.5 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 5.5 min（超 5 min 红线 0.5 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 28.2,
+              "seg": {
+                "build": 19.0,
+                "build_pend": 0.2,
+                "dt": 2.8,
+                "dt_pend": 5.5,
+                "check": 0.9
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 5.5
+                }
+              ],
+              "stage_bad": [],
+              "gaps": [],
+              "otherVal": 1.0,
+              "otherN": 3
+            },
+            "logRca": {
+              "runId": "4b9c8842f01845dfa4b1e4cd1cde5909",
+              "project": "Ascend/mssanitizer",
+              "runNumber": 232,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "UT_mssanitizer/JOB_UT_mindstudio",
+                "PreSmoke_mssanitizer/JOB_smoke"
+              ],
+              "jobs": [
+                {
+                  "jobName": "UT_mssanitizer/JOB_UT_mindstudio",
+                  "parent": "UT_mssanitizer",
+                  "jobId": "98f7eb43ffba4ebf9fb07420e8998720",
+                  "gitcodeCostMin": 2.8,
+                  "jobLog": {
+                    "bytes": 4135,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 27.0,
+                          "human": "27s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 16:18:21",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: bdbd5c8152904874b1250b92059e1171, builtin_id: 6c9765933e674f52854b78a",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-build:26.1.0"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.7,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 16:18:48",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: bdbd5c8152904874b1250b92059e1171, builtin_id: 6c9765933e674f52854b78a",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 16:18:49",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__98f7eb43ffba4ebf9fb07420e8998720__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 556810,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                },
+                {
+                  "jobName": "PreSmoke_mssanitizer/JOB_smoke",
+                  "parent": "PreSmoke_mssanitizer",
+                  "jobId": "657e9adcdc9f4e37a4d4aac492a1fe7d",
+                  "gitcodeCostMin": 0.3,
+                  "jobLog": {
+                    "bytes": 5590,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 326.1,
+                          "human": "5m26s",
+                          "level": "bad",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 16:18:21",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 5312f3d46a1f45e69690b29c562a25c1, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: e8d17a6e0ba44afc851aa12af0fbbf72, builtin_id: 711bd61a523d4ffd83b0055",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-st-msot:26.1.0-0702"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.9,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 16:23:47",
+                          "start_line": 9,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: e8d17a6e0ba44afc851aa12af0fbbf72, builtin_id: 711bd61a523d4ffd83b0055",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 5312f3d46a1f45e69690b29c562a25c1, runner_set_name: arm-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 16:23:49",
+                          "start_line": 29,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_smoke__657e9adcdc9f4e37a4d4aac492a1fe7d__s1_PreSmoke.step.log",
+                      "bytes": 42496,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "runRetry": null,
+              "scope": {
+                "buildObjects": 284,
+                "buildLinks": 4
+              },
+              "business": "用例/改动范围：构建编译单元 284 个(入链接 4)。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例/改动范围：构建编译单元 284 个(入链接 4)。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-25 19:09:23"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 5.5 ~ 5.5 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "5.5 ~ 5.5 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    },
+    "401711": {
+      "community": "MindStudio",
+      "repo": "msopcom",
+      "repoId": "401711",
+      "date": "2026-11-23",
+      "window": {
+        "start": "2026-10-27",
+        "end": "2026-11-23",
+        "days": 28
+      },
+      "counts": {
+        "runs": 1,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 11.55,
+          "mad": 0.04999999999999982,
+          "soft": 16.55,
+          "hard": 21.55,
+          "activeDays": 2
+        },
+        "build": {
+          "name": "构建",
+          "base": 0.8,
+          "mad": 0.30000000000000004,
+          "soft": 5.8,
+          "hard": 10.8,
+          "activeDays": 2
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.25,
+          "mad": 0.25,
+          "soft": 6.25,
+          "hard": 11.25,
+          "activeDays": 2
+        },
+        "dt": {
+          "name": "测试",
+          "base": 3.45,
+          "mad": 3.05,
+          "soft": 8.45,
+          "hard": 13.45,
+          "activeDays": 2
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 3.5999999999999996,
+          "mad": 2.5,
+          "soft": 8.6,
+          "hard": 13.6,
+          "activeDays": 2
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.45,
+          "mad": 0.8499999999999999,
+          "soft": 6.45,
+          "hard": 11.45,
+          "activeDays": 2
+        },
+        "oth": {
+          "name": "其他",
+          "base": 3.1,
+          "mad": 3.1,
+          "soft": 8.1,
+          "hard": 13.1,
+          "activeDays": 2
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "测试排队 P90 6.1 min 超过 5 min 红线"
+        ],
+        "durationP90": 11.6,
+        "durationBase": 11.55,
+        "durationSoft": 16.55,
+        "durationHard": 21.55,
+        "pendP90": {
+          "build_pend": 1.5,
+          "dt_pend": 6.1
+        },
+        "label": "测试排队 P90 6.1 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 193,
+        "startTime": "2026-11-23 20:14:07",
+        "duration": 11.6
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 193,
+          "pipelineRunId": "551c17aae4ae4ab08fabf5eee6fea41e",
+          "pipelineName": "PR-pipeline_msopcom",
+          "status": "COMPLETED",
+          "startTime": "2026-11-23 20:14:07",
+          "endTime": "2026-11-23 20:25:41",
+          "pickedBy": "偏离Top2",
+          "duration": 11.6,
+          "seg": {
+            "build": 1.1,
+            "build_pend": 1.5,
+            "dt": 6.5,
+            "dt_pend": 6.1,
+            "check": 0.6,
+            "oth": 0.6
+          },
+          "jobs": [
+            {
+              "jobName": "Build_msopcom_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.9,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-23 20:15:40",
+              "endTime": "2026-11-23 20:16:49",
+              "scheduleTime": "2026-11-23 20:15:58"
+            },
+            {
+              "jobName": "Build_msopcom_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.1,
+              "pendingMinutes": 1.5,
+              "startTime": "2026-11-23 20:15:40",
+              "endTime": "2026-11-23 20:18:13",
+              "scheduleTime": "2026-11-23 20:17:07"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-23 20:14:46",
+              "endTime": "2026-11-23 20:15:36",
+              "scheduleTime": "2026-11-23 20:15:03"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-23 20:14:46",
+              "endTime": "2026-11-23 20:15:38",
+              "scheduleTime": "2026-11-23 20:15:01"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-23 20:14:46",
+              "endTime": "2026-11-23 20:15:19",
+              "scheduleTime": "2026-11-23 20:15:01"
+            },
+            {
+              "jobName": "UT_msopcom/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 6.5,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-23 20:18:16",
+              "endTime": "2026-11-23 20:25:02",
+              "scheduleTime": "2026-11-23 20:18:35"
+            },
+            {
+              "jobName": "PreSmoke_msopcom/JOB_smoke",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 6.1,
+              "startTime": "2026-11-23 20:18:16",
+              "endTime": "2026-11-23 20:24:32",
+              "scheduleTime": "2026-11-23 20:24:23"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 20:14:08",
+              "endTime": "2026-11-23 20:14:30",
+              "scheduleTime": "2026-11-23 20:14:21"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-23 20:25:24",
+              "endTime": "2026-11-23 20:25:41",
+              "scheduleTime": "2026-11-23 20:25:34"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-23 20:14:08",
+              "endTime": "2026-11-23 20:14:44",
+              "scheduleTime": "2026-11-23 20:14:32"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 6.1 min（超 5 min 红线 1.1 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 6.1 min（超 5 min 红线 1.1 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 11.6,
+              "seg": {
+                "build": 1.1,
+                "build_pend": 1.5,
+                "dt": 6.5,
+                "dt_pend": 6.1,
+                "check": 0.6
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 6.1
+                }
+              ],
+              "stage_bad": [],
+              "gaps": [],
+              "otherVal": 0.6,
+              "otherN": 3
+            },
+            "logRca": {
+              "runId": "551c17aae4ae4ab08fabf5eee6fea41e",
+              "project": "Ascend/msopcom",
+              "runNumber": 193,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "UT_msopcom/JOB_UT_mindstudio",
+                "PreSmoke_msopcom/JOB_smoke"
+              ],
+              "jobs": [
+                {
+                  "jobName": "UT_msopcom/JOB_UT_mindstudio",
+                  "parent": "UT_msopcom",
+                  "jobId": "13e057635b7b463c8e9a81edaa8482c7",
+                  "gitcodeCostMin": 6.5,
+                  "jobLog": {
+                    "bytes": 4119,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 17.3,
+                          "human": "17s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 20:18:16",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: f65b14bf54024800a9ea7907aa6b7382, builtin_id: 65f9a9b24c34473db1e8e24",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-build:26.1.0"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 1.6,
+                          "human": "2s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 20:18:33",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: f65b14bf54024800a9ea7907aa6b7382, builtin_id: 65f9a9b24c34473db1e8e24",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 20:18:36",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__13e057635b7b463c8e9a81edaa8482c7__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 626827,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                },
+                {
+                  "jobName": "PreSmoke_msopcom/JOB_smoke",
+                  "parent": "PreSmoke_msopcom",
+                  "jobId": "660ceb9c415c4202889ab776b5615dda",
+                  "gitcodeCostMin": 0.1,
+                  "jobLog": {
+                    "bytes": 5431,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 367.1,
+                          "human": "6m07s",
+                          "level": "bad",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-23 20:18:16",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/mindstudio-image/",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 29e70883b6e44bbe947b4c09ad1b7e8f, builtin_id: c40f75a3a91f4defbd4834a",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindstudio-image/mindstudio-st-msot:26.1.0-0702"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.3,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 60,
+                            "bad": 180
+                          },
+                          "start": "11-23 20:24:23",
+                          "start_line": 9,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 29e70883b6e44bbe947b4c09ad1b7e8f, builtin_id: c40f75a3a91f4defbd4834a",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 20:24:24",
+                          "start_line": 29,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_smoke__660ceb9c415c4202889ab776b5615dda__s1_PreSmoke.step.log",
+                      "bytes": 46627,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": []
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "runRetry": null,
+              "scope": {
+                "buildObjects": 357,
+                "buildLinks": 9
+              },
+              "business": "用例/改动范围：构建编译单元 357 个(入链接 9)。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例/改动范围：构建编译单元 357 个(入链接 9)。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-25 19:10:17"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 6.1 ~ 6.1 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "6.1 ~ 6.1 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-23",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

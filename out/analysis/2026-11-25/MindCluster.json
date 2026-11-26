@@ -1,0 +1,545 @@
+{
+  "community": "MindCluster",
+  "date": "2026-11-25",
+  "repos": {
+    "401676": {
+      "community": "MindCluster",
+      "repo": "IndexSDK",
+      "repoId": "401676",
+      "date": "2026-11-25",
+      "window": {
+        "start": "2026-10-29",
+        "end": "2026-11-25",
+        "days": 28
+      },
+      "counts": {
+        "runs": 1,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 15.7,
+          "mad": 3.5999999999999996,
+          "soft": 20.7,
+          "hard": 25.7,
+          "activeDays": 19
+        },
+        "build": {
+          "name": "构建",
+          "base": 9.5,
+          "mad": 1.1999999999999993,
+          "soft": 14.5,
+          "hard": 19.5,
+          "activeDays": 17
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 3.2,
+          "mad": 1.2000000000000002,
+          "soft": 8.2,
+          "hard": 13.2,
+          "activeDays": 17
+        },
+        "dt": {
+          "name": "测试",
+          "base": 7.2,
+          "mad": 0.7000000000000002,
+          "soft": 12.2,
+          "hard": 17.2,
+          "activeDays": 17
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 2.6,
+          "mad": 2.3000000000000003,
+          "soft": 7.6,
+          "hard": 12.6,
+          "activeDays": 17
+        },
+        "check": {
+          "name": "检查",
+          "base": 0.8,
+          "mad": 0.10000000000000009,
+          "soft": 5.8,
+          "hard": 10.8,
+          "activeDays": 19
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 19
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 18.9,
+        "durationBase": 15.7,
+        "durationSoft": 20.7,
+        "durationHard": 25.7,
+        "pendP90": {
+          "build_pend": 0.1,
+          "dt_pend": 1.0
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 1438,
+        "startTime": "2026-11-25 17:57:38",
+        "duration": 18.9
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1438,
+          "pipelineRunId": "6eb2f01d473c43d6ab047bf69bd49c6d",
+          "pipelineName": "PR-pipeline_IndexSDK",
+          "status": "COMPLETED",
+          "startTime": "2026-11-25 17:57:38",
+          "endTime": "2026-11-25 18:16:34",
+          "pickedBy": "未达标Top2",
+          "duration": 18.9,
+          "seg": {
+            "build": 13.6,
+            "build_pend": 0.1,
+            "dt": 13.2,
+            "dt_pend": 1.0,
+            "check": 2.2,
+            "oth": 1.0
+          },
+          "jobs": [
+            {
+              "jobName": "Build_x86",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.6,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:58:41",
+              "endTime": "2026-11-25 18:12:22",
+              "scheduleTime": "2026-11-25 17:58:45"
+            },
+            {
+              "jobName": "Build_arm",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:58:41",
+              "endTime": "2026-11-25 18:11:52",
+              "scheduleTime": "2026-11-25 17:58:49"
+            },
+            {
+              "jobName": "Antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:58:41",
+              "endTime": "2026-11-25 18:01:02",
+              "scheduleTime": "2026-11-25 17:58:48"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:58:41",
+              "endTime": "2026-11-25 17:59:32",
+              "scheduleTime": "2026-11-25 17:58:48"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.4,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:58:41",
+              "endTime": "2026-11-25 18:00:13",
+              "scheduleTime": "2026-11-25 17:58:48"
+            },
+            {
+              "jobName": "UT_cpp",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:58:41",
+              "endTime": "2026-11-25 18:12:02",
+              "scheduleTime": "2026-11-25 17:58:49"
+            },
+            {
+              "jobName": "PreSmoke_310P",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.7,
+              "pendingMinutes": 1,
+              "startTime": "2026-11-25 18:11:53",
+              "endTime": "2026-11-25 18:16:34",
+              "scheduleTime": "2026-11-25 18:12:51"
+            },
+            {
+              "jobName": "Clone_Private_Static",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.9,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:57:39",
+              "endTime": "2026-11-25 17:58:40",
+              "scheduleTime": "2026-11-25 17:57:44"
+            },
+            {
+              "jobName": "Clone_Private_Repository",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.9,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:57:39",
+              "endTime": "2026-11-25 17:58:40",
+              "scheduleTime": "2026-11-25 17:57:44"
+            },
+            {
+              "jobName": "PR-build-SAST-check",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 17:58:41",
+              "endTime": "2026-11-25 17:59:22",
+              "scheduleTime": "2026-11-25 17:58:47"
+            },
+            {
+              "jobName": "md_check",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 17:57:39",
+              "endTime": "2026-11-25 17:57:58",
+              "scheduleTime": "2026-11-25 17:57:39"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 13.2 min（基线 7.2 min，超出 +83%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 13.2 min（基线 7.2 min，超出 +83%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 18.9,
+              "seg": {
+                "build": 13.6,
+                "build_pend": 0.1,
+                "dt": 13.2,
+                "dt_pend": 1.0,
+                "check": 2.2
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 13.2,
+                  "base": 7.2,
+                  "soft": 12.2,
+                  "hard": 17.2
+                }
+              ],
+              "gaps": [],
+              "otherVal": 1.0,
+              "otherN": 4
+            },
+            "logRca": {
+              "runId": "6eb2f01d473c43d6ab047bf69bd49c6d",
+              "project": "Ascend/IndexSDK",
+              "runNumber": 1438,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "UT_cpp",
+                "PreSmoke_310P"
+              ],
+              "jobs": [
+                {
+                  "jobName": "UT_cpp",
+                  "parent": "UT_cpp",
+                  "jobId": "1d69872793c3490a892681e5704fbcfb",
+                  "gitcodeCostMin": 13.3,
+                  "jobLog": {
+                    "bytes": 1119033,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [
+                    {
+                      "kind": "gap_slow",
+                      "label": "静默空档 4m08s",
+                      "detail": "实测 4m08s（空档起点 17:59:43），超过告警线 180s",
+                      "evidence_line": 133,
+                      "evidence": [
+                        "[2026/11/25 17:59:20.437 GMT+08:00] CP_merge_id: 601",
+                        "[2026/11/25 17:59:20.437 GMT+08:00] CP_repo_url: https://gitcode.com/Ascend/IndexSDK.git",
+                        "[2026/11/25 17:59:20.437 GMT+08:00] 环境变量数量: 72",
+                        "[2026/11/25 17:59:20.446 GMT+08:00] starting check in ***/@tmp/durable-046789db",
+                        "[2026/11/25 17:59:20.707 GMT+08:00] 成功生成 YAML 文件: ./workflowtool/workflow.yaml",
+                        "[2026/11/25 17:59:20.707 GMT+08:00] Mapping repo 'ascend-indexsdk' to namespace 'indexsdk'",
+                        "[2026/11/25 17:59:20.707 GMT+08:00] === Pre-submit validation ===",
+                        "[2026/11/25 17:59:30.800 GMT+08:00] [OK] Harbor registry found, applying image proxy replacement",
+                        "[2026/11/25 17:59:30.800 GMT+08:00] [IMAGE] Replaced: swr.cn-north-4.myhuaweicloud.com/ -> harbor-portal.osinfra.cn/north4-myhuaweicloud/",
+                        "[2026/11/25 17:59:39.215 GMT+08:00] [OK] Git-cache found, injecting git proxy config",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] [GIT] Injected git proxy config into main-script",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] [OK] Queue 'large-task-shared-queue' exists in cluster",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] [SKIP] No ephemeral volumes in workflow",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] [SKIP] No chip-specific constraint in workflow",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] [SKIP] No PVC mounts in workflow",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] [DONE] Created validated workflow: ./workflowtool/workflow.yaml.validated",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] Added label dispatch/002=true for default job",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] Created labeled workflow: ./workflowtool/workflow.yaml.validated.labeled",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] [OK] Added tolerations field for dispatch/002 job: ./workflowtool/workflow.yaml.validated.labeled.tolerated",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] Volcano Job submitted: ascend-indexsdk-n4vqn",
+                        "[2026/11/25 17:59:39.216 GMT+08:00] 等待主 Pod (main-script) 出现...",
+                        "[2026/11/25 17:59:40.646 GMT+08:00]   未找到任何匹配 label 'volcano.sh/job-name=ascend-indexsdk-n4vqn' 的 pod",
+                        "[2026/11/25 17:59:42.675 GMT+08:00] Job ascend-indexsdk-n4vqn 的主 Pod: ascend-indexsdk-n4vqn-main-script-0",
+                        "[2026/11/25 17:59:42.675 GMT+08:00] 等待 Job ascend-indexsdk-n4vqn 的 Pod 启动...",
+                        "[2026/11/25 17:59:43.263 GMT+08:00] [日志] 等待 Pod ascend-indexsdk-n4vqn-main-script-0 开始运行...",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] [日志] Pod 状态: Running，开始连接日志",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] [日志] 连接 kubectl logs ascend-indexsdk-n4vqn-main-script-0 ...",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] bash: warning: setlocale: LC_ALL: cannot change locale (en_US.utf8)",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] Job ascend-indexsdk-n4vqn 的 Pod 已启动",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] Pod scheduled on node: ***.***.***.191",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] 等待 Job ascend-indexsdk-n4vqn 的主容器 (ascend) 完成...",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] Container ID: 38b2dc00e43b",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] ===== System Info =====",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] ===== OS =====",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] Linux ascend-indexsdk-n4vqn-main-script-0 5.10.0-***.***.***.95.r3706_293.hce2.x86_64 #1 SMP Sun Sep 20 14:50:01 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] ===== CPU =====",
+                        "[2026/11/25 18:03:50.908 GMT+08:00] CPU request: 64 cores",
+                        "[2026/11/25 18:03:50.909 GMT+08:00] CPU limit: 64 cores",
+                        "[2026/11/25 18:03:50.909 GMT+08:00] CPU usage: 0.00 cores",
+                        "[2026/11/25 18:03:50.909 GMT+08:00] ===== Memory =====",
+                        "[2026/11/25 18:03:50.909 GMT+08:00] Memory limit: 128GiB",
+                        "[2026/11/25 18:03:50.909 GMT+08:00] Memory usage: 2MiB",
+                        "[2026/11/25 18:03:50.909 GMT+08:00] ===== NPU =====",
+                        "[2026/11/25 18:03:50.909 GMT+08:00] npu-smi not available",
+                        "[2026/11/25 18:03:50.909 GMT+08:00] Cloning into '/workspace'...",
+                        "[2026/11/25 18:04:17.647 GMT+08:00] From http://git-cache-http-server.git-cache.svc.cluster.local:8080/Ascend/IndexSDK",
+                        "[2026/11/25 18:04:17.647 GMT+08:00]  * [new ref]         refs/merge-requests/601/head -> pr",
+                        "[2026/11/25 18:04:17.647 GMT+08:00] Merge made by the 'ort' strategy.",
+                        "[2026/11/25 18:04:17.647 GMT+08:00]  .gitcode/workflows/PR-pipeline_IndexSDK.yml     | 2 +-",
+                        "[2026/11/25 18:04:17.647 GMT+08:00]  .gitcode/workflows/poc-PR-pipeline_indexSDK.yml | 2 +-",
+                        "[2026/11/25 18:04:17.647 GMT+08:00]  2 files changed, 2 insertions(+), 2 deletions(-)"
+                      ]
+                    }
+                  ],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "PreSmoke_310P",
+                  "parent": "PreSmoke_310P",
+                  "jobId": "97de823c7a004577a4e15315150979a8",
+                  "gitcodeCostMin": 4.7,
+                  "jobLog": {
+                    "bytes": 181400,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [
+                {
+                  "kind": "gap_slow",
+                  "label": "静默空档 4m08s",
+                  "detail": "实测 4m08s（空档起点 17:59:43），超过告警线 180s",
+                  "evidence_line": 133,
+                  "evidence": [
+                    "[2026/11/25 17:59:20.437 GMT+08:00] CP_merge_id: 601",
+                    "[2026/11/25 17:59:20.437 GMT+08:00] CP_repo_url: https://gitcode.com/Ascend/IndexSDK.git",
+                    "[2026/11/25 17:59:20.437 GMT+08:00] 环境变量数量: 72",
+                    "[2026/11/25 17:59:20.446 GMT+08:00] starting check in ***/@tmp/durable-046789db",
+                    "[2026/11/25 17:59:20.707 GMT+08:00] 成功生成 YAML 文件: ./workflowtool/workflow.yaml",
+                    "[2026/11/25 17:59:20.707 GMT+08:00] Mapping repo 'ascend-indexsdk' to namespace 'indexsdk'",
+                    "[2026/11/25 17:59:20.707 GMT+08:00] === Pre-submit validation ===",
+                    "[2026/11/25 17:59:30.800 GMT+08:00] [OK] Harbor registry found, applying image proxy replacement",
+                    "[2026/11/25 17:59:30.800 GMT+08:00] [IMAGE] Replaced: swr.cn-north-4.myhuaweicloud.com/ -> harbor-portal.osinfra.cn/north4-myhuaweicloud/",
+                    "[2026/11/25 17:59:39.215 GMT+08:00] [OK] Git-cache found, injecting git proxy config",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] [GIT] Injected git proxy config into main-script",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] [OK] Queue 'large-task-shared-queue' exists in cluster",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] [SKIP] No ephemeral volumes in workflow",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] [SKIP] No chip-specific constraint in workflow",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] [SKIP] No PVC mounts in workflow",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] [DONE] Created validated workflow: ./workflowtool/workflow.yaml.validated",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] Added label dispatch/002=true for default job",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] Created labeled workflow: ./workflowtool/workflow.yaml.validated.labeled",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] [OK] Added tolerations field for dispatch/002 job: ./workflowtool/workflow.yaml.validated.labeled.tolerated",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] Volcano Job submitted: ascend-indexsdk-n4vqn",
+                    "[2026/11/25 17:59:39.216 GMT+08:00] 等待主 Pod (main-script) 出现...",
+                    "[2026/11/25 17:59:40.646 GMT+08:00]   未找到任何匹配 label 'volcano.sh/job-name=ascend-indexsdk-n4vqn' 的 pod",
+                    "[2026/11/25 17:59:42.675 GMT+08:00] Job ascend-indexsdk-n4vqn 的主 Pod: ascend-indexsdk-n4vqn-main-script-0",
+                    "[2026/11/25 17:59:42.675 GMT+08:00] 等待 Job ascend-indexsdk-n4vqn 的 Pod 启动...",
+                    "[2026/11/25 17:59:43.263 GMT+08:00] [日志] 等待 Pod ascend-indexsdk-n4vqn-main-script-0 开始运行...",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] [日志] Pod 状态: Running，开始连接日志",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] [日志] 连接 kubectl logs ascend-indexsdk-n4vqn-main-script-0 ...",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] bash: warning: setlocale: LC_ALL: cannot change locale (en_US.utf8)",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] Job ascend-indexsdk-n4vqn 的 Pod 已启动",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] Pod scheduled on node: ***.***.***.191",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] 等待 Job ascend-indexsdk-n4vqn 的主容器 (ascend) 完成...",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] Container ID: 38b2dc00e43b",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] ===== System Info =====",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] ===== OS =====",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] Linux ascend-indexsdk-n4vqn-main-script-0 5.10.0-***.***.***.95.r3706_293.hce2.x86_64 #1 SMP Sun Sep 20 14:50:01 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] ===== CPU =====",
+                    "[2026/11/25 18:03:50.908 GMT+08:00] CPU request: 64 cores",
+                    "[2026/11/25 18:03:50.909 GMT+08:00] CPU limit: 64 cores",
+                    "[2026/11/25 18:03:50.909 GMT+08:00] CPU usage: 0.00 cores",
+                    "[2026/11/25 18:03:50.909 GMT+08:00] ===== Memory =====",
+                    "[2026/11/25 18:03:50.909 GMT+08:00] Memory limit: 128GiB",
+                    "[2026/11/25 18:03:50.909 GMT+08:00] Memory usage: 2MiB",
+                    "[2026/11/25 18:03:50.909 GMT+08:00] ===== NPU =====",
+                    "[2026/11/25 18:03:50.909 GMT+08:00] npu-smi not available",
+                    "[2026/11/25 18:03:50.909 GMT+08:00] Cloning into '/workspace'...",
+                    "[2026/11/25 18:04:17.647 GMT+08:00] From http://git-cache-http-server.git-cache.svc.cluster.local:8080/Ascend/IndexSDK",
+                    "[2026/11/25 18:04:17.647 GMT+08:00]  * [new ref]         refs/merge-requests/601/head -> pr",
+                    "[2026/11/25 18:04:17.647 GMT+08:00] Merge made by the 'ort' strategy.",
+                    "[2026/11/25 18:04:17.647 GMT+08:00]  .gitcode/workflows/PR-pipeline_IndexSDK.yml     | 2 +-",
+                    "[2026/11/25 18:04:17.647 GMT+08:00]  .gitcode/workflows/poc-PR-pipeline_indexSDK.yml | 2 +-",
+                    "[2026/11/25 18:04:17.647 GMT+08:00]  2 files changed, 2 insertions(+), 2 deletions(-)"
+                  ],
+                  "job": "UT_cpp"
+                }
+              ],
+              "stageAlign": [
+                {
+                  "stage": "阶段_1",
+                  "key": null,
+                  "jobType": "DT",
+                  "span": 17.9,
+                  "waveSpan": 17.9,
+                  "occ": 13.3,
+                  "retries": null,
+                  "basis": "wave",
+                  "enqueue": "11-25 17:58:41",
+                  "nLate": 1,
+                  "delay": 13.2,
+                  "criticalPath": 13.7,
+                  "lateMax": {
+                    "name": "PreSmoke_310P",
+                    "olJob": "PreSmoke_310P",
+                    "enq": "11-25 18:11:53",
+                    "pend": 1.0,
+                    "dur": 3.7
+                  },
+                  "nativeRetry": null,
+                  "deviating": false,
+                  "needAi": false
+                }
+              ],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 18.9,
+                "total": 18.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "prepare",
+                    "key": null,
+                    "disp": 1.0
+                  },
+                  {
+                    "name": "阶段_1",
+                    "key": null,
+                    "disp": 17.9
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "buildObjects": 315,
+                "buildLinks": 26
+              },
+              "business": "用例/改动范围：构建编译单元 315 个(入链接 26)。",
+              "conclusion": {
+                "code": "infra_anomaly",
+                "text": "发现基础设施异常：静默空档 4m08s；用例/改动范围：构建编译单元 315 个(入链接 26)。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-26 15:51:56"
+            },
+            "ai": {
+              "points": [
+                "判定与主因：执行时长 18.9 min，测试（UT）阶段 13.2 min 轻度偏离基线 7.2 min（+83%），最长任务 UT_cpp 执行 13.2 min，与资源排队无关（测试排队 1.0 min 达标）。",
+                "非业务耗时：UT_cpp 日志侧检出静默空档 4m08s（超 180s 告警线）。",
+                "用例/改动范围：构建编译单元 315 个（入链接 26）；基础设施：日志侧未命中下载/镜像类基础设施异常。"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本因「测试阶段耗时偏离基线」导致：阶段耗时 13.2 ~ 13.2 min，基线 7.2 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "13.2 ~ 13.2 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 测试 阶段耗时（13.2 ~ 13.2 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [],
+        "specials": [
+          {
+            "runNumber": 1438,
+            "title": "测试阶段轻度偏离",
+            "text": "测试（UT）阶段 13.2 min 轻度偏离基线 7.2 min（+83%），最长任务 UT_cpp 执行 13.2 min；日志侧检出 UT_cpp 内静默空档 4m08s（超 180s 告警线），属测试阶段内的非业务耗时。"
+          }
+        ],
+        "advice": "① 评估测试任务 UT_cpp（13.2 min）的耗时构成，重点排查其日志内 4m08s 的静默空档。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-25",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

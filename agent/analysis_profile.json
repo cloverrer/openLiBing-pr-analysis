@@ -1,0 +1,14 @@
+{
+  "_comment": "AI 根因分析分类体系（预留）。config.analysis.enabled=true 时启用；本阶段不参与采集。",
+  "enabled": false,
+  "issueTypes": [
+    { "key": "queue_wait", "label": "排队等待过长", "hint": "资源紧张 / 队列堆积 / 并发限制；需证据表明影响 Runner 拉起或存储挂载，否则不得归因排队" },
+    { "key": "full_test_no_precision", "label": "测试未走精准（疑似跑全量）", "hint": "对照 precision-pr-board 的 nearFullPr / longTestcase" },
+    { "key": "long_testcase", "label": "含超长用例", "hint": "长用例拖长测试阶段" },
+    { "key": "cache_miss", "label": "缓存未命中 / 重复初始化" },
+    { "key": "retry_too_many", "label": "失败重试过多" },
+    { "key": "env_prepare", "label": "环境准备异常" },
+    { "key": "network_storage", "label": "网络 / 存储异常（拉长准备或执行）" },
+    { "key": "infra_platform", "label": "平台 / 基础设施共性（跨仓同日齐涨）" }
+  ]
+}

@@ -1,0 +1,2559 @@
+{
+  "community": "SgLang",
+  "date": "2026-11-25",
+  "repos": {
+    "406601": {
+      "community": "SgLang",
+      "repo": "sglang",
+      "repoId": "406601",
+      "date": "2026-11-25",
+      "window": {
+        "start": "2026-10-29",
+        "end": "2026-11-25",
+        "days": 28
+      },
+      "counts": {
+        "runs": 28,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 88.0,
+          "mad": 21.65,
+          "soft": 105.6,
+          "hard": 123.2,
+          "activeDays": 28
+        },
+        "build": {
+          "name": "构建",
+          "base": 2.4,
+          "mad": 0.2500000000000002,
+          "soft": 7.4,
+          "hard": 12.4,
+          "activeDays": 28
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.1,
+          "mad": 0.0,
+          "soft": 5.1,
+          "hard": 10.1,
+          "activeDays": 28
+        },
+        "dt": {
+          "name": "测试",
+          "base": 36.8,
+          "mad": 4.799999999999999,
+          "soft": 41.8,
+          "hard": 46.8,
+          "activeDays": 26
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 13.9,
+          "mad": 9.7,
+          "soft": 18.9,
+          "hard": 23.9,
+          "activeDays": 26
+        },
+        "check": {
+          "name": "检查",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "oth": {
+          "name": "其他",
+          "base": 42.2,
+          "mad": 17.049999999999997,
+          "soft": 50.64,
+          "hard": 59.080000000000005,
+          "activeDays": 28
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "执行时长 P90 87.3 min 超过 60 min 硬红线",
+          "测试排队 P90 5.6 min 超过 5 min 红线"
+        ],
+        "durationP90": 87.3,
+        "durationBase": 88.0,
+        "durationSoft": 105.6,
+        "durationHard": 123.2,
+        "pendP90": {
+          "build_pend": 0.1,
+          "dt_pend": 5.6
+        },
+        "label": "执行时长 P90 87.3 min 超过 60 min 硬红线、测试排队 P90 5.6 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 186281,
+        "startTime": "2026-11-25 14:32:30",
+        "duration": 115.1
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 186281,
+          "pipelineRunId": "45531825472",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-11-25 14:32:30",
+          "endTime": "2026-11-25 16:27:38",
+          "pickedBy": "未达标Top2",
+          "duration": 115.1,
+          "seg": {
+            "build": 2.0,
+            "build_pend": 0.1,
+            "dt": 52.2,
+            "dt_pend": 1.1,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "set-image-config",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:32:33",
+              "endTime": "2026-11-25 14:32:38",
+              "scheduleTime": "2026-11-25 14:32:36"
+            },
+            {
+              "jobName": "check-changes",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:32:33",
+              "endTime": "2026-11-25 14:32:49",
+              "scheduleTime": "2026-11-25 14:32:36"
+            },
+            {
+              "jobName": "pr-gate / pr-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:32:49",
+              "endTime": "2026-11-25 14:32:56",
+              "scheduleTime": "2026-11-25 14:32:51"
+            },
+            {
+              "jobName": "extra-a-test-npu",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:32:56",
+              "endTime": "2026-11-25 14:34:58",
+              "scheduleTime": "2026-11-25 14:32:59"
+            },
+            {
+              "jobName": "Recommend tests from coverage",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.8,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:32:56",
+              "endTime": "2026-11-25 14:34:48",
+              "scheduleTime": "2026-11-25 14:32:59"
+            },
+            {
+              "jobName": "sgl-router-build-aarch64 / Restore sgl-router",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:32:56",
+              "endTime": "2026-11-25 14:33:10",
+              "scheduleTime": "2026-11-25 14:32:59"
+            },
+            {
+              "jobName": "Analyze failure report / cross-reference failures with recommendations",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 16:27:19",
+              "endTime": "2026-11-25 16:27:38",
+              "scheduleTime": "2026-11-25 16:27:22"
+            },
+            {
+              "jobName": "pr-test-npu-finish",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 16:27:19",
+              "endTime": "2026-11-25 16:27:24",
+              "scheduleTime": "2026-11-25 16:27:22"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.8,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:40:22",
+              "scheduleTime": "2026-11-25 14:35:36"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.2,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:48:51",
+              "scheduleTime": "2026-11-25 14:35:37"
+            },
+            {
+              "jobName": "extra-b-test-16-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.9,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:58:22",
+              "scheduleTime": "2026-11-25 14:35:28"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.8,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:49:15",
+              "scheduleTime": "2026-11-25 14:35:25"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 17.7,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:53:06",
+              "scheduleTime": "2026-11-25 14:35:27"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 21.8,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:57:12",
+              "scheduleTime": "2026-11-25 14:35:26"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:59:05",
+              "scheduleTime": "2026-11-25 14:35:25"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 20.5,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:55:59",
+              "scheduleTime": "2026-11-25 14:35:27"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.8,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:59:14",
+              "scheduleTime": "2026-11-25 14:35:27"
+            },
+            {
+              "jobName": "extra-b-test-8-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9.1,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-25 14:34:59",
+              "endTime": "2026-11-25 14:44:29",
+              "scheduleTime": "2026-11-25 14:35:25"
+            },
+            {
+              "jobName": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 52.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-25 14:59:14",
+              "endTime": "2026-11-25 15:51:51",
+              "scheduleTime": "2026-11-25 14:59:38"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.3,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:59:14",
+              "endTime": "2026-11-25 15:17:35",
+              "scheduleTime": "2026-11-25 14:59:18"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.8,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:59:14",
+              "endTime": "2026-11-25 15:03:04",
+              "scheduleTime": "2026-11-25 14:59:19"
+            },
+            {
+              "jobName": "extra-c-perf-test-16-npu-a3 / extra-c-perf-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.9,
+              "pendingMinutes": 1.1,
+              "startTime": "2026-11-25 15:51:52",
+              "endTime": "2026-11-25 16:15:48",
+              "scheduleTime": "2026-11-25 15:52:57"
+            },
+            {
+              "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 34.6,
+              "pendingMinutes": 0.8,
+              "startTime": "2026-11-25 15:51:52",
+              "endTime": "2026-11-25 16:27:18",
+              "scheduleTime": "2026-11-25 15:52:41"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 52.2 min（基线 36.8 min，超出 +42%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 52.2 min（基线 36.8 min，超出 +42%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 115.1,
+              "seg": {
+                "build": 2.0,
+                "build_pend": 0.1,
+                "dt": 52.2,
+                "dt_pend": 1.1,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 52.2,
+                  "base": 36.8,
+                  "soft": 41.8,
+                  "hard": 46.8
+                }
+              ],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45531825472",
+              "project": "sgl-project/sglang",
+              "runNumber": 186281,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+                "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3"
+              ],
+              "jobs": [
+                {
+                  "jobName": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+                  "parent": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+                  "jobId": "139036371323",
+                  "gitcodeCostMin": 52.2,
+                  "jobLog": {
+                    "bytes": 3714138,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                  "parent": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                  "jobId": "139058871325",
+                  "gitcodeCostMin": 34.6,
+                  "jobLog": {
+                    "bytes": 2382403,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 247.9,
+                "check": 0.2,
+                "oth": 0.4,
+                "total": 370.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "base-a-test-cpu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 2.0
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 1.8
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (0)",
+                    "key": "dt",
+                    "disp": 4.8
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (1)",
+                    "key": "dt",
+                    "disp": 13.2
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 22.9
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 21.8
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 20.5
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 23.8
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 9.1
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 52.2
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 18.3
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 22.9
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 34.6
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": 0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "conclusion": {
+                "code": "run_retry",
+                "text": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-26 16:14:16"
+            },
+            "ai": {
+              "points": [
+                "判定与主因：执行时长 115.1 min；该 workflow 被平台重跑（GitHub run_attempt=2，全部 job 重跑一遍），属非业务耗时，是执行时长偏高的主要拉长项。",
+                "其次为测试阶段任务自身耗时：测试阶段 52.2 min 明显偏离基线 36.8 min（+42%），最长测试任务 extra-c-acc-test-16-npu-a3 执行 52.2 min，另 extra-c-perf-test-2-npu-a3 34.6 min、extra-b-test-2-npu-a3 23.8 min，与资源排队无关（测试排队 1.1 min 达标）。",
+                "构建阶段 2.0 min、构建排队 0.1 min 均达标。",
+                "基础设施：日志侧未命中下载/镜像类基础设施异常。"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 186244,
+          "pipelineRunId": "45526806364",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-11-25 10:11:48",
+          "endTime": "2026-11-25 12:01:59",
+          "pickedBy": "未达标Top2",
+          "duration": 110.2,
+          "seg": {
+            "build": 1.9,
+            "build_pend": 0.1,
+            "dt": 38.7,
+            "dt_pend": 5.6,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "set-image-config",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:11:55",
+              "endTime": "2026-11-25 10:12:02",
+              "scheduleTime": "2026-11-25 10:11:59"
+            },
+            {
+              "jobName": "check-changes",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:11:55",
+              "endTime": "2026-11-25 10:12:12",
+              "scheduleTime": "2026-11-25 10:11:58"
+            },
+            {
+              "jobName": "pr-gate / pr-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:12:13",
+              "endTime": "2026-11-25 10:12:21",
+              "scheduleTime": "2026-11-25 10:12:16"
+            },
+            {
+              "jobName": "extra-a-test-npu",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.9,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 10:12:22",
+              "endTime": "2026-11-25 10:14:20",
+              "scheduleTime": "2026-11-25 10:12:24"
+            },
+            {
+              "jobName": "Recommend tests from coverage",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.9,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:12:22",
+              "endTime": "2026-11-25 10:14:18",
+              "scheduleTime": "2026-11-25 10:12:25"
+            },
+            {
+              "jobName": "sgl-router-build-aarch64 / Restore sgl-router",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:12:22",
+              "endTime": "2026-11-25 10:12:37",
+              "scheduleTime": "2026-11-25 10:12:25"
+            },
+            {
+              "jobName": "Analyze failure report / cross-reference failures with recommendations",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 12:01:33",
+              "endTime": "2026-11-25 12:01:58",
+              "scheduleTime": "2026-11-25 12:01:37"
+            },
+            {
+              "jobName": "pr-test-npu-finish",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 12:01:33",
+              "endTime": "2026-11-25 12:01:40",
+              "scheduleTime": "2026-11-25 12:01:36"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 28.1,
+              "pendingMinutes": 4.5,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:46:54",
+              "scheduleTime": "2026-11-25 10:18:50"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 17.9,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:32:50",
+              "scheduleTime": "2026-11-25 10:14:54"
+            },
+            {
+              "jobName": "multimodal-gen-test-1-npu-a3 (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 12.9,
+              "pendingMinutes": 4.7,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:31:54",
+              "scheduleTime": "2026-11-25 10:19:02"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:36:52",
+              "scheduleTime": "2026-11-25 10:14:55"
+            },
+            {
+              "jobName": "multimodal-gen-test-1-npu-a3 (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 16.1,
+              "pendingMinutes": 4.8,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:35:17",
+              "scheduleTime": "2026-11-25 10:19:10"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 20.1,
+              "pendingMinutes": 4.5,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:38:57",
+              "scheduleTime": "2026-11-25 10:18:52"
+            },
+            {
+              "jobName": "extra-b-test-8-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9.3,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:24:12",
+              "scheduleTime": "2026-11-25 10:14:55"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 29.3,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:44:14",
+              "scheduleTime": "2026-11-25 10:14:55"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.2,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:37:04",
+              "scheduleTime": "2026-11-25 10:14:53"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.4,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:33:15",
+              "scheduleTime": "2026-11-25 10:14:54"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 14.3,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:29:11",
+              "scheduleTime": "2026-11-25 10:14:54"
+            },
+            {
+              "jobName": "extra-b-test-16-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.9,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 10:14:20",
+              "endTime": "2026-11-25 10:28:49",
+              "scheduleTime": "2026-11-25 10:14:53"
+            },
+            {
+              "jobName": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 38.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-25 10:44:14",
+              "endTime": "2026-11-25 11:23:19",
+              "scheduleTime": "2026-11-25 10:44:38"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.6,
+              "pendingMinutes": 1.9,
+              "startTime": "2026-11-25 10:44:14",
+              "endTime": "2026-11-25 11:04:45",
+              "scheduleTime": "2026-11-25 10:46:08"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-25 10:44:14",
+              "endTime": "2026-11-25 10:48:21",
+              "scheduleTime": "2026-11-25 10:44:38"
+            },
+            {
+              "jobName": "extra-c-perf-test-16-npu-a3 / extra-c-perf-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.9,
+              "pendingMinutes": 5.4,
+              "startTime": "2026-11-25 11:23:20",
+              "endTime": "2026-11-25 11:52:36",
+              "scheduleTime": "2026-11-25 11:28:43"
+            },
+            {
+              "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 32.7,
+              "pendingMinutes": 5.6,
+              "startTime": "2026-11-25 11:23:20",
+              "endTime": "2026-11-25 12:01:33",
+              "scheduleTime": "2026-11-25 11:28:54"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 5.6 min（超 5 min 红线 0.6 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 5.6 min（超 5 min 红线 0.6 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 110.2,
+              "seg": {
+                "build": 1.9,
+                "build_pend": 0.1,
+                "dt": 38.7,
+                "dt_pend": 5.6,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 5.6
+                }
+              ],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45526806364",
+              "project": "sgl-project/sglang",
+              "runNumber": 186244,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+                "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3"
+              ],
+              "jobs": [
+                {
+                  "jobName": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+                  "parent": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+                  "jobId": "138939548069",
+                  "gitcodeCostMin": 38.7,
+                  "jobLog": {
+                    "bytes": 3099359,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                  "parent": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                  "jobId": "138954657027",
+                  "gitcodeCostMin": 32.6,
+                  "jobLog": {
+                    "bytes": 2387506,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 289.5,
+                "check": 0.2,
+                "oth": 0.5,
+                "total": 146.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "base-a-test-cpu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 1.9
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 1.9
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (0)",
+                    "key": "dt",
+                    "disp": 28.1
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 18.4
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3 (0)",
+                    "key": "dt",
+                    "disp": 12.9
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 29.3
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3 (1)",
+                    "key": "dt",
+                    "disp": 16.1
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (1)",
+                    "key": "dt",
+                    "disp": 20.1
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 9.3
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 22.2
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 13.9
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 38.7
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 20.1
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 23.9
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 32.6
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": 0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "conclusion": {
+                "code": "run_retry",
+                "text": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-26 16:14:20"
+            },
+            "ai": {
+              "points": [
+                "判定与主因：执行时长 110.2 min；该 workflow 被平台重跑（GitHub run_attempt=2，全部 job 重跑一遍），属非业务耗时。",
+                "测试 runner 资源排队超红线：测试排队 5.6 min 超过 5 min 红线 0.6 min，由 extra-c-perf-test-2-npu-a3 等测试任务入队等待造成，属测试 runner 资源排队等待，非业务耗时。",
+                "测试阶段 38.7 min、构建阶段 1.9 min、构建排队 0.1 min 均达标。"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 186769,
+          "pipelineRunId": "45579667958",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-11-25 19:21:30",
+          "endTime": "2026-11-25 20:36:15",
+          "pickedBy": "未达标随机",
+          "duration": 74.8,
+          "seg": {
+            "build": 0.0,
+            "build_pend": 0.0,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "其他",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴未见明显空档，耗时由阶段内并行任务及未纳入指标的其他任务造成。结论：属「指标外型」，建议结合日志进一步拆解（后续接入）。",
+            "ctx": {
+              "dur": 74.8,
+              "seg": {
+                "build": 0.0,
+                "build_pend": 0.0,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45579667958",
+              "project": "sgl-project/sglang",
+              "runNumber": 186769,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 155.1,
+                "check": 0.2,
+                "oth": 0.6,
+                "total": 226.8,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 24.5
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 12.1
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 10.1
+                  },
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 17.2
+                  },
+                  {
+                    "name": "base-a-test-cpu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 1.9
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 20.6
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 2.8
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 35.8
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 17.9
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 12.1
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": -0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=4（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "generatedAt": "2026-11-26 16:14:24"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 74.8 min；各阶段自身耗时与资源排队均在基线内，未检出明显偏离阶段。",
+                "耗时由阶段内并行任务与未纳入指标的其他任务叠加构成，任务时间轴未见明显空档。",
+                "该样本未取到子任务明细，重试等非业务证据待补齐。"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 186276,
+          "pipelineRunId": "45531198738",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-11-25 14:07:27",
+          "endTime": "2026-11-25 14:43:24",
+          "pickedBy": "未达标随机",
+          "duration": 36.0,
+          "seg": {
+            "build": 2.9,
+            "build_pend": 0.1,
+            "dt": 42.3,
+            "dt_pend": 6.5,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "check-changes",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:17:25",
+              "endTime": "2026-11-25 10:17:39",
+              "scheduleTime": "2026-11-25 10:17:28"
+            },
+            {
+              "jobName": "set-image-config",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:17:25",
+              "endTime": "2026-11-25 10:17:31",
+              "scheduleTime": "2026-11-25 10:17:28"
+            },
+            {
+              "jobName": "pr-gate / pr-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:17:39",
+              "endTime": "2026-11-25 10:17:49",
+              "scheduleTime": "2026-11-25 10:17:42"
+            },
+            {
+              "jobName": "Recommend tests from coverage",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.5,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:17:49",
+              "endTime": "2026-11-25 10:19:25",
+              "scheduleTime": "2026-11-25 10:17:53"
+            },
+            {
+              "jobName": "extra-a-test-npu",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.9,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:17:49",
+              "endTime": "2026-11-25 10:20:46",
+              "scheduleTime": "2026-11-25 10:17:53"
+            },
+            {
+              "jobName": "sgl-router-build-aarch64 / Restore sgl-router",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 10:17:49",
+              "endTime": "2026-11-25 10:18:03",
+              "scheduleTime": "2026-11-25 10:17:53"
+            },
+            {
+              "jobName": "Analyze failure report / cross-reference failures with recommendations",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 12:06:08",
+              "endTime": "2026-11-25 12:06:26",
+              "scheduleTime": "2026-11-25 12:06:11"
+            },
+            {
+              "jobName": "pr-test-npu-finish",
+              "jobType": "BUILD",
+              "jobStatus": "FAILED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 12:06:08",
+              "endTime": "2026-11-25 12:06:15",
+              "scheduleTime": "2026-11-25 12:06:11"
+            },
+            {
+              "jobName": "set-image-config",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:29",
+              "endTime": "2026-11-25 10:17:31",
+              "scheduleTime": "2026-11-25 10:17:28"
+            },
+            {
+              "jobName": "pr-gate / pr-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:29",
+              "endTime": "2026-11-25 10:17:49",
+              "scheduleTime": "2026-11-25 10:17:42"
+            },
+            {
+              "jobName": "Recommend tests from coverage",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.5,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:29",
+              "endTime": "2026-11-25 10:19:25",
+              "scheduleTime": "2026-11-25 10:17:53"
+            },
+            {
+              "jobName": "sgl-router-build-aarch64 / Restore sgl-router",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:29",
+              "endTime": "2026-11-25 10:18:03",
+              "scheduleTime": "2026-11-25 10:17:53"
+            },
+            {
+              "jobName": "check-changes",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:29",
+              "endTime": "2026-11-25 10:17:39",
+              "scheduleTime": "2026-11-25 10:17:28"
+            },
+            {
+              "jobName": "extra-a-test-npu",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.9,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:20:46",
+              "scheduleTime": "2026-11-25 10:17:53"
+            },
+            {
+              "jobName": "Analyze failure report / cross-reference failures with recommendations",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:43:03",
+              "endTime": "2026-11-25 14:43:23",
+              "scheduleTime": "2026-11-25 14:43:06"
+            },
+            {
+              "jobName": "pr-test-npu-finish",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 14:43:03",
+              "endTime": "2026-11-25 14:43:08",
+              "scheduleTime": "2026-11-25 14:43:06"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 11.9,
+              "pendingMinutes": 6.5,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:39:06",
+              "scheduleTime": "2026-11-25 10:27:14"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.6,
+              "pendingMinutes": 6.4,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:31:42",
+              "scheduleTime": "2026-11-25 10:27:09"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.7,
+              "pendingMinutes": 6.3,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:49:42",
+              "scheduleTime": "2026-11-25 10:27:02"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 17.6,
+              "pendingMinutes": 6.2,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:44:35",
+              "scheduleTime": "2026-11-25 10:26:57"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.1,
+              "pendingMinutes": 6.2,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:49:01",
+              "scheduleTime": "2026-11-25 10:26:55"
+            },
+            {
+              "jobName": "extra-b-test-16-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.3,
+              "pendingMinutes": 5.7,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:44:46",
+              "scheduleTime": "2026-11-25 10:26:29"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.1,
+              "pendingMinutes": 6.3,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:40:09",
+              "scheduleTime": "2026-11-25 10:27:06"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 28,
+              "pendingMinutes": 6.1,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:54:54",
+              "scheduleTime": "2026-11-25 10:26:54"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 17.7,
+              "pendingMinutes": 6.2,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:44:41",
+              "scheduleTime": "2026-11-25 10:26:58"
+            },
+            {
+              "jobName": "extra-b-test-8-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 8.2,
+              "pendingMinutes": 5.6,
+              "startTime": "2026-11-25 10:20:46",
+              "endTime": "2026-11-25 10:34:33",
+              "scheduleTime": "2026-11-25 10:26:19"
+            },
+            {
+              "jobName": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 42.3,
+              "pendingMinutes": 0.8,
+              "startTime": "2026-11-25 10:54:55",
+              "endTime": "2026-11-25 11:38:05",
+              "scheduleTime": "2026-11-25 10:55:45"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.4,
+              "pendingMinutes": 3.8,
+              "startTime": "2026-11-25 10:54:55",
+              "endTime": "2026-11-25 11:17:04",
+              "scheduleTime": "2026-11-25 10:58:42"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.6,
+              "pendingMinutes": 1.2,
+              "startTime": "2026-11-25 10:54:55",
+              "endTime": "2026-11-25 10:59:42",
+              "scheduleTime": "2026-11-25 10:56:08"
+            },
+            {
+              "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "FAILED",
+              "durationMinutes": 14.8,
+              "pendingMinutes": 0.8,
+              "startTime": "2026-11-25 11:38:05",
+              "endTime": "2026-11-25 11:53:38",
+              "scheduleTime": "2026-11-25 11:38:50"
+            },
+            {
+              "jobName": "extra-c-perf-test-16-npu-a3 / extra-c-perf-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 24.3,
+              "pendingMinutes": 3.8,
+              "startTime": "2026-11-25 11:38:05",
+              "endTime": "2026-11-25 12:06:08",
+              "scheduleTime": "2026-11-25 11:41:51"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 17.7,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:44:41",
+              "scheduleTime": "2026-11-25 10:26:58"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.6,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:31:42",
+              "scheduleTime": "2026-11-25 10:27:09"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 17.6,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:44:35",
+              "scheduleTime": "2026-11-25 10:26:57"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.1,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:49:01",
+              "scheduleTime": "2026-11-25 10:26:55"
+            },
+            {
+              "jobName": "extra-b-test-8-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 8.2,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:34:33",
+              "scheduleTime": "2026-11-25 10:26:19"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 11.9,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:39:06",
+              "scheduleTime": "2026-11-25 10:27:14"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.1,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:40:09",
+              "scheduleTime": "2026-11-25 10:27:06"
+            },
+            {
+              "jobName": "extra-b-test-16-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.3,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:44:46",
+              "scheduleTime": "2026-11-25 10:26:29"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.7,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:49:42",
+              "scheduleTime": "2026-11-25 10:27:02"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 28,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:54:54",
+              "scheduleTime": "2026-11-25 10:26:54"
+            },
+            {
+              "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 35,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 14:43:03",
+              "scheduleTime": "2026-11-25 14:08:04"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.6,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 10:59:42",
+              "scheduleTime": "2026-11-25 10:56:08"
+            },
+            {
+              "jobName": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 42.3,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 11:38:05",
+              "scheduleTime": "2026-11-25 10:55:45"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.4,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 11:17:04",
+              "scheduleTime": "2026-11-25 10:58:42"
+            },
+            {
+              "jobName": "extra-c-perf-test-16-npu-a3 / extra-c-perf-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 24.3,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 14:07:30",
+              "endTime": "2026-11-25 12:06:08",
+              "scheduleTime": "2026-11-25 11:41:51"
+            }
+          ],
+          "cls": {
+            "code": "②",
+            "name": "混合型",
+            "flags": [
+              "排队超红线",
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ],
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "排队超时：测试排队 6.5 min（超 5 min 红线 1.5 min）；任务执行超时：测试 42.3 min（基线 36.8 min，超出 +15%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "排队超时：测试排队 6.5 min（超 5 min 红线 1.5 min）",
+              "任务执行超时：测试 42.3 min（基线 36.8 min，超出 +15%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 36.0,
+              "seg": {
+                "build": 2.9,
+                "build_pend": 0.1,
+                "dt": 42.3,
+                "dt_pend": 6.5,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 6.5
+                }
+              ],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 42.3,
+                  "base": 36.8,
+                  "soft": 41.8,
+                  "hard": 46.8
+                }
+              ],
+              "gaps": [
+                {
+                  "start": "2026-11-25 12:06:26",
+                  "end": "2026-11-25 14:07:30",
+                  "dur": 121.1
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "45531198738",
+              "project": "sgl-project/sglang",
+              "runNumber": 186276,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3"
+              ],
+              "jobs": [
+                {
+                  "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                  "parent": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                  "jobId": "139015566387",
+                  "gitcodeCostMin": 35.0,
+                  "jobLog": {
+                    "bytes": 2395598,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [
+                {
+                  "stage": "extra-c-perf-test-2-npu-a3",
+                  "key": "dt",
+                  "jobType": "DT",
+                  "span": 35.0,
+                  "waveSpan": 185.0,
+                  "occ": 15.6,
+                  "retries": null,
+                  "basis": "span",
+                  "enqueue": "11-25 11:38:05",
+                  "nLate": 0,
+                  "delay": 0.0,
+                  "criticalPath": 35.0,
+                  "lateMax": {
+                    "name": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                    "olJob": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                    "enq": "11-25 11:38:05",
+                    "pend": 0.8,
+                    "dur": 14.8
+                  },
+                  "nativeRetry": "GitHub attempt=3",
+                  "deviating": true,
+                  "needAi": true
+                }
+              ],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 238.2,
+                "check": 0.2,
+                "oth": 0.5,
+                "total": 271.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 1.5
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 2.9
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 17.7
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (0)",
+                    "key": "dt",
+                    "disp": 4.5
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 28.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 8.2
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (1)",
+                    "key": "dt",
+                    "disp": 11.9
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 22.7
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 18.3
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 35.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 20.9
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 42.3
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 24.3
+                  },
+                  {
+                    "name": "base-a-test-cpu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": 0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=3（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "conclusion": {
+                "code": "stage_retry",
+                "text": "测试阶段发生重试，属非业务耗时（GitHub attempt=3 佐证）；GitHub run_attempt=3（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时",
+                "needAi": true
+              },
+              "generatedAt": "2026-11-26 16:14:30"
+            },
+            "ai": {
+              "points": [
+                "判定与主因：该 workflow 被平台重跑（GitHub run_attempt=3，全部 job 重跑一遍），属非业务耗时。",
+                "测试阶段 42.3 min 轻度偏离基线 36.8 min（+15%），由测试任务自身执行耗时构成。",
+                "测试排队 6.5 min 超过 5 min 红线 1.5 min，属测试 runner 资源排队等待，非业务耗时。",
+                "构建阶段 2.9 min、构建排队 0.1 min 均达标。"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 186776,
+          "pipelineRunId": "45580732140",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-11-25 19:16:28",
+          "endTime": "2026-11-25 20:32:22",
+          "pickedBy": "未达标随机",
+          "duration": 75.9,
+          "seg": {
+            "build": 3.2,
+            "build_pend": 0.1,
+            "dt": 24.1,
+            "dt_pend": 1.5,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "pr-gate / pr-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 19:16:31",
+              "endTime": "2026-11-25 19:16:41",
+              "scheduleTime": "2026-11-25 19:16:34"
+            },
+            {
+              "jobName": "set-image-config",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 19:16:31",
+              "endTime": "2026-11-25 17:15:43",
+              "scheduleTime": "2026-11-25 17:15:40"
+            },
+            {
+              "jobName": "check-changes",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-25 19:16:39",
+              "endTime": "2026-11-25 17:28:57",
+              "scheduleTime": "2026-11-25 17:28:43"
+            },
+            {
+              "jobName": "Recommend tests from coverage",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.8,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 19:16:41",
+              "endTime": "2026-11-25 19:18:31",
+              "scheduleTime": "2026-11-25 19:16:44"
+            },
+            {
+              "jobName": "extra-a-test-npu",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 19:16:41",
+              "endTime": "2026-11-25 19:19:55",
+              "scheduleTime": "2026-11-25 19:16:45"
+            },
+            {
+              "jobName": "sgl-router-build-aarch64 / Restore sgl-router",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 19:16:41",
+              "endTime": "2026-11-25 19:16:58",
+              "scheduleTime": "2026-11-25 19:16:44"
+            },
+            {
+              "jobName": "Analyze failure report / cross-reference failures with recommendations",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 20:31:56",
+              "endTime": "2026-11-25 20:32:21",
+              "scheduleTime": "2026-11-25 20:32:00"
+            },
+            {
+              "jobName": "pr-test-npu-finish",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-25 20:31:56",
+              "endTime": "2026-11-25 20:32:02",
+              "scheduleTime": "2026-11-25 20:31:59"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.5,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:34:04",
+              "scheduleTime": "2026-11-25 19:20:35"
+            },
+            {
+              "jobName": "extra-b-test-16-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.7,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:39:06",
+              "scheduleTime": "2026-11-25 19:20:26"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.1,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:43:30",
+              "scheduleTime": "2026-11-25 19:20:24"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 20,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:40:25",
+              "scheduleTime": "2026-11-25 19:20:24"
+            },
+            {
+              "jobName": "extra-b-test-2-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 21,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:41:27",
+              "scheduleTime": "2026-11-25 19:20:25"
+            },
+            {
+              "jobName": "multimodal-gen-test-4-npu-a3 (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.8,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:25:22",
+              "scheduleTime": "2026-11-25 19:20:37"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 19.9,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:40:23",
+              "scheduleTime": "2026-11-25 19:20:27"
+            },
+            {
+              "jobName": "extra-b-test-4-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 14.7,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:35:07",
+              "scheduleTime": "2026-11-25 19:20:26"
+            },
+            {
+              "jobName": "extra-b-test-8-npu-a3 / run (0)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9.5,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:29:52",
+              "scheduleTime": "2026-11-25 19:20:25"
+            },
+            {
+              "jobName": "extra-b-test-1-npu-a3 / run (1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 16.7,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-25 19:19:55",
+              "endTime": "2026-11-25 19:37:07",
+              "scheduleTime": "2026-11-25 19:20:27"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.5,
+              "pendingMinutes": 1.5,
+              "startTime": "2026-11-25 19:43:30",
+              "endTime": "2026-11-25 19:48:26",
+              "scheduleTime": "2026-11-25 19:44:58"
+            },
+            {
+              "jobName": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-25 19:43:30",
+              "endTime": "2026-11-25 20:07:08",
+              "scheduleTime": "2026-11-25 19:43:54"
+            },
+            {
+              "jobName": "extra-c-acc-test-2-npu-a3 / extra-c-acc-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 17,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-25 19:43:30",
+              "endTime": "2026-11-25 20:01:13",
+              "scheduleTime": "2026-11-25 19:44:11"
+            },
+            {
+              "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 24.1,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-25 20:07:09",
+              "endTime": "2026-11-25 20:31:56",
+              "scheduleTime": "2026-11-25 20:07:50"
+            }
+          ],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "其他",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴未见明显空档，耗时由阶段内并行任务及未纳入指标的其他任务造成。结论：属「指标外型」，建议结合日志进一步拆解（后续接入）。",
+            "ctx": {
+              "dur": 75.9,
+              "seg": {
+                "build": 3.2,
+                "build_pend": 0.1,
+                "dt": 24.1,
+                "dt_pend": 1.5,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45580732140",
+              "project": "sgl-project/sglang",
+              "runNumber": 186776,
+              "deviatingStages": [],
+              "selected": [
+                "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3"
+              ],
+              "jobs": [
+                {
+                  "jobName": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                  "parent": "extra-c-perf-test-2-npu-a3 / extra-c-perf-test-2-npu-a3",
+                  "jobId": "139193165871",
+                  "gitcodeCostMin": 24.1,
+                  "jobLog": {
+                    "bytes": 2195891,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+                  "parent": "extra-c-acc-test-16-npu-a3 / extra-c-acc-test-16-npu-a3",
+                  "jobId": "139180625554",
+                  "gitcodeCostMin": 23.2,
+                  "jobLog": {
+                    "bytes": 3254207,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 178.8,
+                "check": 0.2,
+                "oth": 0.5,
+                "total": 215.8,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "base-a-test-cpu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 1.8
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 3.2
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (1)",
+                    "key": "dt",
+                    "disp": 13.5
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 18.7
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 23.1
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 20.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (0)",
+                    "key": "dt",
+                    "disp": 4.8
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 19.9
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 9.4
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 17.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 23.2
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 24.1
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": 0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=5（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "conclusion": {
+                "code": "run_retry",
+                "text": "GitHub run_attempt=5（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-26 16:14:34"
+            },
+            "ai": {
+              "points": [
+                "判定与主因：执行时长 75.9 min；该 workflow 被平台重跑（GitHub run_attempt=5，全部 job 重跑一遍），属非业务耗时。",
+                "各阶段自身耗时与资源排队均在基线内，执行时长由阶段内并行任务与未纳入指标的其他任务叠加构成，任务时间轴未见明显空档。"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "⑤",
+          "name": "指标外型",
+          "count": 2,
+          "total": 5,
+          "text": "抽样调查后发现，2 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或流水线中段空档。",
+          "range": "未覆盖耗时"
+        },
+        "specials": [
+          {
+            "code": "③",
+            "name": "执行型",
+            "runNumber": 186281,
+            "text": "属执行型：测试 52.2 min（基线 36.8 min）"
+          },
+          {
+            "code": "①",
+            "name": "资源排队型",
+            "runNumber": 186244,
+            "text": "属资源排队型：测试排队 5.6 min（超 5 min 红线 0.6 min）"
+          },
+          {
+            "code": "②",
+            "name": "混合型",
+            "runNumber": 186276,
+            "text": "属混合型：排队超线且 测试 同时偏离基线"
+          }
+        ],
+        "advice": [
+          "① 抓取对应单次执行的子任务明细，确认是否为未纳入指标的任务类型所致；",
+          "② 建议把该类任务纳入指标体系后再评估。",
+          "③ 另有 3 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              186281,
+              186244,
+              186276,
+              186776
+            ],
+            "text": "GitHub 流水线被平台重跑：当日多个样本的 workflow 被 Re-run（run_attempt 2~5，全部 job 重跑一遍），重跑部分属非业务耗时，是这些样本执行时长偏高的主要拉长项。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 186281,
+            "title": "测试阶段明显偏离",
+            "text": "除共性（平台重跑）外，测试阶段 52.2 min 明显偏离基线 36.8 min（+42%），由测试任务自身执行耗时构成——最长任务 extra-c-acc-test-16-npu-a3 执行 52.2 min，另 extra-c-perf-test-2-npu-a3 34.6 min；测试排队 1.1 min 达标，与资源排队无关。"
+          },
+          {
+            "runNumber": 186244,
+            "title": "测试 runner 资源排队超红线",
+            "text": "除共性外，测试排队 5.6 min 超过 5 min 红线 0.6 min，由测试任务 extra-c-perf-test-2-npu-a3（pend 5.6 min）入队等待造成，属测试 runner 资源排队等待，非业务耗时；测试阶段 38.7 min 达标。"
+          },
+          {
+            "runNumber": 186769,
+            "title": "各阶段均在基线内，由其他任务叠加",
+            "text": "各阶段自身耗时与资源排队均在基线内，执行时长由阶段内并行任务与未纳入指标的其他任务叠加构成，任务时间轴未见明显空档；该样本未取到子任务明细，重试等非业务证据待补齐。"
+          },
+          {
+            "runNumber": 186276,
+            "title": "测试 runner 资源排队超红线",
+            "text": "除共性外，测试排队 6.5 min 超过 5 min 红线 1.5 min，属测试 runner 资源排队等待，非业务耗时。"
+          },
+          {
+            "runNumber": 186276,
+            "title": "测试阶段轻度偏离",
+            "text": "测试阶段 42.3 min 轻度偏离基线 36.8 min（+15%），由测试任务自身执行耗时构成。"
+          },
+          {
+            "runNumber": 186776,
+            "title": "各阶段均在基线内，由其他任务叠加",
+            "text": "除共性外，各阶段自身耗时与资源排队均在基线内，执行时长由阶段内并行任务与未纳入指标的其他任务叠加构成，任务时间轴未见明显空档。"
+          }
+        ],
+        "advice": "① 核查 GitHub Actions 对 sglang 仓 workflow 的自动 Re-run 触发条件（当日多样本 run_attempt 2~5），定位并压降平台重跑带来的非业务耗时。② 评估测试 runner 资源池容量与调度策略，缓解测试任务 5.6~6.5 min 的入队等待（超 5 min 红线）。③ 评估测试阶段超长任务（extra-c-acc-test-16-npu-a3 单任务 52.2 min 等）的耗时构成，考虑测试分片再均衡。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-25",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "date_range": {
+    "start": "",
+    "end": "",
+    "_comment": "采集区间（与看板「PR 执行时长」页一致，按【流水线开始时间 startTime】筛选，粒度=流水线执行而非 PR）。不区分工作日（周末/法定节假日同样统计）。默认留空 = 每日取「前一个自然日」单日；仅在回溯补数时才显式填写 start/end（如 2026-11-06 ~ 2026-11-12），或用 run_pipeline.py --start/--end 临时覆盖。注：2026-11-22 之前的日期不再纳入分析（页面 ANALYSIS_START=2026-11-22），更早的归档只作为 28 天滚动基线的样本保留。"
+  },
+  "target": {
+    "_comment": "采集范围。products 留空=全部产品（由 T1 自动发现 projectId，社区/开源组件即此清单）；exclude 为排除清单，命中即剔除（如 CANN）；name_filter 非空时，只保留名称命中关键字的仓（大小写不敏感，仅用于调试时「先只跑某社区」，留空=全量）；visibility 为开源类型过滤（private=私有 / internal-source=内部开源 / public=外部开源），留空=不过滤",
+    "products": [],
+    "exclude": ["CANN"],
+    "name_filter": [],
+    "visibility": []
+  },
+  "community_thresholds": {
+    "_comment": "社区级超阈值。total_min 取值优先级：接口 ops-overview/main 返回的 targetMinutes（看板当前开源组件阈值，step_1 自动带出并存进 step_1_scope.json 的 thresholds）> 本文件 overrides > default。total_min=门禁总时长上限；queue_min=排队上限；stage_share_max=编译/测试各占总时长上限",
+    "default": { "total_min": 60, "queue_min": 5, "stage_share_max": 0.5 },
+    "_overrides_comment": "13 个开源组件的看板阈值快照（2026-11-18 取数）。接口 targetMinutes 缺失时以此为准，再缺则回落 default=60：CANN、SgLang 接口返回空值，按 60 兜底",
+    "overrides": {
+      "openUBMC": 60,
+      "AscendForPyTorch": 90,
+      "CANN": 60,
+      "MindIE": 60,
+      "MindStudio": 60,
+      "MindCluster": 60,
+      "Ascend-CANN": 60,
+      "boostkit": 60,
+      "HPCKit": 60,
+      "MindSpeed": 60,
+      "vllm-ascend": 60,
+      "Triton_Ascend": 60,
+      "SgLang": 60
+    }
+  },
+  "baseline": {
+    "_comment": "经验值/基线口径（后续 P2 使用，本阶段仅占位）",
+    "window_days": 28,
+    "aggregate": "median",
+    "k_hard": 2,
+    "k_soft": 1,
+    "floor": 0.15,
+    "min_samples": 8,
+    "relative_boost": 1.2
+  },
+  "sampling": {
+    "_comment": "采样配额（后续 P2 使用，本阶段仅占位）。分治：当日候选量 ≤ daily_budget 时全量分析（候选本身就少，采样无意义）；超预算才走「头部 top-N + 分层配额」并按严重度截断到 daily_budget",
+    "mode": "adaptive",
+    "daily_budget": 20,
+    "head_top_n": 3
+  },
+  "analysis": {
+    "_comment": "AI 根因分析开关与接口（本阶段预留，enabled=false 时只做采集）",
+    "enabled": false,
+    "profile": "agent/analysis_profile.json",
+    "task_doc": "agent/agent_task.md"
+  },
+  "project_id_map": {
+    "_comment": "可选兜底。产品 -> projectId 优先从 T1 自动发现；此处仅在发现失败时兜底",
+    "MindStudio": "300037",
+    "Ascend-CANN": "300057",
+    "boostkit": "300059",
+    "SgLang": "300134"
+  },
+  "chrome": {
+    "_comment": "浏览器自举。debug_port 不通时按 chrome_path 自动拉起 Chrome 并导航到 PR 看板；user_data_dir 复用与 nightly-rca 同一 profile 以共享登录态",
+    "debug_port": 9222,
+    "chrome_path": "",
+    "user_data_dir": "C:\\Users\\Administrator\\AppData\\Local\\openlibing-rca-chrome",
+    "start_url": "https://www.openlibing.com/apps/eCDashboard",
+    "tab_url_substring": "openlibing",
+    "request_timeout_ms": 900000,
+    "inter_request_delay_ms": 250
+  },
+  "collect": {
+    "t1_page_size": 100,
+    "detail_page_size": 100,
+    "run_page_size": 100,
+    "run_pipeline_status": "true",
+    "_run_pipeline_status_comment": "流水线执行口径：'true'=只取成功执行（COMPLETED，看板默认），'false'=只取失败执行（FAILED），''=全部",
+    "request_concurrency": 5,
+    "retry_times": 5,
+    "retry_backoff_ms": [1500, 2500, 4000, 6000],
+    "request_delay_ms": 1000,
+    "retry_rounds": 3,
+    "retry_round_wait_ms": 20000,
+    "_rate_comment": "openLiBing 网关（华为 WAF）对短时间内的并发突发/反复重跑敏感，会返回 401 空响应、严重时会话被踢回登录页。当前用 conc=5 + 仓间隔 1s；失败仓走 retry_rounds 轮补采（每轮间隔 20s、仓间隔 3s），避免整批重拉放大流量"
+  },
+  "cache": {
+    "_comment": "增量采集：enabled=true 时第 2 步只请求「已采集截止日+1 ~ 请求截止日」的新区间（截止日记在 state/cache/collection.json 的 collectedEnd，缺失时以现有归档最大日期兜底），第 4 步只重写本次区间、区间外的历史归档保留；要回溯补更早历史用 run_pipeline.py --fresh 走全量",
+    "enabled": true,
+    "path": "cache/collection.json"
+  }
+}

@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>代码仓分析 · torchair · 2026-11-19</title><style>
+:root{--bg:#f2f4f8;--card:#fff;--line:#e2e7ef;--ink:#1f2a37;--sub:#64707f;
+--blue:#2b6cb0;--warn:#b26a00;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.6 "Microsoft YaHei","PingFang SC",Segoe UI,sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;background:#1f2a37;color:#fff;padding:11px 20px}
+.hdt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{color:#9fb0c4}
+.hdt b{font-weight:600}
+.hdt .mut{color:#b9c6d6}
+.hdt .mut b{color:#fff;font-weight:600}
+.close{background:transparent;border:1px solid #55637a;color:#cfd8e3;border-radius:4px;padding:3px 10px;cursor:pointer;font-size:12px}
+.wrap{max-width:1320px;margin:0 auto;padding:16px 20px 40px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
+.tag.c1{background:#e6f0fb;color:#1f5fa8}.tag.c2{background:#fdeee0;color:#b26a00}
+.tag.c3{background:#fdf1e2;color:#a56a12}.tag.c4{background:#e8f5ee;color:#1f7a4d}
+.tag.c5{background:#f2eafb;color:#6b3fa0}
+.hd .tag.c1,.hd .tag.c2,.hd .tag.c3{background:#fff3d6;color:#a56a12}
+.pane{border-radius:6px;padding:9px 12px;margin-bottom:8px;font-size:13px}
+.pane-common{background:#eef5fd;border:1px solid #cfe2f7}
+.pane-special{background:#fdf6ec;border:1px solid #f3dfc2}
+.pane-advice{background:#eef7f1;border:1px solid #cfe8db}
+.ptag{display:inline-block;background:#2b6cb0;color:#fff;border-radius:3px;padding:1px 7px;font-size:12px;margin-right:6px}
+.pane-special .ptag{background:#c67f2e}.pane-advice .ptag{background:#2a8f72}
+ol.tight{margin:5px 0 0 20px;padding:0}ol.tight li{margin:2px 0}
+.cards{display:flex;gap:12px;margin:12px 0}
+.card{flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 13px}
+.ct{color:var(--sub);font-size:12px;margin-bottom:4px}
+.card b{font-size:15px}.card b.warn{color:var(--warn)}
+.mut{color:var(--sub)}
+.sec{display:flex;align-items:baseline;gap:12px;margin:16px 0 8px}
+.sect{font-weight:600;font-size:14px}
+.secs{color:var(--sub);font-size:12px}
+.bars{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.brow{display:flex;align-items:center;gap:10px;margin:5px 0}
+.bl{width:74px;text-align:right;color:var(--sub);font-size:12px;flex:none}
+.brow.mean .bl{color:var(--ink);font-weight:600}
+.btrack{flex:1;display:flex;height:27px;border-radius:3px;overflow:hidden;background:#edf1f6}
+.bv{width:64px;text-align:right;font-size:12px;flex:none}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;overflow:hidden;white-space:nowrap}
+.seg.wait{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 4px,transparent 4px 8px)}
+.brow.mean .btrack{opacity:.92}
+.legend{margin:8px 0 0;color:var(--sub);font-size:12px}
+.lg{display:inline-block;width:14px;height:11px;border-radius:2px;margin:0 5px 0 12px;vertical-align:middle}
+.lg:first-child{margin-left:0}.lg.wait{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 3px,transparent 3px 6px)}
+.read{margin-top:4px;font-size:12px}
+table.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;font-size:12.5px}
+.tbl th{background:#f0f3f8;color:var(--sub);font-weight:600;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctr{text-align:center}
+.mono{font-family:Consolas,Menlo,monospace}
+.pill{display:inline-block;padding:0 6px;border-radius:9px;font-size:12px;margin-right:4px}
+.p-amber{background:#fdf1e2;color:#a56a12}.p-red{background:#fdeceb;color:#c0392b}
+.ev{background:#eef5fd;border:1px solid #cfe2f7;color:var(--blue);border-radius:4px;padding:2px 9px;cursor:pointer;font-size:12px}
+.ev:hover{background:#e2eefb}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,28,40,.5);z-index:9;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:8px;width:880px;max-width:94vw;max-height:82vh;display:flex;flex-direction:column}
+.mhd{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.mclose{background:#f0f3f8;border:1px solid var(--line);border-radius:4px;padding:3px 10px;cursor:pointer;font-size:12px}
+.mbd{padding:13px 16px;overflow:auto}
+.evh{font-weight:600;margin-bottom:8px}
+.evl{padding:4px 0;border-bottom:1px dashed #eef1f6}
+.evl .hot{color:#c0392b;font-weight:600;margin-left:6px}
+.evl .ok{color:#1f7a4d;margin-left:6px}
+.evtbl{width:100%;border-collapse:collapse;margin:2px 0 8px}
+.evtbl th,.evtbl td{border-bottom:1px solid #eef1f6;padding:5px 9px;font-size:12.5px;text-align:left}
+.evtbl th{color:#7b879a;font-weight:600;background:#f7f9fc;white-space:nowrap}
+.evtbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.evtbl .hot{color:#c0392b;font-weight:600}
+.evtbl .warn{color:#c58a12;font-weight:600}
+.evtbl .ok{color:#1f7a4d}
+.evtbl .mut{color:#7b879a}
+.tag-retry{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;font-size:11px;
+  background:#fdf1e2;color:#a56a12}
+.evnote{margin-top:10px;color:var(--sub);font-size:12px}
+.evconclbox{margin-top:10px;border:1px solid var(--line);border-radius:6px;
+  padding:8px 12px;background:#fbfcfe}
+.evconclbox .ct{font-weight:600;color:var(--sub);font-size:12px;margin-bottom:2px}
+.evconcl{margin:2px 0 0 20px;padding:0;color:#333;font-size:12.5px;line-height:1.85}
+.evconcl li{margin:2px 0}
+.evconcl1{color:#333;font-size:12.5px;line-height:1.85}
+.foot{margin-top:12px;font-size:12px;line-height:1.8}
+</style></head><body><div class="hd"><div class="hdt">
+<span class="crumb">代码仓分析</span><b>torchair</b>
+<span class="tag c4">正常</span>
+<span class="mut">执行时长 P90 <b>27.2</b> min，基线 <b>22.4</b> min，超出 <b>+21.4%</b>
+· 样本 当日 27 次执行中取最慢 5 条</span></div>
+<button class="close">关闭(Esc)</button></div>
+<div class="wrap">
+<div class="pane pane-common"><span class="ptag">共性成因</span> 抽样调查后发现，3 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或流水线中段空档。</div><div class="pane pane-special"><span class="ptag">个别问题</span><ol class="tight"><li><b>#594</b>（① 资源排队型）— 属资源排队型：构建排队 11.4 min（超 5 min 红线 6.4 min）</li></ol></div><div class="pane pane-advice"><span class="ptag">建议</span><ol class="tight"><li>① 抓取对应单次执行的子任务明细，确认是否为未纳入指标的任务类型所致；</li><li>② 建议把该类任务纳入指标体系后再评估。</li><li>③ 另有 1 条属其他类型，见「个别问题」。</li></ol></div>
+<div class="cards">
+  <div class="card"><div class="ct">主瓶颈阶段</div><b>其他阶段</b><div class="mut">样本均值 — min</div></div>
+  <div class="card"><div class="ct">共性成因</div><b class="warn">指标外型（未纳入指标的其他任务）</b><div class="mut">3/5 条样本命中：未覆盖耗时</div></div>
+  <div class="card"><div class="ct">最长单次</div><b>41 min</b><div class="mut">#597 · 2026/11/19 14:34:37</div></div>
+</div>
+<div class="sec"><div class="sect">样本对比 · 均值对比</div>
+<div class="secs">同一比例尺（最长样本 = 满格），段内直接标注各阶段分钟数</div></div>
+<div class="bars"><div class="brow"><div class="bl mono">#597</div><div class="btrack"><span class="seg" style="width:3.17%;background:#4a72c8" title="构建 1.3 min"></span><span class="seg wait" style="width:11.46%;background:#9db9e5" title="构建排队 4.7 min">4.7</span><span class="seg" style="width:32.20%;background:#2a8f72" title="测试 13.2 min">13.2</span><span class="seg wait" style="width:6.59%;background:#82c8ac" title="测试排队 2.7 min"></span><span class="seg" style="width:25.12%;background:#c67f2e" title="检查 10.3 min">10.3</span></div><div class="bv mono">41</div></div><div class="brow"><div class="bl mono">#611</div><div class="btrack"><span class="seg" style="width:6.88%;background:#4a72c8" title="构建 1.9 min"></span><span class="seg wait" style="width:14.86%;background:#9db9e5" title="构建排队 4.1 min">4.1</span><span class="seg" style="width:56.16%;background:#2a8f72" title="测试 15.5 min">15.5</span><span class="seg wait" style="width:9.42%;background:#82c8ac" title="测试排队 2.6 min"></span><span class="seg" style="width:5.80%;background:#c67f2e" title="检查 1.6 min"></span></div><div class="bv mono">27.6</div></div><div class="brow"><div class="bl mono">#594</div><div class="btrack"><span class="seg" style="width:4.74%;background:#4a72c8" title="构建 1.3 min"></span><span class="seg wait" style="width:41.61%;background:#9db9e5" title="构建排队 11.4 min">11.4</span><span class="seg" style="width:46.35%;background:#2a8f72" title="测试 12.7 min">12.7</span><span class="seg wait" style="width:0.73%;background:#82c8ac" title="测试排队 0.2 min"></span><span class="seg" style="width:3.28%;background:#c67f2e" title="检查 0.9 min"></span></div><div class="bv mono">27.4</div></div><div class="brow"><div class="bl mono">#619</div><div class="btrack"><span class="seg" style="width:4.78%;background:#4a72c8" title="构建 1.3 min"></span><span class="seg wait" style="width:25.00%;background:#9db9e5" title="构建排队 6.8 min">6.8</span><span class="seg" style="width:47.06%;background:#2a8f72" title="测试 12.8 min">12.8</span><span class="seg wait" style="width:3.68%;background:#82c8ac" title="测试排队 1 min"></span><span class="seg" style="width:2.94%;background:#c67f2e" title="检查 0.8 min"></span></div><div class="bv mono">27.2</div></div><div class="brow"><div class="bl mono">#602</div><div class="btrack"><span class="seg" style="width:4.96%;background:#4a72c8" title="构建 1.3 min"></span><span class="seg wait" style="width:13.74%;background:#9db9e5" title="构建排队 3.6 min">3.6</span><span class="seg" style="width:48.47%;background:#2a8f72" title="测试 12.7 min">12.7</span><span class="seg wait" style="width:1.91%;background:#82c8ac" title="测试排队 0.5 min"></span><span class="seg" style="width:11.07%;background:#c67f2e" title="检查 2.9 min">2.9</span></div><div class="bv mono">26.2</div></div><div class="brow mean"><div class="bl">样本均值</div><div class="btrack"><span class="seg" style="width:5.54%;background:#4a72c8" title="构建 1.4 min"></span><span class="seg wait" style="width:23.89%;background:#9db9e5" title="构建排队 6.1 min">6.1</span><span class="seg" style="width:52.22%;background:#2a8f72" title="测试 13.4 min">13.4</span><span class="seg wait" style="width:5.46%;background:#82c8ac" title="测试排队 1.4 min"></span><span class="seg" style="width:12.88%;background:#c67f2e" title="检查 3.3 min">3.3</span></div><div class="bv mono">25.6</div></div></div>
+<div class="legend"><span class="lg" style="background:#4a72c8"></span>构建<span class="lg wait" style="background:#9db9e5"></span>构建排队<span class="lg" style="background:#2a8f72"></span>测试<span class="lg wait" style="background:#82c8ac"></span>测试排队<span class="lg" style="background:#c67f2e"></span>检查<span class="lg" style="background:#8e99a8"></span>其他</div>
+<div class="read mut">读法：条越长说明该次执行越慢；排队段（构建排队 / 测试排队）以斜纹区分，
+条内数字为该阶段分钟数。</div>
+<div class="sec"><div class="sect">抓取样本明细</div>
+<div class="secs">点击行末「证据」查看该次执行的定性依据（Top2 + 异常/关注 ≤3 条，去重后 ≤ 5 条）</div></div>
+<table class="tbl"><thead><tr>
+<th class="ctr">#</th><th>执行号</th><th>流水线</th><th>启动 ~ 结束</th><th class="num">执行时长</th>
+<th class="num">构建</th><th class="num">构建排队</th><th class="num">测试</th><th class="num">测试排队</th>
+<th class="num">检查</th><th>瓶颈阶段</th><th class="ctr">证据</th>
+</tr></thead><tbody><tr><td class="ctr">1</td><td class="mono">#597</td><td class="mono mut">PR:torchair</td><td class="mono">11/19 14:34:37 ~ 15:15:34</td><td class="num">1.3</td><td class="num">4.7</td><td class="num">13.2</td><td class="num">2.7</td><td class="num">10.3</td><td><span class="pill p-amber">其他</span></td><td class="ctr"><button class="ev" data-ev="1">证据</button></td></tr><tr><td class="ctr">2</td><td class="mono">#611</td><td class="mono mut">PR:torchair</td><td class="mono">11/19 16:33:57 ~ 17:01:31</td><td class="num">1.9</td><td class="num">4.1</td><td class="num">15.5</td><td class="num">2.6</td><td class="num">1.6</td><td><span class="pill p-amber">—</span></td><td class="ctr"><button class="ev" data-ev="2">证据</button></td></tr><tr><td class="ctr">3</td><td class="mono">#594</td><td class="mono mut">PR:torchair</td><td class="mono">11/19 10:59:04 ~ 11:26:28</td><td class="num">1.3</td><td class="num">11.4</td><td class="num">12.7</td><td class="num">0.2</td><td class="num">0.9</td><td><span class="pill p-red">构建排队+排队</span></td><td class="ctr"><button class="ev" data-ev="3">证据</button></td></tr><tr><td class="ctr">4</td><td class="mono">#619</td><td class="mono mut">PR:torchair</td><td class="mono">11/19 20:53:21 ~ 21:20:31</td><td class="num">1.3</td><td class="num">6.8</td><td class="num">12.8</td><td class="num">1</td><td class="num">0.8</td><td><span class="pill p-amber">其他</span></td><td class="ctr"><button class="ev" data-ev="4">证据</button></td></tr><tr><td class="ctr">5</td><td class="mono">#602</td><td class="mono mut">PR:torchair</td><td class="mono">11/19 15:29:11 ~ 15:55:24</td><td class="num">1.3</td><td class="num">3.6</td><td class="num">12.7</td><td class="num">0.5</td><td class="num">2.9</td><td><span class="pill p-amber">其他</span></td><td class="ctr"><button class="ev" data-ev="5">证据</button></td></tr></tbody></table>
+<div class="foot mut">社区 AscendForPyTorch ｜ 分析日 2026-11-19 ｜ 基线窗口 2026-10-23 ~ 2026-11-19（28 天） ｜
+各阶段取【该阶段最长任务耗时 / 最长排队】（关键路径口径）。
+本版规则可定性部分：① 资源排队型 / ④ 正常 / ⑥ 阶段重试型 / ⑦ 其他任务型；②③⑤ 待接入 AI。</div>
+</div>
+<div class="modal" id="ev1"><div class="mbox"><div class="mhd"><span>⑤ 指标外型</span><button class="mclose">关闭(Esc)</button></div><div class="mbd"><div class="evh">规则命中依据 · #597（⑤ 指标外型）</div><table class="evtbl"><thead><tr><th>项目</th><th class="num">时长</th><th class="num">基线</th><th class="num">轻度偏离</th><th class="num">明显偏离</th><th>状态</th></tr></thead><tbody><tr><td>构建</td><td class="num">1.3</td><td class="num">1.4</td><td class="num">≥ 6.4</td><td class="num">≥ 11.4</td><td><span class="ok">达标</span></td></tr><tr><td>构建排队</td><td class="num">4.7</td><td class="num">4.4</td><td class="num">≥ 9.4</td><td class="num">≥ 14.4</td><td><span class="warn">超出期望值</span></td></tr><tr><td>测试</td><td class="num">13.2</td><td class="num">12.9</td><td class="num">≥ 17.9</td><td class="num">≥ 22.9</td><td><span class="ok">达标</span></td></tr><tr><td>测试排队</td><td class="num">2.7</td><td class="num">0.4</td><td class="num">≥ 5.4</td><td class="num">≥ 10.4</td><td><span class="warn">超出期望值</span></td></tr><tr><td>检查</td><td class="num">10.3</td><td class="num">1</td><td class="num">≥ 6</td><td class="num">≥ 11</td><td><span class="warn">轻度偏离</span></td></tr><tr><td>其他</td><td class="num">8.8</td><td class="num">1.3</td><td class="num">≥ 6.3</td><td class="num">≥ 11.3</td><td><span class="warn">轻度偏离</span></td></tr></tbody></table><div class="evl mut">命中标记：阶段偏离基线 · 执行时长明显偏离</div><div class="evconclbox"><div class="ct">结论</div><div class="evconcl1">各阶段中 检查 的耗时已偏离自身基线，但三个阶段的关键路径未能覆盖全部执行时长；该部分耗时需结合子任务时间轴判定真实归属（阶段重试 / 流水线中段空档），未挂任务明细的样本留待 AI 进一步下钻（后续接入）。</div></div><div class="evnote">日志原文证据（正则命中片段）待 AI 阶段接入后填充。</div></div></div></div><div class="modal" id="ev2"><div class="mbox"><div class="mhd"><span>④ 正常</span><button class="mclose">关闭(Esc)</button></div><div class="mbd"><div class="evh">规则命中依据 · #611（④ 正常）</div><table class="evtbl"><thead><tr><th>项目</th><th class="num">时长</th><th class="num">基线</th><th class="num">轻度偏离</th><th class="num">明显偏离</th><th>状态</th></tr></thead><tbody><tr><td>构建</td><td class="num">1.9</td><td class="num">1.4</td><td class="num">≥ 6.4</td><td class="num">≥ 11.4</td><td><span class="ok">达标</span></td></tr><tr><td>构建排队</td><td class="num">4.1</td><td class="num">4.4</td><td class="num">≥ 9.4</td><td class="num">≥ 14.4</td><td><span class="ok">正常</span></td></tr><tr><td>测试</td><td class="num">15.5</td><td class="num">12.9</td><td class="num">≥ 17.9</td><td class="num">≥ 22.9</td><td><span class="ok">达标</span></td></tr><tr><td>测试排队</td><td class="num">2.6</td><td class="num">0.4</td><td class="num">≥ 5.4</td><td class="num">≥ 10.4</td><td><span class="warn">超出期望值</span></td></tr><tr><td>检查</td><td class="num">1.6</td><td class="num">1</td><td class="num">≥ 6</td><td class="num">≥ 11</td><td><span class="ok">达标</span></td></tr><tr><td>其他</td><td class="num">1.9</td><td class="num">1.3</td><td class="num">≥ 6.3</td><td class="num">≥ 11.3</td><td><span class="ok">达标</span></td></tr></tbody></table><div class="evl mut">命中标记：无</div><div class="evconclbox"><div class="ct">结论</div><div class="evconcl1">各阶段耗时与资源排队均在自身基线范围内，属正常波动，不构成异常，不产出原因。</div></div></div></div></div><div class="modal" id="ev3"><div class="mbox"><div class="mhd"><span>① 资源排队型</span><button class="mclose">关闭(Esc)</button></div><div class="mbd"><div class="evh">规则命中依据 · #594（① 资源排队型）</div><table class="evtbl"><thead><tr><th>项目</th><th class="num">时长</th><th class="num">基线</th><th class="num">轻度偏离</th><th class="num">明显偏离</th><th>状态</th></tr></thead><tbody><tr><td>构建</td><td class="num">1.3</td><td class="num">1.4</td><td class="num">≥ 6.4</td><td class="num">≥ 11.4</td><td><span class="ok">达标</span></td></tr><tr><td>构建排队</td><td class="num">11.4</td><td class="num">4.4</td><td class="num">≥ 9.4</td><td class="num">≥ 14.4</td><td><span class="hot">超 5 min 红线</span><span class="warn">超出期望值</span></td></tr><tr><td>测试</td><td class="num">12.7</td><td class="num">12.9</td><td class="num">≥ 17.9</td><td class="num">≥ 22.9</td><td><span class="ok">达标</span></td></tr><tr><td>测试排队</td><td class="num">0.2</td><td class="num">0.4</td><td class="num">≥ 5.4</td><td class="num">≥ 10.4</td><td><span class="ok">正常</span></td></tr><tr><td>检查</td><td class="num">0.9</td><td class="num">1</td><td class="num">≥ 6</td><td class="num">≥ 11</td><td><span class="ok">达标</span></td></tr><tr><td>其他</td><td class="num">0.9</td><td class="num">1.3</td><td class="num">≥ 6.3</td><td class="num">≥ 11.3</td><td><span class="ok">达标</span></td></tr></tbody></table><div class="evl mut">命中标记：排队超红线</div><div class="evconclbox"><div class="ct">结论</div><div class="evconcl1">该次执行中，构建、测试、检查各阶段耗时均落在自身基线范围内，未出现阶段自身的耗时异常；超时由资源排队造成——构建排队 11.4 min（超 5 min 红线 6.4 min）。结论：属资源排队导致的执行变慢（排队主导），无需 AI 进一步下钻。</div></div></div></div></div><div class="modal" id="ev4"><div class="mbox"><div class="mhd"><span>⑤ 指标外型</span><button class="mclose">关闭(Esc)</button></div><div class="mbd"><div class="evh">规则命中依据 · #619（⑤ 指标外型）</div><table class="evtbl"><thead><tr><th>项目</th><th class="num">时长</th><th class="num">基线</th><th class="num">轻度偏离</th><th class="num">明显偏离</th><th>状态</th></tr></thead><tbody><tr><td>构建</td><td class="num">1.3</td><td class="num">1.4</td><td class="num">≥ 6.4</td><td class="num">≥ 11.4</td><td><span class="ok">达标</span></td></tr><tr><td>构建排队</td><td class="num">6.8</td><td class="num">4.4</td><td class="num">≥ 9.4</td><td class="num">≥ 14.4</td><td><span class="hot">超 5 min 红线</span><span class="warn">超出期望值</span></td></tr><tr><td>测试</td><td class="num">12.8</td><td class="num">12.9</td><td class="num">≥ 17.9</td><td class="num">≥ 22.9</td><td><span class="ok">达标</span></td></tr><tr><td>测试排队</td><td class="num">1</td><td class="num">0.4</td><td class="num">≥ 5.4</td><td class="num">≥ 10.4</td><td><span class="warn">超出期望值</span></td></tr><tr><td>检查</td><td class="num">0.8</td><td class="num">1</td><td class="num">≥ 6</td><td class="num">≥ 11</td><td><span class="ok">达标</span></td></tr><tr><td>其他</td><td class="num">4.5</td><td class="num">1.3</td><td class="num">≥ 6.3</td><td class="num">≥ 11.3</td><td><span class="ok">达标</span></td></tr></tbody></table><div class="evl mut">命中标记：排队超红线</div><div class="evconclbox"><div class="ct">结论</div><div class="evconcl1">各阶段耗时与资源排队均已落在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长；该部分耗时需结合子任务时间轴判定真实归属（阶段重试 / 流水线中段空档），未挂任务明细的样本留待 AI 进一步下钻（后续接入）。</div></div><div class="evnote">日志原文证据（正则命中片段）待 AI 阶段接入后填充。</div></div></div></div><div class="modal" id="ev5"><div class="mbox"><div class="mhd"><span>⑤ 指标外型</span><button class="mclose">关闭(Esc)</button></div><div class="mbd"><div class="evh">规则命中依据 · #602（⑤ 指标外型）</div><table class="evtbl"><thead><tr><th>项目</th><th class="num">时长</th><th class="num">基线</th><th class="num">轻度偏离</th><th class="num">明显偏离</th><th>状态</th></tr></thead><tbody><tr><td>构建</td><td class="num">1.3</td><td class="num">1.4</td><td class="num">≥ 6.4</td><td class="num">≥ 11.4</td><td><span class="ok">达标</span></td></tr><tr><td>构建排队</td><td class="num">3.6</td><td class="num">4.4</td><td class="num">≥ 9.4</td><td class="num">≥ 14.4</td><td><span class="ok">正常</span></td></tr><tr><td>测试</td><td class="num">12.7</td><td class="num">12.9</td><td class="num">≥ 17.9</td><td class="num">≥ 22.9</td><td><span class="ok">达标</span></td></tr><tr><td>测试排队</td><td class="num">0.5</td><td class="num">0.4</td><td class="num">≥ 5.4</td><td class="num">≥ 10.4</td><td><span class="warn">超出期望值</span></td></tr><tr><td>检查</td><td class="num">2.9</td><td class="num">1</td><td class="num">≥ 6</td><td class="num">≥ 11</td><td><span class="ok">达标</span></td></tr><tr><td>其他</td><td class="num">5.2</td><td class="num">1.3</td><td class="num">≥ 6.3</td><td class="num">≥ 11.3</td><td><span class="ok">达标</span></td></tr></tbody></table><div class="evl mut">命中标记：无</div><div class="evconclbox"><div class="ct">结论</div><div class="evconcl1">各阶段耗时与资源排队均已落在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长；该部分耗时需结合子任务时间轴判定真实归属（阶段重试 / 流水线中段空档），未挂任务明细的样本留待 AI 进一步下钻（后续接入）。</div></div><div class="evnote">日志原文证据（正则命中片段）待 AI 阶段接入后填充。</div></div></div></div>
+<script>
+(function(){
+  function close(){document.querySelectorAll('.modal.on').forEach(function(m){m.classList.remove('on')});}
+  document.querySelectorAll('.ev').forEach(function(b){
+    b.addEventListener('click',function(){
+      var m=document.getElementById('ev'+b.dataset.ev); if(m) m.classList.add('on');
+    });
+  });
+  document.querySelectorAll('.mclose,.modal').forEach(function(el){
+    el.addEventListener('click',function(e){ if(el.classList.contains('modal')&&e.target!==el) return; close(); });
+  });
+  document.querySelectorAll('.close').forEach(function(b){b.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script></body></html>

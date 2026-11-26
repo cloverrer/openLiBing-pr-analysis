@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>归因分析 2026-11-21</title><style>
+:root{--bg:#f2f4f8;--card:#fff;--line:#e2e7ef;--ink:#1f2a37;--sub:#64707f;
+--blue:#2b6cb0;--warn:#b26a00;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.6 "Microsoft YaHei","PingFang SC",Segoe UI,sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;background:#1f2a37;color:#fff;padding:11px 20px}
+.hdt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{color:#9fb0c4}
+.hdt b{font-weight:600}
+.hdt .mut{color:#b9c6d6}
+.hdt .mut b{color:#fff;font-weight:600}
+.close{background:transparent;border:1px solid #55637a;color:#cfd8e3;border-radius:4px;padding:3px 10px;cursor:pointer;font-size:12px}
+.wrap{max-width:1320px;margin:0 auto;padding:16px 20px 40px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
+.tag.c1{background:#e6f0fb;color:#1f5fa8}.tag.c2{background:#fdeee0;color:#b26a00}
+.tag.c3{background:#fdf1e2;color:#a56a12}.tag.c4{background:#e8f5ee;color:#1f7a4d}
+.tag.c5{background:#f2eafb;color:#6b3fa0}
+.hd .tag.c1,.hd .tag.c2,.hd .tag.c3{background:#fff3d6;color:#a56a12}
+.pane{border-radius:6px;padding:9px 12px;margin-bottom:8px;font-size:13px}
+.pane-common{background:#eef5fd;border:1px solid #cfe2f7}
+.pane-special{background:#fdf6ec;border:1px solid #f3dfc2}
+.pane-advice{background:#eef7f1;border:1px solid #cfe8db}
+.ptag{display:inline-block;background:#2b6cb0;color:#fff;border-radius:3px;padding:1px 7px;font-size:12px;margin-right:6px}
+.pane-special .ptag{background:#c67f2e}.pane-advice .ptag{background:#2a8f72}
+ol.tight{margin:5px 0 0 20px;padding:0}ol.tight li{margin:2px 0}
+.cards{display:flex;gap:12px;margin:12px 0}
+.card{flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 13px}
+.ct{color:var(--sub);font-size:12px;margin-bottom:4px}
+.card b{font-size:15px}.card b.warn{color:var(--warn)}
+.mut{color:var(--sub)}
+.sec{display:flex;align-items:baseline;gap:12px;margin:16px 0 8px}
+.sect{font-weight:600;font-size:14px}
+.secs{color:var(--sub);font-size:12px}
+.bars{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.brow{display:flex;align-items:center;gap:10px;margin:5px 0}
+.bl{width:74px;text-align:right;color:var(--sub);font-size:12px;flex:none}
+.brow.mean .bl{color:var(--ink);font-weight:600}
+.btrack{flex:1;display:flex;height:27px;border-radius:3px;overflow:hidden;background:#edf1f6}
+.bv{width:64px;text-align:right;font-size:12px;flex:none}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;overflow:hidden;white-space:nowrap}
+.seg.wait{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 4px,transparent 4px 8px)}
+.brow.mean .btrack{opacity:.92}
+.legend{margin:8px 0 0;color:var(--sub);font-size:12px}
+.lg{display:inline-block;width:14px;height:11px;border-radius:2px;margin:0 5px 0 12px;vertical-align:middle}
+.lg:first-child{margin-left:0}.lg.wait{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 3px,transparent 3px 6px)}
+.read{margin-top:4px;font-size:12px}
+table.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;font-size:12.5px}
+.tbl th{background:#f0f3f8;color:var(--sub);font-weight:600;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctr{text-align:center}
+.mono{font-family:Consolas,Menlo,monospace}
+.pill{display:inline-block;padding:0 6px;border-radius:9px;font-size:12px;margin-right:4px}
+.p-amber{background:#fdf1e2;color:#a56a12}.p-red{background:#fdeceb;color:#c0392b}
+.ev{background:#eef5fd;border:1px solid #cfe2f7;color:var(--blue);border-radius:4px;padding:2px 9px;cursor:pointer;font-size:12px}
+.ev:hover{background:#e2eefb}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,28,40,.5);z-index:9;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:8px;width:880px;max-width:94vw;max-height:82vh;display:flex;flex-direction:column}
+.mhd{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.mclose{background:#f0f3f8;border:1px solid var(--line);border-radius:4px;padding:3px 10px;cursor:pointer;font-size:12px}
+.mbd{padding:13px 16px;overflow:auto}
+.evh{font-weight:600;margin-bottom:8px}
+.evl{padding:4px 0;border-bottom:1px dashed #eef1f6}
+.evl .hot{color:#c0392b;font-weight:600;margin-left:6px}
+.evl .ok{color:#1f7a4d;margin-left:6px}
+.evtbl{width:100%;border-collapse:collapse;margin:2px 0 8px}
+.evtbl th,.evtbl td{border-bottom:1px solid #eef1f6;padding:5px 9px;font-size:12.5px;text-align:left}
+.evtbl th{color:#7b879a;font-weight:600;background:#f7f9fc;white-space:nowrap}
+.evtbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.evtbl .hot{color:#c0392b;font-weight:600}
+.evtbl .warn{color:#c58a12;font-weight:600}
+.evtbl .ok{color:#1f7a4d}
+.evtbl .mut{color:#7b879a}
+.tag-retry{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;font-size:11px;
+  background:#fdf1e2;color:#a56a12}
+.evnote{margin-top:10px;color:var(--sub);font-size:12px}
+.evconclbox{margin-top:10px;border:1px solid var(--line);border-radius:6px;
+  padding:8px 12px;background:#fbfcfe}
+.evconclbox .ct{font-weight:600;color:var(--sub);font-size:12px;margin-bottom:2px}
+.evconcl{margin:2px 0 0 20px;padding:0;color:#333;font-size:12.5px;line-height:1.85}
+.evconcl li{margin:2px 0}
+.evconcl1{color:#333;font-size:12.5px;line-height:1.85}
+.foot{margin-top:12px;font-size:12px;line-height:1.8}
+</style></head><body><div class="wrap"><div class="sec"><div class="sect">代码仓归因分析 · 2026-11-21</div><div class="secs">共 1 个命中仓（规则定性版，AI 待接入）</div></div><table class="tbl"><thead><tr><th>仓</th><th>社区</th><th>组级判定</th><th class="num">当日 P90</th><th class="num">基线</th><th>命中</th><th>样本定性</th><th class="num">样本数</th></tr></thead><tbody><tr><td><a href="analysis_vllm-ascend_2026-11-21.html">vllm-ascend</a></td><td>vllm-ascend</td><td>正常</td><td class="num">54.7</td><td class="num">79.5</td><td>组级未超线 · 样本命中异常规则</td><td>①资源排队型、③执行型、④正常</td><td class="num">5</td></tr></tbody></table></div></body></html>
