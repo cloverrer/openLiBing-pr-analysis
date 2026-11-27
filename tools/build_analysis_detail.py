@@ -60,7 +60,7 @@ def trim(res):
 def carry_jobs(bucket, out):
     """重跑本步时保留已写回的二次成果：
       · repo.aiSummary（ai_rca.py 写的跨样本汇总）；
-      · sample.jobs（第 6 步任务级取证）；
+      · sample.jobs（第 5 步任务级取证）；
       · sample.cls.logRca / cls.ai（log_rca.py / ai_rca.py 写回的证据与结论）；
       · doc.jobDetail。
     均按 (repoId, pipelineRunId) 对齐；新采样集里保留的样本得以续用旧结论，被剔除的样本自然丢弃。
@@ -181,7 +181,7 @@ def main():
             if not bucket:
                 continue
             out = ANALYSIS_ROOT / d / (safe_name(cname) + ".json")
-            jd = carry_jobs(bucket, out)            # 复用第 6 步已挂上的 sample.jobs
+            jd = carry_jobs(bucket, out)            # 复用第 5 步已挂上的 sample.jobs
             for r in bucket.values():               # 任务级复核：⑤ 中实为其他任务主导的改判 ⑦
                 n_retry += A.apply_task_review(r)
             doc = {"community": cname, "date": d,

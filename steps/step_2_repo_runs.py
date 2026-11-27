@@ -8,7 +8,7 @@
 增量采集（config.cache.enabled=true 且本次未加 --fresh）：
   以 state/cache/collection.json 记录的「已采集截止日 collectedEnd」为准，本次只请求
   [collectedEnd+1, 请求截止日]；区间内没有新日期时直接跳过请求（skipped=true）。
-  历史归档由第 4 步按「只重写本次采集区间」的方式保留，不重复拉取。
+  历史归档由第 3 步按「只重写本次采集区间」的方式保留，不重复拉取。
   需要回溯补更早历史（请求区间早于 collectedEnd）时用 --fresh 走全量重取。
   state 缺失时以现有归档的最大日期作为 collectedEnd 兜底，避免首次升级即全量重拉。
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""第 4 步 逐层归档（按流水线开始日拆分，按开源组件分文件）。
+"""第 3 步 逐层归档（按流水线开始日拆分，按开源组件分文件）。
 
 把本次采集区间内的流水线执行明细按【开始时间 startTime】拆到各自自然日，落到
 「<日期>/<开源组件名>.json」——一个开源组件一天一份，内含该组件当日全部仓的逐条执行。
@@ -64,7 +64,7 @@ def main():
     pstatus = s2.get("pipelineStatus")
 
     if s2.get("skipped"):
-        print("== 第 4 步：本次无新增日期（增量采集），归档保持不变")
+        print("== 第 3 步：本次无新增日期（增量采集），归档保持不变")
         return 0
 
     start = s2.get("startDate") or s1.get("startDate")
@@ -109,7 +109,7 @@ def main():
             rmap = comps[comp]
             n = sum(len(v["runs"]) for v in rmap.values())
             save_json(archive_comp_file(d, comp), {
-                "_doc": doc("step_4_archive", community=comp, date=d,
+                "_doc": doc("step_3_archive", community=comp, date=d,
                             range="%s ~ %s" % (start, end)),
                 "community": comp, "date": d,
                 "range": {"start": start, "end": end},
@@ -131,7 +131,7 @@ def main():
     full = (min(arc_days), max(arc_days)) if arc_days else (start, end)
 
     save_json(ARCHIVE_ROOT / "_range.json", {
-        "_doc": doc("step_4_archive", range="%s ~ %s" % full),
+        "_doc": doc("step_3_archive", range="%s ~ %s" % full),
         "range": {"start": full[0], "end": full[1]},
         "lastRun": {"start": start, "end": end, "days": len(days), "runs": wrote_runs,
                     "mode": "incremental" if (s2.get("incremental") or {}).get("enabled") else "full"},
@@ -147,7 +147,7 @@ def main():
                    "runs": wrote_runs},
     })
 
-    print("== 第 4 步：本次区间 %s ~ %s 共 %d 天，归档 %d 个组件日 / 流水线执行 %d 条（失败 %d）"
+    print("== 第 3 步：本次区间 %s ~ %s 共 %d 天，归档 %d 个组件日 / 流水线执行 %d 条（失败 %d）"
           % (start, end, len(days), sum(n for _d, n, _k in day_summary), wrote_runs, len(failures)))
     print("   归档整体区间 %s ~ %s（%d 天 / %d 个组件）"
           % (full[0], full[1], len(arc_days), len(arc_comps)))

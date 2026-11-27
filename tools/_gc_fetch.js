@@ -141,7 +141,10 @@ function httpJSON(method, p) {
   fs.mkdirSync(logDir, { recursive: true });
   // pause_time = 平台重试导致的暂停（挂起）时长；阶段/流水线的「显示时长」= span − pause。
   // 页面按 pause 对齐 GitCode 展示口径，故一并落盘（run 级 pause + 逐阶段 pause_time）。
-  fs.writeFileSync(path.join(runDir, 'run.json'), JSON.stringify({ project, runId, runNumber, title: run.title, status: run.status, start: run.start_time, end: run.end_time, pause: run.pause_time || 0, stages: (run.stages || []).map(st => ({ name: st.name, identifier: st.identifier, status: st.status, start_time: st.start_time, end_time: st.end_time, pause_time: st.pause_time || 0, jobs: (st.jobs || []).map(b => ({ id: b.id, name: b.name, status: b.status, start_time: b.start_time, end_time: b.end_time, cost: b.execute_cost_time, steps: (b.steps || []).map(s => ({ seq: s.sequence, id: s.id, name: s.name, status: s.status, start_time: s.start_time, end_time: s.end_time })) })) })) }, null, 1), 'utf8');
+  // depends_on = 该任务显式声明的上游依赖（同一原生阶段内的串行编排依据）；
+  // inherited_from_job_run_id = 任务承接自前一次执行的 id（平台重试继承标记，非空即被重试过）；
+  // apply_time = 平台下发时刻。三者与 pause_time 一起构成「区分正常串行 vs 平台重试」的原生证据。
+  fs.writeFileSync(path.join(runDir, 'run.json'), JSON.stringify({ project, runId, runNumber, title: run.title, status: run.status, start: run.start_time, end: run.end_time, pause: run.pause_time || 0, stages: (run.stages || []).map(st => ({ name: st.name, identifier: st.identifier, status: st.status, start_time: st.start_time, end_time: st.end_time, pause_time: st.pause_time || 0, jobs: (st.jobs || []).map(b => ({ id: b.id, name: b.name, status: b.status, start_time: b.start_time, end_time: b.end_time, cost: b.execute_cost_time, depends_on: b.depends_on || [], inherited_from_job_run_id: b.inherited_from_job_run_id || null, apply_time: b.apply_time, steps: (b.steps || []).map(s => ({ seq: s.sequence, id: s.id, name: s.name, status: s.status, start_time: s.start_time, end_time: s.end_time })) })) })) }, null, 1), 'utf8');
   if (metaOnly) { console.log(JSON.stringify({ ok: true, runDir: runDir, metaOnly: true })); process.exit(0); }
 
   const safeName = s => String(s || 'x').replace(/[\\/:*?"<>|]+/g, '_');

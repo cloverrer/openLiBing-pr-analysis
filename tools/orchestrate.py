@@ -168,7 +168,7 @@ def main():
         plan = pick_communities(a.date)
 
     if not plan:
-        print("!! %s 下没有需要日志取证的社区（先跑第 2 段 step_5 规则定性）" % a.date)
+        print("!! %s 下没有需要日志取证的社区（先跑采集段 step_4 规则定性）" % a.date)
         return 1
 
     print("== 取证编排 %s ｜ worker=%d ｜ 社区 %d 个 ==" % (a.date, a.workers, len(plan)))

@@ -35,7 +35,7 @@ python run_pipeline.py --fresh                              # 跳过增量，全
 
 一条命令跑完：浏览器自举 → 社区/仓清单 → 逐仓流水线执行明细 → 上游看板口径 P90 → 归档 → 规则定性归因 → 采样样本任务级明细。
 
-步骤：`step_1_scope` → `step_2_repo_runs` → `step_2b_upstream_p90` → `step_3_run_evidence`（预留，`analysis.enabled=false` 时空转）→ `step_4_archive` → `step_5_analysis`（前一日规则定性）→ `step_6_job_detail`（采样样本 job 级明细）。
+步骤：`step_1_scope` → `step_2_repo_runs` → `step_2b_upstream_p90` → `step_3_archive` → `step_4_analysis`（前一日规则定性）→ `step_5_job_detail`（采样样本 job 级明细）。
 
 - 退出码 `0`：采集与归档完成，**必须接着做第 2 段**。
 - 退出码 `42`：当天没有任何待分析数据，流程到此结束（唯一的提前结束条件）。
@@ -118,7 +118,7 @@ python tools/build_view_index.py                                   # 重出首�
   直接取看板接口返回的当日值（`step_2b_upstream_p90`），**不再本地逐条自算**——
   排队 P90 口径为平台侧独有，本地明细无法重现
 - **增量采集**：`config.cache.enabled=true` 时，第 2 步只请求「已采集截止日 + 1 ~ 请求截止日」的新区间、
-  第 4 步只重写本次区间，区间外历史归档原样保留；回溯补更早历史用 `run_pipeline.py --fresh` 走全量重取
+  第 3 步只重写本次区间，区间外历史归档原样保留；回溯补更早历史用 `run_pipeline.py --fresh` 走全量重取
 - **浏览器自举**：调试端口（默认 9222）不通时按 `config.chrome` 自动拉起 Chrome 并导航到看板，
   复用与 nightly-rca 同一 profile 以共享登录态
 
@@ -130,7 +130,7 @@ out/archive/_range.json               ← 本次采集的区间级汇总（仓�
 out/work/                             ← 第 1/2 步原始响应 + 派生数据（每次覆盖）
 out/work/upstream_p90.json            ← 第 2b 步上游 P90（社区级 + 仓级，逐日三个 P90）
 out/work/baseline.json                ← 滚动基线（tools/build_baseline.py 生成）
-out/work/step_6_job_detail.json       ← 第 6 步任务级明细原始返回
+out/work/step_5_job_detail.json       ← 第 5 步任务级明细原始返回
 out/work/top_problems.json            ← 当日 Top 问题榜（tools/build_top_problems.py）
 out/work/common_env.json              ← 跨社区共性环境问题（tools/build_common_env.py）
 out/analysis/<日期>/<开源组件名>.json  ← 归因产物（规则定性 cls.points + 日志证据 cls.logRca + AI 结论 cls.ai / repo.aiSummary）

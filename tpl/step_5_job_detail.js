@@ -1,5 +1,5 @@
 (async () => {
-  // 第 6 步：采样样本的任务级明细（job 级等待 / 执行时长）
+  // 第 5 步：采样样本的任务级明细（job 级等待 / 执行时长）
   // POST /gateway/openlibing-ops/manage/common/detail
   //   {category:'ops-pr-pipeline-job-detail', projectId, startDate, endDate,
   //    page, pageSize, sortField:'jobType', sortRule:'asc',

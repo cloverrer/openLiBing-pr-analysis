@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""第 6 步 采样样本的任务级明细取证（job 级等待 / 执行时长）。
+"""第 5 步 采样样本的任务级明细取证（job 级等待 / 执行时长）。
 
 数据源
 ------
@@ -19,14 +19,14 @@ repos[].samples[]（每仓 ≤5 条，即页面样本对比区展示的那些）
 
 落盘
 ----
-1) out/work/step_6_job_detail.json —— 接口原始返回（逐 run 完整记录，不删字段）
+1) out/work/step_5_job_detail.json —— 接口原始返回（逐 run 完整记录，不删字段）
 2) out/analysis/<日期>/<社区>.json —— 把精简后的任务明细挂到对应 sample.jobs
    （读取 → 合并 → 写回，幂等），供页面内联展示，无需二次请求。
 
 用法
 ----
-  python steps/step_6_job_detail.py                 # 在线取数并回写
-  python steps/step_6_job_detail.py --offline       # 不打接口，用 out/work 缓存回写
+  python steps/step_5_job_detail.py                 # 在线取数并回写
+  python steps/step_5_job_detail.py --offline       # 不打接口，用 out/work 缓存回写
 """
 import argparse
 import json
@@ -75,13 +75,13 @@ def slim(recs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true",
-                    help="不请求接口，直接用 out/work/step_6_job_detail.json 缓存回写 sample.jobs")
+                    help="不请求接口，直接用 out/work/step_5_job_detail.json 缓存回写 sample.jobs")
     ap.add_argument("--date", help="指定某一天 yyyy-mm-dd（默认前一日；回填历史时逐天传入）")
     a = ap.parse_args()
 
     day = a.date or resolve_day()
     if not day:
-        print("!! out/analysis 下无归因产物，请先跑第 5 步")
+        print("!! out/analysis 下无归因产物，请先跑第 4 步")
         return 1
     pid, repo_url = load_scope()
 
@@ -111,23 +111,23 @@ def main():
         print("!! %s 的归因产物里没有采样样本" % day)
         return 1
 
-    cache = OUT_DIR / "step_6_job_detail.json"
+    cache = OUT_DIR / "step_5_job_detail.json"
     if a.offline:
         if not cache.exists():
-            print("!! 缺少缓存 %s，请先在线跑一次第 6 步" % cache)
+            print("!! 缺少缓存 %s，请先在线跑一次第 5 步" % cache)
             return 1
         res = load_json(cache)
         print("== 离线模式：复用缓存 %s" % cache)
     else:
         cfg = load_config()
         col = cfg.get("collect") or {}
-        res = run_page_js("step_6_job_detail.js", {
+        res = run_page_js("step_5_job_detail.js", {
             "startDate": day, "endDate": day, "runs": runs,
             "pageSize": 200, "conc": int(col.get("request_concurrency") or 5),
             "delay": int(col.get("request_delay_ms") or 250),
             "maxTry": int(col.get("retry_times") or 3),
             "retryBackoffMs": col.get("retry_backoff_ms") or [1000, 2000],
-        }, "step_6_job_detail.json", cfg, label="step6-job-detail")
+        }, "step_5_job_detail.json", cfg, label="step6-job-detail")
 
     # ---- 写回分析产物：sample.jobs ----
     got = res.get("runs") or {}
@@ -155,7 +155,7 @@ def main():
         save_json(f, doc)
 
     # ---- 自检 ----
-    print("== 第 6 步：采样样本任务级明细（%s）" % day)
+    print("== 第 5 步：采样样本任务级明细（%s）" % day)
     print("   归因产物 %d 个社区 | 请求 %d 条 | 成功 %d | 失败 %d | 任务合计 %d"
           % (len(docs), len(runs), ok, fail, n_jobs))
     print("   任务级复核：%d 条样本由 ⑤ 改判为 ⑦（规则结案，不再送 AI）" % n_retry)

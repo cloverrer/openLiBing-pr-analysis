@@ -612,8 +612,8 @@ def fmt_hm(e):
 
 # GitCode 真阶段名 → openLiBing 阶段键（按关键字）
 GC_STAGE_HINTS = (("build", ("build",)), ("check", ("codecheck", "check")), ("dt", ("ut", "test")))
-STAGE_LATE_MIN = 5.0    # 同一 jobType 子组内入队极差 >= 该值(min)：判定该组发生重试/重跑
-RETRY_MIN_DUR = 1.0     # 重试波的末波任务执行时长 >= 该值(min) 才认作重试，用于排除流水线
+STAGE_LATE_MIN = 5.0    # 同一原生阶段内任务的入队时间极差 >= 该值(min)：判定该阶段发生重试/重跑
+RETRY_MIN_DUR = 1.0     # 判定为重试的那个任务执行时长 >= 该值(min) 才认作重试，用于排除流水线
                         # 末尾天然晚入队的收尾标记类小任务（query_pipeline 0.1 / Test_finish
                         # 0.2 / ci-gate 0.4 min），它们入队晚但没有重新执行任何实质工作
 
@@ -627,7 +627,7 @@ def gc_stage_key(name):
 
 
 def _ol_enq(jobs):
-    """openLiBing 任务 → {入队时刻, 排队 min, 执行 min, 工作类型}，按 jobName 与 父/子名 双键索引。
+    """openLiBing 任务 → {入队时刻, 排队 min, 执行 min}，按 jobName 与 父/子名 双键索引。
 
     约定（与看板样本数据一致）：job.startTime = 任务**入队时刻**；pendingMinutes = 排队时长；
     durationMinutes = 执行时长；scheduleTime = 入队 + 排队 = 开始执行时刻。
@@ -640,8 +640,7 @@ def _ol_enq(jobs):
         if enq is None:
             continue
         rec = {"enq": enq, "pend": float(j.get("pendingMinutes") or 0.0),
-               "dur": float(j.get("durationMinutes") or 0.0),
-               "type": str(j.get("jobType") or "").upper()}
+               "dur": float(j.get("durationMinutes") or 0.0)}
         nm = str(j.get("jobName") or "")
         if nm:
             m.setdefault(nm, rec)
@@ -650,16 +649,16 @@ def _ol_enq(jobs):
 
 
 def _native_retry(run_json, row):
-    """平台原生重试记号（GitHub attempt），作为入队晚波的佐证。
+    """平台原生重试记号（GitHub attempt），作为「入队时间错开」判定的佐证。
 
-    三平台重试机制不同，但 openLiBing 已把 jobType 与入队时刻归一，故主判据统一为「入队晚波」；
-    原生记号只做佐证，不单独触发重试：
-      - GitCode ：失败任务在原任务上直接重试，无 attempt 计数，只能靠入队晚波；
+    三平台重试机制不同，但 openLiBing 已把 jobType 与入队时刻归一，故主判据统一为「阶段内任务
+    入队时间错开」；原生记号只做佐证，不单独触发重试：
+      - GitCode ：失败任务在原任务上直接重试，无 attempt 计数，只能靠入队时间错开识别；
       - GitHub  ：Re-run 会新建一次 attempt（run_id 不变、run_attempt+1）并把失败/全部 job 重跑，
                   被重跑 job 的 attempt 即重跑序号（>1 为重跑）——这是唯一可信的原生重试记号；
       - CodeArts：任务被重下发后重新入队，但 **每个已执行 job 都带 last_dispatch_id**（实测 #9449
                   的 prepare / pre-commit / Build_* 全非空），它只是「最近一次下发的 id」、并非重试
-                  计数，故不作为重试佐证，CodeArts 重试同样只靠入队晚波识别。
+                  计数，故不作为重试佐证，CodeArts 重试同样只靠入队时间错开识别。
     """
     if (run_json.get("platform") or "").lower() != "github":
         return None
@@ -677,9 +676,9 @@ def _native_retry(run_json, row):
 def native_run_retry(run_json):
     """整条流水线级重试记号：GitHub workflow 被「Re-run」→ run_attempt > 1。
 
-    与阶段级「入队晚波」互补：GitHub Re-run 会把**全部 job 重跑一遍**，各阶段内部任务仍是一起
-    入队，时间口径查不到晚波，只能靠 run_attempt 识别（run_id 不变、attempt 递增）。
-    CodeArts 无 run 级重试记号（重试以 job 为单位，且无静态计数，只能靠入队晚波识别）。
+    与阶段级「入队时间错开」互补：GitHub Re-run 会把**全部 job 重跑一遍**，各阶段内部任务仍是
+    一起入队，时间口径看不出错开，只能靠 run_attempt 识别（run_id 不变、attempt 递增）。
+    CodeArts 无 run 级重试记号（重试以 job 为单位，且无静态计数，只能靠入队时间错开识别）。
     """
     at = run_json.get("runAttempt") or run_json.get("run_attempt")
     try:
@@ -690,22 +689,19 @@ def native_run_retry(run_json):
 
 
 def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
-    """真阶段重试对齐（三平台统一口径）：判定某真实阶段是否发生「任务被平台重新执行」的重试。
+    """原生阶段重试对齐（三平台统一口径）：以平台返回的原生阶段为单位，判定该阶段是否发生
+    「任务被平台重新执行」的重试。不再按平台关键字子分组——openLiBing 侧按关键字归类的
+    build / test / check 并非流水线真实阶段，据此判定会被误导，一律以前端抓到的原生阶段为准。
 
     三种触发，任一命中即判该阶段重试：
-      ① 入队晚波：同一 jobType 子组内某任务的入队时刻明显晚于该子组首个入队时刻
+      ① 入队时间错开：同一原生阶段内某任务的入队时刻明显晚于该阶段最早入队时刻
          （>= STAGE_LATE_MIN），且该任务本身实质执行（dur >= RETRY_MIN_DUR）；
-      ② 单任务跨度错配：阶段内只有一个 jobType 且仅挂一个任务时，阶段真实跨度远大于该任务
-         自身「执行+等待」（>= STAGE_LATE_MIN）——多出来的时段是任务被重新放回队列的等待；
+      ② 单任务阶段跨度错配：阶段内只有一个任务时，阶段真实跨度远大于该任务自身
+         「执行+等待」（>= STAGE_LATE_MIN）——多出来的时段是任务被重新放回队列的等待；
       ③ 日志重试记号：任务 job 日志里出现 >= 1 次 `[Manual Retry]`（次数即重试次数）。
 
-    ① 按 jobType 子组而非阶段整体：真实阶段可能串联多种工作（如 GitCode「Buld and UT」先
-    构建后测试），整体入队极差会被「先构建、后测试」的顺延放大，把正常顺延误判为重试；
-    按 jobType 分组后，各子组内部入队时刻一致即属正常顺延，不判重试。② 只对「单任务阶段」
-    生效：多任务并行时阶段跨度本就约等于最长任务，用跨度差会误伤；多任务重试已由 ① 覆盖。
-
     retry_ids: {任务 id: 重试次数}，取自已抓取的 job 日志（②③ 需要用真实阶段跨度 / 日志记号）。
-    入队时刻取自 openLiBing 任务 startTime（job.startTime = 入队），按 jobName 映射到真阶段内任务。
+    入队时刻取自 openLiBing 任务 startTime（job.startTime = 入队），按 jobName 映射到阶段内任务。
     """
     om = _ol_enq(jobs)
     retry_ids = retry_ids or {}
@@ -722,7 +718,13 @@ def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
             else:
                 parent = b.get("name")
         rows = []
+        parent_job = None
         for b in jl:
+            # 依赖声明（depends_on）挂在父 job（steps=0）上，子 job 自身无字段；故把父 job 的依赖
+            # 一并带到子行，否则真正带日志的子 job 会漏掉「同阶段串行依赖」的判定。
+            owner = b if not b.get("steps") else parent_job
+            if not b.get("steps"):
+                parent_job = b
             s, e = epoch(b.get("start_time")), epoch(b.get("end_time"))
             if s is None or e is None:
                 continue
@@ -734,6 +736,7 @@ def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
                 ol = ("%s/%s" % (b.get("name"), ch)) if ch else b.get("name")
             rows.append({"name": b.get("name"), "id": b.get("id"), "ol": ol,
                          "start": s, "end": e, "dur": round((e - s) / 60.0, 1),
+                         "dep": (owner or {}).get("depends_on") or [],
                          "raw": b, "olRec": om.get(ol) or om.get(b.get("name"))})
         ent = [r for r in rows if r["olRec"]]
         if not ent:
@@ -741,20 +744,23 @@ def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
         key = gc_stage_key(st.get("name"))
         ss, se = epoch(st.get("start_time")), epoch(st.get("end_time"))
         span = round((se - ss) / 60.0, 1) if (ss and se) else None
-        # 按 jobType 子组：仅当同一工作类型内部出现「实质晚波」才判重试
-        groups, sub_enq, late = {}, {}, []
-        for r in ent:
-            groups.setdefault(r["olRec"]["type"], []).append(r)
-        for t, sub in groups.items():
-            if len(sub) < 2:
-                continue
-            e0 = min(r["olRec"]["enq"] for r in sub)
-            sub_enq[t] = e0
-            late += [r for r in sub
-                     if (r["olRec"]["enq"] - e0) / 60.0 >= STAGE_LATE_MIN
-                     and r["olRec"]["dur"] >= RETRY_MIN_DUR]
+        # 整阶段按入队时刻判定：某任务明显晚于该阶段最早入队、且确有实质执行，才判重试
+        e0 = min(r["olRec"]["enq"] for r in ent)
+        # 同阶段内被显式声明依赖更早任务的「下游任务」，其晚入队是流水线串行编排的必然结果
+        # （如 GitCode 联合阶段 `Buld and UT` 内 UT 声明 depends_on:["Build_arm"]，只是等上游跑完），
+        # 不计入重试；但该阶段若本身带平台重试暂停（pause_time>0），说明确有重试，此时不豁免。
+        names = {str(b.get("name")) for b in jl}
+        paused = (st.get("pause_time") or 0) > 0
+
+        def _serial_dep(r):
+            return any(str(d) in names and str(d) != r["name"] for d in r["dep"])
+
+        late = [r for r in ent
+                if (r["olRec"]["enq"] - e0) / 60.0 >= STAGE_LATE_MIN
+                and r["olRec"]["dur"] >= RETRY_MIN_DUR
+                and not (_serial_dep(r) and not paused)]
         top, basis = None, None
-        if late:                                              # ① 入队晚波
+        if late:                                              # ① 入队时间错开
             top, basis = max(late, key=lambda r: r["olRec"]["enq"]), "wave"
         elif key and len(ent) == 1 and len(rows) == 1 and span is not None:   # ② 单任务阶段跨度错配
             r0 = ent[0]
@@ -767,12 +773,10 @@ def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
         if top is None:
             continue
         pen = top["olRec"]
-        e0 = sub_enq.get(pen["type"]) or min(r["olRec"]["enq"] for r in ent)
-        # 重试次数取该 jobType 子组内的最大日志记号数（重试过的那个任务即代表本阶段的重试）
-        grp = groups.get(pen["type"]) or [top]
-        n_retry = max([retry_ids.get(str(r.get("id"))) or 0 for r in grp] + [0])
-        occ = round(max(r["olRec"]["pend"] + r["olRec"]["dur"] for r in grp), 1)
-        out.append({"stage": st.get("name"), "key": key, "jobType": pen["type"],
+        # 重试次数取该阶段内任务的最大日志记号数（重试过的那个任务即代表本阶段的重试）
+        n_retry = max([retry_ids.get(str(r.get("id"))) or 0 for r in ent] + [0])
+        occ = round(pen["pend"] + pen["dur"], 1)
+        out.append({"stage": st.get("name"), "key": key,
                     "span": span,
                     "waveSpan": round((max(r["end"] for r in rows) - e0) / 60.0, 1),
                     "occ": occ,
@@ -1065,7 +1069,7 @@ def process_sample(sample, project, run_id, run_number, jobs_per_stage, dry, pla
                 best_cases = m["cases"]
         res["jobs"].append(jrec)
     # 取到 job 日志后补一次真阶段对齐：把「日志重试记号」与「单任务阶段跨度错配」纳入，
-    # 覆盖「阶段只挂一个任务但它被平台反复重放」这类入队晚波查不到的样本。
+    # 覆盖「阶段只挂一个任务但它被平台反复重放」这类入队时间错开查不到的样本。
     retry_ids = retry_ids_in(run_dir)
     for j in res["jobs"]:
         if j.get("jobId"):

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""第 5 步 归因分析产物（规则定性版·前一日）。
+"""第 4 步 归因分析产物（规则定性版·前一日）。
 
 只出【前一日】的单仓归因结果，落盘 out/analysis/<日期>/<开源组件名>.json，
 供社区详情页（community.html）点击代码仓行时内联展示（同 archive 的相对路径）。
@@ -22,7 +22,7 @@ def main():
     rc = B.main()
     if rc:
         return rc
-    print("== 第 5 步：归因产物已落盘 out/analysis/<前一日>/（详情页点击代码仓行即可查看）")
+    print("== 第 4 步：归因产物已落盘 out/analysis/<前一日>/（详情页点击代码仓行即可查看）")
     return 0
 
 

@@ -127,16 +127,8 @@ STEP_DOCS = {
                                 "pipelineStatus 默认 'true'（= 成功执行 COMPLETED），与看板默认口径一致",
         "date_field": DATE_FIELD,
     },
-    "step_3_run_evidence": {
-        "title": "第 3 步 单次流水线执行取证（证据层，预留）",
-        "source": "openLiBing 流水线详情（pipeline/info，github/gitcode 走 workflow）",
-        "criteria": "对采样出的异常流水线执行，按其 pipelineRunId/repoUrl 拉取 job 级逐次明细"
-                    "（各任务 time / pendingTime、日志原文）；"
-                    "本阶段默认不采集，供后续接 AI 根因分析时按需取证",
-        "date_field": DATE_FIELD,
-    },
-    "step_4_archive": {
-        "title": "第 4 步 逐层归档",
+    "step_3_archive": {
+        "title": "第 3 步 逐层归档",
         "source": "第 1~2 步中间产物（out/work/）",
         "criteria": "按【流水线开始日】把区间内的流水线执行逐日拆开，落到「<日期>/<开源组件名>.json」，"
                     "一个开源组件一天一份（该组件当日全部仓的逐条执行，字段完整保留；"

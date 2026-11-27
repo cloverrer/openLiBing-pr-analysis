@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
-"""openLiBing PR 执行时长分析：采集段入口（step_1 圈范围 → step_2 拉流水线执行 → step_4 归档，step_3 预留取证）。
+"""openLiBing PR 执行时长分析：采集段入口（step_1 圈范围 → step_2 拉流水线执行 → step_3 归档）。
 
-本阶段只做【数据采集】，不做 AI 根因分析（config.analysis.enabled=false 时第 3 步空转，
-接口 pipeline/info 已预留）。
+本阶段只做【数据采集】，不做 AI 根因分析（AI 根因由第 2 段的取证 + AI 队列完成）。
 
 用法:
   python run_pipeline.py                                    # 默认取「前一个自然日」单日、全部目标产品（不区分工作日）
@@ -44,13 +43,12 @@ STEPS = [
     ("step_1_scope", "第 1 步 采集范围圈定（产品 + 仓清单）"),
     ("step_2_repo_runs", "第 2 步 逐仓流水线执行明细"),
     ("step_2b_upstream_p90", "第 2b 步 上游看板口径 P90（逐日·社区级 + 仓级）"),
-    ("step_3_run_evidence", "第 3 步 单次流水线执行取证（预留，默认空转）"),
-    ("step_4_archive", "第 4 步 逐层归档"),
-    ("step_5_analysis", "第 5 步 归因分析产物（前一日·规则定性）"),
-    ("step_6_job_detail", "第 6 步 采样样本任务级明细取证（job 级等待/执行）"),
+    ("step_3_archive", "第 3 步 逐层归档"),
+    ("step_4_analysis", "第 4 步 归因分析产物（前一日·规则定性）"),
+    ("step_5_job_detail", "第 5 步 采样样本任务级明细取证（job 级等待/执行）"),
 ]
 NEEDS_BROWSER = {"step_1_scope", "step_2_repo_runs", "step_2b_upstream_p90",
-                 "step_3_run_evidence", "step_6_job_detail"}
+                 "step_5_job_detail"}
 KEY_LINE_MAX = 40
 TAIL_LINES_ON_FAIL = 30
 LOG_NAME = "run_pipeline.log"
