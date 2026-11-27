@@ -109,7 +109,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 10:18:27",
      "endTime": "2026-11-24 10:35:14",
-     "pickedBy": "偏离Top2",
+     "pickedBy": "未达标Top2",
      "duration": 16.8,
      "seg": {
       "build": 0.4,
@@ -298,186 +298,6 @@
        "gaps": [],
        "otherVal": 0.7,
        "otherN": 3
-      },
-      "logRca": {
-       "runId": "ad053ca386d844e187c07ae29fcfc461",
-       "project": "Ascend/mind-cluster",
-       "runNumber": 2968,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "PreSmoke/JOB_UT",
-        "UT_faultdiag_python/JOB_UT"
-       ],
-       "jobs": [
-        {
-         "jobName": "PreSmoke/JOB_UT",
-         "parent": "PreSmoke",
-         "jobId": "70107464733c401eb57d2a8eaf4ed5ac",
-         "gitcodeCostMin": 5.0,
-         "jobLog": {
-          "bytes": 2105,
-          "infra": {
-           "phases": [
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 10:29:56",
-             "start_line": 19,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
-            }
-           ],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_UT__70107464733c401eb57d2a8eaf4ed5ac__s4_execute presmoke.step.log",
-           "bytes": 138203,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [
-            {
-             "kind": "Error",
-             "at": "10:30:18",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "10:30:18",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "10:30:29",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "10:30:29",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "10:30:35",
-             "text": "Error"
-            },
-            {
-             "kind": "Error",
-             "at": "10:30:53",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            }
-           ],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_faultdiag_python/JOB_UT",
-         "parent": "UT_faultdiag_python",
-         "jobId": "933451c224ac45a69c1af3ab64c69f37",
-         "gitcodeCostMin": 3.0,
-         "jobLog": {
-          "bytes": 5867,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 460.5,
-             "human": "7m40s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 10:19:10",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 7fc62cc4818c4f5b999e241e07c550b9, builtin_id: 2878e2e95c17485791ad407",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_x86:SDK_20260113_1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.2,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 10:26:51",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 7fc62cc4818c4f5b999e241e07c550b9, builtin_id: 2878e2e95c17485791ad407",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 10:26:53",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_UT__933451c224ac45a69c1af3ab64c69f37__s2_execute test.step.log",
-           "bytes": 196251,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "conclusion": {
-        "code": "clean",
-        "text": "日志中未命中任何异常"
-       },
-       "generatedAt": "2026-11-26 09:49:07"
       }
      }
     },
@@ -489,7 +309,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 20:26:29",
      "endTime": "2026-11-24 20:42:55",
-     "pickedBy": "偏离Top2",
+     "pickedBy": "未达标Top2",
      "duration": 16.4,
      "seg": {
       "build": 0.5,
@@ -678,198 +498,6 @@
        "gaps": [],
        "otherVal": 0.7,
        "otherN": 3
-      },
-      "logRca": {
-       "runId": "0d4a44df2b19449188e470b3ddc9430a",
-       "project": "Ascend/mind-cluster",
-       "runNumber": 2993,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "PreSmoke/JOB_UT",
-        "UT_mindio_cpp/JOB_UT"
-       ],
-       "jobs": [
-        {
-         "jobName": "PreSmoke/JOB_UT",
-         "parent": "PreSmoke",
-         "jobId": "6d156371e13e4178b490827626348c67",
-         "gitcodeCostMin": 4.9,
-         "jobLog": {
-          "bytes": 2105,
-          "infra": {
-           "phases": [
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 20:37:41",
-             "start_line": 19,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
-            }
-           ],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_UT__6d156371e13e4178b490827626348c67__s4_execute presmoke.step.log",
-           "bytes": 140574,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [
-            {
-             "kind": "Error",
-             "at": "20:37:59",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "20:37:59",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "20:38:09",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "20:38:09",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "20:38:16",
-             "text": "Error"
-            },
-            {
-             "kind": "Error",
-             "at": "20:38:33",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            }
-           ],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_mindio_cpp/JOB_UT",
-         "parent": "UT_mindio_cpp",
-         "jobId": "2e6cdc03e92a4bd79dc660ba4393e89d",
-         "gitcodeCostMin": 3.4,
-         "jobLog": {
-          "bytes": 4231,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 10.5,
-             "human": "10s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 20:27:11",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0eff5b3f984b411b87f57b77bab95786, builtin_id: c5efedfc17504996b3636d8",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_x86:mindxdl_go1207_ub22_ut_20260421_cluster"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 0.6,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 20:27:22",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0eff5b3f984b411b87f57b77bab95786, builtin_id: c5efedfc17504996b3636d8",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 20:27:24",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_UT__2e6cdc03e92a4bd79dc660ba4393e89d__s2_execute test.step.log",
-           "bytes": 443696,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [
-            {
-             "kind": "Error",
-             "at": "20:30:17",
-             "text": "Error seeking to end of file"
-            }
-           ],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 194,
-        "buildLinks": 22
-       },
-       "business": "用例/改动范围：构建编译单元 194 个(入链接 22)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 194 个(入链接 22)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 09:49:53"
       }
      }
     },
@@ -881,7 +509,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 23:01:33",
      "endTime": "2026-11-24 23:17:28",
-     "pickedBy": "异常/关注",
+     "pickedBy": "未达标随机",
      "duration": 15.9,
      "seg": {
       "build": 1.0,
@@ -1070,186 +698,6 @@
        "gaps": [],
        "otherVal": 1.7,
        "otherN": 3
-      },
-      "logRca": {
-       "runId": "cf014fbfd131420b9afb00ab7ea4cc03",
-       "project": "Ascend/mind-cluster",
-       "runNumber": 2995,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "PreSmoke/JOB_UT",
-        "UT_faultdiag_python/JOB_UT"
-       ],
-       "jobs": [
-        {
-         "jobName": "PreSmoke/JOB_UT",
-         "parent": "PreSmoke",
-         "jobId": "88dd83554bb141f18ce407e75d27f408",
-         "gitcodeCostMin": 4.9,
-         "jobLog": {
-          "bytes": 2105,
-          "infra": {
-           "phases": [
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 23:12:16",
-             "start_line": 19,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
-            }
-           ],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_UT__88dd83554bb141f18ce407e75d27f408__s4_execute presmoke.step.log",
-           "bytes": 138233,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [
-            {
-             "kind": "Error",
-             "at": "23:12:34",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "23:12:34",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "23:12:45",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "23:12:45",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "23:13:09",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            },
-            {
-             "kind": "Error",
-             "at": "23:13:09",
-             "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
-            }
-           ],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_faultdiag_python/JOB_UT",
-         "parent": "UT_faultdiag_python",
-         "jobId": "e946902c041c4c439beb69277edf704d",
-         "gitcodeCostMin": 2.7,
-         "jobLog": {
-          "bytes": 5867,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 372.5,
-             "human": "6m12s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 23:03:15",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d159f20626a7486aac58b7231b81ba32, builtin_id: 61ff8e4701c540ef9236166",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_x86:SDK_20260113_1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.6,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 23:09:28",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d159f20626a7486aac58b7231b81ba32, builtin_id: 61ff8e4701c540ef9236166",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 23:09:30",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_UT__e946902c041c4c439beb69277edf704d__s2_execute test.step.log",
-           "bytes": 196384,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "conclusion": {
-        "code": "clean",
-        "text": "日志中未命中任何异常"
-       },
-       "generatedAt": "2026-11-26 09:50:39"
       }
      }
     }
@@ -1378,7 +826,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 19:23:30",
      "endTime": "2026-11-24 19:45:22",
-     "pickedBy": "偏离Top2",
+     "pickedBy": "未达标Top2",
      "duration": 21.9,
      "seg": {
       "build": 1.3,
@@ -1656,413 +1104,6 @@
        "gaps": [],
        "otherVal": 1.3,
        "otherN": 6
-      },
-      "logRca": {
-       "runId": "aa006b36d2f241a4b4f4a0f528dc5308",
-       "project": "Ascend/RecSDK",
-       "runNumber": 218,
-       "deviatingStages": [
-        "构建",
-        "测试"
-       ],
-       "selected": [
-        "Build_TF_v2/JOB_compile",
-        "Build_add_ons/JOB_compile",
-        "UT_Cpp_tf1/JOB_compile",
-        "UT_AccCTR/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "Build_TF_v2/JOB_compile",
-         "parent": "Build_TF_v2",
-         "jobId": "1bda67ea5b6b4de790b4bdbd837614c6",
-         "gitcodeCostMin": 1.2,
-         "jobLog": {
-          "bytes": 4461,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 10.5,
-             "human": "10s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 19:24:25",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recs",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 8621dee3605345e0982798f9f54baae4, builtin_id: 3f5374b117bd436ca13a236",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recsdk_arm:ubuntu20_tf_v2_A5_20260314"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.7,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 19:24:36",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 8621dee3605345e0982798f9f54baae4, builtin_id: 3f5374b117bd436ca13a236",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.3,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 19:24:38",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__1bda67ea5b6b4de790b4bdbd837614c6__s2_prepare_dependency.step.log",
-           "bytes": 321115,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__1bda67ea5b6b4de790b4bdbd837614c6__s3_compile.step.log",
-           "bytes": 616576,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "Build_add_ons/JOB_compile",
-         "parent": "Build_add_ons",
-         "jobId": "426e92fca0da4f438ba73fc60a40197d",
-         "gitcodeCostMin": 0.3,
-         "jobLog": {
-          "bytes": 4471,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 100.9,
-             "human": "1m41s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 19:24:25",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d451543c55e946ff8255d02421c636f7, builtin_id: a2e99b149b814be0bba0e67",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:recsdk_torch_ci_x86_centos_change_chip_v1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.7,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 19:26:06",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d451543c55e946ff8255d02421c636f7, builtin_id: a2e99b149b814be0bba0e67",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.3,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 19:26:09",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__426e92fca0da4f438ba73fc60a40197d__s1_clone repo and merge PR.step.log",
-           "bytes": 3173,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__426e92fca0da4f438ba73fc60a40197d__s2_prepare_dependency.step.log",
-           "bytes": 386355,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_Cpp_tf1/JOB_compile",
-         "parent": "UT_Cpp_tf1",
-         "jobId": "cdde7ff3c4e3449e98ad7b6b064863c3",
-         "gitcodeCostMin": 4.0,
-         "jobLog": {
-          "bytes": 5732,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 372.9,
-             "human": "6m13s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 19:24:25",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 4b6dfc95e9934e0cb488953f1bce56a2, builtin_id: 5c0b1a2a503744159cdfcde",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt_noproxy"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.9,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 19:30:38",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 4b6dfc95e9934e0cb488953f1bce56a2, builtin_id: 5c0b1a2a503744159cdfcde",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 19:30:41",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__cdde7ff3c4e3449e98ad7b6b064863c3__s2_prepare_dependency.step.log",
-           "bytes": 318825,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__cdde7ff3c4e3449e98ad7b6b064863c3__s3_compile.step.log",
-           "bytes": 514414,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_AccCTR/JOB_compile",
-         "parent": "UT_AccCTR",
-         "jobId": "2648a1d1f1c3472b92ccb6ab79c0031f",
-         "gitcodeCostMin": 3.5,
-         "jobLog": {
-          "bytes": 5724,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 594.5,
-             "human": "9m54s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 19:24:25",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 136ce55482294968897c3e9b0f5cf50f, builtin_id: c6175c41330249b28193f3a",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 0.6,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 19:34:20",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 136ce55482294968897c3e9b0f5cf50f, builtin_id: c6175c41330249b28193f3a",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 19:34:21",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__2648a1d1f1c3472b92ccb6ab79c0031f__s2_prepare_dependency.step.log",
-           "bytes": 441312,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__2648a1d1f1c3472b92ccb6ab79c0031f__s3_compile.step.log",
-           "bytes": 133897,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 79,
-        "buildLinks": 8
-       },
-       "business": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 09:55:08"
       }
      }
     },
@@ -2074,7 +1115,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 10:21:18",
      "endTime": "2026-11-24 10:38:57",
-     "pickedBy": "偏离Top2",
+     "pickedBy": "未达标Top2",
      "duration": 17.7,
      "seg": {
       "build": 1.1,
@@ -2352,1089 +1393,18 @@
        "gaps": [],
        "otherVal": 5.2,
        "otherN": 6
-      },
-      "logRca": {
-       "runId": "b009b60a33c04202afff7fd2569fd8ce",
-       "project": "Ascend/RecSDK",
-       "runNumber": 215,
-       "deviatingStages": [
-        "构建",
-        "测试"
-       ],
-       "selected": [
-        "Build_TF_v2/JOB_compile",
-        "Build_torchrec_v2/JOB_compile",
-        "UT_Cpp_tf1/JOB_compile",
-        "UT_AccCTR/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "Build_TF_v2/JOB_compile",
-         "parent": "Build_TF_v2",
-         "jobId": "761caaa5015b432a83bd1a0cd0413ca5",
-         "gitcodeCostMin": 1.1,
-         "jobLog": {
-          "bytes": 4461,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 173.8,
-             "human": "2m54s",
-             "level": "warn",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 10:22:27",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recs",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: ff888003d71240dab024664c8ebafbc9, builtin_id: a80c4abeaa5e4874a299ff5",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recsdk_arm:ubuntu20_tf_v2_A5_20260314"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 2.0,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 10:25:21",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: ff888003d71240dab024664c8ebafbc9, builtin_id: a80c4abeaa5e4874a299ff5",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.4,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 10:25:24",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__761caaa5015b432a83bd1a0cd0413ca5__s2_prepare_dependency.step.log",
-           "bytes": 288252,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__761caaa5015b432a83bd1a0cd0413ca5__s3_compile.step.log",
-           "bytes": 621170,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "Build_torchrec_v2/JOB_compile",
-         "parent": "Build_torchrec_v2",
-         "jobId": "b92ff81195964a15beb39dfc6751a58b",
-         "gitcodeCostMin": 0.5,
-         "jobLog": {
-          "bytes": 5904,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 394.2,
-             "human": "6m34s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 10:22:27",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recs",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 75e74ae4dca149b398fc49b7f151f41d, builtin_id: 3016cc1a9a464664bfb5728",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recsdk_x86:ubuntu20_pt_v2_A5_20260314"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 2.2,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 10:29:02",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 75e74ae4dca149b398fc49b7f151f41d, builtin_id: 3016cc1a9a464664bfb5728",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.3,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 10:29:05",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__b92ff81195964a15beb39dfc6751a58b__s2_prepare_dependency.step.log",
-           "bytes": 346502,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_Cpp_tf1/JOB_compile",
-         "parent": "UT_Cpp_tf1",
-         "jobId": "25967c9beeee4c9b9d9b827760b9b224",
-         "gitcodeCostMin": 4.2,
-         "jobLog": {
-          "bytes": 5732,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 642.0,
-             "human": "10m42s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 10:22:27",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 120d5bbb024d460eb3c7ee2bbfaeb200, builtin_id: dfc50343f07744a9a6f8162",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt_noproxy"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 2.1,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 10:33:09",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 120d5bbb024d460eb3c7ee2bbfaeb200, builtin_id: dfc50343f07744a9a6f8162",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 10:33:12",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__25967c9beeee4c9b9d9b827760b9b224__s2_prepare_dependency.step.log",
-           "bytes": 323379,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__25967c9beeee4c9b9d9b827760b9b224__s3_compile.step.log",
-           "bytes": 514937,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_AccCTR/JOB_compile",
-         "parent": "UT_AccCTR",
-         "jobId": "f432c8c8a45a45ee812c8950ef434f1a",
-         "gitcodeCostMin": 3.6,
-         "jobLog": {
-          "bytes": 4274,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 30.6,
-             "human": "31s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 10:22:27",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 2c78cfa0f1504e1eac8152e4ef846bb8, builtin_id: ecd9f79cdef14ab99f7b780",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.5,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 10:22:58",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 2c78cfa0f1504e1eac8152e4ef846bb8, builtin_id: ecd9f79cdef14ab99f7b780",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 10:23:00",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__f432c8c8a45a45ee812c8950ef434f1a__s2_prepare_dependency.step.log",
-           "bytes": 444055,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__f432c8c8a45a45ee812c8950ef434f1a__s3_compile.step.log",
-           "bytes": 133897,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 79,
-        "buildLinks": 8
-       },
-       "business": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 09:59:47"
       }
      }
     },
     {
      "seq": 3,
-     "runNumber": 220,
-     "pipelineRunId": "664691139ace4338944c164286d172b4",
-     "pipelineName": "PR-pipeline_RecSDK",
-     "status": "COMPLETED",
-     "startTime": "2026-11-24 20:59:58",
-     "endTime": "2026-11-24 21:16:02",
-     "pickedBy": "异常/关注",
-     "duration": 16.1,
-     "seg": {
-      "build": 1.0,
-      "build_pend": 9.8,
-      "dt": 4.1,
-      "dt_pend": 9.6,
-      "check": 0.9,
-      "oth": 5.7
-     },
-     "jobs": [
-      {
-       "jobName": "Build_torchrec_v2/JOB_compile",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:23",
-       "scheduleTime": "2026-11-24 21:05:07"
-      },
-      {
-       "jobName": "Build_TF/JOB_compile",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:21",
-       "scheduleTime": "2026-11-24 21:05:05"
-      },
-      {
-       "jobName": "Build_ops_A5/JOB_compile",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 9.8,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:10:34",
-       "scheduleTime": "2026-11-24 21:10:19"
-      },
-      {
-       "jobName": "Build_add_ons/JOB_compile",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:24",
-       "scheduleTime": "2026-11-24 21:05:07"
-      },
-      {
-       "jobName": "Build_TF_v2/JOB_compile",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 1,
-       "pendingMinutes": 5.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:07:05",
-       "scheduleTime": "2026-11-24 21:06:08"
-      },
-      {
-       "jobName": "Build_torchrec/JOB_compile",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 5.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:06:20",
-       "scheduleTime": "2026-11-24 21:06:08"
-      },
-      {
-       "jobName": "pre-commit",
-       "jobType": "CHECK",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.9,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:57",
-       "scheduleTime": "2026-11-24 21:05:06"
-      },
-      {
-       "jobName": "antipoison",
-       "jobType": "CHECK",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:24",
-       "scheduleTime": "2026-11-24 21:05:05"
-      },
-      {
-       "jobName": "SCA",
-       "jobType": "CHECK",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:23",
-       "scheduleTime": "2026-11-24 21:05:05"
-      },
-      {
-       "jobName": "UT_Cpp_tf1/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 4.1,
-       "pendingMinutes": 9.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:14:14",
-       "scheduleTime": "2026-11-24 21:10:10"
-      },
-      {
-       "jobName": "UT_torch_rec/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:18",
-       "scheduleTime": "2026-11-24 21:05:07"
-      },
-      {
-       "jobName": "PreSmoke_TF/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 0.5,
-       "startTime": "2026-11-24 21:14:14",
-       "endTime": "2026-11-24 21:15:00",
-       "scheduleTime": "2026-11-24 21:14:46"
-      },
-      {
-       "jobName": "UT_Python_tf1/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 4.8,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:28",
-       "scheduleTime": "2026-11-24 21:05:18"
-      },
-      {
-       "jobName": "UT_AccCTR/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 3.6,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:08:40",
-       "scheduleTime": "2026-11-24 21:05:06"
-      },
-      {
-       "jobName": "PreSmoke_torchrec/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.9,
-       "pendingMinutes": 0.5,
-       "startTime": "2026-11-24 21:14:14",
-       "endTime": "2026-11-24 21:15:42",
-       "scheduleTime": "2026-11-24 21:14:46"
-      },
-      {
-       "jobName": "UT_Python_common/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:18",
-       "scheduleTime": "2026-11-24 21:05:07"
-      },
-      {
-       "jobName": "query_pipeline",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.1,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 21:15:43",
-       "endTime": "2026-11-24 21:16:02",
-       "scheduleTime": "2026-11-24 21:15:54"
-      },
-      {
-       "jobName": "Clangtidy_TF/JOB_compile",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 5.1,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:05:53",
-       "scheduleTime": "2026-11-24 21:05:38"
-      },
-      {
-       "jobName": "Detect_file_changes",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 21:00:00",
-       "endTime": "2026-11-24 21:00:31",
-       "scheduleTime": "2026-11-24 21:00:12"
-      },
-      {
-       "jobName": "PR-SAST-check",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 1.1,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:06:11",
-       "scheduleTime": "2026-11-24 21:05:06"
-      },
-      {
-       "jobName": "Clangtidy_TF_v2/JOB_compile",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.9,
-       "pendingMinutes": 4.6,
-       "startTime": "2026-11-24 21:00:32",
-       "endTime": "2026-11-24 21:06:00",
-       "scheduleTime": "2026-11-24 21:05:05"
-      },
-      {
-       "jobName": "associate_pr_comment",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 21:00:00",
-       "endTime": "2026-11-24 21:00:23",
-       "scheduleTime": "2026-11-24 21:00:12"
-      }
-     ],
-     "cls": {
-      "code": "①",
-      "name": "资源排队型",
-      "flags": [
-       "排队超红线"
-      ],
-      "bottleneck": [
-       [
-        "构建排队",
-        "排队"
-       ],
-       [
-        "测试排队",
-        "排队"
-       ]
-      ],
-      "text": "排队超时：构建排队 9.8 min（超 5 min 红线 4.8 min）、测试排队 9.6 min（超 5 min 红线 4.6 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
-      "points": [
-       "排队超时：构建排队 9.8 min（超 5 min 红线 4.8 min）、测试排队 9.6 min（超 5 min 红线 4.6 min）"
-      ],
-      "needAi": false,
-      "ctx": {
-       "dur": 16.1,
-       "seg": {
-        "build": 1.0,
-        "build_pend": 9.8,
-        "dt": 4.1,
-        "dt_pend": 9.6,
-        "check": 0.9
-       },
-       "pend_bad": [
-        {
-         "key": "build_pend",
-         "name": "构建排队",
-         "value": 9.8
-        },
-        {
-         "key": "dt_pend",
-         "name": "测试排队",
-         "value": 9.6
-        }
-       ],
-       "stage_bad": [],
-       "gaps": [],
-       "otherVal": 5.7,
-       "otherN": 6
-      },
-      "logRca": {
-       "runId": "664691139ace4338944c164286d172b4",
-       "project": "Ascend/RecSDK",
-       "runNumber": 220,
-       "deviatingStages": [
-        "构建",
-        "测试"
-       ],
-       "selected": [
-        "Build_TF_v2/JOB_compile",
-        "Build_torchrec_v2/JOB_compile",
-        "UT_Cpp_tf1/JOB_compile",
-        "UT_AccCTR/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "Build_TF_v2/JOB_compile",
-         "parent": "Build_TF_v2",
-         "jobId": "bbe3f554b1d2434c90dd759f66e6c3aa",
-         "gitcodeCostMin": 0.9,
-         "jobLog": {
-          "bytes": 6411,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 333.6,
-             "human": "5m34s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 21:00:32",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recs",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 71071b1e04a448658c7d338d01258d16, builtin_id: 74f4fe058694456985d365e",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recsdk_arm:ubuntu20_tf_v2_A5_20260314"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 2.1,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 21:06:06",
-             "start_line": 10,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 71071b1e04a448658c7d338d01258d16, builtin_id: 74f4fe058694456985d365e",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.4,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 21:06:09",
-             "start_line": 30,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__bbe3f554b1d2434c90dd759f66e6c3aa__s2_prepare_dependency.step.log",
-           "bytes": 365261,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__bbe3f554b1d2434c90dd759f66e6c3aa__s3_compile.step.log",
-           "bytes": 621170,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "Build_torchrec_v2/JOB_compile",
-         "parent": "Build_torchrec_v2",
-         "jobId": "089780eb79b1403d9a135a612dd2701b",
-         "gitcodeCostMin": 0.3,
-         "jobLog": {
-          "bytes": 5640,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 272.6,
-             "human": "4m33s",
-             "level": "warn",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 21:00:32",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recs",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0b766e8f5ccf406d8cf3abfcdf91e19f, builtin_id: 16062515f9154ff491ec457",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recsdk_x86:ubuntu20_pt_v2_A5_20260314"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.8,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 21:05:05",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0b766e8f5ccf406d8cf3abfcdf91e19f, builtin_id: 16062515f9154ff491ec457",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.8,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 21:05:08",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__089780eb79b1403d9a135a612dd2701b__s2_prepare_dependency.step.log",
-           "bytes": 348583,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_Cpp_tf1/JOB_compile",
-         "parent": "UT_Cpp_tf1",
-         "jobId": "01d00c43de9b4649a807bebdd2e99706",
-         "gitcodeCostMin": 4.1,
-         "jobLog": {
-          "bytes": 6918,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 575.5,
-             "human": "9m36s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 21:00:32",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: f735cfa3f8454bd5a86d5c1efab62184, builtin_id: add826bf387d4d4391c24e9",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt_noproxy"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 2.0,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 21:10:08",
-             "start_line": 10,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: f735cfa3f8454bd5a86d5c1efab62184, builtin_id: add826bf387d4d4391c24e9",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 21:10:11",
-             "start_line": 30,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__01d00c43de9b4649a807bebdd2e99706__s2_prepare_dependency.step.log",
-           "bytes": 322851,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__01d00c43de9b4649a807bebdd2e99706__s3_compile.step.log",
-           "bytes": 514283,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_AccCTR/JOB_compile",
-         "parent": "UT_AccCTR",
-         "jobId": "65a9993e939f41aaa8bf875a46913003",
-         "gitcodeCostMin": 3.6,
-         "jobLog": {
-          "bytes": 5460,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 273.0,
-             "human": "4m33s",
-             "level": "warn",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 21:00:32",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 267f96dc61f542819251d57a53f968d3, builtin_id: dea3bd4e193544e5a12a9d0",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 0.7,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 21:05:05",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 267f96dc61f542819251d57a53f968d3, builtin_id: dea3bd4e193544e5a12a9d0",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 21:05:07",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__65a9993e939f41aaa8bf875a46913003__s2_prepare_dependency.step.log",
-           "bytes": 422150,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__65a9993e939f41aaa8bf875a46913003__s3_compile.step.log",
-           "bytes": 133897,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 79,
-        "buildLinks": 8
-       },
-       "business": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 10:04:39"
-      }
-     }
-    },
-    {
-     "seq": 4,
      "runNumber": 216,
      "pipelineRunId": "ec9688827a0346b0916c55b3bd58c8a7",
      "pipelineName": "PR-pipeline_RecSDK",
      "status": "COMPLETED",
      "startTime": "2026-11-24 12:05:32",
      "endTime": "2026-11-24 12:20:06",
-     "pickedBy": "异常/关注",
+     "pickedBy": "未达标随机",
      "duration": 14.6,
      "seg": {
       "build": 1.1,
@@ -3712,397 +1682,286 @@
        "gaps": [],
        "otherVal": 2.7,
        "otherN": 6
+      }
+     }
+    },
+    {
+     "seq": 4,
+     "runNumber": 221,
+     "pipelineRunId": "943a9af90a874878bce90dbf934e26aa",
+     "pipelineName": "PR-pipeline_RecSDK",
+     "status": "COMPLETED",
+     "startTime": "2026-11-24 21:07:45",
+     "endTime": "2026-11-24 21:19:48",
+     "pickedBy": "未达标随机",
+     "duration": 12.1,
+     "seg": {
+      "build": 1.0,
+      "build_pend": 4.7,
+      "dt": 4.1,
+      "dt_pend": 6.2,
+      "check": 0.8,
+      "oth": 3.7
+     },
+     "jobs": [
+      {
+       "jobName": "Build_ops_A5/JOB_compile",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 4.7,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:13:54",
+       "scheduleTime": "2026-11-24 21:13:34"
       },
-      "logRca": {
-       "runId": "ec9688827a0346b0916c55b3bd58c8a7",
-       "project": "Ascend/RecSDK",
-       "runNumber": 216,
-       "deviatingStages": [
-        "构建",
-        "测试"
-       ],
-       "selected": [
-        "Build_TF_v2/JOB_compile",
-        "Build_torchrec_v2/JOB_compile",
-        "UT_Cpp_tf1/JOB_compile",
-        "UT_AccCTR/JOB_compile"
-       ],
-       "jobs": [
+      {
+       "jobName": "Build_torchrec/JOB_compile",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 1,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:10:05",
+       "scheduleTime": "2026-11-24 21:09:53"
+      },
+      {
+       "jobName": "Build_TF/JOB_compile",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 1.4,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:10:31",
+       "scheduleTime": "2026-11-24 21:10:13"
+      },
+      {
+       "jobName": "Build_torchrec_v2/JOB_compile",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:09:30",
+       "scheduleTime": "2026-11-24 21:09:12"
+      },
+      {
+       "jobName": "Build_TF_v2/JOB_compile",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1,
+       "pendingMinutes": 2.7,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:12:31",
+       "scheduleTime": "2026-11-24 21:11:33"
+      },
+      {
+       "jobName": "Build_add_ons/JOB_compile",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 4.2,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:13:22",
+       "scheduleTime": "2026-11-24 21:13:04"
+      },
+      {
+       "jobName": "pre-commit",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.8,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:09:58",
+       "scheduleTime": "2026-11-24 21:09:12"
+      },
+      {
+       "jobName": "SCA",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:09:29",
+       "scheduleTime": "2026-11-24 21:09:12"
+      },
+      {
+       "jobName": "antipoison",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:09:21",
+       "scheduleTime": "2026-11-24 21:09:02"
+      },
+      {
+       "jobName": "PreSmoke_TF/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 21:17:42",
+       "endTime": "2026-11-24 21:18:18",
+       "scheduleTime": "2026-11-24 21:18:04"
+      },
+      {
+       "jobName": "PreSmoke_torchrec/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1.4,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 21:17:42",
+       "endTime": "2026-11-24 21:19:27",
+       "scheduleTime": "2026-11-24 21:18:03"
+      },
+      {
+       "jobName": "UT_AccCTR/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 3.5,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:12:31",
+       "scheduleTime": "2026-11-24 21:09:04"
+      },
+      {
+       "jobName": "UT_torch_rec/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 6.2,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:15:17",
+       "scheduleTime": "2026-11-24 21:15:05"
+      },
+      {
+       "jobName": "UT_Python_tf1/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:09:14",
+       "scheduleTime": "2026-11-24 21:09:02"
+      },
+      {
+       "jobName": "UT_Cpp_tf1/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 4.1,
+       "pendingMinutes": 4.7,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:17:41",
+       "scheduleTime": "2026-11-24 21:13:35"
+      },
+      {
+       "jobName": "UT_Python_common/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 6.2,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:15:17",
+       "scheduleTime": "2026-11-24 21:15:05"
+      },
+      {
+       "jobName": "Detect_file_changes",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 0.7,
+       "startTime": "2026-11-24 21:07:48",
+       "endTime": "2026-11-24 21:08:50",
+       "scheduleTime": "2026-11-24 21:08:30"
+      },
+      {
+       "jobName": "Clangtidy_TF/JOB_compile",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 2.7,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:11:48",
+       "scheduleTime": "2026-11-24 21:11:33"
+      },
+      {
+       "jobName": "query_pipeline",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.1,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-24 21:19:28",
+       "endTime": "2026-11-24 21:19:47",
+       "scheduleTime": "2026-11-24 21:19:39"
+      },
+      {
+       "jobName": "Clangtidy_TF_v2/JOB_compile",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1,
+       "pendingMinutes": 2.7,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:12:29",
+       "scheduleTime": "2026-11-24 21:11:32"
+      },
+      {
+       "jobName": "PR-SAST-check",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1.8,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-24 21:08:51",
+       "endTime": "2026-11-24 21:10:48",
+       "scheduleTime": "2026-11-24 21:09:02"
+      },
+      {
+       "jobName": "associate_pr_comment",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 0.7,
+       "startTime": "2026-11-24 21:07:48",
+       "endTime": "2026-11-24 21:08:39",
+       "scheduleTime": "2026-11-24 21:08:30"
+      }
+     ],
+     "cls": {
+      "code": "①",
+      "name": "资源排队型",
+      "flags": [
+       "排队超红线"
+      ],
+      "bottleneck": [
+       [
+        "测试排队",
+        "排队"
+       ]
+      ],
+      "text": "排队超时：测试排队 6.2 min（超 5 min 红线 1.2 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+      "points": [
+       "排队超时：测试排队 6.2 min（超 5 min 红线 1.2 min）"
+      ],
+      "needAi": false,
+      "ctx": {
+       "dur": 12.1,
+       "seg": {
+        "build": 1.0,
+        "build_pend": 4.7,
+        "dt": 4.1,
+        "dt_pend": 6.2,
+        "check": 0.8
+       },
+       "pend_bad": [
         {
-         "jobName": "Build_TF_v2/JOB_compile",
-         "parent": "Build_TF_v2",
-         "jobId": "3cd45bed51b841a08295a75174c0cad9",
-         "gitcodeCostMin": 1.1,
-         "jobLog": {
-          "bytes": 4461,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 11.6,
-             "human": "12s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 12:06:11",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recs",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0d6655ea5cae409d95d9ad1b2663c5bd, builtin_id: 1f3a23aaa7bc43c1ac6ebf7",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recsdk_arm:ubuntu20_tf_v2_A5_20260314"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 2.2,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 12:06:22",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0d6655ea5cae409d95d9ad1b2663c5bd, builtin_id: 1f3a23aaa7bc43c1ac6ebf7",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.4,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 12:06:25",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__3cd45bed51b841a08295a75174c0cad9__s2_prepare_dependency.step.log",
-           "bytes": 253015,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__3cd45bed51b841a08295a75174c0cad9__s3_compile.step.log",
-           "bytes": 621170,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "Build_torchrec_v2/JOB_compile",
-         "parent": "Build_torchrec_v2",
-         "jobId": "b534aa1aad65428b897382ad35004129",
-         "gitcodeCostMin": 0.6,
-         "jobLog": {
-          "bytes": 4454,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 22.8,
-             "human": "23s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 12:06:11",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recs",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 63f4534d9f124f74bc87d0b23e3a9019, builtin_id: 5b53189c7bc940cab596b16",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recsdk_x86:ubuntu20_pt_v2_A5_20260314"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.7,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 12:06:33",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 63f4534d9f124f74bc87d0b23e3a9019, builtin_id: 5b53189c7bc940cab596b16",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.3,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 12:06:36",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__b534aa1aad65428b897382ad35004129__s2_prepare_dependency.step.log",
-           "bytes": 291790,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_Cpp_tf1/JOB_compile",
-         "parent": "UT_Cpp_tf1",
-         "jobId": "48d2515c895b45758f5c887159a4fbd2",
-         "gitcodeCostMin": 3.9,
-         "jobLog": {
-          "bytes": 5732,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 462.7,
-             "human": "7m43s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 12:06:11",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: f615b9aabb354ff1ade68c80e3a2d55c, builtin_id: 8577cefd1f6547f1a12c3cd",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt_noproxy"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 0.7,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 12:13:53",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: f615b9aabb354ff1ade68c80e3a2d55c, builtin_id: 8577cefd1f6547f1a12c3cd",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 12:13:55",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__48d2515c895b45758f5c887159a4fbd2__s2_prepare_dependency.step.log",
-           "bytes": 306912,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__48d2515c895b45758f5c887159a4fbd2__s3_compile.step.log",
-           "bytes": 514936,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_AccCTR/JOB_compile",
-         "parent": "UT_AccCTR",
-         "jobId": "9245233d390e42978342f965e0aa5d9f",
-         "gitcodeCostMin": 3.5,
-         "jobLog": {
-          "bytes": 5724,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 418.4,
-             "human": "6m58s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 12:06:11",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 946b471049e741d192c26360519efbea, builtin_id: 05060659271340f4a3251a2",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.0,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 12:13:09",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 946b471049e741d192c26360519efbea, builtin_id: 05060659271340f4a3251a2",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 12:13:11",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__9245233d390e42978342f965e0aa5d9f__s2_prepare_dependency.step.log",
-           "bytes": 426495,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__9245233d390e42978342f965e0aa5d9f__s3_compile.step.log",
-           "bytes": 133897,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
+         "key": "dt_pend",
+         "name": "测试排队",
+         "value": 6.2
         }
        ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 79,
-        "buildLinks": 8
-       },
-       "business": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 10:09:31"
+       "stage_bad": [],
+       "gaps": [],
+       "otherVal": 3.7,
+       "otherN": 6
       }
      }
     },
@@ -4114,7 +1973,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 21:17:56",
      "endTime": "2026-11-24 21:31:54",
-     "pickedBy": "异常/关注",
+     "pickedBy": "未达标随机",
      "duration": 14.0,
      "seg": {
       "build": 1.1,
@@ -4392,413 +2251,6 @@
        "gaps": [],
        "otherVal": 1.3,
        "otherN": 6
-      },
-      "logRca": {
-       "runId": "36736a919d4a435083730b3dda4d4956",
-       "project": "Ascend/RecSDK",
-       "runNumber": 222,
-       "deviatingStages": [
-        "构建",
-        "测试"
-       ],
-       "selected": [
-        "Build_TF_v2/JOB_compile",
-        "Build_add_ons/JOB_compile",
-        "UT_Cpp_tf1/JOB_compile",
-        "UT_AccCTR/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "Build_TF_v2/JOB_compile",
-         "parent": "Build_TF_v2",
-         "jobId": "49f8c5479bd441b6902a235f3c95e8de",
-         "gitcodeCostMin": 1.1,
-         "jobLog": {
-          "bytes": 4461,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 161.0,
-             "human": "2m41s",
-             "level": "warn",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 21:18:30",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recs",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 2d18c4a7034346fbb19d11771f45a066, builtin_id: b4f621f065df46eb894b20c",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/recsdk_arm:ubuntu20_tf_v2_A5_20260314"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.1,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 21:21:11",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 2d18c4a7034346fbb19d11771f45a066, builtin_id: b4f621f065df46eb894b20c",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.3,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 21:21:13",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__49f8c5479bd441b6902a235f3c95e8de__s2_prepare_dependency.step.log",
-           "bytes": 367161,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__49f8c5479bd441b6902a235f3c95e8de__s3_compile.step.log",
-           "bytes": 621170,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "Build_add_ons/JOB_compile",
-         "parent": "Build_add_ons",
-         "jobId": "3c879f1358114bb58edbde7bd045142f",
-         "gitcodeCostMin": 0.3,
-         "jobLog": {
-          "bytes": 5921,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 383.2,
-             "human": "6m23s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 21:18:30",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d6164f9e5af84797ac847a6a55a29b57, builtin_id: df8559a732ee4e3c84c1e8d",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:recsdk_torch_ci_x86_centos_change_chip_v1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.0,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 21:24:53",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d6164f9e5af84797ac847a6a55a29b57, builtin_id: df8559a732ee4e3c84c1e8d",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.2,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 21:24:55",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__3c879f1358114bb58edbde7bd045142f__s2_prepare_dependency.step.log",
-           "bytes": 396546,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__3c879f1358114bb58edbde7bd045142f__s3_compile.step.log",
-           "bytes": 649,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_Cpp_tf1/JOB_compile",
-         "parent": "UT_Cpp_tf1",
-         "jobId": "10d84a64b58843a09b44196da9fa8355",
-         "gitcodeCostMin": 4.0,
-         "jobLog": {
-          "bytes": 5732,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 473.2,
-             "human": "7m53s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 21:18:30",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 7c26de746eb74a13a10509a125bfbf72, builtin_id: 9709c17d43df45c0a7f1c16",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt_noproxy"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 0.7,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 21:26:23",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 7c26de746eb74a13a10509a125bfbf72, builtin_id: 9709c17d43df45c0a7f1c16",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 21:26:25",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__10d84a64b58843a09b44196da9fa8355__s2_prepare_dependency.step.log",
-           "bytes": 322884,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__10d84a64b58843a09b44196da9fa8355__s3_compile.step.log",
-           "bytes": 514283,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_AccCTR/JOB_compile",
-         "parent": "UT_AccCTR",
-         "jobId": "d2c9880ba5b44ec19a2f11cd90d8a348",
-         "gitcodeCostMin": 3.5,
-         "jobLog": {
-          "bytes": 5724,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 312.7,
-             "human": "5m13s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 21:18:30",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: b3d32fdb3dc248abbabce2fda10b0ad3, builtin_id: 5cc2638d900e47ca8c35af2",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindxrec_x86:mxrec_device_9_dt"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.7,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 21:23:43",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: b3d32fdb3dc248abbabce2fda10b0ad3, builtin_id: 5cc2638d900e47ca8c35af2",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 21:23:45",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__d2c9880ba5b44ec19a2f11cd90d8a348__s2_prepare_dependency.step.log",
-           "bytes": 330685,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__d2c9880ba5b44ec19a2f11cd90d8a348__s3_compile.step.log",
-           "bytes": 133897,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 79,
-        "buildLinks": 8
-       },
-       "business": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 79 个(入链接 8)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 10:14:12"
       }
      }
     }
@@ -4809,8 +2261,8 @@
      "name": "资源排队型",
      "count": 5,
      "total": 5,
-     "text": "抽样调查后发现，5 条样本全部因「资源排队超时」导致：构建排队/测试排队 6.4 ~ 11.9 min，均超过 5 min 红线，拉高当天执行时长 P90。",
-     "range": "6.4 ~ 11.9 min"
+     "text": "抽样调查后发现，5 条样本全部因「资源排队超时」导致：构建排队/测试排队 6.2 ~ 11.9 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+     "range": "6.2 ~ 11.9 min"
     },
     "specials": [],
     "advice": [
@@ -4924,7 +2376,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 16:57:03",
      "endTime": "2026-11-24 17:21:33",
-     "pickedBy": "偏离Top2",
+     "pickedBy": "未达标Top2",
      "duration": 24.5,
      "seg": {
       "build": 8.4,
@@ -5083,206 +2535,6 @@
        "gaps": [],
        "otherVal": 0.9,
        "otherN": 4
-      },
-      "logRca": {
-       "runId": "4d7ab1735a374036997b050411bd931e",
-       "project": "Ascend/IndexSDK",
-       "runNumber": 573,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "PreSmoke/JOB_compile",
-        "UT_cpp/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "PreSmoke/JOB_compile",
-         "parent": "PreSmoke",
-         "jobId": "f8fcd415723f487bae104f681e064b37",
-         "gitcodeCostMin": 6.9,
-         "jobLog": {
-          "bytes": 5604,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 354.5,
-             "human": "5m54s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 17:08:19",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 5599ff84db28402098e4ff679906376f, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 5a798ae132494673bc509c9f2aaad839, builtin_id: 4459ebfc616f4cdfaa9474e",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:indexsdk_official_cann900_20260903"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 0.9,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 17:14:13",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 5a798ae132494673bc509c9f2aaad839, builtin_id: 4459ebfc616f4cdfaa9474e",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 5599ff84db28402098e4ff679906376f, runner_set_name: indexsdk-npu-1, runner_group_id: bb2e4"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 17:14:15",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__f8fcd415723f487bae104f681e064b37__s4_execute presmoke.step.log",
-           "bytes": 92440,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_cpp/JOB_compile",
-         "parent": "UT_cpp",
-         "jobId": "694b868a53af484c9cbf1aa05d3bd34d",
-         "gitcodeCostMin": 6.2,
-         "jobLog": {
-          "bytes": 4299,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 19.0,
-             "human": "19s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 16:57:31",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 223669af938947519e6c57b12b1c0ad0, builtin_id: c352a155c30644c19bfc64a",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_image:indexsdk-ut_cpp-x86_64-202611050634"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.1,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 16:57:50",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 223669af938947519e6c57b12b1c0ad0, builtin_id: c352a155c30644c19bfc64a",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 16:57:52",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__694b868a53af484c9cbf1aa05d3bd34d__s2_prepare_dependency.step.log",
-           "bytes": 5363,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__694b868a53af484c9cbf1aa05d3bd34d__s3_compile.step.log",
-           "bytes": 651998,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 243,
-        "buildLinks": 25
-       },
-       "business": "用例/改动范围：构建编译单元 243 个(入链接 25)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 243 个(入链接 25)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 10:15:11"
       }
      }
     }
@@ -5411,7 +2663,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 11:41:29",
      "endTime": "2026-11-24 11:53:50",
-     "pickedBy": "偏离Top2",
+     "pickedBy": "未达标Top2",
      "duration": 12.4,
      "seg": {
       "build": 1.7,
@@ -5569,302 +2821,6 @@
        "gaps": [],
        "otherVal": 0.9,
        "otherN": 4
-      },
-      "logRca": {
-       "runId": "7dd9ced47d2b4057a2f0227ac94012bb",
-       "project": "Ascend/MultimodalSDK",
-       "runNumber": 136,
-       "deviatingStages": [
-        "构建",
-        "测试"
-       ],
-       "selected": [
-        "Build_Arm/JOB_compile",
-        "UT_cpp/JOB_compile",
-        "PreSmoke/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "Build_Arm/JOB_compile",
-         "parent": "Build_Arm",
-         "jobId": "d5d9b299a7dc4c29b205633b9954911a",
-         "gitcodeCostMin": 1.6,
-         "jobLog": {
-          "bytes": 4894,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 365.3,
-             "human": "6m05s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 11:42:02",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: ccd4b4a521d9439497ed244b32693966, builtin_id: 091894ef73b14c9b8a05ca9",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:SDK_20260112_1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.1,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 11:48:07",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: ccd4b4a521d9439497ed244b32693966, builtin_id: 091894ef73b14c9b8a05ca9",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.2,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 11:48:09",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__d5d9b299a7dc4c29b205633b9954911a__s2_prepare_dependency.step.log",
-           "bytes": 5528,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__d5d9b299a7dc4c29b205633b9954911a__s3_compile_clangtidy.step.log",
-           "bytes": 231594,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_cpp/JOB_compile",
-         "parent": "UT_cpp",
-         "jobId": "2af4e176299c4a06981a8617149406a9",
-         "gitcodeCostMin": 3.8,
-         "jobLog": {
-          "bytes": 4558,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 386.8,
-             "human": "6m27s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 11:42:02",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 9f518aaae58d4683832d74557085f808, builtin_id: e64d2bc9305d4ed3ae110d6",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:SDK_20260112_1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.0,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 11:48:28",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 9f518aaae58d4683832d74557085f808, builtin_id: e64d2bc9305d4ed3ae110d6",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 11:48:30",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__2af4e176299c4a06981a8617149406a9__s2_prepare_dependency.step.log",
-           "bytes": 5470,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__2af4e176299c4a06981a8617149406a9__s3_compile.step.log",
-           "bytes": 518710,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "PreSmoke/JOB_compile",
-         "parent": "PreSmoke",
-         "jobId": "f290469ae6ec4f3d99df424e2360bd8b",
-         "gitcodeCostMin": 1.0,
-         "jobLog": {
-          "bytes": 4421,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 10.7,
-             "human": "11s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 11:52:18",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 1a78f25a8d6248458cfbc8dfc464b00e, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0bf7d0f757c94b7fa72fe90adfcae5fc, builtin_id: 6db20e6f9f7a4de9ad96051",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:vllm-ascend_v0.23.0rc1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.5,
-             "human": "2s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 11:52:29",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0bf7d0f757c94b7fa72fe90adfcae5fc, builtin_id: 6db20e6f9f7a4de9ad96051",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 1a78f25a8d6248458cfbc8dfc464b00e, runner_set_name: multimodalsdk-npu-1, runner_group_id: "
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 11:52:31",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__f290469ae6ec4f3d99df424e2360bd8b__s3_execute presmoke.step.log",
-           "bytes": 1574,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 76,
-        "buildLinks": 22
-       },
-       "business": "用例/改动范围：构建编译单元 76 个(入链接 22)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 76 个(入链接 22)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 10:16:21"
       }
      }
     },
@@ -5876,7 +2832,7 @@
      "status": "COMPLETED",
      "startTime": "2026-11-24 16:44:40",
      "endTime": "2026-11-24 16:57:00",
-     "pickedBy": "偏离Top2",
+     "pickedBy": "未达标Top2",
      "duration": 12.3,
      "seg": {
       "build": 1.7,
@@ -6025,218 +2981,178 @@
        "gaps": [],
        "otherVal": 0.8,
        "otherN": 4
-      },
-      "logRca": {
-       "runId": "8d60e56ff96f4002829be2c34220d4ea",
-       "project": "Ascend/MultimodalSDK",
-       "runNumber": 140,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "UT_cpp/JOB_compile",
-        "PreSmoke/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "UT_cpp/JOB_compile",
-         "parent": "UT_cpp",
-         "jobId": "1b3d9e510ef4423a82b5ffd28e5d542d",
-         "gitcodeCostMin": 4.2,
-         "jobLog": {
-          "bytes": 5609,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 376.1,
-             "human": "6m16s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 16:45:12",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 1cac6089dc1342788426cdea479ba695, builtin_id: 6983d5a64b32456282481a9",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:SDK_20260112_1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.1,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 16:51:28",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 1cac6089dc1342788426cdea479ba695, builtin_id: 6983d5a64b32456282481a9",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 16:51:30",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__1b3d9e510ef4423a82b5ffd28e5d542d__s2_prepare_dependency.step.log",
-           "bytes": 5470,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__1b3d9e510ef4423a82b5ffd28e5d542d__s3_compile.step.log",
-           "bytes": 518630,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "PreSmoke/JOB_compile",
-         "parent": "PreSmoke",
-         "jobId": "630847e814d54f4b97a090c12c9096c0",
-         "gitcodeCostMin": 0.5,
-         "jobLog": {
-          "bytes": 4421,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 30.6,
-             "human": "31s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 16:55:39",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 1a78f25a8d6248458cfbc8dfc464b00e, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d693c164cbf4403a916643e5aeb7924e, builtin_id: 4f520e04bdb84e4181b2ec1",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:vllm-ascend_v0.23.0rc1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.2,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 16:56:10",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d693c164cbf4403a916643e5aeb7924e, builtin_id: 4f520e04bdb84e4181b2ec1",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 1a78f25a8d6248458cfbc8dfc464b00e, runner_set_name: multimodalsdk-npu-1, runner_group_id: "
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 16:56:12",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__630847e814d54f4b97a090c12c9096c0__s3_execute presmoke.step.log",
-           "bytes": 1597,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 76,
-        "buildLinks": 22
-       },
-       "business": "用例/改动范围：构建编译单元 76 个(入链接 22)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 76 个(入链接 22)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 10:17:09"
       }
      }
     },
     {
      "seq": 3,
+     "runNumber": 135,
+     "pipelineRunId": "0e1f43cb33fa4c51aa3bbff643712037",
+     "pipelineName": "PR-pipeline_MultimodalSDK",
+     "status": "COMPLETED",
+     "startTime": "2026-11-24 11:41:25",
+     "endTime": "2026-11-24 11:50:55",
+     "pickedBy": "未达标随机",
+     "duration": 9.5,
+     "seg": {
+      "build": 1.8,
+      "build_pend": 5.7,
+      "dt": 3.8,
+      "dt_pend": 3.6,
+      "check": 0.7,
+      "oth": 0.9
+     },
+     "jobs": [
+      {
+       "jobName": "Build_Arm/JOB_compile",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1.8,
+       "pendingMinutes": 5.7,
+       "startTime": "2026-11-24 11:41:54",
+       "endTime": "2026-11-24 11:49:18",
+       "scheduleTime": "2026-11-24 11:47:33"
+      },
+      {
+       "jobName": "pre-commit",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.7,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-24 11:41:54",
+       "endTime": "2026-11-24 11:42:50",
+       "scheduleTime": "2026-11-24 11:42:07"
+      },
+      {
+       "jobName": "antipoison",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 11:41:54",
+       "endTime": "2026-11-24 11:42:35",
+       "scheduleTime": "2026-11-24 11:42:17"
+      },
+      {
+       "jobName": "SCA",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.6,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 11:41:54",
+       "endTime": "2026-11-24 11:42:54",
+       "scheduleTime": "2026-11-24 11:42:17"
+      },
+      {
+       "jobName": "PreSmoke/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.5,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 11:49:28",
+       "endTime": "2026-11-24 11:50:21",
+       "scheduleTime": "2026-11-24 11:49:50"
+      },
+      {
+       "jobName": "UT_cpp/JOB_compile",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 3.8,
+       "pendingMinutes": 3.6,
+       "startTime": "2026-11-24 11:41:54",
+       "endTime": "2026-11-24 11:49:22",
+       "scheduleTime": "2026-11-24 11:45:32"
+      },
+      {
+       "jobName": "Detect_file_changes",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 0.3,
+       "startTime": "2026-11-24 11:41:26",
+       "endTime": "2026-11-24 11:41:53",
+       "scheduleTime": "2026-11-24 11:41:43"
+      },
+      {
+       "jobName": "query_pipeline",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-24 11:50:33",
+       "endTime": "2026-11-24 11:50:54",
+       "scheduleTime": "2026-11-24 11:50:44"
+      },
+      {
+       "jobName": "associate_pr_comment",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 0.3,
+       "startTime": "2026-11-24 11:41:26",
+       "endTime": "2026-11-24 11:41:52",
+       "scheduleTime": "2026-11-24 11:41:41"
+      },
+      {
+       "jobName": "PR-SAST-check",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.5,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-24 11:41:54",
+       "endTime": "2026-11-24 11:42:43",
+       "scheduleTime": "2026-11-24 11:42:16"
+      }
+     ],
+     "cls": {
+      "code": "①",
+      "name": "资源排队型",
+      "flags": [
+       "排队超红线"
+      ],
+      "bottleneck": [
+       [
+        "构建排队",
+        "排队"
+       ]
+      ],
+      "text": "排队超时：构建排队 5.7 min（超 5 min 红线 0.7 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+      "points": [
+       "排队超时：构建排队 5.7 min（超 5 min 红线 0.7 min）"
+      ],
+      "needAi": false,
+      "ctx": {
+       "dur": 9.5,
+       "seg": {
+        "build": 1.8,
+        "build_pend": 5.7,
+        "dt": 3.8,
+        "dt_pend": 3.6,
+        "check": 0.7
+       },
+       "pend_bad": [
+        {
+         "key": "build_pend",
+         "name": "构建排队",
+         "value": 5.7
+        }
+       ],
+       "stage_bad": [],
+       "gaps": [],
+       "otherVal": 0.9,
+       "otherN": 4
+      }
+     }
+    },
+    {
+     "seq": 4,
      "runNumber": 133,
      "pipelineRunId": "7c231292f8a047768d5328fee9d5b868",
      "pipelineName": "PR-pipeline_MultimodalSDK",
      "status": "COMPLETED",
      "startTime": "2026-11-24 11:41:22",
      "endTime": "2026-11-24 11:52:57",
-     "pickedBy": "异常/关注",
+     "pickedBy": "未达标随机",
      "duration": 11.6,
      "seg": {
       "build": 1.8,
@@ -6394,583 +3310,6 @@
        "gaps": [],
        "otherVal": 0.8,
        "otherN": 4
-      },
-      "logRca": {
-       "runId": "7c231292f8a047768d5328fee9d5b868",
-       "project": "Ascend/MultimodalSDK",
-       "runNumber": 133,
-       "deviatingStages": [
-        "构建",
-        "测试"
-       ],
-       "selected": [
-        "Build_Arm/JOB_compile",
-        "UT_cpp/JOB_compile",
-        "PreSmoke/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "Build_Arm/JOB_compile",
-         "parent": "Build_Arm",
-         "jobId": "796df0d5760845e1840c0f3ccc79f0e9",
-         "gitcodeCostMin": 1.8,
-         "jobLog": {
-          "bytes": 4857,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 335.0,
-             "human": "5m35s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 11:41:56",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 9f58c3dc56b74d309b15a1d46c5a1dd1, builtin_id: 3d129a15f0e046c79aba242",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:SDK_20260112_1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 0.8,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 11:47:31",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 9f58c3dc56b74d309b15a1d46c5a1dd1, builtin_id: 3d129a15f0e046c79aba242",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.4,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 11:47:32",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__796df0d5760845e1840c0f3ccc79f0e9__s2_prepare_dependency.step.log",
-           "bytes": 5528,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__796df0d5760845e1840c0f3ccc79f0e9__s3_compile_clangtidy.step.log",
-           "bytes": 231595,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "UT_cpp/JOB_compile",
-         "parent": "UT_cpp",
-         "jobId": "dd8f12f7d9694449b3ff71d4959cc5cc",
-         "gitcodeCostMin": 3.7,
-         "jobLog": {
-          "bytes": 5146,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 362.1,
-             "human": "6m02s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 11:41:56",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d033238b0be643bb80725865193dc766, builtin_id: 177c37f733c2499caaf4740",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:SDK_20260112_1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.0,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 11:47:58",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: d033238b0be643bb80725865193dc766, builtin_id: 177c37f733c2499caaf4740",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 1,
-             "start": "11-24 11:48:00",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__dd8f12f7d9694449b3ff71d4959cc5cc__s2_prepare_dependency.step.log",
-           "bytes": 5470,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__dd8f12f7d9694449b3ff71d4959cc5cc__s3_compile.step.log",
-           "bytes": 517897,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        },
-        {
-         "jobName": "PreSmoke/JOB_compile",
-         "parent": "PreSmoke",
-         "jobId": "b1733eaba0ff47aeb72d7afd373cd198",
-         "gitcodeCostMin": 0.6,
-         "jobLog": {
-          "bytes": 4421,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 12.9,
-             "human": "13s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 11:51:44",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 1a78f25a8d6248458cfbc8dfc464b00e, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 340c729fb4944b70b3b9c902b3f48ba6, builtin_id: fb926af611194345883522a",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:vllm-ascend_v0.23.0rc1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 0.7,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 11:51:57",
-             "start_line": 8,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 340c729fb4944b70b3b9c902b3f48ba6, builtin_id: fb926af611194345883522a",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 1a78f25a8d6248458cfbc8dfc464b00e, runner_set_name: multimodalsdk-npu-1, runner_group_id: "
-            },
-            {
-             "name": "action下载",
-             "sec": 0.0,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 11:51:58",
-             "start_line": 28,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__b1733eaba0ff47aeb72d7afd373cd198__s3_execute presmoke.step.log",
-           "bytes": 1569,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 76,
-        "buildLinks": 22
-       },
-       "business": "用例/改动范围：构建编译单元 76 个(入链接 22)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 76 个(入链接 22)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 10:18:17"
-      }
-     }
-    },
-    {
-     "seq": 4,
-     "runNumber": 135,
-     "pipelineRunId": "0e1f43cb33fa4c51aa3bbff643712037",
-     "pipelineName": "PR-pipeline_MultimodalSDK",
-     "status": "COMPLETED",
-     "startTime": "2026-11-24 11:41:25",
-     "endTime": "2026-11-24 11:50:55",
-     "pickedBy": "异常/关注",
-     "duration": 9.5,
-     "seg": {
-      "build": 1.8,
-      "build_pend": 5.7,
-      "dt": 3.8,
-      "dt_pend": 3.6,
-      "check": 0.7,
-      "oth": 0.9
-     },
-     "jobs": [
-      {
-       "jobName": "Build_Arm/JOB_compile",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 1.8,
-       "pendingMinutes": 5.7,
-       "startTime": "2026-11-24 11:41:54",
-       "endTime": "2026-11-24 11:49:18",
-       "scheduleTime": "2026-11-24 11:47:33"
-      },
-      {
-       "jobName": "pre-commit",
-       "jobType": "CHECK",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.7,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 11:41:54",
-       "endTime": "2026-11-24 11:42:50",
-       "scheduleTime": "2026-11-24 11:42:07"
-      },
-      {
-       "jobName": "antipoison",
-       "jobType": "CHECK",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.3,
-       "pendingMinutes": 0.4,
-       "startTime": "2026-11-24 11:41:54",
-       "endTime": "2026-11-24 11:42:35",
-       "scheduleTime": "2026-11-24 11:42:17"
-      },
-      {
-       "jobName": "SCA",
-       "jobType": "CHECK",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.6,
-       "pendingMinutes": 0.4,
-       "startTime": "2026-11-24 11:41:54",
-       "endTime": "2026-11-24 11:42:54",
-       "scheduleTime": "2026-11-24 11:42:17"
-      },
-      {
-       "jobName": "PreSmoke/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.5,
-       "pendingMinutes": 0.4,
-       "startTime": "2026-11-24 11:49:28",
-       "endTime": "2026-11-24 11:50:21",
-       "scheduleTime": "2026-11-24 11:49:50"
-      },
-      {
-       "jobName": "UT_cpp/JOB_compile",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 3.8,
-       "pendingMinutes": 3.6,
-       "startTime": "2026-11-24 11:41:54",
-       "endTime": "2026-11-24 11:49:22",
-       "scheduleTime": "2026-11-24 11:45:32"
-      },
-      {
-       "jobName": "Detect_file_changes",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 0.3,
-       "startTime": "2026-11-24 11:41:26",
-       "endTime": "2026-11-24 11:41:53",
-       "scheduleTime": "2026-11-24 11:41:43"
-      },
-      {
-       "jobName": "query_pipeline",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 11:50:33",
-       "endTime": "2026-11-24 11:50:54",
-       "scheduleTime": "2026-11-24 11:50:44"
-      },
-      {
-       "jobName": "associate_pr_comment",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 0.3,
-       "startTime": "2026-11-24 11:41:26",
-       "endTime": "2026-11-24 11:41:52",
-       "scheduleTime": "2026-11-24 11:41:41"
-      },
-      {
-       "jobName": "PR-SAST-check",
-       "jobType": "OTHER",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.5,
-       "pendingMinutes": 0.4,
-       "startTime": "2026-11-24 11:41:54",
-       "endTime": "2026-11-24 11:42:43",
-       "scheduleTime": "2026-11-24 11:42:16"
-      }
-     ],
-     "cls": {
-      "code": "①",
-      "name": "资源排队型",
-      "flags": [
-       "排队超红线"
-      ],
-      "bottleneck": [
-       [
-        "构建排队",
-        "排队"
-       ]
-      ],
-      "text": "排队超时：构建排队 5.7 min（超 5 min 红线 0.7 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
-      "points": [
-       "排队超时：构建排队 5.7 min（超 5 min 红线 0.7 min）"
-      ],
-      "needAi": false,
-      "ctx": {
-       "dur": 9.5,
-       "seg": {
-        "build": 1.8,
-        "build_pend": 5.7,
-        "dt": 3.8,
-        "dt_pend": 3.6,
-        "check": 0.7
-       },
-       "pend_bad": [
-        {
-         "key": "build_pend",
-         "name": "构建排队",
-         "value": 5.7
-        }
-       ],
-       "stage_bad": [],
-       "gaps": [],
-       "otherVal": 0.9,
-       "otherN": 4
-      },
-      "logRca": {
-       "runId": "0e1f43cb33fa4c51aa3bbff643712037",
-       "project": "Ascend/MultimodalSDK",
-       "runNumber": 135,
-       "deviatingStages": [
-        "构建"
-       ],
-       "selected": [
-        "Build_Arm/JOB_compile"
-       ],
-       "jobs": [
-        {
-         "jobName": "Build_Arm/JOB_compile",
-         "parent": "Build_Arm",
-         "jobId": "4fa7b5f3ac464e1fa28264488f4e6c9d",
-         "gitcodeCostMin": 1.8,
-         "jobLog": {
-          "bytes": 4731,
-          "infra": {
-           "phases": [
-            {
-             "name": "资源申请→就绪",
-             "sec": 337.9,
-             "human": "5m38s",
-             "level": "bad",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "start": "11-24 11:41:54",
-             "start_line": 3,
-             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mind",
-             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 7f5c4693d50f445f929bb8fdadc9cdf6, builtin_id: 8e5d6986442a42a396d0e20",
-             "image": "swr.cn-north-4.myhuaweicloud.com/ascend-mindx/mindx_arm:SDK_20260112_1"
-            },
-            {
-             "name": "runner就绪→任务分配",
-             "sec": 1.1,
-             "human": "1s",
-             "level": "ok",
-             "threshold": {
-              "warn": 60,
-              "bad": 180
-             },
-             "start": "11-24 11:47:32",
-             "start_line": 9,
-             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 7f5c4693d50f445f929bb8fdadc9cdf6, builtin_id: 8e5d6986442a42a396d0e20",
-             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
-            },
-            {
-             "name": "action下载",
-             "sec": 0.3,
-             "human": "0s",
-             "level": "ok",
-             "threshold": {
-              "warn": 120,
-              "bad": 300
-             },
-             "count": 2,
-             "start": "11-24 11:47:34",
-             "start_line": 29,
-             "start_text": "Start download repository action: official_shell",
-             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
-            }
-           ],
-           "pending": 1,
-           "applyCount": 1
-          }
-         },
-         "steps": [
-          {
-           "file": "JOB_compile__4fa7b5f3ac464e1fa28264488f4e6c9d__s2_prepare_dependency.step.log",
-           "bytes": 5528,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          },
-          {
-           "file": "JOB_compile__4fa7b5f3ac464e1fa28264488f4e6c9d__s3_compile_clangtidy.step.log",
-           "bytes": 231589,
-           "cases": {
-            "count": 0,
-            "total_sec": 0,
-            "max_sec": 0,
-            "median_sec": 0,
-            "batch_window_sec": 0,
-            "dominance": 0,
-            "fill_ratio": 0
-           },
-           "phases": [],
-           "errors": [],
-           "failures": []
-          }
-         ],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "buildObjects": 56,
-        "buildLinks": 2
-       },
-       "business": "用例/改动范围：构建编译单元 56 个(入链接 2)。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例/改动范围：构建编译单元 56 个(入链接 2)。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 10:18:39"
       }
      }
     }

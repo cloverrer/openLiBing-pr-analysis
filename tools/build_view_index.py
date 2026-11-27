@@ -458,10 +458,28 @@ def build_problems(days, view):
     return out
 
 
+def ai_pending_days(name, days, ana):
+    """该社区逐日「待 AI 分析」标记：当日有 needAi 仓且尚有仓未写回 aiSummary → True。
+
+    首页「状态」列据此在所选日展示「待AI分析」，替代达标/关注/异常。
+    """
+    out = []
+    for d in days:
+        doc = (ana.get(d) or {}).get(name)
+        if not doc:
+            out.append(False)
+            continue
+        need = [r for r in (doc.get("repos") or {}).values()
+                if any((s.get("cls") or {}).get("needAi") for s in (r.get("samples") or []))]
+        out.append(bool(need) and any(not r.get("aiSummary") for r in need))
+    return out
+
+
 def build_view(days, runs, base, up):
     """首页数据：每个社区附全区间逐日序列（三个 P90 取上游社区级，基线取 baseline.json）。"""
     n = len(days)
     s1 = load_scope()
+    ana = {d: load_analysis(d) for d in days}
     up_comp = up.get("community") or {}
     up_repo = up.get("repo") or {}
     comp = base.get("component") or {}
@@ -524,6 +542,7 @@ def build_view(days, runs, base, up):
             "runP90": [num2(x.get("runP90")) for x in cells],
             "buildPendP90": [num2(x.get("buildPendP90")) for x in cells],
             "dtPendP90": [num2(x.get("dtPendP90")) for x in cells],
+            "aiPending": ai_pending_days(name, days, ana),
         })
     return {
         "generatedAt": s1.get("_doc", {}).get("generatedAt") or "",

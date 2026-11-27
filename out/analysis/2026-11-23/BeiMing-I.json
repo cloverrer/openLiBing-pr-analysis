@@ -107,7 +107,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 14:23:12",
           "endTime": "2026-11-23 14:35:37",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 12.4,
           "seg": {
             "build": 0.0,
@@ -235,8 +235,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 14:31:04",
                           "start_line": 8,
@@ -252,10 +252,25 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 2,
+                          "count": 1,
                           "start": "11-23 14:31:06",
                           "start_line": 26,
                           "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 14:31:06",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
                           "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
                         }
                       ],
@@ -297,7 +312,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 14:31:08",
@@ -326,7 +341,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "process_mem_compile",
@@ -346,10 +362,25 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 2,
+                          "count": 1,
                           "start": "11-23 14:30:16",
                           "start_line": 27,
                           "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 14:30:16",
+                          "start_line": 29,
+                          "start_text": "Start download repository action: official_shell",
                           "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
                         }
                       ],
@@ -391,7 +422,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 14:30:18",
@@ -420,11 +451,27 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 12.4,
+                "total": 12.4,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "Compile and DT",
+                    "key": null,
+                    "disp": 12.4
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "buildObjects": 668,
@@ -436,13 +483,13 @@
                 "text": "用例/改动范围：构建编译单元 668 个(入链接 94)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 18:51:45"
+              "generatedAt": "2026-11-27 11:49:00"
             },
             "ai": {
               "points": [
-                "判定：其他阶段 12.4 min 明显偏离基线 0.3 min（+4033%），与标准三阶段（构建/测试/检查）无关，总执行时长 12.4 min 全部由该阶段构成。",
-                "构成：其他阶段由 process_mem_ut（执行 4.5 min + 排队 7.9 min）与 process_mem_compile（执行 0.5 min + 排队 7.0 min）构成，阶段取值取两者中较长的执行+排队合计 12.4 min，排队占比明显。",
-                "未见：日志未命中资源/下载/镜像类非业务异常，未检出阶段重试；用例/改动范围为构建编译单元 668 个（入链接 94），属常规，不属范围膨胀。"
+                "判定：其他阶段 12.4 min（基线 0.3 min，超出 +4033%），为该样本唯一异常阶段；该仓无独立上报的构建/测试/检查阶段耗时。",
+                "成因：其他阶段关键路径为「其他」桶内 process_mem_ut 任务（执行 4.5 min + 排队 7.9 min = 12.4 min），排队等待占主导；同桶 process_mem_compile 排队 7.0 min。本次构建编译单元 668 个（入链接 94）。",
+                "未发现：日志侧未命中平台重试、依赖下载/镜像类异常，也无 ≥180s 长空档。结论：其他阶段偏离由 process_mem_ut 单任务（执行＋排队）主导，属编译/内存检测类任务耗时，其中排队占主要部分。"
               ],
               "confidence": "中"
             }
@@ -456,7 +503,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 16:25:52",
           "endTime": "2026-11-23 16:36:47",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 10.9,
           "seg": {
             "build": 0.0,
@@ -584,8 +631,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 16:32:03",
                           "start_line": 9,
@@ -601,10 +648,25 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 2,
+                          "count": 1,
                           "start": "11-23 16:32:05",
                           "start_line": 27,
                           "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 16:32:05",
+                          "start_line": 29,
+                          "start_text": "Start download repository action: official_shell",
                           "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
                         }
                       ],
@@ -646,7 +708,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 16:32:07",
@@ -675,7 +737,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "process_mem_compile",
@@ -707,8 +770,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 16:27:53",
                           "start_line": 8,
@@ -724,10 +787,25 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 2,
+                          "count": 1,
                           "start": "11-23 16:27:55",
                           "start_line": 26,
                           "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 16:27:55",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
                           "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
                         }
                       ],
@@ -769,7 +847,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 16:27:57",
@@ -798,11 +876,27 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 10.9,
+                "total": 10.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "Compile and DT",
+                    "key": null,
+                    "disp": 10.9
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "buildObjects": 666,
@@ -814,13 +908,13 @@
                 "text": "用例/改动范围：构建编译单元 666 个(入链接 94)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 18:52:10"
+              "generatedAt": "2026-11-27 11:49:00"
             },
             "ai": {
               "points": [
-                "判定：其他阶段 10.9 min 明显偏离基线 0.3 min（+3533%），总执行时长 10.9 min 全部由该阶段构成。",
-                "构成：其他阶段由 process_mem_ut（执行 4.7 min + 排队 6.2 min）与 process_mem_compile（执行 0.7 min + 排队 2.0 min）构成，阶段取值取较长的执行+排队合计 10.9 min，与 #31 为同一型问题。",
-                "未见：日志未命中资源/下载/镜像类非业务异常，未检出阶段重试；用例/改动范围为构建编译单元 666 个（入链接 94），与 #31 基本一致。"
+                "判定：其他阶段 10.9 min（基线 0.3 min，超出 +3533%），为该样本唯一异常阶段；该仓无独立上报的构建/测试/检查阶段耗时。",
+                "成因：其他阶段关键路径为「其他」桶内 process_mem_ut 任务（执行 4.7 min + 排队 6.2 min = 10.9 min），排队等待占主导；同桶 process_mem_compile 排队 2.0 min。本次构建编译单元 666 个（入链接 94）。",
+                "未发现：日志侧未命中平台重试、依赖下载/镜像类异常，也无 ≥180s 长空档。结论：其他阶段偏离由 process_mem_ut 单任务（执行＋排队）主导，属编译/内存检测类任务耗时，其中排队占主要部分。"
               ],
               "confidence": "中"
             }
@@ -849,18 +943,14 @@
               31,
               36
             ],
-            "text": "两次执行的其他阶段耗时偏离同源，均由 process_mem 系列任务贡献（其他阶段 12.4 / 10.9 min，基线 0.3 min），process_mem_ut 为主、process_mem_compile 次要；该系列未被归入构建/测试标准阶段而落在「其他」桶。"
-          },
-          {
-            "runs": [
-              31,
-              36
-            ],
-            "text": "两次执行日志均未命中资源/下载/镜像类非业务异常，也未检出阶段重试；改动规模稳定（668 / 666 个编译单元、入链接 94），不属范围膨胀。"
+            "text": "其他阶段耗时由 process_mem_ut（执行 4.5~4.7 min、排队 6.2~7.9 min）与 process_mem_compile 两个「其他」桶任务叠加构成，其中排队等待占主导；该仓构建/测试/检查三阶段均未单独上报，编译类与内存检测类任务统一归入「其他」桶。"
           }
         ],
         "specials": [],
-        "advice": "① 核实 process_mem_ut / process_mem_compile 为何未归入测试阶段而落于「其他」桶，若属配置问题可修正阶段归属，使指标口径更贴合；② 核查 process_mem 系列任务的资源配额，该任务执行+排队合计达 11~12 min，接近当日仓执行时长上限。"
+        "advice": [
+          "将 process_mem_ut / process_mem_compile 纳入独立的耗时与排队基线和红线观测，避免其长期落在无指标归属的「其他」桶内。",
+          "排查 process_mem_ut 排队 6~8 min 的资源调度瓶颈，评估内存检测任务的资源配额与调度策略。"
+        ]
       }
     },
     "408669": {
@@ -968,7 +1058,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 19:43:11",
           "endTime": "2026-11-23 19:56:47",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 13.6,
           "seg": {
             "build": 5.2,
@@ -1160,8 +1250,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 19:43:55",
                           "start_line": 8,
@@ -1177,10 +1267,40 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 3,
+                          "count": 1,
                           "start": "11-23 19:43:57",
                           "start_line": 26,
                           "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 19:43:57",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-23 19:43:57",
+                          "start_line": 31,
+                          "start_text": "Start download repository action: upload-artifact",
                           "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
                         }
                       ],
@@ -1222,7 +1342,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 19:43:58",
@@ -1251,7 +1371,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "validation/Build_x86-64",
@@ -1283,8 +1404,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 19:51:25",
                           "start_line": 8,
@@ -1300,10 +1421,40 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 3,
+                          "count": 1,
                           "start": "11-23 19:51:27",
                           "start_line": 26,
                           "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 19:51:27",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-23 19:51:27",
+                          "start_line": 31,
+                          "start_text": "Start download repository action: upload-artifact",
                           "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
                         }
                       ],
@@ -1345,7 +1496,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 19:51:28",
@@ -1374,11 +1525,27 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 13.6,
+                "total": 13.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "default",
+                    "key": null,
+                    "disp": 13.6
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "buildObjects": 224,
@@ -1390,7 +1557,7 @@
                 "text": "用例/改动范围：构建编译单元 224 个(入链接 21)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 18:53:29"
+              "generatedAt": "2026-11-27 11:49:00"
             }
           }
         }
@@ -1518,7 +1685,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 19:12:46",
           "endTime": "2026-11-23 19:21:50",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 9.1,
           "seg": {
             "build": 1.1,
@@ -1710,8 +1877,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 19:13:32",
                           "start_line": 8,
@@ -1727,10 +1894,40 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 3,
+                          "count": 1,
                           "start": "11-23 19:13:33",
                           "start_line": 26,
                           "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 19:13:33",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-23 19:13:33",
+                          "start_line": 31,
+                          "start_text": "Start download repository action: upload-artifact",
                           "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
                         }
                       ],
@@ -1772,7 +1969,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 19:13:36",
@@ -1801,7 +1998,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "validation/Build_x86-64",
@@ -1833,8 +2031,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 19:21:13",
                           "start_line": 8,
@@ -1850,10 +2048,40 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 3,
+                          "count": 1,
                           "start": "11-23 19:21:15",
                           "start_line": 26,
                           "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 19:21:15",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-23 19:21:15",
+                          "start_line": 31,
+                          "start_text": "Start download repository action: upload-artifact",
                           "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
                         }
                       ],
@@ -1895,7 +2123,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 19:21:16",
@@ -1908,11 +2136,27 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 9.0,
+                "total": 9.1,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "default",
+                    "key": null,
+                    "disp": 9.0
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "buildObjects": 56,
@@ -1924,7 +2168,7 @@
                 "text": "用例/改动范围：构建编译单元 56 个(入链接 2)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 18:53:36"
+              "generatedAt": "2026-11-27 11:49:00"
             }
           }
         }

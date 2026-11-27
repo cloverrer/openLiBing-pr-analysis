@@ -45,16 +45,23 @@ python run_pipeline.py --fresh                              # 跳过增量，全
 
 ## 第 2 段 日志取证 + AI 根因（agent 必须执行，脚本不做）
 
+生产者-消费者：**2 个取证 worker 并发取日志 → 逐仓入队 → AI 读队列逐仓分析 → 一个社区一次性写回**。
+入队粒度「一仓一条」，写回粒度「一个社区一次」，单仓失败不影响同社区其它仓，逐仓列明，避免整个社区无感知。
+
 ```powershell
-python tools/_list_needai.py <D>                                   # 当日 needAi 样本清单（按社区/仓）
-python tools/log_rca.py --date <D> --community <C> --all           # 逐社区抓日志、挖非业务证据 → sample.cls.logRca
-python tools/ai_rca.py --date <D> --community <C> --repo-name <R> --input    # 逐仓装配 AI 输入
+python tools/orchestrate.py --date <D>            # 2 取证 worker 并发取证，自动逐仓装配输入并入队（CodeArts 社区串行）
+python tools/orchestrate.py --date <D> --list     # 只列出将取证的社区（不执行）
+python tools/ai_queue.py --date <D> --list        # 查看队列与进度：pending / done / failed
+python tools/ai_queue.py --date <D> --next        # 取下一个待分析仓（JSON）
 # AI 按 agent/ai_task.md 逐仓写出结论文件 out/state/ai/<D>/<C>_<R>.result.json
-python tools/ai_rca.py --date <D> --community <C> --repo-name <R> --apply    # 原子写回 repo.aiSummary 与 sample.cls.ai
+python tools/ai_rca.py --date <D> --community <C> --apply-community   # 一个社区一次性原子写回全部仓结论
 ```
 
 - 只对**有 needAi 样本**的社区 / 仓执行；当日执行正常、无任何命中的仓不分析、不采样。
-- 逐社区、逐仓都要做，不跳、不合并、不按流水线打包；写回成功后立刻做第 3 段，不要在这里收工。
+- 写回是「整社区一次性原子写」：`--apply-community` 会打印已写回 / 待分析 / 失败仓，失败仓需单独重跑。
+- 失败社区要诚实地重跑，不跳、不合并：`python tools/orchestrate.py --date <D> --communities <失败社区>`。
+- 写回成功后立刻做第 3 段，不要在这里收工；尚未处理的社区，首页「状态」列当日显示「待AI分析」。
+- 细粒度控制可回退到底层命令：`log_rca.py --date <D> --community <C> --all`、`ai_rca.py ... --repo-name <R> --input/--apply`。
 - AI 只做「读证据 → 写根因结论」：写回只允许改 `cls.ai` / `repo.aiSummary`，不改任何指标、规则结论、日志证据。
 - 分析口径（分类体系、置信度分档、**面向业务方的措辞规范**、取证路径）在 `agent/ai_task.md` 与 `agent/analysis_profile.json`；禁止使用「末波 / 晚波 / 五笔 / 该波」等内部黑话。
 
@@ -74,7 +81,7 @@ python tools/build_view_index.py                                   # 重出首�
 ## 完成判据（三条同时满足才算跑完）
 
 1. `python run_pipeline.py` 退出码 `0`（当天无数据时为 `42`）
-2. 当日 needAi 样本全部已有 `cls.ai`（逐仓 `ai_rca.py --apply` 均成功）
+2. 当日 needAi 样本全部已有 `cls.ai`（每个社区 `ai_rca.py --apply-community` 均成功）
 3. `python tools/build_view_index.py` 已执行，归档与页面生成均无报错
 
 **禁止**：只跑第 1 段就结束或汇报「已完成」；把「待 AI 根因 N 条」当成任务完成；用「下一步」的口吻把第 2 段留给人；AI 改 HTML、改归档、抓接口。
@@ -150,8 +157,9 @@ out/html/                             ← 看板展示层（index.html / communi
 |---|---|
 | 某一步采集逻辑 | 对应 `steps/step_*.py` 头部 docstring |
 | 归因判定 / 基线 / 采样口径 | `tools/analyze_repo_day.py`、`tools/build_analysis_detail.py`、`docs/分析方案.md` |
+| 取证并发编排 / AI 队列 | `tools/orchestrate.py`（2 worker 取证 + 仓级入队）、`tools/ai_queue.py`（队列读写） |
 | 日志非业务取证 | `tools/log_rca.py`、`tools/analyze_log_rules.py`、`tools/analyze_log_gaps.py` |
-| AI 根因输入/写回 | `tools/ai_rca.py`、`agent/ai_task.md`、`agent/analysis_profile.json` |
+| AI 根因输入/写回 | `tools/ai_rca.py`（`--input` / `--apply` / `--apply-community`）、`agent/ai_task.md`、`agent/analysis_profile.json` |
 | 跨社区共性 / Top 问题榜 | `tools/build_common_env.py`、`tools/build_top_problems.py` |
 | 页面生成 | `tools/build_view_index.py` + `tpl/` |
 | 接口、陷阱、归档结构、配置项 | 本页「接口」段 + `docs/实施方案.md`；判定口径见 `docs/分析方案.md` |

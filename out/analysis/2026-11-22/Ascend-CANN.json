@@ -109,7 +109,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-22 20:33:20",
           "endTime": "2026-11-22 21:01:28",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 28.1,
           "seg": {
             "build": 27.3,
@@ -355,7 +355,8 @@
                         "任务过期，日志不予展示"
                       ]
                     }
-                  ]
+                  ],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "Build_x86_llvm_22",
@@ -371,7 +372,8 @@
                     }
                   },
                   "steps": [],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [
@@ -485,6 +487,26 @@
                 }
               ],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 28.2,
+                "total": 28.1,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 27.4
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "buildObjects": 3720,
@@ -496,13 +518,14 @@
                 "text": "发现基础设施异常：产物上传/归档空档 4m22s；产物上传/归档空档 4m37s；用例/改动范围：构建编译单元 3720 个(入链接 652)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 15:20:50"
+              "generatedAt": "2026-11-27 11:48:49"
             },
             "ai": {
               "points": [
-                "判定：构建阶段超基线——Build_x86_llvm_19 构建 27.3 min（基线 18.7 min，+46%；轻度偏离线 23.7 min），构建排队仅 0.1 min，与资源排队无关，耗时来自阶段内部。",
-                "成因：产物归档上传停滞为主因——20:51:22 打包 bishengir_package.tar.gz 后执行 obsutil cp 上传 OBS（obs://ascend-cann-open/…/llvm19-…/，456.68MB），20:52:18 起 4m37s 与 20:56:55 起 4m22s 两段进度几乎不动（0.26%），且出现上传重试，合计约 9 min。",
-                "未见：未见资源申请/镜像类异常，未检出阶段重试；依赖下载（1m22s）与编译后处理（2m22s）空档均低于 180s 告警线，不计入非业务异常。改动规模 3720 个编译单元（入链接 652）属常规。"
+                "判定：构建阶段 27.3 min（基线 18.7 min，超出 +46%）。该阶段关键路径任务「Build_x86_llvm_19」自身即耗时 27.3 min，另两条 Build_x86_llvm_20 / Build_x86_llvm_22 各 7.5 min 并行执行，未构成瓶颈。",
+                "成因一：日志在「Build_x86_llvm_19」内检出两段产物上传/归档空档——4m37s（空档起点 20:52:18）与 4m22s（起点 20:56:55），合计约 9 min，均超过 180s 告警线，属基础设施侧非业务耗时。",
+                "成因二：本次构建编译单元 3720 个（入链接 652），编译规模本身偏大，是构建时长的业务侧基数。",
+                "未发现：构建排队仅 0.1 min，与资源等待无关；未检出平台重试、依赖下载/镜像类异常。结论：构建偏慢由产物上传/归档空档（约 9 min）与大规模编译共同造成。"
               ],
               "confidence": "中"
             }
@@ -530,17 +553,14 @@
             "runs": [
               9449
             ],
-            "text": "构建阶段耗时偏离，由关键任务 Build_x86_llvm_19 主导（构建 27.3 min，基线 18.7 min，轻度偏离线 23.7 min），构建排队仅 0.1 min，属阶段内部耗时而非资源排队。"
-          },
-          {
-            "runs": [
-              9449
-            ],
-            "text": "构建耗时集中在产物上传/归档环节：产物经 obsutil 上传 456.68MB 至 OBS 时出现两段几乎无进度的停滞（各约 4m37s / 4m22s，并出现上传重试），合计约 9 min，属非业务耗时。"
+            "text": "构建阶段耗时偏离由两部分构成：一是「Build_x86_llvm_19」内产物上传/归档空档合计约 9 min（4m37s + 4m22s，均超 180s 告警线）的基础设施非业务耗时；二是构建编译单元 3720 个（入链接 652）的大规模编译本身耗时。构建排队仅 0.1 min，与资源等待无关。"
           }
         ],
         "specials": [],
-        "advice": "① 构建产物上传侧：核查 obsutil 上传 456MB 产物至 OBS 的稳定性与带宽（并行 5 路、PartSize auto，且日志出现上传重试），建议产物压缩、提高并发或改内网直传。"
+        "advice": [
+          "排查「Build_x86_llvm_19」产物上传/归档链路：两段空档 4m37s、4m22s 均超 180s 告警线，需确认归档服务/存储侧是否存在排队或抖动，定位上传带宽是否受限。",
+          "若大编译量（编译单元 3720 个）为常态，建议推动该仓引入增量编译或按改动范围裁剪编译单元，降低构建时长基数。"
+        ]
       }
     },
     "401405": {
@@ -648,7 +668,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-22 21:19:19",
           "endTime": "2026-11-22 22:16:22",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 57.1,
           "seg": {
             "build": 0.9,
@@ -803,6 +823,8 @@
           "cls": {
             "code": "③",
             "name": "执行型",
+            "short": "阶段自身耗时偏离",
+            "needAi": true,
             "flags": [
               "执行时长明显偏离",
               "其他阶段偏离基线"
@@ -817,7 +839,6 @@
             "points": [
               "任务执行超时：其他 56.3 min（基线 8.9 min，超出 +529%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
             ],
-            "needAi": true,
             "ctx": {
               "dur": 57.1,
               "seg": {
@@ -895,8 +916,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-22 21:19:55",
                           "start_line": 8,
@@ -905,17 +926,62 @@
                         },
                         {
                           "name": "action下载",
-                          "sec": 4.0,
-                          "human": "4s",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-22 21:19:57",
+                          "start_line": 26,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-22 21:19:57",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: huaweicloud-oidc-auth",
+                          "end_text": "Download action repository 'huaweicloud-oidc-auth@1.0.38' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-22 21:19:59",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: obs-download",
+                          "end_text": "Download action repository 'obs-download@1.1.7' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
                           "level": "ok",
                           "threshold": {
                             "warn": 120,
                             "bad": 300
                           },
                           "count": 4,
-                          "start": "11-22 21:19:57",
-                          "start_line": 26,
-                          "start_text": "Start download repository action: checkout",
+                          "start": "11-22 21:20:01",
+                          "start_line": 32,
+                          "start_text": "Start download repository action: official_shell",
                           "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
                         }
                       ],
@@ -957,7 +1023,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-22 21:20:20",
@@ -1034,7 +1100,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "JOB_codecheck_action/antiposion",
@@ -1075,11 +1142,37 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 56.6,
+                "total": 57.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "compile",
+                    "key": null,
+                    "disp": 56.3
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "changedFiles": [
@@ -1124,13 +1217,13 @@
                 "text": "用例/改动范围：本次改动 16 个文件（C++ 源码/头文件 4、单测 9、Python/DSL 1、文档/配置 2）；CI 据此选定用例集＝全量冒烟；构建编译单元 470 个(入链接 130)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 15:20:52"
+              "generatedAt": "2026-11-27 11:48:49"
             },
             "ai": {
               "points": [
-                "判定：流水线执行 57.1 min（基线 12.85 min，+344%），超出集中在「其他」阶段——预检冒烟任务 JOB_arm_pre_smoke/pre_smoke_catlass 执行 56.1 min（基线 8.95 min，明显偏离线 18.95 min，+529%）；构建 0.9 / 测试 0.2 / 检查 1.7 min 各阶段均达标，构建、测试排队均 0.2 min 正常。",
-                "成因：该冒烟任务内部基础设施阶段全部正常（资源申请→就绪 11s、runner 分配 1s、action 下载 4s，合计约 16s），56 min 耗时集中在冒烟用例执行步骤 s4_pre_smoke_catlass（日志 946 KB）。本 PR 改动 16 个文件（C++ 源码/头文件 4、单测 9、Python/DSL 1、文档/配置 2），CI 据此选定用例集＝全量冒烟，构建编译单元 470 个、入链接 130，是耗时偏离的主要可解释原因。",
-                "未见：未见资源/镜像/下载类基础设施异常；未检出阶段重试，也无非业务长空档。"
+                "判定：其他阶段 56.3 min（基线 8.9 min，超出 +529%），关键路径是「JOB_arm_pre_smoke/pre_smoke_catlass」一条耗时 56.1 min 的 arm 全量冒烟任务；构建 0.9 min / 测试 0.2 min / 检查 1.7 min / 构建排队 0.2 min 均达标。",
+                "成因：本次 PR 改动 16 个文件（C++ 源码/头文件 4、单测 9、Python DSL 1、文档配置 2），CI 据此选定用例集＝全量冒烟，冒烟用例集本身执行即耗时 56 min；该任务属「其他」桶（未纳入构建/测试/检查指标）。",
+                "未发现：日志侧未检出平台重试、依赖下载/镜像类异常，也无 ≥180s 的长空档。结论：其他阶段偏离由全量冒烟任务固有耗时主导，属业务侧用例范围，非基础设施异常。"
               ],
               "confidence": "中"
             }
@@ -1158,23 +1251,14 @@
             "runs": [
               924
             ],
-            "text": "执行时长 57.1 min 明显偏离基线 12.85 min（+344%），偏离全部落在「其他」阶段，由预检冒烟任务 JOB_arm_pre_smoke/pre_smoke_catlass 执行 56.1 min（基线 8.95 min，明显偏离线 18.95 min）主导。"
-          },
-          {
-            "runs": [
-              924
-            ],
-            "text": "该冒烟任务内部基础设施阶段均正常（资源申请、runner 分配、action 下载合计约 16s），56 min 集中在冒烟用例执行步骤 s4_pre_smoke_catlass，属用例固有耗时。"
-          },
-          {
-            "runs": [
-              924
-            ],
-            "text": "改动 C++ 源码/头文件触发 CI 全量冒烟用例集（构建编译单元 470、入链接 130），属改动范围触发，非资源/基础设施问题。"
+            "text": "其他阶段耗时由 arm 全量冒烟任务「pre_smoke_catlass」（56.1 min）主导，触发原因是本次改动 16 个文件、CI 选定全量冒烟用例集，属业务侧用例范围而非基础设施异常；构建/测试/检查各阶段及其排队均达标。"
           }
         ],
         "specials": [],
-        "advice": "① 核实 catlass 冒烟用例集选择规则：改动 C++ 源码/头文件时是否必须跑全量冒烟，能否引入精确/增量测试以缩小用例范围；② 如需继续压降，展开 s4 冒烟步骤逐用例耗时，定位长尾用例。"
+        "advice": [
+          "评估「pre_smoke_catlass」全量冒烟用例集能否按改动范围做定向裁剪（本次 16 个文件改动即触发全量冒烟），缩短常态化冒烟耗时。",
+          "建议将「其他」桶内的 arm 冒烟任务纳入独立耗时基线单独观测，避免其耗时长期被记入无指标归属的「其他」阶段。"
+        ]
       }
     }
   },

@@ -107,7 +107,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 15:43:11",
           "endTime": "2026-11-23 15:59:36",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 16.4,
           "seg": {
             "build": 0.7,
@@ -291,8 +291,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 15:46:42",
                           "start_line": 8,
@@ -337,23 +337,59 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 2.8,
+                "dt": 12.8,
+                "check": 0.6,
+                "oth": 0.3,
+                "total": 16.4,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.0
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 1.8
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 12.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
               "runRetry": null,
               "conclusion": {
                 "code": "clean",
                 "text": "日志中未命中任何异常"
               },
-              "generatedAt": "2026-11-25 19:04:55"
+              "generatedAt": "2026-11-27 11:49:04"
             },
             "ai": {
               "points": [
-                "判定：测试阶段 12.6 min 轻度偏离基线 7.2 min（+75%），测试排队仅 0.2 min，与资源排队无关，耗时来自唯一测试 job 的用例执行。",
-                "构成：测试阶段仅 UT_msmodeling/JOB_UT_mindstudio 一个 job，执行 12.6 min 即阶段关键路径，无其他并行分片可分摊。",
-                "未见：日志未命中资源/下载/镜像类非业务异常，未检出阶段重试；构建 0.7 min、检查 0.8 min、其他 0.6 min 均达标。"
+                "判定：测试阶段 12.6 min（基线 7.2 min，超出 +75%），轻度偏离；构建 0.7 / 构建排队 1.1 / 测试排队 0.2 / 检查 0.8 / 其他 0.6 min 均达标，当日执行时长 P90 16.7 min 仍在基线 12.6 min 内。",
+                "成因：测试阶段关键路径为单任务 UT_msmodeling/JOB_UT_mindstudio（12.6 min），该任务执行即占满测试阶段，属测试用例集自身耗时。",
+                "未发现：日志侧未命中平台重试、依赖下载/镜像类异常，也无 ≥180s 长空档。结论：测试阶段偏离由 UT_msmodeling 单任务主导，属业务用例耗时，非基础设施异常。"
               ],
               "confidence": "中"
             }
@@ -367,7 +403,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 15:16:06",
           "endTime": "2026-11-23 15:31:35",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 15.5,
           "seg": {
             "build": 0.6,
@@ -551,8 +587,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 15:18:49",
                           "start_line": 8,
@@ -597,23 +633,59 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 2.0,
+                "dt": 12.5,
+                "check": 0.5,
+                "oth": 0.5,
+                "total": 15.5,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 12.5
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.5
+                  }
+                ]
+              },
               "runRetry": null,
               "conclusion": {
                 "code": "clean",
                 "text": "日志中未命中任何异常"
               },
-              "generatedAt": "2026-11-25 19:05:38"
+              "generatedAt": "2026-11-27 11:49:04"
             },
             "ai": {
               "points": [
-                "判定：测试阶段 12.3 min 轻度偏离基线 7.2 min（+71%），测试排队仅 0.2 min，与资源排队无关。",
-                "构成：同 #1459，测试阶段仅 UT_msmodeling/JOB_UT_mindstudio 一个 job，执行 12.3 min 即阶段关键路径。",
-                "未见：日志未命中资源/下载/镜像类非业务异常，未检出阶段重试；构建 0.6 min、检查 0.8 min、其他 0.5 min 均达标。"
+                "判定：测试阶段 12.3 min（基线 7.2 min，超出 +71%），轻度偏离；构建 0.6 / 构建排队 0.2 / 测试排队 0.2 / 检查 0.8 / 其他 0.5 min 均达标。",
+                "成因：测试阶段关键路径为单任务 UT_msmodeling/JOB_UT_mindstudio（12.3 min），该任务执行即占满测试阶段，属测试用例集自身耗时。",
+                "未发现：日志侧未命中平台重试、依赖下载/镜像类异常，也无 ≥180s 长空档。结论：测试阶段偏离由 UT_msmodeling 单任务主导，属业务用例耗时，非基础设施异常。"
               ],
               "confidence": "中"
             }
@@ -642,18 +714,14 @@
               1459,
               1451
             ],
-            "text": "两次执行的测试阶段耗时接近且同源（测试 12.6 / 12.3 min，均轻度偏离基线 7.2 min，+75% / +71%），均由唯一测试 job UT_msmodeling/JOB_UT_mindstudio 构成，排队仅 0.2 min，属该 UT job 用例执行本身。"
-          },
-          {
-            "runs": [
-              1459,
-              1451
-            ],
-            "text": "两次执行日志均未命中资源/下载/镜像类非业务异常，也未检出阶段重试；构建、检查、其他阶段均达标，偏离仅集中在单一 UT job。"
+            "text": "测试阶段耗时由单任务 UT_msmodeling/JOB_UT_mindstudio（12.3~12.6 min，基线 7.2 min）主导，该任务执行即占满测试阶段；日志未检出重试/依赖下载/镜像类异常，属测试用例集自身耗时。"
           }
         ],
         "specials": [],
-        "advice": "① 核查 UT_msmodeling/JOB_UT_mindstudio 内用例集是否存在长尾用例、能否切分或并行以缩短关键路径；② 测试排队仅 0.2 min、其余阶段均达标，无需从资源侧处置。"
+        "advice": [
+          "对 UT_msmodeling 用例集做拆分或并行化评估，降低单任务对测试阶段的拉长。",
+          "为 UT_msmodeling 单任务建立独立耗时基线，识别其常态化偏高趋势。"
+        ]
       }
     },
     "401704": {
@@ -761,7 +829,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 11:27:06",
           "endTime": "2026-11-23 11:49:00",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 21.9,
           "seg": {
             "build": 1.6,
@@ -954,8 +1022,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 11:31:56",
                           "start_line": 8,
@@ -1000,7 +1068,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "PreSmoke_msprof/JOB_smoke",
@@ -1032,8 +1101,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 11:46:03",
                           "start_line": 11,
@@ -1042,7 +1111,22 @@
                         },
                         {
                           "name": "action下载",
-                          "sec": 0.1,
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 11:46:05",
+                          "start_line": 31,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
@@ -1051,8 +1135,8 @@
                           },
                           "count": 2,
                           "start": "11-23 11:46:05",
-                          "start_line": 31,
-                          "start_text": "Start download repository action: download-artifact",
+                          "start_line": 33,
+                          "start_text": "Start download repository action: official_shell",
                           "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
                         }
                       ],
@@ -1078,11 +1162,47 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 4.0,
+                "dt": 16.9,
+                "check": 0.6,
+                "oth": 0.3,
+                "total": 21.9,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.1
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 2.9
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 16.9
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "buildObjects": 425,
@@ -1094,7 +1214,7 @@
                 "text": "用例/改动范围：构建编译单元 425 个(入链接 7)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 19:06:24"
+              "generatedAt": "2026-11-27 11:49:04"
             }
           }
         }
@@ -1223,7 +1343,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 11:08:19",
           "endTime": "2026-11-23 11:53:04",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 44.8,
           "seg": {
             "build": 3.0,
@@ -1416,8 +1536,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 11:36:14",
                           "start_line": 10,
@@ -1433,10 +1553,25 @@
                             "warn": 120,
                             "bad": 300
                           },
-                          "count": 2,
+                          "count": 1,
                           "start": "11-23 11:36:15",
                           "start_line": 30,
                           "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 11:36:15",
+                          "start_line": 32,
+                          "start_text": "Start download repository action: official_shell",
                           "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
                         }
                       ],
@@ -1493,7 +1628,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "UT_msprobe/JOB_UT_mindstudio",
@@ -1525,8 +1661,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 11:13:43",
                           "start_line": 8,
@@ -1571,17 +1707,53 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 4.6,
+                "dt": 39.2,
+                "check": 0.6,
+                "oth": 0.3,
+                "total": 44.8,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.4
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 3.2
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 39.2
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
               "runRetry": null,
               "conclusion": {
                 "code": "clean",
                 "text": "日志中未命中任何异常"
               },
-              "generatedAt": "2026-11-25 19:07:27"
+              "generatedAt": "2026-11-27 11:49:05"
             }
           }
         },
@@ -1593,7 +1765,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 21:04:28",
           "endTime": "2026-11-23 21:48:15",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 43.8,
           "seg": {
             "build": 3.1,
@@ -1786,8 +1958,8 @@
                           "human": "4s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 21:32:47",
                           "start_line": 14,
@@ -1796,17 +1968,32 @@
                         },
                         {
                           "name": "action下载",
-                          "sec": 2.4,
-                          "human": "2s",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 21:32:51",
+                          "start_line": 34,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.9' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
                           "level": "ok",
                           "threshold": {
                             "warn": 120,
                             "bad": 300
                           },
                           "count": 2,
-                          "start": "11-23 21:32:51",
-                          "start_line": 34,
-                          "start_text": "Start download repository action: download-artifact",
+                          "start": "11-23 21:32:54",
+                          "start_line": 36,
+                          "start_text": "Start download repository action: official_shell",
                           "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
                         }
                       ],
@@ -1848,7 +2035,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "UT_msprobe/JOB_UT_mindstudio",
@@ -1880,8 +2068,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 21:14:32",
                           "start_line": 9,
@@ -1926,17 +2114,53 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 6.9,
+                "dt": 35.6,
+                "check": 0.9,
+                "oth": 0.3,
+                "total": 43.8,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.9
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.3
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 5.6
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 35.6
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
               "runRetry": null,
               "conclusion": {
                 "code": "clean",
                 "text": "日志中未命中任何异常"
               },
-              "generatedAt": "2026-11-25 19:08:34"
+              "generatedAt": "2026-11-27 11:49:05"
             }
           }
         }
@@ -2062,7 +2286,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 15:56:30",
           "endTime": "2026-11-23 16:24:39",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 28.2,
           "seg": {
             "build": 19.0,
@@ -2254,8 +2478,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 16:18:48",
                           "start_line": 8,
@@ -2300,7 +2524,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "PreSmoke_mssanitizer/JOB_smoke",
@@ -2332,8 +2557,8 @@
                           "human": "1s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 16:23:47",
                           "start_line": 9,
@@ -2378,11 +2603,47 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 20.8,
+                "dt": 6.0,
+                "check": 1.0,
+                "oth": 0.3,
+                "total": 28.1,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 1.0
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.6
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 19.2
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 6.0
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "buildObjects": 284,
@@ -2394,7 +2655,7 @@
                 "text": "用例/改动范围：构建编译单元 284 个(入链接 4)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 19:09:23"
+              "generatedAt": "2026-11-27 11:49:05"
             }
           }
         }
@@ -2522,7 +2783,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 20:14:07",
           "endTime": "2026-11-23 20:25:41",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 11.6,
           "seg": {
             "build": 1.1,
@@ -2714,8 +2975,8 @@
                           "human": "2s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 20:18:33",
                           "start_line": 8,
@@ -2760,7 +3021,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "PreSmoke_msopcom/JOB_smoke",
@@ -2792,8 +3054,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 20:24:23",
                           "start_line": 9,
@@ -2838,11 +3100,47 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 3.5,
+                "dt": 7.1,
+                "check": 0.6,
+                "oth": 0.3,
+                "total": 11.6,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 0.9
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 2.6
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 7.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
               "runRetry": null,
               "scope": {
                 "buildObjects": 357,
@@ -2854,7 +3152,7 @@
                 "text": "用例/改动范围：构建编译单元 357 个(入链接 9)。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 19:10:17"
+              "generatedAt": "2026-11-27 11:49:05"
             }
           }
         }

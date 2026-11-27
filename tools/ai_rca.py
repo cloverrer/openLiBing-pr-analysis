@@ -41,6 +41,11 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
 from lib.paths import ANALYSIS_ROOT, STATE_DIR, safe_name  # noqa: E402
 
+try:
+    import ai_queue  # noqa: E402  队列为可选增强，缺失不影响写回主流程
+except Exception:
+    ai_queue = None
+
 AI_DIR = STATE_DIR / "ai"
 
 STAGE_ORDER = ("build", "build_pend", "dt", "dt_pend", "check", "oth")
@@ -226,8 +231,8 @@ def normalize_summary(ai):
     return {"commons": out, "specials": specials, "advice": ai.get("advice") or ""}
 
 
-def apply_result(day, community, repo, res):
-    doc, rid, r = load_repo(day, community, repo)
+def _apply_into(r, res):
+    """把单仓 AI 结论应用到该仓节点（不改文件），返回覆盖样本数。"""
     ai = res.get("aiSummary")
     # 跨样本共性（分点）/ 个别问题（带加粗标题）/ 建议
     if ai:
@@ -245,24 +250,90 @@ def apply_result(day, community, repo, res):
             pts = [a["conclusion"]]
         c["ai"] = {"points": [p for p in (pts or []) if p], "confidence": a.get("confidence") or "中"}
         n_ok += 1
+    return n_ok
+
+
+def _write_doc(day, community, doc):
+    """原子写回社区分析文件（先写 .tmp 再 replace）。"""
     f = analysis_file(day, community)
     tmp = f.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     os.replace(str(tmp), str(f))
+    return f
+
+
+def repo_needs_ai(r):
+    return any((s.get("cls") or {}).get("needAi") for s in (r.get("samples") or []))
+
+
+def apply_result(day, community, repo, res):
+    doc, rid, r = load_repo(day, community, repo)
+    n_ok = _apply_into(r, res)
+    _write_doc(day, community, doc)
     return n_ok
+
+
+def apply_community(day, community):
+    """社区级一次性写回：把该社区所有已产出的 result.json 应用到 analysis，一次性原子写回。
+
+    返回 (applied[{repo,samples}], missing[repo], failed[{repo,err}])。
+    单仓失败/缺失不影响同社区其它仓写回，并显式列出，避免「整个社区无感知」。
+    """
+    f = analysis_file(day, community)
+    if not f.exists():
+        sys.exit("!! 分析文件不存在：%s" % f)
+    doc = json.loads(f.read_text(encoding="utf-8"))
+    applied, missing, failed = [], [], []
+    for rid, r in (doc.get("repos") or {}).items():
+        repo = r.get("repo")
+        if not repo_needs_ai(r):
+            continue
+        rf = result_file(day, community, repo)
+        if not rf.exists():
+            missing.append(repo)
+            continue
+        try:
+            res = json.loads(rf.read_text(encoding="utf-8"))
+            n = _apply_into(r, res)
+            applied.append({"repo": repo, "samples": n})
+        except (ValueError, OSError) as e:
+            failed.append({"repo": repo, "err": str(e)})
+    if applied:
+        _write_doc(day, community, doc)
+    return applied, missing, failed
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
     ap.add_argument("--community", required=True)
-    ap.add_argument("--repo-name", required=True)
+    ap.add_argument("--repo-name")
     ap.add_argument("--input", action="store_true", help="装配 AI 输入")
-    ap.add_argument("--apply", action="store_true", help="写回 AI 结论")
+    ap.add_argument("--apply", action="store_true", help="写回单仓 AI 结论")
+    ap.add_argument("--apply-community", action="store_true",
+                    help="社区级一次性写回：应用该社区全部已产出的 result.json")
     ap.add_argument("--file", help="AI 结论文件（--apply 时；默认按约定路径找）")
     a = ap.parse_args()
-    if not a.input and not a.apply:
-        sys.exit("用法：--input 或 --apply 二者其一")
+    if not (a.input or a.apply or a.apply_community):
+        sys.exit("用法：--input / --apply / --apply-community 三者其一")
+    if (a.input or a.apply) and not a.repo_name:
+        sys.exit("!! --input / --apply 需要 --repo-name")
+
+    if a.apply_community:
+        applied, missing, failed = apply_community(a.date, a.community)
+        print("== 社区级写回：%s → %s" % (a.community, analysis_file(a.date, a.community)))
+        for x in applied:
+            print("   ✓ %-26s 覆盖样本 %d 条" % (x["repo"], x["samples"]))
+            if ai_queue:
+                ai_queue.set_state(a.date, a.community, x["repo"], "done")
+        for rp in missing:
+            print("   … %-26s 无 result.json，待 AI 分析" % rp)
+        for x in failed:
+            print("   ✗ %-26s 应用失败：%s" % (x["repo"], x["err"]))
+            if ai_queue:
+                ai_queue.set_state(a.date, a.community, x["repo"], "failed")
+        print("-- 已写回 %d 仓 / 待分析 %d 仓 / 失败 %d 仓" % (len(applied), len(missing), len(failed)))
+        return
 
     if a.input:
         f = input_file(a.date, a.community, a.repo_name)
@@ -275,6 +346,8 @@ def main():
         sys.exit("!! AI 结论文件不存在：%s" % f)
     res = json.loads(open(f, encoding="utf-8").read())
     n = apply_result(a.date, a.community, a.repo_name, res)
+    if ai_queue:
+        ai_queue.set_state(a.date, a.community, a.repo_name, "done")
     print("== AI 结论已写回：%s → %s（覆盖样本 %d 条）"
           % (f, analysis_file(a.date, a.community), n))
 

@@ -1,1026 +1,1156 @@
 {
- "community": "Triton_Ascend",
- "date": "2026-11-24",
- "repos": {
-  "406603": {
-   "community": "Triton_Ascend",
-   "repo": "triton-ascend",
-   "repoId": "406603",
-   "date": "2026-11-24",
-   "window": {
-    "start": "2026-10-28",
-    "end": "2026-11-24",
-    "days": 28
-   },
-   "counts": {
-    "runs": 39,
-    "samples": 5
-   },
-   "baseline": {
-    "duration": {
-     "name": "执行时长",
-     "base": 35.3,
-     "mad": 14.499999999999996,
-     "soft": 42.36,
-     "hard": 49.419999999999995,
-     "activeDays": 21
-    },
-    "build": {
-     "name": "构建",
-     "base": 0.1,
-     "mad": 0.0,
-     "soft": 5.1,
-     "hard": 10.1,
-     "activeDays": 21
-    },
-    "build_pend": {
-     "name": "构建排队",
-     "base": 0.1,
-     "mad": 0.0,
-     "soft": 5.1,
-     "hard": 10.1,
-     "activeDays": 21
-    },
-    "dt": {
-     "name": "测试",
-     "base": 24.8,
-     "mad": 3.8000000000000007,
-     "soft": 29.8,
-     "hard": 34.8,
-     "activeDays": 21
-    },
-    "dt_pend": {
-     "name": "测试排队",
-     "base": 7.0,
-     "mad": 6.5,
-     "soft": 12.0,
-     "hard": 17.0,
-     "activeDays": 21
-    },
-    "check": {
-     "name": "检查",
-     "base": null,
-     "mad": null,
-     "soft": null,
-     "hard": null,
-     "activeDays": 0
-    },
-    "oth": {
-     "name": "其他",
-     "base": 3.552713678800501e-15,
-     "mad": 3.552713678800501e-15,
-     "soft": 5.0000000000000036,
-     "hard": 10.000000000000004,
-     "activeDays": 21
+  "community": "Triton_Ascend",
+  "date": "2026-11-24",
+  "repos": {
+    "406603": {
+      "community": "Triton_Ascend",
+      "repo": "triton-ascend",
+      "repoId": "406603",
+      "date": "2026-11-24",
+      "window": {
+        "start": "2026-10-28",
+        "end": "2026-11-24",
+        "days": 28
+      },
+      "counts": {
+        "runs": 39,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 35.3,
+          "mad": 14.499999999999996,
+          "soft": 42.36,
+          "hard": 49.419999999999995,
+          "activeDays": 21
+        },
+        "build": {
+          "name": "构建",
+          "base": 0.1,
+          "mad": 0.0,
+          "soft": 5.1,
+          "hard": 10.1,
+          "activeDays": 21
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.1,
+          "mad": 0.0,
+          "soft": 5.1,
+          "hard": 10.1,
+          "activeDays": 21
+        },
+        "dt": {
+          "name": "测试",
+          "base": 24.8,
+          "mad": 3.8000000000000007,
+          "soft": 29.8,
+          "hard": 34.8,
+          "activeDays": 21
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 7.0,
+          "mad": 6.5,
+          "soft": 12.0,
+          "hard": 17.0,
+          "activeDays": 21
+        },
+        "check": {
+          "name": "检查",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "oth": {
+          "name": "其他",
+          "base": 3.552713678800501e-15,
+          "mad": 3.552713678800501e-15,
+          "soft": 5.0000000000000036,
+          "hard": 10.000000000000004,
+          "activeDays": 21
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "执行时长 P90 67.7 min 超过 60 min 硬红线",
+          "测试排队 P90 42.0 min 超过 5 min 红线"
+        ],
+        "durationP90": 67.7,
+        "durationBase": 35.3,
+        "durationSoft": 42.36,
+        "durationHard": 49.419999999999995,
+        "pendP90": {
+          "build_pend": 0.1,
+          "dt_pend": 42.0
+        },
+        "label": "执行时长 P90 67.7 min 超过 60 min 硬红线、测试排队 P90 42.0 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 1133,
+        "startTime": "2026-11-24 22:28:43",
+        "duration": 150.7
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1133,
+          "pipelineRunId": "45409444827",
+          "pipelineName": "Integration Tests",
+          "status": "COMPLETED",
+          "startTime": "2026-11-24 22:28:43",
+          "endTime": "2026-11-25 00:59:24",
+          "pickedBy": "未达标Top2",
+          "duration": 150.7,
+          "seg": {
+            "build": 0.1,
+            "build_pend": 0.0,
+            "dt": 150.4,
+            "dt_pend": 29.5,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "runner-preparation / prepare",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-24 22:28:48",
+              "endTime": "2026-11-24 22:01:24",
+              "scheduleTime": "2026-11-24 22:01:19"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 24.2,
+              "pendingMinutes": 13.6,
+              "startTime": "2026-11-24 22:28:48",
+              "endTime": "2026-11-24 23:06:36",
+              "scheduleTime": "2026-11-24 22:42:22"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 150.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-24 22:28:48",
+              "endTime": "2026-11-25 00:59:23",
+              "scheduleTime": "2026-11-24 22:28:58"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.8,
+              "pendingMinutes": 29.5,
+              "startTime": "2026-11-24 22:28:48",
+              "endTime": "2026-11-24 23:21:07",
+              "scheduleTime": "2026-11-24 22:58:20"
+            }
+          ],
+          "cls": {
+            "code": "②",
+            "name": "混合型",
+            "flags": [
+              "排队超红线",
+              "阶段偏离基线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ],
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "排队超时：测试排队 29.5 min（超 5 min 红线 24.5 min）；任务执行超时：测试 150.4 min（基线 24.8 min，超出 +506%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "排队超时：测试排队 29.5 min（超 5 min 红线 24.5 min）",
+              "任务执行超时：测试 150.4 min（基线 24.8 min，超出 +506%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 150.7,
+              "seg": {
+                "build": 0.1,
+                "build_pend": 0.0,
+                "dt": 150.4,
+                "dt_pend": 29.5,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 29.5
+                }
+              ],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 150.4,
+                  "base": 24.8,
+                  "soft": 29.8,
+                  "hard": 34.8
+                }
+              ],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45409444827",
+              "project": "triton-lang/triton-ascend",
+              "runNumber": 1133,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+                "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+                  "jobId": "138517063322",
+                  "gitcodeCostMin": 150.4,
+                  "jobLog": {
+                    "bytes": 2614014,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                  "jobId": "138517062487",
+                  "gitcodeCostMin": 24.2,
+                  "jobLog": {
+                    "bytes": 2615100,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 150.4,
+                "check": 0.0,
+                "oth": 0.1,
+                "total": 178.3,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "integration-tests-ascend",
+                    "key": "dt",
+                    "disp": 150.4
+                  },
+                  {
+                    "name": "runner-preparation",
+                    "key": null,
+                    "disp": 0.1
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=3（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "scope": {
+                "litTests": 427,
+                "pytestBatches": [
+                  {
+                    "passed": 5587,
+                    "sec": 631.33,
+                    "hms": "0:10:31"
+                  },
+                  {
+                    "passed": 110,
+                    "sec": 124.02,
+                    "hms": "0:02:04"
+                  }
+                ],
+                "testTargets": [
+                  "third_party/ascend/unittest/pytest_ut",
+                  "third_party/ascend/unittest/autotune_ut",
+                  "third_party/ascend/unittest/reuse_ut"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:10:31 通过 5587 条、0:02:04 通过 110 条）；另含 MLIR/lit 用例 427 条。",
+              "conclusion": {
+                "code": "run_retry",
+                "text": "GitHub run_attempt=3（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时；用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:10:31 通过 5587 条、0:02:04 通过 110 条）；另含 MLIR/lit 用例 427 条。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-27 09:36:00"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 150.7 min，测试 150.4 min 明显偏离基线 24.8 min（超出 +506%），测试排队 29.5 min 明显偏离基线 7.0 min（超 5 min 红线 24.5 min）。",
+                "主因：测试阶段最长任务 integration-tests-ascend 执行 150.4 min，用例范围为 pytest_ut/autotune_ut/reuse_ut 三目标（实测 pytest 批次 2 个，最长 0:10:31 通过 5587 条）及 MLIR/lit 427 条；叠加测试排队 29.5 min；此外该 workflow 被 GitHub Re-run（run_attempt=3），属非业务耗时；未命中资源/镜像/下载类基础设施异常。"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1099,
+          "pipelineRunId": "45359358554",
+          "pipelineName": "Integration Tests",
+          "status": "COMPLETED",
+          "startTime": "2026-11-24 16:48:36",
+          "endTime": "2026-11-24 18:29:40",
+          "pickedBy": "未达标Top2",
+          "duration": 101.1,
+          "seg": {
+            "build": 0.1,
+            "build_pend": 0.0,
+            "dt": 23.8,
+            "dt_pend": 77.5,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "runner-preparation / prepare",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-24 16:48:37",
+              "endTime": "2026-11-24 16:48:42",
+              "scheduleTime": "2026-11-24 16:48:39"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.8,
+              "pendingMinutes": 57.6,
+              "startTime": "2026-11-24 16:48:43",
+              "endTime": "2026-11-24 18:10:06",
+              "scheduleTime": "2026-11-24 17:46:16"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-24 16:48:43",
+              "endTime": "2026-11-24 17:06:56",
+              "scheduleTime": "2026-11-24 16:48:53"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.5,
+              "pendingMinutes": 77.5,
+              "startTime": "2026-11-24 16:48:43",
+              "endTime": "2026-11-24 18:29:39",
+              "scheduleTime": "2026-11-24 18:06:12"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 77.5 min（超 5 min 红线 72.5 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 77.5 min（超 5 min 红线 72.5 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 101.1,
+              "seg": {
+                "build": 0.1,
+                "build_pend": 0.0,
+                "dt": 23.8,
+                "dt_pend": 77.5,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 77.5
+                }
+              ],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45359358554",
+              "project": "triton-lang/triton-ascend",
+              "runNumber": 1099,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                  "jobId": "138325202819",
+                  "gitcodeCostMin": 23.8,
+                  "jobLog": {
+                    "bytes": 2577593,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+                  "jobId": "138325203115",
+                  "gitcodeCostMin": 23.4,
+                  "jobLog": {
+                    "bytes": 2588704,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 100.8,
+                "check": 0.0,
+                "oth": 0.1,
+                "total": 101.1,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "runner-preparation",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "integration-tests-ascend",
+                    "key": "dt",
+                    "disp": 100.8
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "litTests": 427,
+                "pytestBatches": [
+                  {
+                    "passed": 5382,
+                    "sec": 928.39,
+                    "hms": "0:15:28"
+                  }
+                ],
+                "testTargets": [
+                  "third_party/ascend/unittest/pytest_ut",
+                  "third_party/ascend/unittest/autotune_ut",
+                  "third_party/ascend/unittest/reuse_ut"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 1 个（0:15:28 通过 5382 条）；另含 MLIR/lit 用例 427 条。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 1 个（0:15:28 通过 5382 条）；另含 MLIR/lit 用例 427 条。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-27 09:36:02"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 1113,
+          "pipelineRunId": "45378377032",
+          "pipelineName": "Integration Tests",
+          "status": "COMPLETED",
+          "startTime": "2026-11-24 18:49:14",
+          "endTime": "2026-11-24 19:19:18",
+          "pickedBy": "未达标随机",
+          "duration": 30.1,
+          "seg": {
+            "build": 0.1,
+            "build_pend": 0.1,
+            "dt": 22.8,
+            "dt_pend": 7.1,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "runner-preparation / prepare",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-24 18:49:15",
+              "endTime": "2026-11-24 18:49:22",
+              "scheduleTime": "2026-11-24 18:49:18"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.3,
+              "pendingMinutes": 1.5,
+              "startTime": "2026-11-24 18:49:22",
+              "endTime": "2026-11-24 19:09:09",
+              "scheduleTime": "2026-11-24 18:50:54"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 21.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-24 18:49:22",
+              "endTime": "2026-11-24 19:11:16",
+              "scheduleTime": "2026-11-24 18:49:31"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 22.8,
+              "pendingMinutes": 7.1,
+              "startTime": "2026-11-24 18:49:22",
+              "endTime": "2026-11-24 19:19:17",
+              "scheduleTime": "2026-11-24 18:56:30"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 7.1 min（超 5 min 红线 2.1 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 7.1 min（超 5 min 红线 2.1 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 30.1,
+              "seg": {
+                "build": 0.1,
+                "build_pend": 0.1,
+                "dt": 22.8,
+                "dt_pend": 7.1,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 7.1
+                }
+              ],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45378377032",
+              "project": "triton-lang/triton-ascend",
+              "runNumber": 1113,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+                "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+                  "jobId": "138390676796",
+                  "gitcodeCostMin": 22.8,
+                  "jobLog": {
+                    "bytes": 2609093,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+                  "jobId": "138390676769",
+                  "gitcodeCostMin": 21.8,
+                  "jobLog": {
+                    "bytes": 2626870,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 29.8,
+                "check": 0.0,
+                "oth": 0.1,
+                "total": 30.1,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "runner-preparation",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "integration-tests-ascend",
+                    "key": "dt",
+                    "disp": 29.8
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "litTests": 427,
+                "pytestBatches": [
+                  {
+                    "passed": 5599,
+                    "sec": 755.07,
+                    "hms": "0:12:35"
+                  },
+                  {
+                    "passed": 110,
+                    "sec": 143.49,
+                    "hms": "0:02:23"
+                  }
+                ],
+                "testTargets": [
+                  "third_party/ascend/unittest/pytest_ut",
+                  "third_party/ascend/unittest/autotune_ut",
+                  "third_party/ascend/unittest/reuse_ut"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:12:35 通过 5599 条、0:02:23 通过 110 条）；另含 MLIR/lit 用例 427 条。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:12:35 通过 5599 条、0:02:23 通过 110 条）；另含 MLIR/lit 用例 427 条。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-27 09:36:29"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 1067,
+          "pipelineRunId": "45312468449",
+          "pipelineName": "Integration Tests",
+          "status": "COMPLETED",
+          "startTime": "2026-11-24 10:27:09",
+          "endTime": "2026-11-24 11:08:09",
+          "pickedBy": "未达标随机",
+          "duration": 41.0,
+          "seg": {
+            "build": 0.1,
+            "build_pend": 0.1,
+            "dt": 21.2,
+            "dt_pend": 19.6,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "runner-preparation / prepare",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-24 10:27:10",
+              "endTime": "2026-11-24 10:27:17",
+              "scheduleTime": "2026-11-24 10:27:13"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 21.2,
+              "pendingMinutes": 19.6,
+              "startTime": "2026-11-24 10:27:17",
+              "endTime": "2026-11-24 11:08:08",
+              "scheduleTime": "2026-11-24 10:46:55"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 19.7,
+              "pendingMinutes": 19.6,
+              "startTime": "2026-11-24 10:27:17",
+              "endTime": "2026-11-24 11:06:33",
+              "scheduleTime": "2026-11-24 10:46:54"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 19.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-24 10:27:18",
+              "endTime": "2026-11-24 10:46:32",
+              "scheduleTime": "2026-11-24 10:27:28"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 19.6 min（超 5 min 红线 14.6 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 19.6 min（超 5 min 红线 14.6 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 41.0,
+              "seg": {
+                "build": 0.1,
+                "build_pend": 0.1,
+                "dt": 21.2,
+                "dt_pend": 19.6,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 19.6
+                }
+              ],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45312468449",
+              "project": "triton-lang/triton-ascend",
+              "runNumber": 1067,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                  "jobId": "138171363291",
+                  "gitcodeCostMin": 21.2,
+                  "jobLog": {
+                    "bytes": 2611903,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+                  "jobId": "138171363330",
+                  "gitcodeCostMin": 19.6,
+                  "jobLog": {
+                    "bytes": 2611330,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 40.7,
+                "check": 0.0,
+                "oth": 0.1,
+                "total": 41.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "runner-preparation",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "integration-tests-ascend",
+                    "key": "dt",
+                    "disp": 40.7
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "litTests": 427,
+                "pytestBatches": [
+                  {
+                    "passed": 5373,
+                    "sec": 746.65,
+                    "hms": "0:12:26"
+                  },
+                  {
+                    "passed": 108,
+                    "sec": 60.66,
+                    "hms": "0:01:00"
+                  }
+                ],
+                "testTargets": [
+                  "third_party/ascend/unittest/pytest_ut",
+                  "third_party/ascend/unittest/autotune_ut",
+                  "third_party/ascend/unittest/reuse_ut"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:12:26 通过 5373 条、0:01:00 通过 108 条）；另含 MLIR/lit 用例 427 条。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:12:26 通过 5373 条、0:01:00 通过 108 条）；另含 MLIR/lit 用例 427 条。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-27 09:36:57"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 1094,
+          "pipelineRunId": "45350652598",
+          "pipelineName": "Integration Tests",
+          "status": "COMPLETED",
+          "startTime": "2026-11-24 15:46:56",
+          "endTime": "2026-11-24 16:34:01",
+          "pickedBy": "未达标随机",
+          "duration": 47.1,
+          "seg": {
+            "build": 0.1,
+            "build_pend": 0.1,
+            "dt": 23.2,
+            "dt_pend": 23.7,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "runner-preparation / prepare",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-24 15:46:57",
+              "endTime": "2026-11-24 15:47:06",
+              "scheduleTime": "2026-11-24 15:47:00"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.3,
+              "pendingMinutes": 23.2,
+              "startTime": "2026-11-24 15:47:06",
+              "endTime": "2026-11-24 16:28:31",
+              "scheduleTime": "2026-11-24 16:10:15"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.2,
+              "pendingMinutes": 23.7,
+              "startTime": "2026-11-24 15:47:06",
+              "endTime": "2026-11-24 16:34:00",
+              "scheduleTime": "2026-11-24 16:10:46"
+            },
+            {
+              "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 19.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-24 15:47:06",
+              "endTime": "2026-11-24 16:06:43",
+              "scheduleTime": "2026-11-24 15:47:16"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 23.7 min（超 5 min 红线 18.7 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 23.7 min（超 5 min 红线 18.7 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 47.1,
+              "seg": {
+                "build": 0.1,
+                "build_pend": 0.1,
+                "dt": 23.2,
+                "dt_pend": 23.7,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 23.7
+                }
+              ],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45350652598",
+              "project": "triton-lang/triton-ascend",
+              "runNumber": 1094,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
+                  "jobId": "138296004893",
+                  "gitcodeCostMin": 23.2,
+                  "jobLog": {
+                    "bytes": 2610929,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+                  "parent": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
+                  "jobId": "138296006017",
+                  "gitcodeCostMin": 19.4,
+                  "jobLog": {
+                    "bytes": 2620315,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 46.7,
+                "check": 0.0,
+                "oth": 0.1,
+                "total": 47.1,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "runner-preparation",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "integration-tests-ascend",
+                    "key": "dt",
+                    "disp": 46.7
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "litTests": 427,
+                "pytestBatches": [
+                  {
+                    "passed": 5599,
+                    "sec": 700.84,
+                    "hms": "0:11:40"
+                  },
+                  {
+                    "passed": 110,
+                    "sec": 130.86,
+                    "hms": "0:02:10"
+                  }
+                ],
+                "testTargets": [
+                  "third_party/ascend/unittest/pytest_ut",
+                  "third_party/ascend/unittest/autotune_ut",
+                  "third_party/ascend/unittest/reuse_ut"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:11:40 通过 5599 条、0:02:10 通过 110 条）；另含 MLIR/lit 用例 427 条。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:11:40 通过 5599 条、0:02:10 通过 110 条）；另含 MLIR/lit 用例 427 条。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-27 09:37:23"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 4,
+          "total": 5,
+          "text": "抽样调查后发现，4 条样本全部因「资源排队超时」导致：测试排队 7.1 ~ 77.5 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "7.1 ~ 77.5 min"
+        },
+        "specials": [
+          {
+            "code": "②",
+            "name": "混合型",
+            "runNumber": 1133,
+            "text": "属混合型：排队超线且 测试 同时偏离基线"
+          }
+        ],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。",
+          "③ 另有 1 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1133
+            ],
+            "text": "测试阶段最长任务耗时偏高：integration-tests-ascend 单任务执行 150.4 min，明显偏离基线 24.8 min（超出 +506%）；用例范围为 pytest_ut/autotune_ut/reuse_ut 三目标及 MLIR/lit 427 条，属该任务自身耗时。"
+          },
+          {
+            "runs": [
+              1133
+            ],
+            "text": "该 workflow 被 GitHub Re-run（run_attempt=3，全部 job 重跑），属非业务耗时。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 1133,
+            "title": "测试排队偏高",
+            "text": "测试排队 29.5 min 明显偏离基线 7.0 min（超 5 min 红线 24.5 min），测试资源排队等待进一步拉长执行时长。"
+          }
+        ],
+        "advice": "① 定位测试任务 integration-tests-ascend 150.4 min 的耗时构成（5587 条用例中的长尾用例/串行批次），评估用例拆分或并行度优化。② 推动测试资源池扩容，压缩测试排队 29.5 min。"
+      }
     }
-   },
-   "dayVerdict": {
-    "level": "超阈值",
-    "hits": [
-     "执行时长 P90 67.7 min 超过 60 min 硬红线",
-     "测试排队 P90 42.0 min 超过 5 min 红线"
-    ],
-    "durationP90": 67.7,
-    "durationBase": 35.3,
-    "durationSoft": 42.36,
-    "durationHard": 49.419999999999995,
-    "pendP90": {
-     "build_pend": 0.1,
-     "dt_pend": 42.0
-    },
-    "label": "执行时长 P90 67.7 min 超过 60 min 硬红线、测试排队 P90 42.0 min 超过 5 min 红线"
-   },
-   "longest": {
-    "runNumber": 1133,
-    "startTime": "2026-11-24 22:28:43",
-    "duration": 150.7
-   },
-   "sampling": {
-    "topN": 2,
-    "extraN": 3,
-    "maxSamples": 5,
-    "uncoveredShare": 0.1
-   },
-   "samples": [
-    {
-     "seq": 1,
-     "runNumber": 1133,
-     "pipelineRunId": "45409444827",
-     "pipelineName": "Integration Tests",
-     "status": "COMPLETED",
-     "startTime": "2026-11-24 22:28:43",
-     "endTime": "2026-11-25 00:59:24",
-     "pickedBy": "偏离Top2",
-     "duration": 150.7,
-     "seg": {
-      "build": 0.1,
-      "build_pend": 0.0,
-      "dt": 150.4,
-      "dt_pend": 29.5,
-      "check": 0.0
-     },
-     "jobs": [
-      {
-       "jobName": "runner-preparation / prepare",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.1,
-       "pendingMinutes": 0,
-       "startTime": "2026-11-24 22:28:48",
-       "endTime": "2026-11-24 22:01:24",
-       "scheduleTime": "2026-11-24 22:01:19"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 24.2,
-       "pendingMinutes": 13.6,
-       "startTime": "2026-11-24 22:28:48",
-       "endTime": "2026-11-24 23:06:36",
-       "scheduleTime": "2026-11-24 22:42:22"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 150.4,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 22:28:48",
-       "endTime": "2026-11-25 00:59:23",
-       "scheduleTime": "2026-11-24 22:28:58"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 22.8,
-       "pendingMinutes": 29.5,
-       "startTime": "2026-11-24 22:28:48",
-       "endTime": "2026-11-24 23:21:07",
-       "scheduleTime": "2026-11-24 22:58:20"
-      }
-     ],
-     "cls": {
-      "code": "②",
-      "name": "混合型",
-      "flags": [
-       "排队超红线",
-       "阶段偏离基线",
-       "执行时长明显偏离",
-       "执行时长超阈值"
-      ],
-      "bottleneck": [
-       [
-        "测试排队",
-        "排队"
-       ],
-       [
-        "测试",
-        null
-       ]
-      ],
-      "text": "排队超时：测试排队 29.5 min（超 5 min 红线 24.5 min）；任务执行超时：测试 150.4 min（基线 24.8 min，超出 +506%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
-      "points": [
-       "排队超时：测试排队 29.5 min（超 5 min 红线 24.5 min）",
-       "任务执行超时：测试 150.4 min（基线 24.8 min，超出 +506%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
-      ],
-      "needAi": true,
-      "ctx": {
-       "dur": 150.7,
-       "seg": {
-        "build": 0.1,
-        "build_pend": 0.0,
-        "dt": 150.4,
-        "dt_pend": 29.5,
-        "check": 0.0
-       },
-       "pend_bad": [
-        {
-         "key": "dt_pend",
-         "name": "测试排队",
-         "value": 29.5
-        }
-       ],
-       "stage_bad": [
-        {
-         "key": "dt",
-         "name": "测试",
-         "value": 150.4,
-         "base": 24.8,
-         "soft": 29.8,
-         "hard": 34.8
-        }
-       ],
-       "gaps": []
-      },
-      "logRca": {
-       "runId": "45409444827",
-       "project": "triton-lang/triton-ascend",
-       "runNumber": 1133,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-        "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)"
-       ],
-       "jobs": [
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-         "jobId": "138517063322",
-         "gitcodeCostMin": 150.4,
-         "jobLog": {
-          "bytes": 2614014,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        },
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-         "jobId": "138517062487",
-         "gitcodeCostMin": 24.2,
-         "jobLog": {
-          "bytes": 2615100,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": "GitHub run_attempt=3（该 workflow 被 Re-run，全部 job 重跑过一次）",
-       "scope": {
-        "litTests": 427,
-        "pytestBatches": [
-         {
-          "passed": 5587,
-          "sec": 631.33,
-          "hms": "0:10:31"
-         },
-         {
-          "passed": 110,
-          "sec": 124.02,
-          "hms": "0:02:04"
-         }
-        ],
-        "testTargets": [
-         "third_party/ascend/unittest/pytest_ut",
-         "third_party/ascend/unittest/autotune_ut",
-         "third_party/ascend/unittest/reuse_ut"
-        ]
-       },
-       "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:10:31 通过 5587 条、0:02:04 通过 110 条）；另含 MLIR/lit 用例 427 条。",
-       "conclusion": {
-        "code": "run_retry",
-        "text": "GitHub run_attempt=3（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时；用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:10:31 通过 5587 条、0:02:04 通过 110 条）；另含 MLIR/lit 用例 427 条。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 11:00:36"
-      }
-     }
-    },
-    {
-     "seq": 2,
-     "runNumber": 1099,
-     "pipelineRunId": "45359358554",
-     "pipelineName": "Integration Tests",
-     "status": "COMPLETED",
-     "startTime": "2026-11-24 16:48:36",
-     "endTime": "2026-11-24 18:29:40",
-     "pickedBy": "偏离Top2",
-     "duration": 101.1,
-     "seg": {
-      "build": 0.1,
-      "build_pend": 0.0,
-      "dt": 23.8,
-      "dt_pend": 77.5,
-      "check": 0.0
-     },
-     "jobs": [
-      {
-       "jobName": "runner-preparation / prepare",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.1,
-       "pendingMinutes": 0,
-       "startTime": "2026-11-24 16:48:37",
-       "endTime": "2026-11-24 16:48:42",
-       "scheduleTime": "2026-11-24 16:48:39"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 23.8,
-       "pendingMinutes": 57.6,
-       "startTime": "2026-11-24 16:48:43",
-       "endTime": "2026-11-24 18:10:06",
-       "scheduleTime": "2026-11-24 17:46:16"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 18.1,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 16:48:43",
-       "endTime": "2026-11-24 17:06:56",
-       "scheduleTime": "2026-11-24 16:48:53"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 23.5,
-       "pendingMinutes": 77.5,
-       "startTime": "2026-11-24 16:48:43",
-       "endTime": "2026-11-24 18:29:39",
-       "scheduleTime": "2026-11-24 18:06:12"
-      }
-     ],
-     "cls": {
-      "code": "①",
-      "name": "资源排队型",
-      "flags": [
-       "排队超红线",
-       "执行时长明显偏离",
-       "执行时长超阈值"
-      ],
-      "bottleneck": [
-       [
-        "测试排队",
-        "排队"
-       ]
-      ],
-      "text": "排队超时：测试排队 77.5 min（超 5 min 红线 72.5 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
-      "points": [
-       "排队超时：测试排队 77.5 min（超 5 min 红线 72.5 min）"
-      ],
-      "needAi": false,
-      "ctx": {
-       "dur": 101.1,
-       "seg": {
-        "build": 0.1,
-        "build_pend": 0.0,
-        "dt": 23.8,
-        "dt_pend": 77.5,
-        "check": 0.0
-       },
-       "pend_bad": [
-        {
-         "key": "dt_pend",
-         "name": "测试排队",
-         "value": 77.5
-        }
-       ],
-       "stage_bad": [],
-       "gaps": []
-      },
-      "logRca": {
-       "runId": "45359358554",
-       "project": "triton-lang/triton-ascend",
-       "runNumber": 1099,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-        "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)"
-       ],
-       "jobs": [
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-         "jobId": "138325202819",
-         "gitcodeCostMin": 23.8,
-         "jobLog": {
-          "bytes": 2577593,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        },
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-         "jobId": "138325203115",
-         "gitcodeCostMin": 23.4,
-         "jobLog": {
-          "bytes": 2588704,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "litTests": 427,
-        "pytestBatches": [
-         {
-          "passed": 5382,
-          "sec": 928.39,
-          "hms": "0:15:28"
-         }
-        ],
-        "testTargets": [
-         "third_party/ascend/unittest/pytest_ut",
-         "third_party/ascend/unittest/autotune_ut",
-         "third_party/ascend/unittest/reuse_ut"
-        ]
-       },
-       "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 1 个（0:15:28 通过 5382 条）；另含 MLIR/lit 用例 427 条。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 1 个（0:15:28 通过 5382 条）；另含 MLIR/lit 用例 427 条。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 11:01:07"
-      }
-     }
-    },
-    {
-     "seq": 3,
-     "runNumber": 1104,
-     "pipelineRunId": "45365974591",
-     "pipelineName": "Integration Tests",
-     "status": "COMPLETED",
-     "startTime": "2026-11-24 17:31:16",
-     "endTime": "2026-11-24 18:47:08",
-     "pickedBy": "异常/关注",
-     "duration": 75.9,
-     "seg": {
-      "build": 0.1,
-      "build_pend": 0.0,
-      "dt": 24.4,
-      "dt_pend": 51.3,
-      "check": 0.0
-     },
-     "jobs": [
-      {
-       "jobName": "runner-preparation / prepare",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.1,
-       "pendingMinutes": 0,
-       "startTime": "2026-11-24 17:31:17",
-       "endTime": "2026-11-24 17:31:23",
-       "scheduleTime": "2026-11-24 17:31:19"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 24.4,
-       "pendingMinutes": 51.3,
-       "startTime": "2026-11-24 17:31:23",
-       "endTime": "2026-11-24 18:47:07",
-       "scheduleTime": "2026-11-24 18:22:43"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 19.6,
-       "pendingMinutes": 50.8,
-       "startTime": "2026-11-24 17:31:23",
-       "endTime": "2026-11-24 18:41:48",
-       "scheduleTime": "2026-11-24 18:22:12"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 20.1,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 17:31:23",
-       "endTime": "2026-11-24 17:51:36",
-       "scheduleTime": "2026-11-24 17:31:33"
-      }
-     ],
-     "cls": {
-      "code": "①",
-      "name": "资源排队型",
-      "flags": [
-       "排队超红线",
-       "执行时长明显偏离",
-       "执行时长超阈值"
-      ],
-      "bottleneck": [
-       [
-        "测试排队",
-        "排队"
-       ]
-      ],
-      "text": "排队超时：测试排队 51.3 min（超 5 min 红线 46.3 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
-      "points": [
-       "排队超时：测试排队 51.3 min（超 5 min 红线 46.3 min）"
-      ],
-      "needAi": false,
-      "ctx": {
-       "dur": 75.9,
-       "seg": {
-        "build": 0.1,
-        "build_pend": 0.0,
-        "dt": 24.4,
-        "dt_pend": 51.3,
-        "check": 0.0
-       },
-       "pend_bad": [
-        {
-         "key": "dt_pend",
-         "name": "测试排队",
-         "value": 51.3
-        }
-       ],
-       "stage_bad": [],
-       "gaps": []
-      },
-      "logRca": {
-       "runId": "45365974591",
-       "project": "triton-lang/triton-ascend",
-       "runNumber": 1104,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-        "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)"
-       ],
-       "jobs": [
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-         "jobId": "138347718343",
-         "gitcodeCostMin": 24.4,
-         "jobLog": {
-          "bytes": 2621737,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        },
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-         "jobId": "138347718500",
-         "gitcodeCostMin": 20.1,
-         "jobLog": {
-          "bytes": 2639530,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "litTests": 427,
-        "pytestBatches": [
-         {
-          "passed": 5603,
-          "sec": 696.72,
-          "hms": "0:11:36"
-         },
-         {
-          "passed": 110,
-          "sec": 141.05,
-          "hms": "0:02:21"
-         }
-        ],
-        "testTargets": [
-         "third_party/ascend/unittest/pytest_ut",
-         "third_party/ascend/unittest/autotune_ut",
-         "third_party/ascend/unittest/reuse_ut"
-        ]
-       },
-       "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:11:36 通过 5603 条、0:02:21 通过 110 条）；另含 MLIR/lit 用例 427 条。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:11:36 通过 5603 条、0:02:21 通过 110 条）；另含 MLIR/lit 用例 427 条。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 11:01:36"
-      }
-     }
-    },
-    {
-     "seq": 4,
-     "runNumber": 1107,
-     "pipelineRunId": "45367939404",
-     "pipelineName": "Integration Tests",
-     "status": "COMPLETED",
-     "startTime": "2026-11-24 17:43:49",
-     "endTime": "2026-11-24 18:56:19",
-     "pickedBy": "异常/关注",
-     "duration": 72.5,
-     "seg": {
-      "build": 0.1,
-      "build_pend": 0.0,
-      "dt": 23.6,
-      "dt_pend": 48.5,
-      "check": 0.0
-     },
-     "jobs": [
-      {
-       "jobName": "runner-preparation / prepare",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.1,
-       "pendingMinutes": 0,
-       "startTime": "2026-11-24 17:44:04",
-       "endTime": "2026-11-24 17:44:11",
-       "scheduleTime": "2026-11-24 17:44:06"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 20.4,
-       "pendingMinutes": 48,
-       "startTime": "2026-11-24 17:44:11",
-       "endTime": "2026-11-24 18:52:32",
-       "scheduleTime": "2026-11-24 18:32:09"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 20.8,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 17:44:11",
-       "endTime": "2026-11-24 18:05:11",
-       "scheduleTime": "2026-11-24 17:44:21"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 23.6,
-       "pendingMinutes": 48.5,
-       "startTime": "2026-11-24 17:44:11",
-       "endTime": "2026-11-24 18:56:19",
-       "scheduleTime": "2026-11-24 18:32:41"
-      }
-     ],
-     "cls": {
-      "code": "①",
-      "name": "资源排队型",
-      "flags": [
-       "排队超红线",
-       "执行时长明显偏离",
-       "执行时长超阈值"
-      ],
-      "bottleneck": [
-       [
-        "测试排队",
-        "排队"
-       ]
-      ],
-      "text": "排队超时：测试排队 48.5 min（超 5 min 红线 43.5 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
-      "points": [
-       "排队超时：测试排队 48.5 min（超 5 min 红线 43.5 min）"
-      ],
-      "needAi": false,
-      "ctx": {
-       "dur": 72.5,
-       "seg": {
-        "build": 0.1,
-        "build_pend": 0.0,
-        "dt": 23.6,
-        "dt_pend": 48.5,
-        "check": 0.0
-       },
-       "pend_bad": [
-        {
-         "key": "dt_pend",
-         "name": "测试排队",
-         "value": 48.5
-        }
-       ],
-       "stage_bad": [],
-       "gaps": []
-      },
-      "logRca": {
-       "runId": "45367939404",
-       "project": "triton-lang/triton-ascend",
-       "runNumber": 1107,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-        "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)"
-       ],
-       "jobs": [
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-         "jobId": "138354642270",
-         "gitcodeCostMin": 23.6,
-         "jobLog": {
-          "bytes": 2609220,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        },
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-         "jobId": "138354642171",
-         "gitcodeCostMin": 20.8,
-         "jobLog": {
-          "bytes": 2618043,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "litTests": 428,
-        "pytestBatches": [
-         {
-          "passed": 5600,
-          "sec": 720.66,
-          "hms": "0:12:00"
-         },
-         {
-          "passed": 110,
-          "sec": 133.53,
-          "hms": "0:02:13"
-         }
-        ],
-        "testTargets": [
-         "third_party/ascend/unittest/pytest_ut",
-         "third_party/ascend/unittest/autotune_ut",
-         "third_party/ascend/unittest/reuse_ut"
-        ]
-       },
-       "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:12:00 通过 5600 条、0:02:13 通过 110 条）；另含 MLIR/lit 用例 428 条。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 2 个（0:12:00 通过 5600 条、0:02:13 通过 110 条）；另含 MLIR/lit 用例 428 条。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 11:02:07"
-      }
-     }
-    },
-    {
-     "seq": 5,
-     "runNumber": 1140,
-     "pipelineRunId": "45416584023",
-     "pipelineName": "Integration Tests",
-     "status": "COMPLETED",
-     "startTime": "2026-11-24 22:39:44",
-     "endTime": "2026-11-24 23:47:23",
-     "pickedBy": "异常/关注",
-     "duration": 67.7,
-     "seg": {
-      "build": 0.2,
-      "build_pend": 0.1,
-      "dt": 22.9,
-      "dt_pend": 44.1,
-      "check": 0.0
-     },
-     "jobs": [
-      {
-       "jobName": "runner-preparation / prepare",
-       "jobType": "BUILD",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 0.2,
-       "pendingMinutes": 0.1,
-       "startTime": "2026-11-24 22:42:18",
-       "endTime": "2026-11-24 22:42:30",
-       "scheduleTime": "2026-11-24 22:42:21"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 20.7,
-       "pendingMinutes": 44.1,
-       "startTime": "2026-11-24 22:42:31",
-       "endTime": "2026-11-24 23:47:22",
-       "scheduleTime": "2026-11-24 23:26:39"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 22.9,
-       "pendingMinutes": 40.4,
-       "startTime": "2026-11-24 22:42:31",
-       "endTime": "2026-11-24 23:45:50",
-       "scheduleTime": "2026-11-24 23:22:54"
-      },
-      {
-       "jobName": "integration-tests-ascend / integration-tests-ascend (linux-amd64-a5-2, py3.12)",
-       "jobType": "DT",
-       "jobStatus": "COMPLETED",
-       "durationMinutes": 19,
-       "pendingMinutes": 0.2,
-       "startTime": "2026-11-24 22:42:31",
-       "endTime": "2026-11-24 23:01:41",
-       "scheduleTime": "2026-11-24 22:42:42"
-      }
-     ],
-     "cls": {
-      "code": "①",
-      "name": "资源排队型",
-      "flags": [
-       "排队超红线",
-       "执行时长明显偏离",
-       "执行时长超阈值"
-      ],
-      "bottleneck": [
-       [
-        "测试排队",
-        "排队"
-       ]
-      ],
-      "text": "排队超时：测试排队 44.1 min（超 5 min 红线 39.1 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
-      "points": [
-       "排队超时：测试排队 44.1 min（超 5 min 红线 39.1 min）"
-      ],
-      "needAi": false,
-      "ctx": {
-       "dur": 67.7,
-       "seg": {
-        "build": 0.2,
-        "build_pend": 0.1,
-        "dt": 22.9,
-        "dt_pend": 44.1,
-        "check": 0.0
-       },
-       "pend_bad": [
-        {
-         "key": "dt_pend",
-         "name": "测试排队",
-         "value": 44.1
-        }
-       ],
-       "stage_bad": [],
-       "gaps": []
-      },
-      "logRca": {
-       "runId": "45416584023",
-       "project": "triton-lang/triton-ascend",
-       "runNumber": 1140,
-       "deviatingStages": [
-        "测试"
-       ],
-       "selected": [
-        "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-        "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)"
-       ],
-       "jobs": [
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.10)",
-         "jobId": "138526212070",
-         "gitcodeCostMin": 22.9,
-         "jobLog": {
-          "bytes": 2605312,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        },
-        {
-         "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-         "parent": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
-         "jobId": "138526212052",
-         "gitcodeCostMin": 20.7,
-         "jobLog": {
-          "bytes": 2622894,
-          "infra": {
-           "phases": [],
-           "pending": 0,
-           "applyCount": 0
-          }
-         },
-         "steps": [],
-         "signals": []
-        }
-       ],
-       "nonBusiness": [],
-       "stageAlign": [],
-       "runRetry": null,
-       "scope": {
-        "litTests": 428,
-        "pytestBatches": [
-         {
-          "passed": 5376,
-          "sec": 605.6,
-          "hms": "0:10:05"
-         },
-         {
-          "passed": 108,
-          "sec": 134.86,
-          "hms": "0:02:14"
-         },
-         {
-          "passed": 46,
-          "sec": 113.02,
-          "hms": "0:01:53"
-         }
-        ],
-        "testTargets": [
-         "third_party/ascend/unittest/pytest_ut",
-         "third_party/ascend/unittest/autotune_ut",
-         "third_party/ascend/unittest/reuse_ut"
-        ]
-       },
-       "business": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 3 个（0:10:05 通过 5376 条、0:02:14 通过 108 条、0:01:53 通过 46 条）；另含 MLIR/lit 用例 428 条。",
-       "conclusion": {
-        "code": "business_scope",
-        "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 3 个（0:10:05 通过 5376 条、0:02:14 通过 108 条、0:01:53 通过 46 条）；另含 MLIR/lit 用例 428 条。",
-        "needAi": false
-       },
-       "generatedAt": "2026-11-26 11:02:44"
-      }
-     }
-    }
-   ],
-   "summary": {
-    "common": {
-     "code": "①",
-     "name": "资源排队型",
-     "count": 4,
-     "total": 5,
-     "text": "抽样调查后发现，4 条样本全部因「资源排队超时」导致：测试排队 44.1 ~ 77.5 min，均超过 5 min 红线，拉高当天执行时长 P90。",
-     "range": "44.1 ~ 77.5 min"
-    },
-    "specials": [
-     {
-      "code": "②",
-      "name": "混合型",
-      "runNumber": 1133,
-      "text": "属混合型：排队超线且 测试 同时偏离基线"
-     }
-    ],
-    "advice": [
-     "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
-     "② 再复核排队是否长期存在，避免演变为常态瓶颈。",
-     "③ 另有 1 条属其他类型，见「个别问题」。"
-    ]
-   }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-24",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
   }
- },
- "jobDetail": {
-  "source": "ops-pr-pipeline-job-detail",
-  "fetchedAt": "2026-11-24",
-  "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
- }
 }

@@ -107,7 +107,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-23 16:31:03",
           "endTime": "2026-11-23 21:14:48",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 16.0,
           "seg": {
             "build": 0.0,
@@ -319,8 +319,8 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 60,
-                            "bad": 180
+                            "warn": 180,
+                            "bad": 300
                           },
                           "start": "11-23 16:31:16",
                           "start_line": 8,
@@ -329,17 +329,47 @@
                         },
                         {
                           "name": "action下载",
-                          "sec": 0.7,
-                          "human": "1s",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-23 16:31:18",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-23 16:31:18",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
                           "level": "ok",
                           "threshold": {
                             "warn": 120,
                             "bad": 300
                           },
                           "count": 3,
-                          "start": "11-23 16:31:18",
-                          "start_line": 28,
-                          "start_text": "Start download repository action: checkout",
+                          "start": "11-23 16:31:19",
+                          "start_line": 33,
+                          "start_text": "Start download repository action: openlibing-pre-commit-action",
                           "end_text": "Download action repository 'openlibing-pre-commit-action@1.0.32' (SHA:)"
                         }
                       ],
@@ -381,7 +411,7 @@
                           "human": "0s",
                           "level": "ok",
                           "threshold": {
-                            "warn": 120,
+                            "warn": 180,
                             "bad": 300
                           },
                           "start": "11-23 16:31:27",
@@ -410,7 +440,8 @@
                       "failures": []
                     }
                   ],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
@@ -440,18 +471,38 @@
                   "needAi": false
                 }
               ],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 1.4,
+                "oth": 0.4,
+                "total": 1.8,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 1.4
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
               "runRetry": null,
               "conclusion": {
                 "code": "clean",
                 "text": "日志中未命中任何异常"
               },
-              "generatedAt": "2026-11-25 18:53:41"
+              "generatedAt": "2026-11-27 11:49:02"
             },
             "ai": {
               "points": [
-                "判定：执行总时长 16.0 min，但三阶段关键路径之和无法覆盖（检查 1.2 min + 其他 3.3 min ≈ 4.5 min），各阶段自身均达标，属「指标外型」——耗时来自三阶段之外的中段空档。",
-                "成因：流水线中段空档——11/23 16:40 → 11/23 21:04 出现 2 段空档合计 269.4 min（期间无任务执行）；检查阶段 CodeCheck 任务延迟下发（晚 273.4 min，该任务排队仅 0.6 min），空档来自延迟下发而非资源排队。",
-                "未见：日志未命中资源/下载/镜像类非业务异常，未检出阶段重试；任务明细仅含检查与其他阶段的轻量 job（最长 CodeCheck_pre_commit 执行 1.2 min）。"
+                "判定：各阶段耗时与排队均在自身基线内（检查 1.2 min／基线 1.4，其他 3.3 min／基线 0.9），但三阶段关键路径未覆盖全部执行时长，属「指标外型」；当日执行时长 P90 6.8 min 仍在基线 5.55 min 内。",
+                "成因：执行时长被流水线中段空档拉长——11-23 16:40 至 11-23 21:04 出现无任务执行的 264.2 min 空档（共 2 段，合计 269.4 min），由 CodeCheck 阶段的 CodeCheck_pre_commit 任务 21-23 21:04:28 才入队导致（较首次入队 16:31:05 晚 273.4 min），属平台侧将该检查任务延后/重跑产生的非业务空档。",
+                "未发现：日志侧未命中依赖下载/镜像类异常。结论：执行时长拉长主因是流水线中段空档（检查阶段任务入队显著偏晚），属平台调度/重触发造成的非业务耗时，非业务用例或资源排队所致。"
               ],
               "confidence": "中"
             }
@@ -479,11 +530,14 @@
             "runs": [
               1299
             ],
-            "text": "唯一需分析样本执行总时长 16.0 min，但构建/测试/检查三阶段关键路径之和仅约 4.5 min，各阶段自身均在基线内；差额来自流水线中段空档——11/23 16:40 → 21:04 存在 2 段空档合计 269.4 min，检查阶段任务延迟下发（晚 273.4 min）。"
+            "text": "执行时长被流水线中段空档拉长：11-23 16:40 至 21:04 出现 264.2 min 无任务执行的空档（共 2 段，合计 269.4 min），由 CodeCheck 阶段 CodeCheck_pre_commit 任务入队显著偏晚（21:04:28 才入队，较首次入队晚 273.4 min）导致；各阶段自身耗时与排队均在基线内，属平台调度/重触发造成的非业务空档。"
           }
         ],
         "specials": [],
-        "advice": "① 核查 CodeCheck 阶段任务延迟下发（CodeCheck_pre_commit 21:04:28 才执行，相对阶段起始延迟 273.4 min），判断是否流水线调度/触发侧问题（该任务排队仅 0.6 min，非资源排队）；② 该仓三阶段耗时均达标，无需容量扩容；③ 结合流水线触发配置定位中段空档来源。"
+        "advice": [
+          "排查 CodeCheck 阶段 CodeCheck_pre_commit 任务被延后/重触发的触发条件（本次空档 264.2 min），压降平台调度产生的非业务空档。",
+          "为该仓流水线中段空档（≥180s）建立告警，及时暴露任务入队显著偏晚导致的执行时长拉长。"
+        ]
       }
     }
   },

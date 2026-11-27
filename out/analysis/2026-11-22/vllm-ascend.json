@@ -107,7 +107,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-22 13:48:15",
           "endTime": "2026-11-22 14:55:21",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 67.1,
           "seg": {
             "build": 8.1,
@@ -421,6 +421,8 @@
           "cls": {
             "code": "⑤",
             "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
             "flags": [
               "执行时长超阈值"
             ],
@@ -431,7 +433,6 @@
               ]
             ],
             "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴未见明显空档，耗时由阶段内并行任务及未纳入指标的其他任务造成。结论：属「指标外型」，建议结合日志进一步拆解（后续接入）。",
-            "needAi": true,
             "ctx": {
               "dur": 67.1,
               "seg": {
@@ -469,7 +470,8 @@
                     }
                   },
                   "steps": [],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 3-5)",
@@ -485,11 +487,78 @@
                     }
                   },
                   "steps": [],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 78.8,
+                "check": 0.0,
+                "oth": 4.6,
+                "total": 67.1,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 2.8
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.33.0)",
+                    "key": "dt",
+                    "disp": 7.8
+                  },
+                  {
+                    "name": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 8.2
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 1.0
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 7.0
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 54.0
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
               "scope": {
                 "pytestBatches": [
                   {
@@ -526,13 +595,13 @@
                 "text": "用例范围：本次选中测试目标 4 个：tests/e2e/pull_request/four_card/model_runner_v2/test_deepseek_v4.py、tests/e2e/pull_request/four_card/test_deepseek_v3_2_w8a8_pruning.py、tests/e2e/pull_request/four_card/test_glm5_3_flash.py、tests/e2e/pull_request/four_card/test_pipeline_parallel.py；实测 pytest 批次 4 个（0:19:35 通过 4 条、0:13:21 通过 8 条、0:06:35 通过 3 条、0:04:21 通过 2 条）。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 12:32:23"
+              "generatedAt": "2026-11-27 11:48:48"
             },
             "ai": {
               "points": [
-                "各阶段耗时与资源排队均在自身基线内：构建 8.1 min（基线 16.9）、测试 53.9 min（基线 65.85）、构建排队 1.0 min、测试排队 2.2 min，均达标，未见基础设施异常与阶段重试。",
-                "总时长 67.1 min 基本由阶段关键路径构成（构建 8.1 + 构建排队 1.0 + 测试 53.9 + 测试排队 2.2 = 65.2 min），缺口仅约 1.9 min，来自阶段内并行任务，非未覆盖的异常耗时。",
-                "测试阶段耗时由 e2e 长用例主导：关键 job「run-selected-tests (a3-4 card- part 1-5)」53.9 min 内 4 个 pytest 批次分别 4 条 19m35s、8 条 13m21s、3 条 6m35s、2 条 4m21s（共 17 条 e2e 用例，覆盖 test_deepseek_v4 / test_deepseek_v3_2_w8a8_pruning / test_glm5_3_flash / test_pipeline_parallel），属 e2e 用例固有长耗时。"
+                "判定：各阶段耗时与排队均在自身基线内（构建 8.1 min／基线 16.9，测试 53.9 min／基线 65.85，测试排队 2.2 min／基线 13.7，构建排队 1.0 min／基线 1.6），但三阶段关键路径未覆盖全部执行时长，属「指标外型」；当日执行时长 P90 18.3 min 远低于基线 75.1 min。",
+                "成因：执行时长由测试阶段 run-selected-tests 多分片并行任务主导，最长分片 53.9 min，与其余分片（46.2、44.1、43.1 min…）及构建/检查阶段并行叠加后构成 67.1 min 墙钟时间；用例范围为 4 个 e2e 大模型 PR 用例（test_deepseek_v4、test_deepseek_v3_2_w8a8_pruning、test_glm5_3_flash、test_pipeline_parallel），单批最长 19m35s 仅通过 4 条，属大模型端到端用例单条即耗时较长。",
+                "未发现：日志侧未命中平台重试、依赖下载/镜像类异常，也无 ≥180s 长空档。结论：执行时长由测试阶段内多分片并行任务 + e2e 大模型用例耗时的叠加墙钟时间决定，各阶段自身均达标，属业务用例耗时，非基础设施异常。"
               ],
               "confidence": "中"
             }
@@ -555,15 +624,19 @@
         ]
       },
       "aiSummary": {
-        "commons": [],
-        "specials": [
+        "commons": [
           {
-            "runNumber": 63312,
-            "title": "e2e 长耗时用例主导（各阶段均达标）",
-            "text": "构建 8.1 min、测试 53.9 min 及构建/测试排队均在各阶段基线内；总时长 67.1 min 与四个阶段关键路径之和（65.2 min）基本吻合，缺口仅约 1.9 min 来自阶段内并行任务；测试阶段耗时由 e2e 长用例主导，属用例固有长耗时而非异常。"
+            "runs": [
+              63312
+            ],
+            "text": "执行时长由测试阶段 run-selected-tests 多分片并行任务主导（最长分片 53.9 min，与其余分片叠加构成 67.1 min 墙钟时间），用例范围为 4 个 e2e 大模型用例（单批最长 19m35s 仅通过 4 条）；各阶段及其排队均在基线内，属业务用例耗时，日志未检出重试/依赖下载/镜像类异常。"
           }
         ],
-        "advice": "① 该仓测试耗时主要由 e2e 用例（tests/e2e/pull_request/four_card 的 deepseek 系列）单条 4~20 分钟级耗时决定，各阶段与排队均在基线内，无需资源侧处置；② 如需压缩执行时长，可评估 e2e 用例的并行分片（run-selected-tests 已按 a3-4 / a3-2 / a2-1 / 310p 多维矩阵拆分）。"
+        "specials": [],
+        "advice": [
+          "对 e2e 大模型用例（test_deepseek_v4、test_pipeline_parallel 等）做执行耗时治理或分片均衡，缩短 run-selected-tests 关键分片时长。",
+          "将「其他」阶段内并行任务纳入独立观测，避免多分片叠加的墙钟时间长期落在无指标归属的桶内。"
+        ]
       }
     }
   },

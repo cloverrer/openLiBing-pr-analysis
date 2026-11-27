@@ -107,7 +107,7 @@
           "status": "COMPLETED",
           "startTime": "2026-11-22 05:04:33",
           "endTime": "2026-11-22 05:45:30",
-          "pickedBy": "偏离Top2",
+          "pickedBy": "未达标Top2",
           "duration": 41.0,
           "seg": {
             "build": 0.1,
@@ -223,7 +223,8 @@
                     }
                   },
                   "steps": [],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 },
                 {
                   "jobName": "integration-tests-ascend / integration-tests-ascend (linux-aarch64-a3-800i-4, py3.11)",
@@ -239,11 +240,33 @@
                     }
                   },
                   "steps": [],
-                  "signals": []
+                  "signals": [],
+                  "retryCount": 0
                 }
               ],
               "nonBusiness": [],
               "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 40.6,
+                "check": 0.0,
+                "oth": 0.1,
+                "total": 41.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "runner-preparation",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "integration-tests-ascend",
+                    "key": "dt",
+                    "disp": 40.6
+                  }
+                ]
+              },
+              "runRetry": null,
               "scope": {
                 "litTests": 418,
                 "pytestBatches": [
@@ -275,15 +298,15 @@
                 "text": "用例范围：本次选中测试目标 3 个：third_party/ascend/unittest/pytest_ut、third_party/ascend/unittest/autotune_ut、third_party/ascend/unittest/reuse_ut；实测 pytest 批次 3 个（0:29:54 通过 5697 条、0:01:38 通过 108 条、0:01:11 通过 46 条）；另含 MLIR/lit 用例 418 条。",
                 "needAi": false
               },
-              "generatedAt": "2026-11-25 12:32:30"
+              "generatedAt": "2026-11-27 11:48:48"
             },
             "ai": {
               "points": [
-                "测试 40.2 min 明显偏离基线 24.2 min（+66%），与资源排队无关（测试排队仅 0.6 min，达标）；该阶段耗时由大用例规模批量执行主导：pytest_ut 单批 5697 条用例耗时 29m54s（21:12:52→21:41:55，1794.95s），另两批 autotune_ut 108 条 1m38s、reuse_ut 46 条 1m11s，MLIR/lit 用例 418 条仅 4.10s。",
-                "用例范围无异常：本次选中 3 个测试目标（pytest_ut、autotune_ut、reuse_ut），实测 pytest 共 5851 条（5697+108+46）、lit 418 条，均通过，未检出阶段重试与基础设施异常。",
-                "构建阶段达标：runner-preparation / prepare 仅 0.1 min，非本次偏离来源。"
+                "判定：测试阶段 40.2 min（基线 24.2 min，超出 +66%），为该样本唯一明显偏离阶段；构建 0.1 / 测试排队 0.6 min 均达标，当日执行时长 P90 22.9 min 仍在基线 35.3 min 内。",
+                "成因：测试阶段关键路径为 integration-tests-ascend 分片（最长分片 40.2 min，同阶段另有 36.1、29.5 min 分片）；用例范围较大，本次选中 3 个 pytest UT 目标（pytest_ut、autotune_ut、reuse_ut），单批最长 29m54s 通过 5697 条，另含 MLIR/lit 用例 418 条。",
+                "未发现：日志侧未命中平台重试、依赖下载/镜像类异常，也无 ≥180s 长空档。结论：测试阶段偏离由用例规模（单批 5697 条 UT + 418 条 MLIR/lit）与分片最长任务共同主导，属业务用例范围，非基础设施异常。"
               ],
-              "confidence": "高"
+              "confidence": "中"
             }
           }
         }
@@ -304,15 +327,19 @@
         ]
       },
       "aiSummary": {
-        "commons": [],
-        "specials": [
+        "commons": [
           {
-            "runNumber": 997,
-            "title": "测试阶段大用例规模批量执行",
-            "text": "测试阶段 40.2 min（基线 24.2 min，+66%）由 pytest_ut 单批 5697 条用例执行 29m54s 主导；该阶段测试排队仅 0.6 min（达标），非资源排队所致，属用例规模带来的固有长耗时。"
+            "runs": [
+              997
+            ],
+            "text": "测试阶段耗时由 integration-tests-ascend 分片主导（最长分片 40.2 min，基线 24.2 min），成因是用例规模较大：选中 3 个 pytest UT 目标、单批最长 29m54s 通过 5697 条，另含 MLIR/lit 用例 418 条；日志未检出重试/依赖下载/镜像类异常，属业务用例范围而非基础设施异常。"
           }
         ],
-        "advice": "① 该仓测试阶段耗时主要由 pytest_ut 批（5697 条用例、29m54s）决定，若需压缩可评估该批用例的并发度或按文件切分；② 测试排队 0.6 min、构建 0.1 min 均达标，无资源侧排队问题，无需资源侧处置。"
+        "specials": [],
+        "advice": [
+          "按改动范围优化 pytest UT 目标选择（当前 3 个目标全量执行、单批通过 5697 条），或提升 integration-tests-ascend 分片并行度，压缩测试阶段关键路径。",
+          "为 integration-tests-ascend 分片建立独立的用例规模与耗时基线，识别用例量增长带来的常态化拉长。"
+        ]
       }
     }
   },
