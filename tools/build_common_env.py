@@ -76,6 +76,27 @@ def load_pr_community_count(date):
     return n
 
 
+def pend_dist(doc):
+    """当日该社区各样本实测排队时长的分布区间（min~max），供证据展示。
+
+    只统计命中排队红线的样本（cls.ctx.pend_bad），按构建排队 / 测试排队分别聚合。
+    """
+    agg = {}
+    for r in (doc.get("repos") or {}).values():
+        for s in r.get("samples") or []:
+            ctx = (s.get("cls") or {}).get("ctx") or {}
+            for pb in ctx.get("pend_bad") or []:
+                k, v = pb.get("key"), pb.get("value")
+                if v is None:
+                    continue
+                agg.setdefault(k, []).append(round(float(v), 1))
+    names = {"build_pend": "构建排队", "dt_pend": "测试排队"}
+    out = {}
+    for k, vs in agg.items():
+        out[k] = {"name": names.get(k, k), "min": min(vs), "max": max(vs), "n": len(vs)}
+    return out
+
+
 def load_day(date):
     """读取当日各社区 analysis，装配二次分析输入。"""
     files = sorted(glob.glob(os.path.join(ANALYSIS, date, "*.json")))
@@ -105,7 +126,7 @@ def load_day(date):
                 "commons": commons,
                 "samples": samples,
             })
-        communities.append({"name": name, "repos": repos})
+        communities.append({"name": name, "pendDist": pend_dist(doc), "repos": repos})
     return {
         "date": date,
         "prCommunityCount": load_pr_community_count(date),

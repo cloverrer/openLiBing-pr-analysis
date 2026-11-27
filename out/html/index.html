@@ -5510,37 +5510,37 @@ const DATA = {
     {
      "key": "resource_queue",
      "label": "资源排队 / 等待拥挤",
-     "narrative": "构建 / 测试资源排队在多个社区同时超红线：以测试资源排队为主，vllm-ascend 45.5~57.1 min、MindSpeed-LLM 45.2~57.3 min 最严重，Triton_Ascend、MindStudio、AscendForPyTorch 亦以测试排队为主因；由测试 runner 资源池容量不足、任务入队等待变长造成，属共享测试资源侧的环境性排队，非各社区自身业务耗时。",
+     "narrative": "构建 / 测试资源排队在多个社区同时超红线：以测试资源排队为主，vllm-ascend 10.2~57.1 min、MindSpeed 9.1~57.3 min 最严重，Triton_Ascend、MindStudio、AscendForPyTorch 亦以测试排队为主因，SgLang 亦有测试排队超红线；由测试 runner 资源池容量不足、任务入队等待变长造成，属共享测试资源侧的环境性排队，非各社区自身业务耗时。",
      "communities": [
       {
        "name": "vllm-ascend",
        "role": "主因",
-       "evidence": "测试排队 45.5~57.1 min 超 5 min 红线（vllm-ascend #65367 / #65541）"
+       "evidence": "测试排队 10.2~57.1 min（5 条样本）超 5 min 红线（vllm-ascend #65367 / #65541 / #65342 / #65341 / #65210）"
       },
       {
        "name": "MindSpeed",
        "role": "主因",
-       "evidence": "测试排队 45.2~57.3 min 超 5 min 红线（MindSpeed-LLM #275 / #270）、UT-pool/ST_pool 排队 14.3 min 明显偏离基线 4.2 min（MindSpeed #243）"
+       "evidence": "测试排队 9.1~57.3 min（12 条样本）、构建排队 5.4 min 超 5 min 红线（MindSpeed-LLM #275 / #270、MegatronAdaptor #252 / #251、MindSpeed-MM #880、MindSpeed-Bridge #529 / #530 等）"
       },
       {
        "name": "Triton_Ascend",
        "role": "主因",
-       "evidence": "当日多次执行均为测试排队型，测试排队 P90 超 5 min 红线（triton-ascend #1275 / #1278 / #1269 / #1243 / #1223）"
+       "evidence": "测试排队 5.5~46.3 min（5 条样本）超 5 min 红线（triton-ascend #1275 / #1278 / #1243 / #1269 / #1223）"
       },
       {
        "name": "MindStudio",
        "role": "主因",
-       "evidence": "测试排队 P90 超 5 min 红线，msprobe / msprof 多次执行为测试排队型（msprobe #502 / #488、msprof #1288 / #1286）"
+       "evidence": "测试排队 5.7~27.1 min（7 条样本）超 5 min 红线（msprof #1288 / #1286、msprobe #502 / #488、mssanitizer #268 / #263 / #259）"
       },
       {
        "name": "AscendForPyTorch",
        "role": "主因",
-       "evidence": "测试排队 32.2~45.3 min 超 5 min 红线（pytorch #9685 / #9707，UT_inductor_01~04 同时排队）"
+       "evidence": "测试排队 7.6~45.3 min（5 条样本）、构建排队 5.2~6.6 min（4 条样本）超 5 min 红线（pytorch #9685 / #9707、op-plugin #1592 / #1576 / #1574、torchair #789 / #779）"
       },
       {
        "name": "SgLang",
        "role": "伴因",
-       "evidence": "测试排队 7.5~10.0 min 轻微超 5 min 红线、未超经验值基线 11.2 min（sglang #187379 / #187678）"
+       "evidence": "测试排队 7.5~88.5 min（4 条样本）超 5 min 红线（sglang #186676 / #186643 / #187678 / #187379）"
       }
      ],
      "hitCount": 6,
@@ -5627,7 +5627,7 @@ const DATA = {
      "duration": 142.9,
      "baseline": 68.5,
      "red": 82.7,
-     "summary": "判定：测试 68.6 min 明显偏离基线 54.85 min（+25%），其余阶段与排队均在基线内。成因：测试阶段被平台重试 1 次（重试空档属非业务耗时）；最慢用例 test_reduction_shape 11m29s、test_native_batch_norm_saved_stats 10m55s/11m18s 属用例固有耗时。日志侧未命中下载/镜像类基础设施异常。",
+     "summary": "测试阶段关键路径为 UT_inductor 系列分片（最长 UT_inductor_04 68.6 min），分片内单用例耗时过久，最慢用例均为 _inductor/triton_experimental 下的实验用例（test_reduction_shape 11m18s、test_native_batch_norm_saved_stats 11m29s/10m55s）；另本次 UT 阶段被平台重试 1 次，带来额外非业务耗时。",
      "rank": 1
     },
     {
@@ -5642,7 +5642,7 @@ const DATA = {
      "duration": 57.1,
      "baseline": 12.850000000000001,
      "red": 22.85,
-     "summary": "该冒烟任务内部基础设施阶段全部正常（资源申请→就绪 11s、runner 分配 1s、action 下载 4s，合计约 16s），56 min 耗时集中在冒烟用例执行步骤 s4_pre_smoke_catlass（日志 946 KB）。本 PR 改动 16 个文件（C++ 源码/头文件 4、单测 9、Python/DSL 1、文档/配置 2），CI 据此选定用例集＝全量冒烟，构建编译单元 470 个、入链接 130，是耗时偏离的主要可解释原因。",
+     "summary": "本次 PR 改动 16 个文件（C++ 源码/头文件 4、单测 9、Python DSL 1、文档配置 2），CI 据此选定用例集＝全量冒烟，冒烟用例集本身执行即耗时 56 min；该任务属「其他」桶（未纳入构建/测试/检查指标）。",
      "rank": 2
     },
     {
@@ -5657,7 +5657,7 @@ const DATA = {
      "duration": 83.0,
      "baseline": 68.5,
      "red": 82.7,
-     "summary": "判定：测试 74.3 min 明显偏离基线 54.85 min（+35%），为当日最深，其余阶段与排队均在基线内。成因：最慢用例 test_reduction_shape 11m46s、test_native_batch_norm_saved_stats 11m42s 属用例固有耗时。日志侧未命中下载/镜像类基础设施异常，未检出平台重试。",
+     "summary": "测试阶段关键路径为 UT_inductor 分片（最长 UT_inductor_03 74.3 min），分片内单用例耗时过久，最慢用例为 _inductor/triton_experimental 下的实验用例（test_reduction_shape 11m46s、test_native_batch_norm_saved_stats 11m42s）。",
      "rank": 3
     },
     {
@@ -5672,7 +5672,7 @@ const DATA = {
      "duration": 26.4,
      "baseline": 14.5,
      "red": 24.5,
-     "summary": "测试阶段 14.8 min 明显偏离基线 1.5 min（+887%）：该阶段只有 1 条测试任务（UT/UT，14.8 min），同仓同日另一次执行（#245）同一 UT 任务仅 1.4 min，本次为该 UT 任务自身异常拉长；构建 3.8 min / 检查 0.7 min / 其他 2.5 min 均在自身基线内。",
+     "summary": "测试阶段关键路径为单任务「UT/UT」（14.8 min），该任务执行即占满整个测试阶段，属测试用例集自身耗时。",
      "rank": 4
     },
     {
@@ -5687,7 +5687,7 @@ const DATA = {
      "duration": 79.0,
      "baseline": 68.5,
      "red": 82.7,
-     "summary": "判定：测试 66.1 min 明显偏离基线 54.85 min（+20%），构建排队 5.7 min 超 5 min 红线 0.7 min。成因：最慢用例 test_bce_logits_backward 10m34s、test_native_batch_norm_saved_stats 11m02s 属用例固有耗时；构建排队为资源等待。日志侧未命中下载/镜像类基础设施异常。",
+     "summary": "测试阶段关键路径为 UT_inductor 分片（最长 UT_inductor_03 66.1 min），分片内单用例耗时过久，最慢用例为 _inductor/triton_experimental 下的实验用例（test_bce_logits_backward 10m34s、test_native_batch_norm_saved_stats 11m02s）；构建排队超红线由 Build_arm_onetrack/Compile（排队 5.7 min）单任务贡献，属短时资源紧张。",
      "rank": 5
     }
    ]
@@ -5708,7 +5708,7 @@ const DATA = {
      "duration": 293.2,
      "baseline": 69.25,
      "red": 83.75,
-     "summary": "判定：测试 68.1 min 明显偏离基线 55.8 min（+22%）；测试排队 28.5 min 明显偏离（超 5 min 红线 23.5 min）；构建 9.8 min、构建排队 5.7 min 达标。成因：测试阶段被平台重试 3 次、构建阶段被平台重试 1 次（重试空档属非业务耗时）；本次改动 55 个文件、实测 57 条用例中出现 test_utils 30m21s 等长用例；构建 checkout 偏慢 3m04s~6m12s 与 submodule 更新 6m11s；另检出 runner 就绪→任务分配偏慢 1m28s。",
+     "summary": "判定：测试阶段 68.1 min（基线 55.8 min，超出 +22%），明显偏离；测试排队 28.5 min 明显偏离（超 5 min 红线 23.5 min）；构建排队 5.7 min 超红线 0.7 min；构建 9.8 / 检查 0.8 / 其他 1.3 min 达标。执行总时长 293.2 min。",
      "rank": 1
     },
     {
@@ -5738,7 +5738,7 @@ const DATA = {
      "duration": 194.4,
      "baseline": 69.25,
      "red": 83.75,
-     "summary": "判定：测试 70.5 min 明显偏离基线 55.8 min（+26%）；测试排队 28.7 min 明显偏离（超 5 min 红线 23.7 min）。成因：测试阶段被平台重试 2 次（重试空档属非业务耗时）；最慢用例 10m49s~11m31s 属用例固有耗时。日志侧未命中下载/镜像类基础设施异常。",
+     "summary": "判定：测试阶段 70.5 min（基线 55.8 min，超出 +26%），明显偏离；测试排队 28.7 min 明显偏离（超 5 min 红线 23.7 min）；构建 5.8 / 构建排队 0.2 / 检查 0.6 / 其他 0.8 min 达标。执行总时长 194.4 min。",
      "rank": 3
     },
     {
@@ -5753,7 +5753,7 @@ const DATA = {
      "duration": 111.3,
      "baseline": 70.4,
      "red": 94.4,
-     "summary": "测试资源池排队严重积压，属资源侧排队，与任务执行无关。",
+     "summary": "排队超时：测试排队 96.9 min（超 5 min 红线 91.9 min）",
      "rank": 4
     },
     {
@@ -5768,7 +5768,7 @@ const DATA = {
      "duration": 85.2,
      "baseline": 29.8,
      "red": 41.72,
-     "summary": "判定：测试排队 56.6 min 明显偏离（超 5 min 红线 51.6 min）；测试 23.8 min 轻度偏离基线 18.3 min。成因：以测试资源排队等待为主因；日志侧未命中下载/镜像类基础设施异常，测试阶段未检出平台重试。",
+     "summary": "测试阶段由 ST_pool 与 UT-pool 两个池任务并行构成，ST_pool 执行 23.8 min、排队 56.6 min，UT-pool 执行 14.2 min、排队 25.8 min；测试阶段关键路径为 ST_pool 的 23.8 min。",
      "rank": 5
     }
    ]
