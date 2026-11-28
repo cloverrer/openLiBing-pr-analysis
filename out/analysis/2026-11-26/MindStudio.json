@@ -1853,1138 +1853,6 @@
         ]
       }
     },
-    "403106": {
-      "community": "MindStudio",
-      "repo": "msagent",
-      "repoId": "403106",
-      "date": "2026-11-26",
-      "window": {
-        "start": "2026-10-30",
-        "end": "2026-11-26",
-        "days": 28
-      },
-      "counts": {
-        "runs": 2,
-        "samples": 2
-      },
-      "baseline": {
-        "duration": {
-          "name": "执行时长",
-          "base": 0.45,
-          "mad": 0.45,
-          "soft": 5.45,
-          "hard": 10.45,
-          "activeDays": 4
-        },
-        "build": {
-          "name": "构建",
-          "base": 0.3,
-          "mad": 0.0,
-          "soft": 5.3,
-          "hard": 10.3,
-          "activeDays": 1
-        },
-        "build_pend": {
-          "name": "构建排队",
-          "base": 0.2,
-          "mad": 0.0,
-          "soft": 5.2,
-          "hard": 10.2,
-          "activeDays": 1
-        },
-        "dt": {
-          "name": "测试",
-          "base": 0.6,
-          "mad": 0.0,
-          "soft": 5.6,
-          "hard": 10.6,
-          "activeDays": 1
-        },
-        "dt_pend": {
-          "name": "测试排队",
-          "base": 0.2,
-          "mad": 0.0,
-          "soft": 5.2,
-          "hard": 10.2,
-          "activeDays": 1
-        },
-        "check": {
-          "name": "检查",
-          "base": 1.6,
-          "mad": 0.0,
-          "soft": 6.6,
-          "hard": 11.6,
-          "activeDays": 1
-        },
-        "oth": {
-          "name": "其他",
-          "base": 0.45,
-          "mad": 0.45,
-          "soft": 5.45,
-          "hard": 10.45,
-          "activeDays": 4
-        }
-      },
-      "dayVerdict": {
-        "level": "轻度偏离",
-        "hits": [
-          "执行时长 P90 6.1 min 轻度偏离基线 0.5 min"
-        ],
-        "durationP90": 6.1,
-        "durationBase": 0.45,
-        "durationSoft": 5.45,
-        "durationHard": 10.45,
-        "pendP90": {
-          "build_pend": 0.2,
-          "dt_pend": 0.2
-        },
-        "label": "执行时长 P90 6.1 min 轻度偏离基线 0.5 min"
-      },
-      "longest": {
-        "runNumber": 202,
-        "startTime": "2026-11-26 18:54:20",
-        "duration": 6.3
-      },
-      "sampling": {
-        "topN": 2,
-        "extraN": 3,
-        "maxSamples": 5,
-        "uncoveredShare": 0.1
-      },
-      "samples": [
-        {
-          "seq": 1,
-          "runNumber": 202,
-          "pipelineRunId": "aa32ce184e57475189ca6696265f1994",
-          "pipelineName": "PR-pipeline_msagent",
-          "status": "COMPLETED",
-          "startTime": "2026-11-26 18:54:20",
-          "endTime": "2026-11-26 19:00:37",
-          "pickedBy": "未达标Top2",
-          "duration": 6.3,
-          "seg": {
-            "build": 0.3,
-            "build_pend": 0.2,
-            "dt": 0.6,
-            "dt_pend": 0.2,
-            "check": 1.7,
-            "oth": 2.0
-          },
-          "jobs": [
-            {
-              "jobName": "Build_msagent_arm/JOB_build_mindstudio",
-              "jobType": "BUILD",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.3,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:57:00",
-              "endTime": "2026-11-26 18:57:28",
-              "scheduleTime": "2026-11-26 18:57:12"
-            },
-            {
-              "jobName": "Build_msagent_x86/JOB_build_mindstudio",
-              "jobType": "BUILD",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.2,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:57:00",
-              "endTime": "2026-11-26 18:57:26",
-              "scheduleTime": "2026-11-26 18:57:12"
-            },
-            {
-              "jobName": "SCA",
-              "jobType": "CHECK",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 1,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:55:06",
-              "endTime": "2026-11-26 18:56:16",
-              "scheduleTime": "2026-11-26 18:55:17"
-            },
-            {
-              "jobName": "antipoison",
-              "jobType": "CHECK",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.4,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:55:06",
-              "endTime": "2026-11-26 18:55:38",
-              "scheduleTime": "2026-11-26 18:55:17"
-            },
-            {
-              "jobName": "pre-commit",
-              "jobType": "CHECK",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 1.7,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:55:06",
-              "endTime": "2026-11-26 18:57:00",
-              "scheduleTime": "2026-11-26 18:55:17"
-            },
-            {
-              "jobName": "UT_msagent/JOB_UT_mindstudio",
-              "jobType": "DT",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.6,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:57:29",
-              "endTime": "2026-11-26 18:58:18",
-              "scheduleTime": "2026-11-26 18:57:41"
-            },
-            {
-              "jobName": "WHL_validator_linux_uv/Linux WHL Validator",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 1.1,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:58:19",
-              "endTime": "2026-11-26 18:59:36",
-              "scheduleTime": "2026-11-26 18:58:32"
-            },
-            {
-              "jobName": "associate_pr_comment",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.2,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:54:22",
-              "endTime": "2026-11-26 18:54:43",
-              "scheduleTime": "2026-11-26 18:54:34"
-            },
-            {
-              "jobName": "Detect_file_changes",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.5,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:54:22",
-              "endTime": "2026-11-26 18:55:05",
-              "scheduleTime": "2026-11-26 18:54:33"
-            },
-            {
-              "jobName": "query_pipeline",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.1,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 19:00:20",
-              "endTime": "2026-11-26 19:00:37",
-              "scheduleTime": "2026-11-26 19:00:31"
-            },
-            {
-              "jobName": "WHL_validator_linux_conda/Linux WHL Validator",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 1.8,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:58:19",
-              "endTime": "2026-11-26 19:00:19",
-              "scheduleTime": "2026-11-26 18:58:30"
-            }
-          ],
-          "cls": {
-            "code": "④",
-            "name": "正常",
-            "flags": [],
-            "bottleneck": [
-              [
-                "—",
-                null
-              ]
-            ],
-            "text": "各阶段耗时与资源排队均在自身基线范围内，属正常波动，不构成异常，不产出原因。",
-            "needAi": false,
-            "ctx": {
-              "dur": 6.3,
-              "seg": {
-                "build": 0.3,
-                "build_pend": 0.2,
-                "dt": 0.6,
-                "dt_pend": 0.2,
-                "check": 1.7
-              },
-              "pend_bad": [],
-              "stage_bad": [],
-              "gaps": [],
-              "otherVal": 2.0,
-              "otherN": 5
-            },
-            "logRca": {
-              "runId": "aa32ce184e57475189ca6696265f1994",
-              "project": "Ascend/msagent",
-              "runNumber": 202,
-              "deviatingStages": [],
-              "selected": [
-                "WHL_validator_linux_conda/Linux WHL Validator",
-                "pre-commit"
-              ],
-              "jobs": [
-                {
-                  "jobName": "WHL_validator_linux_conda/Linux WHL Validator",
-                  "parent": "WHL_validator_linux_conda",
-                  "jobId": "78feec1bd83844679bd42dd3e56d1309",
-                  "gitcodeCostMin": 1.8,
-                  "jobLog": {
-                    "bytes": 4681,
-                    "infra": {
-                      "phases": [
-                        {
-                          "name": "资源申请→就绪",
-                          "sec": 10.5,
-                          "human": "10s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:58:19",
-                          "start_line": 3,
-                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindspore/mindspo",
-                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: aae3191dc164457188de10da420fbdf9, builtin_id: 90ce790829984cbb8bff6b1",
-                          "image": "swr.cn-north-4.myhuaweicloud.com/mindspore/mindspore_python3.11:v0.1"
-                        },
-                        {
-                          "name": "runner就绪→任务分配",
-                          "sec": 1.1,
-                          "human": "1s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 180,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:58:29",
-                          "start_line": 8,
-                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: aae3191dc164457188de10da420fbdf9, builtin_id: 90ce790829984cbb8bff6b1",
-                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 1,
-                          "start": "11-26 18:58:31",
-                          "start_line": 28,
-                          "start_text": "Start download repository action: checkout",
-                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 2,
-                          "start": "11-26 18:58:31",
-                          "start_line": 30,
-                          "start_text": "Start download repository action: download-artifact",
-                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 3,
-                          "start": "11-26 18:58:32",
-                          "start_line": 32,
-                          "start_text": "Start download repository action: official_shell",
-                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-                        }
-                      ],
-                      "pending": 1,
-                      "applyCount": 1
-                    }
-                  },
-                  "steps": [
-                    {
-                      "file": "Linux WHL Validator__78feec1bd83844679bd42dd3e56d1309__s1_Checkout PR source.step.log",
-                      "bytes": 7385,
-                      "cases": {
-                        "count": 0,
-                        "total_sec": 0,
-                        "max_sec": 0,
-                        "median_sec": 0,
-                        "batch_window_sec": 0,
-                        "dominance": 0,
-                        "fill_ratio": 0
-                      },
-                      "phases": [
-                        {
-                          "name": "git fetch",
-                          "sec": 0.5,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:58:34",
-                          "start_line": 29,
-                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-                        },
-                        {
-                          "name": "checkout",
-                          "sec": 0.4,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 180,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:58:35",
-                          "start_line": 36,
-                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-                        }
-                      ],
-                      "errors": [],
-                      "failures": []
-                    },
-                    {
-                      "file": "Linux WHL Validator__78feec1bd83844679bd42dd3e56d1309__s4_Install WHL and test dependencies with Conda.step.log",
-                      "bytes": 54701,
-                      "cases": {
-                        "count": 0,
-                        "total_sec": 0,
-                        "max_sec": 0,
-                        "median_sec": 0,
-                        "batch_window_sec": 0,
-                        "dominance": 0,
-                        "fill_ratio": 0
-                      },
-                      "phases": [],
-                      "errors": [],
-                      "failures": []
-                    }
-                  ],
-                  "signals": [],
-                  "retryCount": 0
-                },
-                {
-                  "jobName": "pre-commit",
-                  "parent": "pre-commit",
-                  "jobId": "7e7b291e37184c85967035bc0ae2dbef",
-                  "gitcodeCostMin": 1.7,
-                  "jobLog": {
-                    "bytes": 4481,
-                    "infra": {
-                      "phases": [
-                        {
-                          "name": "资源申请→就绪",
-                          "sec": 10.5,
-                          "human": "10s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:55:06",
-                          "start_line": 3,
-                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 9ec7b6f62dc9445684fb458a1fcacaf4, image: swr.cn-north-4.myhuaweicloud.com/mindspore/mindspo",
-                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 1e4696bb46634eef983eb416b2e8e5b3, builtin_id: 825b6d9ccfe14cb8bf79861",
-                          "image": "swr.cn-north-4.myhuaweicloud.com/mindspore/mindspore_python3.11:v0.1"
-                        },
-                        {
-                          "name": "runner就绪→任务分配",
-                          "sec": 0.7,
-                          "human": "1s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 180,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:55:16",
-                          "start_line": 8,
-                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 1e4696bb46634eef983eb416b2e8e5b3, builtin_id: 825b6d9ccfe14cb8bf79861",
-                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 9ec7b6f62dc9445684fb458a1fcacaf4, runner_set_name: x86-cpu-2, runner_group_id: 79f1d51911"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 1,
-                          "start": "11-26 18:55:18",
-                          "start_line": 28,
-                          "start_text": "Start download repository action: checkout",
-                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 2,
-                          "start": "11-26 18:55:18",
-                          "start_line": 30,
-                          "start_text": "Start download repository action: official_shell",
-                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-                        }
-                      ],
-                      "pending": 1,
-                      "applyCount": 1
-                    }
-                  },
-                  "steps": [
-                    {
-                      "file": "pre-commit__7e7b291e37184c85967035bc0ae2dbef__s1_checkout.step.log",
-                      "bytes": 7679,
-                      "cases": {
-                        "count": 0,
-                        "total_sec": 0,
-                        "max_sec": 0,
-                        "median_sec": 0,
-                        "batch_window_sec": 0,
-                        "dominance": 0,
-                        "fill_ratio": 0
-                      },
-                      "phases": [
-                        {
-                          "name": "git fetch",
-                          "sec": 0.2,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:55:20",
-                          "start_line": 29,
-                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-                        },
-                        {
-                          "name": "checkout",
-                          "sec": 0.4,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 180,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:55:20",
-                          "start_line": 38,
-                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-                        }
-                      ],
-                      "errors": [],
-                      "failures": []
-                    },
-                    {
-                      "file": "pre-commit__7e7b291e37184c85967035bc0ae2dbef__s4_run pre-commit.step.log",
-                      "bytes": 16207,
-                      "cases": {
-                        "count": 0,
-                        "total_sec": 0,
-                        "max_sec": 0,
-                        "median_sec": 0,
-                        "batch_window_sec": 0,
-                        "dominance": 0,
-                        "fill_ratio": 0
-                      },
-                      "phases": [],
-                      "errors": [],
-                      "failures": []
-                    }
-                  ],
-                  "signals": [],
-                  "retryCount": 0
-                }
-              ],
-              "nonBusiness": [],
-              "stageAlign": [],
-              "stageDisp": {
-                "build": 2.4,
-                "dt": 0.8,
-                "check": 0.7,
-                "oth": 2.3,
-                "total": 6.3,
-                "clear": true,
-                "stages": [
-                  {
-                    "name": "CodeCheck",
-                    "key": "check",
-                    "disp": 0.7
-                  },
-                  {
-                    "name": "CodeCheck_Build_Test",
-                    "key": "build",
-                    "disp": 1.9
-                  },
-                  {
-                    "name": "build",
-                    "key": "build",
-                    "disp": 0.5
-                  },
-                  {
-                    "name": "UT",
-                    "key": "dt",
-                    "disp": 0.8
-                  },
-                  {
-                    "name": "WHL_Validation",
-                    "key": null,
-                    "disp": 2.0
-                  },
-                  {
-                    "name": "后处理阶段",
-                    "key": null,
-                    "disp": 0.3
-                  }
-                ]
-              },
-              "runRetry": null,
-              "conclusion": {
-                "code": "clean",
-                "text": "日志中未命中任何异常"
-              },
-              "generatedAt": "2026-11-27 10:10:54"
-            }
-          }
-        },
-        {
-          "seq": 2,
-          "runNumber": 201,
-          "pipelineRunId": "d79da148c3ec420dadde23d9dad188ab",
-          "pipelineName": "PR-pipeline_msagent",
-          "status": "COMPLETED",
-          "startTime": "2026-11-26 18:54:15",
-          "endTime": "2026-11-26 19:00:23",
-          "pickedBy": "未达标Top2",
-          "duration": 6.1,
-          "seg": {
-            "build": 0.5,
-            "build_pend": 0.2,
-            "dt": 0.6,
-            "dt_pend": 0.2,
-            "check": 1.6,
-            "oth": 2.1
-          },
-          "jobs": [
-            {
-              "jobName": "Build_msagent_arm/JOB_build_mindstudio",
-              "jobType": "BUILD",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.5,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:56:26",
-              "endTime": "2026-11-26 18:57:09",
-              "scheduleTime": "2026-11-26 18:56:37"
-            },
-            {
-              "jobName": "Build_msagent_x86/JOB_build_mindstudio",
-              "jobType": "BUILD",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.4,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:56:26",
-              "endTime": "2026-11-26 18:57:03",
-              "scheduleTime": "2026-11-26 18:56:38"
-            },
-            {
-              "jobName": "SCA",
-              "jobType": "CHECK",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.8,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:54:40",
-              "endTime": "2026-11-26 18:55:40",
-              "scheduleTime": "2026-11-26 18:54:52"
-            },
-            {
-              "jobName": "antipoison",
-              "jobType": "CHECK",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.4,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:54:40",
-              "endTime": "2026-11-26 18:55:12",
-              "scheduleTime": "2026-11-26 18:54:51"
-            },
-            {
-              "jobName": "pre-commit",
-              "jobType": "CHECK",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 1.6,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:54:40",
-              "endTime": "2026-11-26 18:56:25",
-              "scheduleTime": "2026-11-26 18:54:51"
-            },
-            {
-              "jobName": "UT_msagent/JOB_UT_mindstudio",
-              "jobType": "DT",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.6,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:57:10",
-              "endTime": "2026-11-26 18:57:59",
-              "scheduleTime": "2026-11-26 18:57:21"
-            },
-            {
-              "jobName": "WHL_validator_linux_conda/Linux WHL Validator",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 1.9,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:57:59",
-              "endTime": "2026-11-26 19:00:04",
-              "scheduleTime": "2026-11-26 18:58:10"
-            },
-            {
-              "jobName": "WHL_validator_linux_uv/Linux WHL Validator",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.9,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:57:59",
-              "endTime": "2026-11-26 18:59:08",
-              "scheduleTime": "2026-11-26 18:58:12"
-            },
-            {
-              "jobName": "associate_pr_comment",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.1,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:54:16",
-              "endTime": "2026-11-26 18:54:36",
-              "scheduleTime": "2026-11-26 18:54:28"
-            },
-            {
-              "jobName": "Detect_file_changes",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.2,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 18:54:16",
-              "endTime": "2026-11-26 18:54:39",
-              "scheduleTime": "2026-11-26 18:54:28"
-            },
-            {
-              "jobName": "query_pipeline",
-              "jobType": "OTHER",
-              "jobStatus": "COMPLETED",
-              "durationMinutes": 0.1,
-              "pendingMinutes": 0.2,
-              "startTime": "2026-11-26 19:00:05",
-              "endTime": "2026-11-26 19:00:23",
-              "scheduleTime": "2026-11-26 19:00:15"
-            }
-          ],
-          "cls": {
-            "code": "④",
-            "name": "正常",
-            "flags": [],
-            "bottleneck": [
-              [
-                "—",
-                null
-              ]
-            ],
-            "text": "各阶段耗时与资源排队均在自身基线范围内，属正常波动，不构成异常，不产出原因。",
-            "needAi": false,
-            "ctx": {
-              "dur": 6.1,
-              "seg": {
-                "build": 0.5,
-                "build_pend": 0.2,
-                "dt": 0.6,
-                "dt_pend": 0.2,
-                "check": 1.6
-              },
-              "pend_bad": [],
-              "stage_bad": [],
-              "gaps": [],
-              "otherVal": 2.1,
-              "otherN": 5
-            },
-            "logRca": {
-              "runId": "d79da148c3ec420dadde23d9dad188ab",
-              "project": "Ascend/msagent",
-              "runNumber": 201,
-              "deviatingStages": [],
-              "selected": [
-                "WHL_validator_linux_conda/Linux WHL Validator",
-                "pre-commit"
-              ],
-              "jobs": [
-                {
-                  "jobName": "WHL_validator_linux_conda/Linux WHL Validator",
-                  "parent": "WHL_validator_linux_conda",
-                  "jobId": "373f1670532b416b8a228ccf0f9651f1",
-                  "gitcodeCostMin": 1.9,
-                  "jobLog": {
-                    "bytes": 4681,
-                    "infra": {
-                      "phases": [
-                        {
-                          "name": "资源申请→就绪",
-                          "sec": 10.5,
-                          "human": "10s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:58:00",
-                          "start_line": 3,
-                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindspore/mindspo",
-                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 58ef893d756d4c419d502725de67e78a, builtin_id: 72caacc3a52346bfb29dda6",
-                          "image": "swr.cn-north-4.myhuaweicloud.com/mindspore/mindspore_python3.11:v0.1"
-                        },
-                        {
-                          "name": "runner就绪→任务分配",
-                          "sec": 0.4,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 180,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:58:10",
-                          "start_line": 8,
-                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 58ef893d756d4c419d502725de67e78a, builtin_id: 72caacc3a52346bfb29dda6",
-                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 1,
-                          "start": "11-26 18:58:11",
-                          "start_line": 28,
-                          "start_text": "Start download repository action: checkout",
-                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 2,
-                          "start": "11-26 18:58:11",
-                          "start_line": 30,
-                          "start_text": "Start download repository action: download-artifact",
-                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 3,
-                          "start": "11-26 18:58:12",
-                          "start_line": 32,
-                          "start_text": "Start download repository action: official_shell",
-                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-                        }
-                      ],
-                      "pending": 1,
-                      "applyCount": 1
-                    }
-                  },
-                  "steps": [
-                    {
-                      "file": "Linux WHL Validator__373f1670532b416b8a228ccf0f9651f1__s1_Checkout PR source.step.log",
-                      "bytes": 7385,
-                      "cases": {
-                        "count": 0,
-                        "total_sec": 0,
-                        "max_sec": 0,
-                        "median_sec": 0,
-                        "batch_window_sec": 0,
-                        "dominance": 0,
-                        "fill_ratio": 0
-                      },
-                      "phases": [
-                        {
-                          "name": "git fetch",
-                          "sec": 0.6,
-                          "human": "1s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:58:14",
-                          "start_line": 29,
-                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-                        },
-                        {
-                          "name": "checkout",
-                          "sec": 0.4,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 180,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:58:15",
-                          "start_line": 36,
-                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-                        }
-                      ],
-                      "errors": [],
-                      "failures": []
-                    },
-                    {
-                      "file": "Linux WHL Validator__373f1670532b416b8a228ccf0f9651f1__s4_Install WHL and test dependencies with Conda.step.log",
-                      "bytes": 54623,
-                      "cases": {
-                        "count": 0,
-                        "total_sec": 0,
-                        "max_sec": 0,
-                        "median_sec": 0,
-                        "batch_window_sec": 0,
-                        "dominance": 0,
-                        "fill_ratio": 0
-                      },
-                      "phases": [],
-                      "errors": [],
-                      "failures": []
-                    }
-                  ],
-                  "signals": [],
-                  "retryCount": 0
-                },
-                {
-                  "jobName": "pre-commit",
-                  "parent": "pre-commit",
-                  "jobId": "d7c6a8355c88410992ecead1f4e4b39d",
-                  "gitcodeCostMin": 1.6,
-                  "jobLog": {
-                    "bytes": 4481,
-                    "infra": {
-                      "phases": [
-                        {
-                          "name": "资源申请→就绪",
-                          "sec": 10.5,
-                          "human": "10s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:54:40",
-                          "start_line": 3,
-                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 9ec7b6f62dc9445684fb458a1fcacaf4, image: swr.cn-north-4.myhuaweicloud.com/mindspore/mindspo",
-                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 80adc1a0f277453d84861d7969583f68, builtin_id: fbbe26d17acf486498007ce",
-                          "image": "swr.cn-north-4.myhuaweicloud.com/mindspore/mindspore_python3.11:v0.1"
-                        },
-                        {
-                          "name": "runner就绪→任务分配",
-                          "sec": 0.9,
-                          "human": "1s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 180,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:54:50",
-                          "start_line": 8,
-                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 80adc1a0f277453d84861d7969583f68, builtin_id: fbbe26d17acf486498007ce",
-                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 9ec7b6f62dc9445684fb458a1fcacaf4, runner_set_name: x86-cpu-2, runner_group_id: 79f1d51911"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 1,
-                          "start": "11-26 18:54:52",
-                          "start_line": 28,
-                          "start_text": "Start download repository action: checkout",
-                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
-                        },
-                        {
-                          "name": "action下载",
-                          "sec": 0.0,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "count": 2,
-                          "start": "11-26 18:54:52",
-                          "start_line": 30,
-                          "start_text": "Start download repository action: official_shell",
-                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
-                        }
-                      ],
-                      "pending": 1,
-                      "applyCount": 1
-                    }
-                  },
-                  "steps": [
-                    {
-                      "file": "pre-commit__d7c6a8355c88410992ecead1f4e4b39d__s1_checkout.step.log",
-                      "bytes": 7679,
-                      "cases": {
-                        "count": 0,
-                        "total_sec": 0,
-                        "max_sec": 0,
-                        "median_sec": 0,
-                        "batch_window_sec": 0,
-                        "dominance": 0,
-                        "fill_ratio": 0
-                      },
-                      "phases": [
-                        {
-                          "name": "git fetch",
-                          "sec": 0.3,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 120,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:54:55",
-                          "start_line": 29,
-                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-                        },
-                        {
-                          "name": "checkout",
-                          "sec": 0.4,
-                          "human": "0s",
-                          "level": "ok",
-                          "threshold": {
-                            "warn": 180,
-                            "bad": 300
-                          },
-                          "start": "11-26 18:54:55",
-                          "start_line": 38,
-                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
-                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
-                        }
-                      ],
-                      "errors": [],
-                      "failures": []
-                    },
-                    {
-                      "file": "pre-commit__d7c6a8355c88410992ecead1f4e4b39d__s4_run pre-commit.step.log",
-                      "bytes": 16174,
-                      "cases": {
-                        "count": 0,
-                        "total_sec": 0,
-                        "max_sec": 0,
-                        "median_sec": 0,
-                        "batch_window_sec": 0,
-                        "dominance": 0,
-                        "fill_ratio": 0
-                      },
-                      "phases": [],
-                      "errors": [],
-                      "failures": []
-                    }
-                  ],
-                  "signals": [],
-                  "retryCount": 0
-                }
-              ],
-              "nonBusiness": [],
-              "stageAlign": [],
-              "stageDisp": {
-                "build": 2.5,
-                "dt": 0.8,
-                "check": 0.4,
-                "oth": 2.4,
-                "total": 6.1,
-                "clear": true,
-                "stages": [
-                  {
-                    "name": "CodeCheck",
-                    "key": "check",
-                    "disp": 0.4
-                  },
-                  {
-                    "name": "CodeCheck_Build_Test",
-                    "key": "build",
-                    "disp": 1.8
-                  },
-                  {
-                    "name": "build",
-                    "key": "build",
-                    "disp": 0.7
-                  },
-                  {
-                    "name": "UT",
-                    "key": "dt",
-                    "disp": 0.8
-                  },
-                  {
-                    "name": "WHL_Validation",
-                    "key": null,
-                    "disp": 2.1
-                  },
-                  {
-                    "name": "后处理阶段",
-                    "key": null,
-                    "disp": 0.3
-                  }
-                ]
-              },
-              "runRetry": null,
-              "conclusion": {
-                "code": "clean",
-                "text": "日志中未命中任何异常"
-              },
-              "generatedAt": "2026-11-27 10:11:04"
-            }
-          }
-        }
-      ],
-      "summary": {
-        "common": null,
-        "specials": [],
-        "advice": [
-          "各样本均在基线范围内，无需处置。"
-        ]
-      }
-    },
     "401715": {
       "community": "MindStudio",
       "repo": "mssanitizer",
@@ -3498,8 +2366,8 @@
             },
             "ai": {
               "points": [
-                "任务执行超时：构建 23.7 min 轻度偏离基线 14.3 min（超出 +66%）；最长任务 Build_mssanitizer_x86 执行 23.7 min（Build_mssanitizer_arm 22.9 min），构建排队 0.2 min，属构建编译规模大（本次编译单元 357 个）。",
-                "测试/检查/其他阶段均达标；日志未命中非业务异常。"
+                "任务执行超时：构建 23.7 min 轻度偏离基线 14.3 min（超出 +66%）；最长任务 Build_mssanitizer_x86 执行 23.7 min（Build_mssanitizer_arm 22.9 min），构建排队 0.2 min，属构建编译规模大（本次编译单元 357 个）",
+                "测试/检查/其他阶段均达标；日志未命中非业务异常"
               ],
               "confidence": "中"
             }
@@ -3919,8 +2787,8 @@
             },
             "ai": {
               "points": [
-                "任务执行超时：构建 20.5 min 轻度偏离基线 14.3 min（超出 +43%）；最长任务 Build_mssanitizer_arm 执行 20.5 min（Build_mssanitizer_x86 17.1 min），构建排队 0.2 min，属构建编译规模大（本次编译单元 370 个）。",
-                "其余阶段均达标；日志未命中非业务异常。"
+                "任务执行超时：构建 20.5 min 轻度偏离基线 14.3 min（超出 +43%）；最长任务 Build_mssanitizer_arm 执行 20.5 min（Build_mssanitizer_x86 17.1 min），构建排队 0.2 min，属构建编译规模大（本次编译单元 370 个）",
+                "其余阶段均达标；日志未命中非业务异常"
               ],
               "confidence": "中"
             }
@@ -5335,18 +4203,17 @@
           "cls": {
             "code": "⑤",
             "name": "指标外型",
-            "short": "未纳入指标的其他任务",
-            "needAi": true,
             "flags": [
               "执行时长明显偏离"
             ],
             "bottleneck": [
               [
-                "其他",
+                "测试",
                 null
               ]
             ],
-            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴未见明显空档，耗时由阶段内并行任务及未纳入指标的其他任务造成。结论：属「指标外型」，建议结合日志进一步拆解（后续接入）。",
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "needAi": true,
             "ctx": {
               "dur": 30.2,
               "seg": {
@@ -5598,8 +4465,8 @@
             },
             "ai": {
               "points": [
-                "判定：执行时长 30.2 min，构建/测试/检查/其他各阶段（7.7/8.3/6.1/6.3 min）均在自身基线内，任务时间轴无明显空档，属指标外型。",
-                "成因：其他阶段任务 Detect_file_changes 执行 6.1 min，叠加各阶段并行任务耗时，使总执行时长高于三阶段关键路径之和；日志未命中非业务异常。"
+                "成因：其他阶段任务 Detect_file_changes 执行 6.1 min，叠加各阶段并行任务耗时，使总执行时长高于三阶段关键路径之和",
+                "日志未命中非业务异常"
               ],
               "confidence": "中"
             }
@@ -5612,7 +4479,7 @@
           "name": "指标外型",
           "count": 1,
           "total": 1,
-          "text": "抽样调查后发现，1 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或流水线中段空档。",
+          "text": "抽样调查后发现，1 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或平台重试造成的非执行时段。",
           "range": "未覆盖耗时"
         },
         "specials": [],
@@ -5627,10 +4494,1142 @@
           {
             "runNumber": 95,
             "title": "指标外型",
-            "text": "各阶段均在自身基线内，任务时间轴无明显空档，耗时由其他阶段 Detect_file_changes（6.1 min）及各阶段并行任务叠加造成。"
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。成因：其他阶段任务 Detect_file_changes 执行 6.1 min，叠加各阶段并行任务耗时，使总执行时长高于三阶段关键路径之和；日志未命中非业务异常。"
           }
         ],
         "advice": "① 核查其他阶段 Detect_file_changes（6.1 min）的本次判定范围，评估其与构建/测试阶段的并行调度空间。"
+      }
+    },
+    "403106": {
+      "community": "MindStudio",
+      "repo": "msagent",
+      "repoId": "403106",
+      "date": "2026-11-26",
+      "window": {
+        "start": "2026-10-30",
+        "end": "2026-11-26",
+        "days": 28
+      },
+      "counts": {
+        "runs": 2,
+        "samples": 2
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 0.45,
+          "mad": 0.45,
+          "soft": 5.45,
+          "hard": 10.45,
+          "activeDays": 4
+        },
+        "build": {
+          "name": "构建",
+          "base": 0.3,
+          "mad": 0.0,
+          "soft": 5.3,
+          "hard": 10.3,
+          "activeDays": 1
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 1
+        },
+        "dt": {
+          "name": "测试",
+          "base": 0.6,
+          "mad": 0.0,
+          "soft": 5.6,
+          "hard": 10.6,
+          "activeDays": 1
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 1
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.6,
+          "mad": 0.0,
+          "soft": 6.6,
+          "hard": 11.6,
+          "activeDays": 1
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.45,
+          "mad": 0.45,
+          "soft": 5.45,
+          "hard": 10.45,
+          "activeDays": 4
+        }
+      },
+      "dayVerdict": {
+        "level": "轻度偏离",
+        "hits": [
+          "执行时长 P90 6.1 min 轻度偏离基线 0.5 min"
+        ],
+        "durationP90": 6.1,
+        "durationBase": 0.45,
+        "durationSoft": 5.45,
+        "durationHard": 10.45,
+        "pendP90": {
+          "build_pend": 0.2,
+          "dt_pend": 0.2
+        },
+        "label": "执行时长 P90 6.1 min 轻度偏离基线 0.5 min"
+      },
+      "longest": {
+        "runNumber": 202,
+        "startTime": "2026-11-26 18:54:20",
+        "duration": 6.3
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 202,
+          "pipelineRunId": "aa32ce184e57475189ca6696265f1994",
+          "pipelineName": "PR-pipeline_msagent",
+          "status": "COMPLETED",
+          "startTime": "2026-11-26 18:54:20",
+          "endTime": "2026-11-26 19:00:37",
+          "pickedBy": "未达标Top2",
+          "duration": 6.3,
+          "seg": {
+            "build": 0.3,
+            "build_pend": 0.2,
+            "dt": 0.6,
+            "dt_pend": 0.2,
+            "check": 1.7,
+            "oth": 2.0
+          },
+          "jobs": [
+            {
+              "jobName": "Build_msagent_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:57:00",
+              "endTime": "2026-11-26 18:57:28",
+              "scheduleTime": "2026-11-26 18:57:12"
+            },
+            {
+              "jobName": "Build_msagent_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:57:00",
+              "endTime": "2026-11-26 18:57:26",
+              "scheduleTime": "2026-11-26 18:57:12"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:55:06",
+              "endTime": "2026-11-26 18:56:16",
+              "scheduleTime": "2026-11-26 18:55:17"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:55:06",
+              "endTime": "2026-11-26 18:55:38",
+              "scheduleTime": "2026-11-26 18:55:17"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:55:06",
+              "endTime": "2026-11-26 18:57:00",
+              "scheduleTime": "2026-11-26 18:55:17"
+            },
+            {
+              "jobName": "UT_msagent/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:57:29",
+              "endTime": "2026-11-26 18:58:18",
+              "scheduleTime": "2026-11-26 18:57:41"
+            },
+            {
+              "jobName": "WHL_validator_linux_uv/Linux WHL Validator",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:58:19",
+              "endTime": "2026-11-26 18:59:36",
+              "scheduleTime": "2026-11-26 18:58:32"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:54:22",
+              "endTime": "2026-11-26 18:54:43",
+              "scheduleTime": "2026-11-26 18:54:34"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:54:22",
+              "endTime": "2026-11-26 18:55:05",
+              "scheduleTime": "2026-11-26 18:54:33"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 19:00:20",
+              "endTime": "2026-11-26 19:00:37",
+              "scheduleTime": "2026-11-26 19:00:31"
+            },
+            {
+              "jobName": "WHL_validator_linux_conda/Linux WHL Validator",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:58:19",
+              "endTime": "2026-11-26 19:00:19",
+              "scheduleTime": "2026-11-26 18:58:30"
+            }
+          ],
+          "cls": {
+            "code": "④",
+            "name": "正常",
+            "flags": [],
+            "bottleneck": [
+              [
+                "—",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线范围内，属正常波动，不构成异常，不产出原因。",
+            "needAi": false,
+            "ctx": {
+              "dur": 6.3,
+              "seg": {
+                "build": 0.3,
+                "build_pend": 0.2,
+                "dt": 0.6,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": [],
+              "otherVal": 2.0,
+              "otherN": 5
+            },
+            "logRca": {
+              "runId": "aa32ce184e57475189ca6696265f1994",
+              "project": "Ascend/msagent",
+              "runNumber": 202,
+              "deviatingStages": [],
+              "selected": [
+                "WHL_validator_linux_conda/Linux WHL Validator",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "WHL_validator_linux_conda/Linux WHL Validator",
+                  "parent": "WHL_validator_linux_conda",
+                  "jobId": "78feec1bd83844679bd42dd3e56d1309",
+                  "gitcodeCostMin": 1.8,
+                  "jobLog": {
+                    "bytes": 4681,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:58:19",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindspore/mindspo",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: aae3191dc164457188de10da420fbdf9, builtin_id: 90ce790829984cbb8bff6b1",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindspore/mindspore_python3.11:v0.1"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 1.1,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:58:29",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: aae3191dc164457188de10da420fbdf9, builtin_id: 90ce790829984cbb8bff6b1",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-26 18:58:31",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-26 18:58:31",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-26 18:58:32",
+                          "start_line": 32,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Linux WHL Validator__78feec1bd83844679bd42dd3e56d1309__s1_Checkout PR source.step.log",
+                      "bytes": 7385,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 0.5,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:58:34",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.4,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:58:35",
+                          "start_line": 36,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "Linux WHL Validator__78feec1bd83844679bd42dd3e56d1309__s4_Install WHL and test dependencies with Conda.step.log",
+                      "bytes": 54701,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "7e7b291e37184c85967035bc0ae2dbef",
+                  "gitcodeCostMin": 1.7,
+                  "jobLog": {
+                    "bytes": 4481,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:55:06",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 9ec7b6f62dc9445684fb458a1fcacaf4, image: swr.cn-north-4.myhuaweicloud.com/mindspore/mindspo",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 1e4696bb46634eef983eb416b2e8e5b3, builtin_id: 825b6d9ccfe14cb8bf79861",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindspore/mindspore_python3.11:v0.1"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.7,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:55:16",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 1e4696bb46634eef983eb416b2e8e5b3, builtin_id: 825b6d9ccfe14cb8bf79861",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 9ec7b6f62dc9445684fb458a1fcacaf4, runner_set_name: x86-cpu-2, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-26 18:55:18",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-26 18:55:18",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__7e7b291e37184c85967035bc0ae2dbef__s1_checkout.step.log",
+                      "bytes": 7679,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:55:20",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.4,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:55:20",
+                          "start_line": 38,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__7e7b291e37184c85967035bc0ae2dbef__s4_run pre-commit.step.log",
+                      "bytes": 16207,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.4,
+                "dt": 0.8,
+                "check": 0.7,
+                "oth": 2.3,
+                "total": 6.3,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.9
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "WHL_Validation",
+                    "key": null,
+                    "disp": 2.0
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-27 10:10:54"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 201,
+          "pipelineRunId": "d79da148c3ec420dadde23d9dad188ab",
+          "pipelineName": "PR-pipeline_msagent",
+          "status": "COMPLETED",
+          "startTime": "2026-11-26 18:54:15",
+          "endTime": "2026-11-26 19:00:23",
+          "pickedBy": "未达标Top2",
+          "duration": 6.1,
+          "seg": {
+            "build": 0.5,
+            "build_pend": 0.2,
+            "dt": 0.6,
+            "dt_pend": 0.2,
+            "check": 1.6,
+            "oth": 2.1
+          },
+          "jobs": [
+            {
+              "jobName": "Build_msagent_arm/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:56:26",
+              "endTime": "2026-11-26 18:57:09",
+              "scheduleTime": "2026-11-26 18:56:37"
+            },
+            {
+              "jobName": "Build_msagent_x86/JOB_build_mindstudio",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:56:26",
+              "endTime": "2026-11-26 18:57:03",
+              "scheduleTime": "2026-11-26 18:56:38"
+            },
+            {
+              "jobName": "SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:54:40",
+              "endTime": "2026-11-26 18:55:40",
+              "scheduleTime": "2026-11-26 18:54:52"
+            },
+            {
+              "jobName": "antipoison",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:54:40",
+              "endTime": "2026-11-26 18:55:12",
+              "scheduleTime": "2026-11-26 18:54:51"
+            },
+            {
+              "jobName": "pre-commit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:54:40",
+              "endTime": "2026-11-26 18:56:25",
+              "scheduleTime": "2026-11-26 18:54:51"
+            },
+            {
+              "jobName": "UT_msagent/JOB_UT_mindstudio",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:57:10",
+              "endTime": "2026-11-26 18:57:59",
+              "scheduleTime": "2026-11-26 18:57:21"
+            },
+            {
+              "jobName": "WHL_validator_linux_conda/Linux WHL Validator",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.9,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:57:59",
+              "endTime": "2026-11-26 19:00:04",
+              "scheduleTime": "2026-11-26 18:58:10"
+            },
+            {
+              "jobName": "WHL_validator_linux_uv/Linux WHL Validator",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.9,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:57:59",
+              "endTime": "2026-11-26 18:59:08",
+              "scheduleTime": "2026-11-26 18:58:12"
+            },
+            {
+              "jobName": "associate_pr_comment",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:54:16",
+              "endTime": "2026-11-26 18:54:36",
+              "scheduleTime": "2026-11-26 18:54:28"
+            },
+            {
+              "jobName": "Detect_file_changes",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 18:54:16",
+              "endTime": "2026-11-26 18:54:39",
+              "scheduleTime": "2026-11-26 18:54:28"
+            },
+            {
+              "jobName": "query_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-26 19:00:05",
+              "endTime": "2026-11-26 19:00:23",
+              "scheduleTime": "2026-11-26 19:00:15"
+            }
+          ],
+          "cls": {
+            "code": "④",
+            "name": "正常",
+            "flags": [],
+            "bottleneck": [
+              [
+                "—",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线范围内，属正常波动，不构成异常，不产出原因。",
+            "needAi": false,
+            "ctx": {
+              "dur": 6.1,
+              "seg": {
+                "build": 0.5,
+                "build_pend": 0.2,
+                "dt": 0.6,
+                "dt_pend": 0.2,
+                "check": 1.6
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": [],
+              "otherVal": 2.1,
+              "otherN": 5
+            },
+            "logRca": {
+              "runId": "d79da148c3ec420dadde23d9dad188ab",
+              "project": "Ascend/msagent",
+              "runNumber": 201,
+              "deviatingStages": [],
+              "selected": [
+                "WHL_validator_linux_conda/Linux WHL Validator",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "WHL_validator_linux_conda/Linux WHL Validator",
+                  "parent": "WHL_validator_linux_conda",
+                  "jobId": "373f1670532b416b8a228ccf0f9651f1",
+                  "gitcodeCostMin": 1.9,
+                  "jobLog": {
+                    "bytes": 4681,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:58:00",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/mindspore/mindspo",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 58ef893d756d4c419d502725de67e78a, builtin_id: 72caacc3a52346bfb29dda6",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindspore/mindspore_python3.11:v0.1"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.4,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:58:10",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 58ef893d756d4c419d502725de67e78a, builtin_id: 72caacc3a52346bfb29dda6",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-26 18:58:11",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-26 18:58:11",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-26 18:58:12",
+                          "start_line": 32,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Linux WHL Validator__373f1670532b416b8a228ccf0f9651f1__s1_Checkout PR source.step.log",
+                      "bytes": 7385,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 0.6,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:58:14",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.4,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:58:15",
+                          "start_line": 36,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "Linux WHL Validator__373f1670532b416b8a228ccf0f9651f1__s4_Install WHL and test dependencies with Conda.step.log",
+                      "bytes": 54623,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "d7c6a8355c88410992ecead1f4e4b39d",
+                  "gitcodeCostMin": 1.6,
+                  "jobLog": {
+                    "bytes": 4481,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:54:40",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 9ec7b6f62dc9445684fb458a1fcacaf4, image: swr.cn-north-4.myhuaweicloud.com/mindspore/mindspo",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 80adc1a0f277453d84861d7969583f68, builtin_id: fbbe26d17acf486498007ce",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/mindspore/mindspore_python3.11:v0.1"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.9,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:54:50",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 80adc1a0f277453d84861d7969583f68, builtin_id: fbbe26d17acf486498007ce",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 9ec7b6f62dc9445684fb458a1fcacaf4, runner_set_name: x86-cpu-2, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-26 18:54:52",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-26 18:54:52",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__d7c6a8355c88410992ecead1f4e4b39d__s1_checkout.step.log",
+                      "bytes": 7679,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 0.3,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:54:55",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.4,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-26 18:54:55",
+                          "start_line": 38,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__d7c6a8355c88410992ecead1f4e4b39d__s4_run pre-commit.step.log",
+                      "bytes": 16174,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.5,
+                "dt": 0.8,
+                "check": 0.4,
+                "oth": 2.4,
+                "total": 6.1,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.8
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "WHL_Validation",
+                    "key": null,
+                    "disp": 2.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-27 10:11:04"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": null,
+        "specials": [],
+        "advice": [
+          "各样本均在基线范围内，无需处置。"
+        ]
       }
     }
   },

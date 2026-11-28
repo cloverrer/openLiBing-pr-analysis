@@ -9,6 +9,8 @@
   python run_pipeline.py --products mindSpeed
   python run_pipeline.py --from step2                       # 从指定步骤续跑
   python run_pipeline.py --only step2                       # 只跑单步
+  python run_pipeline.py --only step6b                      # 只补当日 Top 问题榜
+  python run_pipeline.py --only step6c                      # 只补共性环境归纳
   python run_pipeline.py --fresh                            # 跳过增量，全量重取
   python run_pipeline.py --no-launch-browser                # 不自动拉起 Chrome
 
@@ -46,6 +48,10 @@ STEPS = [
     ("step_3_archive", "第 3 步 逐层归档"),
     ("step_4_analysis", "第 4 步 归因分析产物（前一日·规则定性）"),
     ("step_5_job_detail", "第 5 步 采样样本任务级明细取证（job 级等待/执行）"),
+    ("step_6_baseline", "第 6 步 滚动基线（取归档末日，保证日期组件含最新一天）"),
+    ("step_6b_top_problems", "第 6b 步 当日 Top 问题榜（取归档末日，供首页 Top 5）"),
+    ("step_6c_common_env", "第 6c 步 跨社区共性环境问题（取归档末日，装配/合并）"),
+    ("step_7_view_index", "第 7 步 重出首页 + 详情页（归档/基线/归因产物 → out/html）"),
 ]
 NEEDS_BROWSER = {"step_1_scope", "step_2_repo_runs", "step_2b_upstream_p90",
                  "step_5_job_detail"}
@@ -200,9 +206,10 @@ def main():
     print("  增量游标: out/state/cache/collection.json（collectedEnd）")
     print("  归因产物: %s/<前一日>/（详情页点击代码仓行内联展示）" % ANALYSIS_ROOT)
     print("  任务级明细: 已挂到 samples[].jobs（来源 ops-pr-pipeline-job-detail，按 pipelineRunId 逐条取）")
+    print("  页面交付: out/html/（第 6 步重建基线、6b/6c 补 Top 榜与共性归纳、第 7 步重出首页与详情页；日期组件末项 = 归档末日）")
     print("  完整采集日志: %s" % log_path)
     print("-" * 60)
-    print("说明: 采集 + 归档 + 归因产物 + 采样样本任务级明细；AI 根因分析为预留（config.analysis.enabled）。")
+    print("说明: 采集 + 归档 + 归因产物 + 采样样本任务级明细 + 基线/页面重出；AI 根因分析为预留（config.analysis.enabled）。")
     print("=" * 60)
     log_f.close()
 

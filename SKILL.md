@@ -49,10 +49,11 @@ python run_pipeline.py --fresh                              # 跳过增量，全
 入队粒度「一仓一条」，写回粒度「一个社区一次」，单仓失败不影响同社区其它仓，逐仓列明，避免整个社区无感知。
 
 ```powershell
-python tools/orchestrate.py --date <D>            # 2 取证 worker 并发取证，自动逐仓装配输入并入队（CodeArts 社区串行）
+python tools/orchestrate.py --date <D>            # 2 取证 worker 并发取证，自动逐仓装配输入并入队（CodeArts 社区串行）；收尾写生产结束哨兵
 python tools/orchestrate.py --date <D> --list     # 只列出将取证的社区（不执行）
+python tools/ai_worker.py --date <D> --status     # 队列 + 哨兵状态：pending / done / failed / ready
+python tools/ai_worker.py --date <D> --wait       # 阻塞取件：有就绪条目→返回一条(0)；池空且生产结束→done(3)；否则 waiting(10)
 python tools/ai_queue.py --date <D> --list        # 查看队列与进度：pending / done / failed
-python tools/ai_queue.py --date <D> --next        # 取下一个待分析仓（JSON）
 # AI 按 agent/ai_task.md 逐仓写出结论文件 out/state/ai/<D>/<C>_<R>.result.json
 python tools/ai_rca.py --date <D> --community <C> --apply-community   # 一个社区一次性原子写回全部仓结论
 ```
@@ -61,6 +62,7 @@ python tools/ai_rca.py --date <D> --community <C> --apply-community   # 一个�
 - 写回是「整社区一次性原子写」：`--apply-community` 会打印已写回 / 待分析 / 失败仓，失败仓需单独重跑。
 - 失败社区要诚实地重跑，不跳、不合并：`python tools/orchestrate.py --date <D> --communities <失败社区>`。
 - 写回成功后立刻做第 3 段，不要在这里收工；尚未处理的社区，首页「状态」列当日显示「待AI分析」。
+- 消费者「轮询 + 生产结束哨兵」驱动：全程取证结束时 `orchestrate.py` 写 `out/state/ai/<D>/_producer_done.json`；`ai_worker.py` 据此判定——队列有就绪条目就取件（退出码 0）、池子清空且哨兵在即 done（3，停止等待）、池子空但生产未结束即 waiting（10）。仅输入已装配（`ready`）的条目才派发；局部 `--communities` 运行不写哨兵，避免消费者对整日提前收尾。
 - 细粒度控制可回退到底层命令：`log_rca.py --date <D> --community <C> --all`、`ai_rca.py ... --repo-name <R> --input/--apply`。
 - AI 只做「读证据 → 写根因结论」：写回只允许改 `cls.ai` / `repo.aiSummary`，不改任何指标、规则结论、日志证据。
 - 分析口径（分类体系、置信度分档、**面向业务方的措辞规范**、取证路径）在 `agent/ai_task.md` 与 `agent/analysis_profile.json`；禁止使用「末波 / 晚波 / 五笔 / 该波」等内部黑话。

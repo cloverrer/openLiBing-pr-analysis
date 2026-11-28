@@ -151,6 +151,9 @@ def collect_by_run(repo):
     增量 `deltaMin` 仅 GitCode 阶段会被算成数值（阶段真实跨度 − 依赖 DAG 关键路径），
     GitHub / CodeArts 恒为 None，因此这里天然只覆盖 GitCode；非 deviating 的重试同样给出
     增量，与「凡重试即给出拉长量」的口径一致。
+
+    注意：只要求 deltaMin > 0，**不**再要求 retries 非空——「入队时间错开」判定的重试没有
+    日志记号，retries 为 None 但增量照算；若按 retries 过滤，这类 run 的历史文案就会漏刷新。
     """
     out = {}
     for s in repo.get("samples") or []:
@@ -160,8 +163,7 @@ def collect_by_run(repo):
         aligns = ((s.get("cls") or {}).get("logRca") or {}).get("stageAlign") or []
         d = {}
         for a in aligns:
-            if (a.get("retries")
-                    and a.get("deltaMin") is not None and a["deltaMin"] > 0):
+            if a.get("deltaMin") is not None and a["deltaMin"] > 0:
                 d[a.get("key")] = a["deltaMin"]
         if d:
             out[rn] = d

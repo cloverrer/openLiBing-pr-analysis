@@ -280,7 +280,7 @@ def analyze(path, gap_threshold, slow_threshold, top):
         verdict = {"kind": "coarse_batch", "reason": "无单用例偏慢，耗时来自批量用例静默批跑窗口",
                    "window_sec": batch_gap}
     elif big_gap >= gap_threshold:
-        verdict = {"kind": "unexplained_gap", "reason": "存在步骤内长空档且非批跑静默，需进一步取证",
+        verdict = {"kind": "unexplained_gap", "reason": "存在步骤内长停顿且非批跑静默，需进一步取证",
                    "window_sec": big_gap}
     else:
         verdict = {"kind": "no_slow_stage", "reason": "未发现显著慢阶段/慢用例"}

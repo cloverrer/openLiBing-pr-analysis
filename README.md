@@ -42,14 +42,16 @@
 | 8 | 判定 needAi | 无 needAi 样本 → 流程结束（当天无待分析数据）；有 → 继续第 9 步 |
 | 9 | 日志取证（并发） | `orchestrate.py` 派发当日在分析的仓，2 个取证 worker 并行抓日志，按平台分开处理——GitCode 走原生页面接口（增量复用）、GitHub 走鉴权 token 调 REST、CodeArts 按 `projectId + pipelineId` 拉全量（串行） |
 | 10 | 逐仓入队 | 取证完成后逐仓装配 AI 输入并入队 `ai_queue`（一仓一条） |
-| 11 | AI 根因分析（与取证并行） | AI worker 读队列逐仓分析，按 `agent/ai_task.md` 写出结论 `result.json`——边取证边分析，不等全部抓完 |
+| 11 | AI 根因分析（与取证并行） | `ai_worker.py` 轮询取件（队列有就绪条目即派发、生产结束哨兵在且池空即收尾），AI 按 `agent/ai_task.md` 逐仓写出结论 `result.json`——边取证边分析，不等全部抓完 |
 | 12 | 按社区写回 | `ai_rca.py --apply-community` 把一个社区的全部仓结论一次性原子写回，只改 `cls.ai` / `repo.aiSummary` |
-| 13 | 计算滚动基线 | `build_baseline.py` 出 28 天滚动基线 |
-| 14 | 出 Top 问题榜 | `build_top_problems.py` 按影响时长排当日跨社区 Top 5 |
-| 15 | 共性环境问题 | `build_common_env.py` 装配输入 → AI 二次归纳 → 合并（命中社区占比 ≥ 30% 才展示） |
-| 16 | 重出页面 | `build_view_index.py` 重出首页与详情页，交付 `out/html/` 静态看板 |
+| 13 | 计算滚动基线 | `build_baseline.py` 出 28 天滚动基线（完整跑 `run_pipeline.py` 时由第 6 步 `step_6_baseline` 自动执行，日列表末项 = 归档末日） |
+| 14 | 出 Top 问题榜 | `build_top_problems.py` 按影响时长排当日跨社区 Top 5（完整跑 `run_pipeline.py` 时由第 6b 步 `step_6b_top_problems` 自动执行，日期取归档末日） |
+| 15 | 共性环境问题 | `build_common_env.py` 装配输入 → AI 二次归纳 → 合并（命中社区占比 ≥ 30% 才展示；完整跑时由第 6c 步 `step_6c_common_env` 自动装配/合并，AI 归纳写入结果后需再 `--apply` 并重出页面） |
+| 16 | 重出页面 | `build_view_index.py` 重出首页与详情页，交付 `out/html/` 静态看板（第 7 步 `step_7_view_index` 已自动重出；AI 回填后再跑一次刷新结论） |
 
-顺序不可颠倒：基线先于视图，Top 榜 / 共性环境也先于视图；任何一步产出后都要重出页面才可见。
+顺序不可颠倒：基线先于 Top 榜 / 共性归纳，这三步都先于视图；6b / 6c 已并入采集段（`run_pipeline.py` 的 `step_6b_top_problems` / `step_6c_common_env`），任何一步产出后都要重出页面才可见。
+
+页面日期组件的可选上界 = `baseline.json` 的 `dayList` 末项，所以基线必须跟到归档末日：第 6 / 7 步已并入采集段末尾（Top 榜与共性归纳 6b / 6c 也一起并了），采集一跑完就能选到当天归档的最新一天；`build_view_index.py` 另有一道兜底——发现基线末日落后归档末日会自动重跑 `build_baseline.py` 并告警，避免出现「日期组件选不到昨天」。
 
 ---
 
@@ -59,7 +61,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `run_pipeline.py` | 采集段唯一入口，按序执行 7 个采集步骤，支持 `--from` / `--only` 续跑 |
+| `run_pipeline.py` | 采集段唯一入口，按序执行 9 个步骤（step_1 ~ step_7，含 6b / 6c），支持 `--from` / `--only` 续跑 |
 | `auto_login.py` | 登录态自检 / 自动补登录 |
 | `config.json` | 主配置：采集区间、目标产品、阈值、基线口径、并发、增量开关 |
 | `SKILL.md` | 全流程说明书：流程、完成判据、接口与口径约束 |
@@ -74,6 +76,10 @@
 | `steps/step_3_archive.py` | 逐层归档：一天一目录、一组件一份 json |
 | `steps/step_4_analysis.py` | 规则定性归因（前一日），产出 `out/analysis/` |
 | `steps/step_5_job_detail.py` | 采样样本任务级明细取证（job 级等待 / 执行） |
+| `steps/step_6_baseline.py` | 28 天滚动基线（取归档末日，日期组件上界随之推进） |
+| `steps/step_6b_top_problems.py` | 当日 Top 问题榜（取归档末日；当日无归因产物则跳过，不写空榜） |
+| `steps/step_6c_common_env.py` | 跨社区共性环境问题（取归档末日；有 AI 归纳结果就合并，否则只装配输入并提示） |
+| `steps/step_7_view_index.py` | 重出首页 + 详情页（读归档 / 基线 / 归因产物 → `out/html/`） |
 
 ### 工具 `tools/`
 
@@ -81,18 +87,20 @@
 |---|---|
 | `tools/orchestrate.py` | 第 2 段取证编排：并发抓日志 + 逐仓装配入队 |
 | `tools/ai_queue.py` | 仓级 AI 队列读写（`--list` / `--next`） |
+| `tools/ai_worker.py` | AI 消费者驱动：轮询取件 + 生产结束哨兵（退出码 0 取件 / 3 收尾停止等待 / 10 继续等 / 2 超时） |
 | `tools/ai_rca.py` | 逐仓装配 AI 输入 / 原子写回（`--apply` / `--apply-community`） |
-| `tools/log_rca.py` | 逐社区抓日志、挖非业务证据与阶段重试 / 空档 |
+| `tools/log_rca.py` | 逐社区抓日志、挖非业务证据与阶段重试（重试造成的时长缺口一并归到重试叙说） |
 | `tools/analyze_repo_day.py` | 单仓单日规则定性归因（采样与判定核心） |
 | `tools/build_analysis_detail.py` | 归因结果 → `out/analysis/<日期>/`（step_4 调用） |
 | `tools/analyze_log_rules.py` | 日志规则命中证据提取 |
-| `tools/analyze_log_gaps.py` | 日志长空档分类（上传 / 下载 / 编译 / 静默） |
+| `tools/analyze_log_gaps.py` | 步骤日志内长停顿分类（上传 / 下载 / 编译 / 静默） |
 | `tools/build_baseline.py` | 28 天滚动基线 |
 | `tools/build_top_problems.py` | 当日 Top 问题榜（跨社区） |
 | `tools/build_common_env.py` | 跨社区共性环境问题装配 / 归并 |
 | `tools/build_view_index.py` | 重出首页 + 详情页视图 |
 | `tools/refresh_retry.py` | 历史回填：用已缓存日志按新口径重算阶段重试对齐（`stageAlign`）与结论文案 |
 | `tools/fix_ai_retry_delta.py` | 规则层重试增量 / 排队时间线 → 回填并刷新 AI 侧文案（结论 / 个别问题 / 共性成因） |
+| `tools/fix_bottleneck.py` | 历史回填：只重算 ⑤ 类样本的「瓶颈阶段」标签（自身耗时 + 被重试拉长取最大），不重新取数（`--dry-run` 先看） |
 | `tools/_list_needai.py` | 当日 needAi 样本清单 |
 | `tools/_audit_delta.py` | 审计：核对 AI 文案中的重试增量与规则层重算值是否一致（开发用） |
 | `tools/_gc_fetch.js` / `_gh_fetch.js` / `_ca_fetch.js` | GitCode / GitHub / CodeArts 三平台日志抓取 |
@@ -181,5 +189,8 @@
 - **排队偏离**：仅超 5 min 硬红线但未超经验值基线 → 只标「超 5 min 红线」不标偏离；超出经验值基线才标偏离，用以区分长期资源短缺与单次临时短缺。
 - **影响时长**（Top 榜排序）= `max(执行时长 − 该仓当日基线中位数, 0) + max(排队时长 − 5 min, 0)`，衡量「比预期多拖了多久」而非总时长。
 - **共性环境门槛**：同一环境问题命中社区占比 ≥ 30%（分母 = 当日有 PR 的社区数）才判为平台侧共性。
-- **空档判定**：流水线中段空档按任务区间间隔 ≥ 5 min；job 日志内长空档告警 180s / 严重 300s。
+- **阶段重试判定**：四触发任一命中即判平台重试 —— 阶段内任务入队时刻极差 ≥ 5 min（`wave`）、单任务阶段跨度 −（排队 + 执行）≥ 5 min（`span`）、日志命中 `[Manual Retry]`（`log`）、`stage.pause_time` ≥ 1 min（`pause`）；缺口一律按重试叙说，不得表述为流水线闲置。
+- **步骤静默**：任务区间之间、job 日志内无输出的时段，一律表述为「平台重试等待 / 任务未运行」，不得写成闲置、空转或空档，也不据间隔倒推总时长；日志内长停顿告警 180s / 严重 300s。
+- **任务未运行区间只认本样本窗口**：样本挂的任务可能混入同一条流水线**其它次运行**（重试 / 重跑）的任务，跨次比对会算出隔夜间隔（如 #707 的 626.4 min 远超其 78.2 min 总时长）。故只取落在该样本自身 `[startTime, endTime]` 内、且间隔不超过其执行时长的区间，其余直接丢弃。
+- **瓶颈阶段**（⑤ 类）：该段自身耗时 + 该段被平台重试拉长的时长，取最大者。只看一侧都会判错——只按自身耗时会把「其他」这类零点几分钟的包装任务判成瓶颈，只按重试增量会漏掉自身就长的阶段。
 - **分析窗口**：默认取前一个自然日；更早日期不纳入分析（`ANALYSIS_START = 2026-11-22`），只作 28 天基线样本。

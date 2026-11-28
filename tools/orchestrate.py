@@ -154,6 +154,29 @@ def process(day, comm, n_target, platform):
     return {"community": comm, "ok": True, "sec": dt, "queued": len(entries)}
 
 
+def mark_producer_done(day, results):
+    """生产者收尾哨兵：告知 AI 消费者「本轮不会再往池子里加东西了」。
+
+    消费者（tools/ai_worker.py）据此在队列清空后停止等待；无哨兵时只当作「生产仍在进行」。
+    局部运行（--communities）不写，避免消费者对整日提前收尾。
+    """
+    d = ai_queue.AI_DIR / day
+    d.mkdir(parents=True, exist_ok=True)
+    doc = {
+        "date": day,
+        "finishedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "communities": len(results),
+        "ok": sum(1 for r in results if r["ok"]),
+        "failed": sorted(r["community"] for r in results if not r["ok"]),
+        "queued": sum(r["queued"] for r in results),
+    }
+    p = d / "_producer_done.json"
+    tmp = d / "_producer_done.json.tmp"
+    tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(str(tmp), str(p))
+    return p
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True, help="分析日期 yyyy-mm-dd")
@@ -169,6 +192,8 @@ def main():
 
     if not plan:
         print("!! %s 下没有需要日志取证的社区（先跑采集段 step_4 规则定性）" % a.date)
+        if not a.communities:
+            print("   ✓ 生产结束哨兵已写：%s" % mark_producer_done(a.date, []).name)
         return 1
 
     print("== 取证编排 %s ｜ worker=%d ｜ 社区 %d 个 ==" % (a.date, a.workers, len(plan)))
@@ -202,6 +227,11 @@ def main():
             print("   !! 失败社区 %s 需重跑：python tools/orchestrate.py --date %s --communities %s"
                   % (r["community"], a.date, r["community"]))
     print("-- 队列：out/state/ai/%s/_queue.json（AI 侧读队列逐仓分析，社区级写回）" % a.date)
+    if a.communities:
+        print("   （--communities 局部运行：不写生产结束哨兵，避免消费者对整日提前收尾）")
+    else:
+        print("   ✓ 生产结束哨兵已写：%s（AI worker 池子清空后据此停止等待）"
+              % mark_producer_done(a.date, results).name)
     return 0 if ok == len(results) else 1
 
 

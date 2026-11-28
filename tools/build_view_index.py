@@ -21,7 +21,9 @@
 """
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -29,8 +31,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from lib.cdp_exec import OUT_DIR, load_config, normalize_date_range, save_json
-from lib.paths import (ANALYSIS_ROOT, HTML_DIR, iter_archive_comp_files,  # noqa: E402
-                       iter_archive_days)
+from lib.paths import (ANALYSIS_ROOT, ARCHIVE_ROOT, HTML_DIR,  # noqa: E402
+                       iter_archive_comp_files, iter_archive_days)
 
 SAMPLE_DIR = HTML_DIR                      # 展示层：out/html（页面壳；弹窗明细运行时直读 out/archive）
 INDEX_HTML = SAMPLE_DIR / "index.html"
@@ -182,6 +184,50 @@ def load_baseline():
             "component": b.get("componentLevel") or {},
             "repo": {(s.get("community"), s.get("repoId")): s
                      for s in (b.get("repoLevel") or [])}}
+
+
+def archive_end():
+    """归档实际末日：优先 out/archive/_range.json，回落归档目录最大日期。"""
+    p = ARCHIVE_ROOT / "_range.json"
+    if p.is_file():
+        try:
+            r = json.loads(p.read_text(encoding="utf-8")).get("range") or {}
+            if r.get("end"):
+                return r["end"]
+        except (ValueError, OSError):
+            pass
+    ds = [d for d, _ in iter_archive_days()]
+    return max(ds) if ds else None
+
+
+def ensure_baseline_days(base):
+    """基线末日落后归档末日就自动重建基线——否则日期组件选不到归档最新一天。
+
+    日期组件的上界直接取 dayList 末项（`day.max = DL[DL.length-1]`），而 dayList 来自
+    baseline.json：当天归档已刷新、基线还停在前一晚生成的版本时，页面就会少最后一天
+    （曾表现为「选不到 11-27」）。这里发现落后就自动重跑 build_baseline.py（只读本地
+    上游 P90 与归档，不走浏览器），重建仍不达标才回退为按归档末日补齐日期列并告警。
+    """
+    days = base.get("days") or []
+    ar_end = archive_end()
+    if not days or not ar_end or ar_end <= days[-1]:
+        return base
+    print("!! 基线末日 %s 落后归档末日 %s，自动重建基线（否则日期组件选不到 %s）"
+          % (days[-1], ar_end, ar_end), flush=True)
+    try:
+        subprocess.run([sys.executable, str(ROOT / "tools" / "build_baseline.py")],
+                       cwd=str(ROOT), check=True,
+                       env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
+        nb = load_baseline()
+        if (nb.get("days") or []) and nb["days"][-1] >= ar_end:
+            return nb
+    except (OSError, subprocess.CalledProcessError) as e:
+        print("!! 自动重建基线失败：%s" % e, flush=True)
+    base = dict(base)
+    base["days"] = date_list(days[0], ar_end)
+    print("!! 已按归档末日补齐日期列至 %s（该日基线值留空，请手动跑 tools/build_baseline.py）"
+          % ar_end, flush=True)
+    return base
 
 
 def load_scope():
@@ -627,7 +673,7 @@ def main():
     if a.start and a.end:
         start, end = a.start, a.end
 
-    base = load_baseline()
+    base = ensure_baseline_days(load_baseline())
     days = base.get("days") or date_list(start, end)
     if len(days) < 2:
         raise SystemExit("!! 归档区间不足，请先跑采集与 build_baseline.py")

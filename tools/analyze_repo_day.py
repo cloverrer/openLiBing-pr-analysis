@@ -26,7 +26,7 @@
 定性阶梯（方案 §6.3）
 --------------------
   第 0 步 指标外闸: 构建 / 测试 / 检查三段关键路径（最长任务 + 最长排队）合计明显小于执行时长
-    （占比 > 阈值 且差额 > 2 min） -> ⑤ 指标外型（待 AI，用任务时间轴定位中段空档 / 其他桶任务）
+    （占比 > 阈值 且差额 > 2 min） -> ⑤ 指标外型（待 AI，用任务时间轴定位平台重试 / 其他桶任务）
   第 1 步 指标范围内:
     有阶段偏离 + 排队 > 5min        -> ② 混合型（待 AI）
     有阶段偏离 + 排队正常           -> ③ 执行型（待 AI）
@@ -336,7 +336,49 @@ def classify(run, bl, uncovered_share, dur_red=DUR_RED):
             "text": render_text(code, ctx), "points": points_of(code, ctx)}
 
 
-def bottleneck_of(code, ctx):
+def bottleneck_evidence(ctx, log_rca=None):
+    """⑤ 无超标段时，按「该段自身耗时 + 该段被平台重试拉长的时长」打分，取最大者当瓶颈。
+
+    只看一侧都会判错，实测反例：
+      - 只看段值：MindSpeed #405/#406 的测试自身只有 0.2/0.3 min，却被平台重试拉长 60+ min，
+        会被错标成「其他」；
+      - 只看重试：AscendForPyTorch #1564 重试落在构建（+23.2 min），但测试自身 47.9 min 才是
+        主体，会被错标成「构建」。
+    把两笔时间加总，谁吃掉的分钟数最多，谁就是瓶颈；「其他」桶同样参与打分。
+    """
+    seg = ctx.get("seg") or {}
+    delta = {}
+    for a in (log_rca or {}).get("stageAlign") or []:
+        k, d = a.get("key"), a.get("deltaMin") or 0
+        if k and d > 0 and d > (delta.get(k) or 0):
+            delta[k] = d          # 同一原生阶段可能多条对齐记录，取最大增量
+    best = None
+    for k, n, _f, is_pend in STAGE_METRICS:
+        # 排队类指标不含重试增量（重试拉长的是阶段业务时长，已归到 build/dt 上）
+        v = (seg.get(k) or 0.0) + (0.0 if is_pend else (delta.get(k) or 0.0))
+        if v > 0 and (best is None or v > best[1]):
+            best = (n, v, "排队" if is_pend else None)
+    ov = ctx.get("otherVal")
+    if ov is None:
+        ov = seg.get("oth")
+    if ov is not None:
+        ov = (ov or 0.0) + (delta.get("oth") or 0.0)
+        if ov > 0 and (best is None or ov > best[1]):
+            best = ("其他", ov, None)
+    if best is None:
+        # 看板指标整段缺失（seg 全 0，如 SgLang #186769/#187042 的 jobs 为空）时，退回日志取证
+        # 里的 GitCode 阶段显示时长判定主导阶段——总比拿「其他」占位可信。
+        disp = (log_rca or {}).get("stageDisp") or {}
+        for k, n, _f, _p in STAGE_METRICS:
+            v = disp.get(k) or 0.0
+            if v > 0 and (best is None or v > best[1]):
+                best = (n, v, None)
+        if (disp.get("oth") or 0.0) > 0 and (best is None or disp["oth"] > best[1]):
+            best = ("其他", disp["oth"], None)
+    return [(best[0], best[2])] if best else None
+
+
+def bottleneck_of(code, ctx, log_rca=None):
     """瓶颈阶段标签（用于明细表「瓶颈阶段」列）。"""
     if code == "①":
         return [(p["name"], "排队") for p in ctx["pend_bad"]]
@@ -349,7 +391,7 @@ def bottleneck_of(code, ctx):
         out.append((s["name"], None))
         return out
     if code == "⑤":
-        return [("其他", None)]
+        return bottleneck_evidence(ctx, log_rca) or [("—", None)]
     return [("—", None)]
 
 
@@ -395,8 +437,8 @@ def render_text(code, ctx):
         lead = ("各阶段中 %s 的耗时已偏离自身基线，" % hit) if hit \
             else "各阶段耗时与资源排队均已落在自身基线内，"
         return (lead + "但执行时长的超出部分由未纳入指标的其他任务造成；"
-                "需结合子任务时间轴定位归属（流水线中段空档 / 其他桶任务），"
-                "未挂任务明细的样本留待 AI 进一步下钻（后续接入）。")
+                "需结合子任务时间轴定位归属（平台重试 / 其他桶任务），"
+                "未挂任务明细的样本无法进一步拆分归属。")
     return ""
 
 
@@ -435,12 +477,23 @@ def _stage_tasks(jobs, jt):
     return out
 
 
-def _busy_intervals(jobs):
-    """所有任务 [startTime, endTime] 区间的并集（合并重叠 / 首尾相接），用于找流水线中段空档。"""
+def _busy_intervals(jobs, window=None):
+    """所有任务 [startTime, endTime] 区间的并集（合并重叠 / 首尾相接），用于找流水线中段间隔。
+
+    window=(start, end) 时，先裁剪到该窗口：样本挂的 jobs 可能混入同一条流水线**其它次运行**
+    （重试/重跑）的任务，跨次比对会算出「隔夜」间隔，不是本次执行内的等待。
+    """
+    w0, w1 = (window or (None, None))
     iv = []
     for j in jobs or []:
         st, en = _ts_parse(j.get("startTime")), _ts_parse(j.get("endTime"))
         if st is None or en is None or en <= st:
+            continue
+        if w0 and st < w0:
+            st = w0
+        if w1 and en > w1:
+            en = w1
+        if en <= st:
             continue
         iv.append((st, en))
     iv.sort()
@@ -453,45 +506,90 @@ def _busy_intervals(jobs):
     return merged
 
 
-def idle_gaps(jobs, floor=IDLE_GAP_MIN):
-    """流水线中段空档：合并后的忙碌区间之间 >= floor(min) 的间隔。
+def idle_gaps(jobs, floor=IDLE_GAP_MIN, window=None, cap=None):
+    """流水线中段间隔：合并后的忙碌区间之间 >= floor(min) 的间隔。
 
-    返回 [{start, end, dur}]（start/end 为 datetime，dur 为 min，按时间升序）；无空档返回 []。
+    window=(start, end)：只在该样本自身的执行窗口内找间隔（见 _busy_intervals）。
+    cap：间隔上限，超过样本自身执行时长（duration）的间隔不是本次执行内的等待
+    （重跑把任务推到次日，墙钟上隔了一夜），直接丢弃——否则会出现「等待 626.4 min，
+    而本 PR 总共只执行 78.2 min」这种自相矛盾的证据。
+
+    返回 [{start, end, dur}]（start/end 为 datetime，dur 为 min，按时间升序）；无间隔返回 []。
     """
-    merged = _busy_intervals(jobs)
+    merged = _busy_intervals(jobs, window)
     out = []
     for i in range(1, len(merged)):
         g = (merged[i][0] - merged[i - 1][1]).total_seconds() / 60.0
-        if g >= floor:
-            out.append({"start": merged[i - 1][1], "end": merged[i][0], "dur": round(g, 1)})
+        if g < floor:
+            continue
+        if cap is not None and g > float(cap):
+            continue
+        out.append({"start": merged[i - 1][1], "end": merged[i][0], "dur": round(g, 1)})
     return out
 
 
+def sample_gaps(s, jobs=None):
+    """样本的「任务未运行区间」：只取本样本执行窗口内、且不超过其自身执行时长的间隔。
+
+    样本挂的 jobs 会混入同一条流水线其它次运行的任务（重试/重跑），跨次比对算出的隔夜间隔
+    既不在本次执行窗口内、也大于本 PR 的执行时长，作为证据自相矛盾，一律丢弃。
+    """
+    jb = s.get("jobs") if jobs is None else jobs
+    w0, w1 = _ts_parse(s.get("startTime")), _ts_parse(s.get("endTime"))
+    w = (w0, w1) if (w0 and w1) else None
+    return idle_gaps(jb, window=w, cap=s.get("duration"))
+
+
 def _gap_phrase(gaps, dur=None):
-    """空档短句：指出最大空档的起止时刻与时长；传入 dur 时附带「把执行时长从 xx 拉长到 xx」。"""
+    """无任务运行区间：指出最长的「任务未运行」区间，按平台重试叙说。
+
+    这段耗时既不是任务执行、也不是资源排队，不能再叫「空档」（会被读成流水线空闲），
+    也不再用「把执行时长从 X 拉长到 Y」：时段合计可能大于超出量，会算出负数。
+    """
     gs = [g for g in (gaps or []) if g.get("dur")]
     if not gs:
         return ""
     g0 = max(gs, key=lambda g: g["dur"])
     total = sum(g["dur"] for g in gs)
     more = "（共 %d 段，合计 %s min）" % (len(gs), r1(total)) if len(gs) > 1 else ""
-    stretch = ""
-    if dur:
-        stretch = "，把执行时长从 %s min 拉长到 %s min" % (r1(dur - total), r1(dur))
-    return "%s → %s 出现 %s min 空档%s（期间无任何任务执行）%s" % (
-        _hm(g0["start"]), _hm(g0["end"]), r1(g0["dur"]), more, stretch)
+    return ("%s → %s 之间任务未运行，%s min%s，这段不属于任务执行或资源排队"
+            % (_hm(g0["start"]), _hm(g0["end"]), r1(g0["dur"]), more))
 
 
-def uncovered_text(ctx, gaps=(), dur=None):
-    """⑤ 未改判为其他任务型的样本：用中段空档交代耗时的真实归属。"""
+def retry_sents(cls):
+    """该样本日志取证得到的原生阶段重试句子（logRca.stageAlign）；未取证返回 []。
+
+    规则层（本脚本）跑在日志取证之前，故新样本这里通常为空；重跑分析或回填归档时
+    （build_analysis_detail 保留 logRca）即可拿到，文案随之改成重试叙说。
+    """
+    aligns = ((cls or {}).get("logRca") or {}).get("stageAlign") or []
+    if not aligns:
+        return []
+    try:
+        from log_rca import retry_texts
+    except ImportError:
+        return []
+    return retry_texts(aligns)
+
+
+def uncovered_text(ctx, gaps=(), dur=None, retries=()):
+    """⑤ 样本：有日志取证时按重试叙说耗时归属，无取证时直说「这段没有任务在跑」。"""
     hit = "、".join(s["name"] for s in (ctx.get("stage_bad") or []))
     lead = ("各阶段中 %s 的耗时已偏离自身基线，" % hit) if hit \
         else "各阶段耗时与资源排队均在自身基线内，"
-    gap = _gap_phrase(gaps, dur)
-    tail = ("任务时间轴显示，%s；这部分耗时由流水线中段空档造成。"
-            % gap) if gap else "任务时间轴未见明显空档，耗时由阶段内并行任务及未纳入指标的其他任务造成。"
-    return (lead + "但三个阶段的关键路径未能覆盖全部执行时长。" + tail +
-            "结论：属「指标外型」，建议结合日志进一步拆解（后续接入）。")
+    if retries:
+        tail = "日志取证显示，%s；其余耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。" \
+            % "；".join(retries)
+    else:
+        gap = _gap_phrase(gaps, dur)
+        tail = ("任务时间轴显示，%s，属平台重试或调度等待造成的非执行耗时。" % gap) if gap \
+            else "任务时间轴显示各时段均有任务在跑，"
+        tail += "耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。"
+    # 已从日志定位到重试时不再劝「继续查日志」——结论到此收束。
+    advice = "结论：属「指标外型」。" if retries \
+        else "结论：属「指标外型」，建议结合日志进一步拆解。"
+    return (lead + "但三个阶段的关键路径未能覆盖全部执行时长。" + tail + advice)
+
 
 
 def _task_time(j):
@@ -585,7 +683,8 @@ def apply_task_review(res):
       - 「其他」阶段自身超出其基线（派生序列已有独立基线）-> 执行型（③/②），送 AI 下钻；
       - 各阶段最长任务均达标、耗时落在未纳入指标的其他任务上，且「其他」阶段本身也达标
         -> ⑦ 其他任务型（规则结案，不送 AI）；
-      - 其余 ⑤ 维持「指标外型」，用中段空档交代耗时归属。
+      - 其余 ⑤ 维持「指标外型」：已做日志取证的按原生阶段重试叙说耗时归属，
+        未取证的直说「该时段任务未运行，属平台重试或调度等待」，不再叫「空档」。
 
     注：重试不再在此判定（接口返回的构建/测试/检查并非流水线真实阶段，按调度时间极差判重试
         会被关键子任务分组误导），改由 GitCode 真阶段对齐 + 日志取证判定（见 tools/log_rca.py）。
@@ -598,7 +697,7 @@ def apply_task_review(res):
         ctx0 = c.get("ctx")
         jobs = s.get("jobs") or []
         if isinstance(ctx0, dict) and jobs:
-            ctx0["gaps"] = [_gap_json(g) for g in idle_gaps(jobs)]
+            ctx0["gaps"] = [_gap_json(g) for g in sample_gaps(s, jobs)]
             ov = other_stage_value(jobs)                    # 「其他」= OTHER 类型任务的关键路径值
             if ov is not None:
                 if isinstance(s.get("seg"), dict):
@@ -612,7 +711,7 @@ def apply_task_review(res):
         for k in ("pend_bad", "stage_bad"):
             ctx.setdefault(k, [])
         flags = list(c.get("flags") or [])
-        gaps = idle_gaps(jobs)
+        gaps = sample_gaps(s, jobs)
         dur = s.get("duration")
         ctx["gaps"] = [_gap_json(g) for g in gaps]
 
@@ -655,8 +754,11 @@ def apply_task_review(res):
 
         s["cls"] = {"code": "⑤", "name": CODE_META["⑤"][0], "short": CODE_META["⑤"][1],
                     "needAi": True, "flags": flags,
-                    "bottleneck": c.get("bottleneck") or [("其他", None)],
-                    "text": uncovered_text(ctx, gaps, dur), "ctx": ctx}
+                    # 瓶颈按证据打分：该段自身耗时 + 该段被平台重试拉长的时长，取最大者。
+                    # 不再无条件写「其他」（会出现「其他 0.6 min」占着瓶颈位、测试 12.7 min 反而不是）。
+                    "bottleneck": (bottleneck_evidence(ctx, c.get("logRca"))
+                                   or c.get("bottleneck") or [("其他", None)]),
+                    "text": uncovered_text(ctx, gaps, dur, retry_sents(c)), "ctx": ctx}
         _keep_secondary(c, s["cls"])       # 同上：⑤ 复核重建 cls 时不冲掉 logRca/ai
     if n:
         res["summary"] = summarize(res.get("samples") or [])
@@ -772,7 +874,7 @@ def common_text(code, group):
     if code == "⑤":
         return ("抽样调查后发现，%d 条样本各阶段耗时与资源排队均在基线内，"
                 "执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，"
-                "指向未纳入指标的其他任务或流水线中段空档。" % n)
+                "指向未纳入指标的其他任务或平台重试造成的非执行时段。" % n)
     if code == "⑦":
         return ("抽样调查后发现，%d 条样本构建、测试、检查各阶段最长任务均在自身基线内，"
                 "执行时长的超出部分由未纳入指标的其他任务主导（其他任务净跨度 %s）。"
@@ -811,7 +913,7 @@ def _stage_span(group):
 
 
 def _gap_span(group):
-    """组内流水线中段空档区间（min）。"""
+    """组内任务未运行区间（min）。"""
     vals = [x["dur"] for s in group for x in (s["cls"]["ctx"].get("gaps") or [])]
     return "%.1f ~ %.1f min" % (min(vals), max(vals)) if vals else ""
 
@@ -842,7 +944,7 @@ def common_range(code, group):
         return "%.1f ~ %.1f min" % (min(vals), max(vals)) if vals else "—"
     if code == "⑤":
         g = _gap_span(group)
-        return "中段空档 %s" % g if g else "未覆盖耗时"
+        return "任务未运行 %s" % g if g else "未覆盖耗时"
     if code == "⑦":
         sp = [(s["cls"]["ctx"].get("other") or {}).get("span") for s in group]
         sp = [x for x in sp if x is not None]
@@ -862,12 +964,17 @@ def special_text(s):
         return "属混合型：排队超线且 %s 同时偏离基线" % "、".join(
             b["name"] for b in c["ctx"]["stage_bad"])
     if c["code"] == "⑤":
+        rs = retry_sents(c)                      # 已做日志取证：直接按重试叙说，不提「空档」
+        if rs:
+            return "属指标外型（含平台重试）：" + "；".join(rs)
         g = c["ctx"].get("gaps") or []
         if g:
             g0 = max(g, key=lambda x: x["dur"])
-            return ("属指标外型：任务时间轴 %s → %s 有 %.1f min 空档无任务执行，各阶段关键路径未能覆盖全程"
+            return ("属指标外型：任务时间轴 %s → %s 有 %.1f min 任务未运行，属平台重试或调度等待"
+                    "造成的非执行耗时，各阶段关键路径覆盖不到全程"
                     % (fmt_ts(g0["start"])[5:], fmt_ts(g0["end"])[11:], g0["dur"]))
-        return "属指标外型：任务时间轴未见明显空档，耗时由阶段内并行任务及未纳入指标的其他任务造成，需结合日志拆解"
+        return ("属指标外型：任务时间轴各时段均有任务在跑，"
+                "耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，需结合日志拆解")
     if c["code"] == "⑦":
         o = c["ctx"].get("other") or {}
         t = o.get("top") or {}
@@ -1143,14 +1250,16 @@ def page_html(res):
             ev.append('<div class="evl"><b>其他任务</b> %d 条，净跨度 %.1f min，最长「%s」%.1f min'
                       '<span class="hot">各阶段最长任务均达标</span></div>'
                       % (o.get("n") or 0, o.get("span") or 0, t.get("name"), t.get("dur") or 0))
+        rts = retry_sents(c)                        # 日志取证到的原生阶段重试
         gaps = c["ctx"].get("gaps") or []
-        if gaps:
+        if gaps and not rts:                       # 已定位到重试就不再并列「未运行区间」，避免两个耗时口径打架
             g0 = max(gaps, key=lambda x: x["dur"])
-            dur = s.get("duration") or 0
-            ev.append('<div class="evl"><b>流水线中段空档</b> %d 段，最大 %s → %s 共 %.1f min 无任何任务执行'
-                      '<span class="hot">把执行时长从 %s min 拉长到 %s min</span></div>'
-                      % (len(gaps), fmt_ts(g0["start"])[5:], fmt_ts(g0["end"])[11:], g0["dur"],
-                         r1(dur - sum(g["dur"] for g in gaps)), r1(dur)))
+            ev.append('<div class="evl"><b>任务未运行区间</b> %d 段，最长 %s → %s 共 %.1f min，属平台重试或调度等待'
+                      '<span class="hot">该区间不含任务执行与排队</span></div>'
+                      % (len(gaps), fmt_ts(g0["start"])[5:], fmt_ts(g0["end"])[11:], g0["dur"]))
+        if rts:
+            ev.append('<div class="evl"><b>平台重试</b> %s</div>'
+                      % "；".join('<span class="hot">%s</span>' % t for t in rts))
         shown = [f for f in (c.get("flags") or []) if f not in HIDDEN_FLAGS]
         ev.append('<div class="evl mut">命中标记：%s</div>' % (" · ".join(shown) or "无"))
         pts = c.get("points") or ([c["text"]] if c.get("text") else [])
@@ -1230,7 +1339,7 @@ PAGE = """<div class="hd"><div class="hdt">
 </tr></thead><tbody>%(rows)s</tbody></table>
 <div class="foot mut">社区 %(community)s ｜ 分析日 %(date)s ｜ 基线窗口 %(window)s ｜
 各阶段取【该阶段最长任务耗时 / 最长排队】（关键路径口径）。
-本版规则可定性部分：① 资源排队型 / ④ 正常 / ⑦ 其他任务型；②③⑤ 待接入 AI。</div>
+本版规则可定性部分：① 资源排队型 / ④ 正常 / ⑥ 阶段重试型 / ⑦ 其他任务型；②③⑤ 需结合任务日志归因。</div>
 </div>
 %(modals)s
 <script>
@@ -1364,7 +1473,7 @@ def write_index(results, day):
     html = ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>归因分析 %s</title>'
             '<style>%s</style></head><body><div class="wrap"><div class="sec">'
             '<div class="sect">代码仓归因分析 · %s</div>'
-            '<div class="secs">共 %d 个命中仓（规则定性版，AI 待接入）</div></div>'
+            '<div class="secs">共 %d 个命中仓（规则定性 + 日志归因）</div></div>'
             '<table class="tbl"><thead><tr><th>仓</th><th>社区</th><th>组级判定</th>'
             '<th class="num">当日 P90</th><th class="num">基线</th><th>命中</th><th>样本定性</th>'
             '<th class="num">样本数</th></tr></thead><tbody>%s</tbody></table></div></body></html>'

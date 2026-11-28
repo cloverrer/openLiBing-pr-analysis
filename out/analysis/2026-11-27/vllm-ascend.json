@@ -1,0 +1,2401 @@
+{
+  "community": "vllm-ascend",
+  "date": "2026-11-27",
+  "repos": {
+    "405682": {
+      "community": "vllm-ascend",
+      "repo": "vllm-ascend",
+      "repoId": "405682",
+      "date": "2026-11-27",
+      "window": {
+        "start": "2026-10-31",
+        "end": "2026-11-27",
+        "days": 28
+      },
+      "counts": {
+        "runs": 54,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 81.9,
+          "mad": 19.749999999999993,
+          "soft": 98.28,
+          "hard": 114.66000000000001,
+          "activeDays": 28
+        },
+        "build": {
+          "name": "构建",
+          "base": 15.350000000000001,
+          "mad": 3.8500000000000014,
+          "soft": 20.35,
+          "hard": 25.35,
+          "activeDays": 28
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.35,
+          "mad": 0.4,
+          "soft": 6.35,
+          "hard": 11.35,
+          "activeDays": 28
+        },
+        "dt": {
+          "name": "测试",
+          "base": 69.75,
+          "mad": 10.849999999999994,
+          "soft": 80.6,
+          "hard": 91.44999999999999,
+          "activeDays": 28
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 15.2,
+          "mad": 11.899999999999999,
+          "soft": 20.2,
+          "hard": 25.2,
+          "activeDays": 28
+        },
+        "check": {
+          "name": "检查",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "oth": {
+          "name": "其他",
+          "base": 8.350000000000001,
+          "mad": 3.350000000000004,
+          "soft": 13.350000000000001,
+          "hard": 18.35,
+          "activeDays": 28
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "执行时长 P90 80.5 min 超过 60 min 硬红线",
+          "测试排队 P90 16.5 min 超过 5 min 红线"
+        ],
+        "durationP90": 80.5,
+        "durationBase": 81.9,
+        "durationSoft": 98.28,
+        "durationHard": 114.66000000000001,
+        "pendP90": {
+          "build_pend": 1.0,
+          "dt_pend": 16.5
+        },
+        "label": "执行时长 P90 80.5 min 超过 60 min 硬红线、测试排队 P90 16.5 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 65972,
+        "startTime": "2026-11-27 17:21:29",
+        "duration": 182.2
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 65972,
+          "pipelineRunId": "45973033448",
+          "pipelineName": "E2E",
+          "status": "COMPLETED",
+          "startTime": "2026-11-27 17:21:29",
+          "endTime": "2026-11-27 20:23:43",
+          "pickedBy": "未达标Top2",
+          "duration": 182.2,
+          "seg": {
+            "build": 104.0,
+            "build_pend": 0.7,
+            "dt": 73.5,
+            "dt_pend": 1.6,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "pre-commit",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.9,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 17:21:30",
+              "endTime": "2026-11-27 17:24:36",
+              "scheduleTime": "2026-11-27 17:21:41"
+            },
+            {
+              "jobName": "upload-pr-context",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 17:24:36",
+              "endTime": "2026-11-27 17:25:13",
+              "scheduleTime": "2026-11-27 17:25:01"
+            },
+            {
+              "jobName": "Recommend tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.2,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-27 17:24:36",
+              "endTime": "2026-11-27 17:26:10",
+              "scheduleTime": "2026-11-27 17:24:56"
+            },
+            {
+              "jobName": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9.1,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 17:24:36",
+              "endTime": "2026-11-27 17:34:13",
+              "scheduleTime": "2026-11-27 17:25:06"
+            },
+            {
+              "jobName": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 104,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-27 17:24:36",
+              "endTime": "2026-11-27 19:09:20",
+              "scheduleTime": "2026-11-27 17:25:19"
+            },
+            {
+              "jobName": "select-tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.9,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 17:26:10",
+              "endTime": "2026-11-27 17:29:13",
+              "scheduleTime": "2026-11-27 17:26:17"
+            },
+            {
+              "jobName": "prepare-csrc-cache / Prepare csrc cache checks",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 17:29:13",
+              "endTime": "2026-11-27 17:30:31",
+              "scheduleTime": "2026-11-27 17:29:18"
+            },
+            {
+              "jobName": "ci-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 20:23:09",
+              "endTime": "2026-11-27 20:23:42",
+              "scheduleTime": "2026-11-27 20:23:17"
+            },
+            {
+              "jobName": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / e2e-upstream_pr (0, 9.2.1-910b-ubuntu22.04-py3.12, 1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 7.3,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:16:57",
+              "scheduleTime": "2026-11-27 19:09:38"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 2-2)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 50.4,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:00:07",
+              "scheduleTime": "2026-11-27 19:09:44"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 39.9,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:49:37",
+              "scheduleTime": "2026-11-27 19:09:42"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 4-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 63.3,
+              "pendingMinutes": 1.3,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:13:54",
+              "scheduleTime": "2026-11-27 19:10:38"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 6-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 73.5,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:23:09",
+              "scheduleTime": "2026-11-27 19:09:37"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 1-2)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 63.2,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:13:04",
+              "scheduleTime": "2026-11-27 19:09:53"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 3-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 69.9,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:19:31",
+              "scheduleTime": "2026-11-27 19:09:38"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-4 card-(part 1-1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 39.4,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:49:10",
+              "scheduleTime": "2026-11-27 19:09:48"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 1-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 49,
+              "pendingMinutes": 1.3,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:59:39",
+              "scheduleTime": "2026-11-27 19:10:38"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-2 card-(part 1-1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 42,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:51:46",
+              "scheduleTime": "2026-11-27 19:09:48"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 4-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 26.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:36:24",
+              "scheduleTime": "2026-11-27 19:09:42"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 5-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 51.2,
+              "pendingMinutes": 1,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:01:29",
+              "scheduleTime": "2026-11-27 19:10:17"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 3-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 38.9,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:48:49",
+              "scheduleTime": "2026-11-27 19:09:57"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 4-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 43.4,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:53:03",
+              "scheduleTime": "2026-11-27 19:09:41"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 2-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 60.8,
+              "pendingMinutes": 1.3,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:11:26",
+              "scheduleTime": "2026-11-27 19:10:39"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 7-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 62.9,
+              "pendingMinutes": 1.3,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:13:30",
+              "scheduleTime": "2026-11-27 19:10:39"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 46.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:56:21",
+              "scheduleTime": "2026-11-27 19:09:41"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 5-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 53.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:03:23",
+              "scheduleTime": "2026-11-27 19:09:42"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 3-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 43.4,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 19:53:05",
+              "scheduleTime": "2026-11-27 19:09:43"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 68,
+              "pendingMinutes": 1.6,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:18:56",
+              "scheduleTime": "2026-11-27 19:10:54"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 5-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 61.4,
+              "pendingMinutes": 1.3,
+              "startTime": "2026-11-27 19:09:20",
+              "endTime": "2026-11-27 20:12:04",
+              "scheduleTime": "2026-11-27 19:10:40"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 2-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 41.4,
+              "pendingMinutes": 1.6,
+              "startTime": "2026-11-27 19:09:21",
+              "endTime": "2026-11-27 19:52:17",
+              "scheduleTime": "2026-11-27 19:10:55"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 104.0 min（基线 15.4 min，超出 +578%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 104.0 min（基线 15.4 min，超出 +578%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 182.2,
+              "seg": {
+                "build": 104.0,
+                "build_pend": 0.7,
+                "dt": 73.5,
+                "dt_pend": 1.6,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 104.0,
+                  "base": 15.350000000000001,
+                  "soft": 20.35,
+                  "hard": 25.35
+                }
+              ],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45973033448",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 65972,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+                "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-"
+              ],
+              "jobs": [
+                {
+                  "jobName": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+                  "parent": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+                  "jobId": "140419303416",
+                  "gitcodeCostMin": 104.0,
+                  "jobLog": {
+                    "bytes": 8132324,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+                  "parent": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+                  "jobId": "140419303408",
+                  "gitcodeCostMin": 9.1,
+                  "jobLog": {
+                    "bytes": 8138541,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 198.0,
+                "check": 0.0,
+                "oth": 4.7,
+                "total": 182.2,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 2.9
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 9.1
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 104.0
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 2.9
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 7.3
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 73.5
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 24001,
+                    "sec": 222.86,
+                    "hms": "0:03:42"
+                  }
+                ]
+              },
+              "business": "用例范围：实测 pytest 批次 1 个（0:03:42 通过 24001 条）。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：实测 pytest 批次 1 个（0:03:42 通过 24001 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-28 10:38:37"
+            },
+            "ai": {
+              "points": [
+                "整合结论：执行时长 182.2 min",
+                "主因是构建阶段 104.0 min 明显偏离基线 15.4 min（超出 +578%），耗时几乎全部来自构建任务 cpu-ut (vllm@v0.34.0) 自身执行 104.0 min，与资源排队无关（构建排队 0.7 min 达标），日志无阶段重试、非业务耗时为 0。测试阶段 73.5 min、测试排队 1.6 min 均达标",
+                "日志未命中资源 / 镜像 / 下载类基础设施异常",
+                "用例范围为 UT（实测 pytest 批次 1 个，0:03:42 通过 24001 条），非长用例拖长。构建任务自身耗时偏高的内部环节日志未取到，待补齐"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 65740,
+          "pipelineRunId": "45932903472",
+          "pipelineName": "E2E",
+          "status": "COMPLETED",
+          "startTime": "2026-11-27 11:13:32",
+          "endTime": "2026-11-27 13:35:53",
+          "pickedBy": "未达标Top2",
+          "duration": 142.4,
+          "seg": {
+            "build": 60.2,
+            "build_pend": 0.5,
+            "dt": 76.7,
+            "dt_pend": 1.8,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "pre-commit",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.7,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 11:13:34",
+              "endTime": "2026-11-27 11:17:44",
+              "scheduleTime": "2026-11-27 11:14:03"
+            },
+            {
+              "jobName": "Recommend tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.6,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 11:17:44",
+              "endTime": "2026-11-27 11:18:25",
+              "scheduleTime": "2026-11-27 11:17:52"
+            },
+            {
+              "jobName": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 60.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 11:17:44",
+              "endTime": "2026-11-27 12:18:05",
+              "scheduleTime": "2026-11-27 11:17:53"
+            },
+            {
+              "jobName": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 34.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 11:17:44",
+              "endTime": "2026-11-27 11:52:03",
+              "scheduleTime": "2026-11-27 11:17:58"
+            },
+            {
+              "jobName": "select-tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 11:18:25",
+              "endTime": "2026-11-27 11:19:21",
+              "scheduleTime": "2026-11-27 11:18:34"
+            },
+            {
+              "jobName": "prepare-csrc-cache / Prepare csrc cache checks",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-27 11:19:21",
+              "endTime": "2026-11-27 11:21:23",
+              "scheduleTime": "2026-11-27 11:19:41"
+            },
+            {
+              "jobName": "ci-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 13:35:23",
+              "endTime": "2026-11-27 13:35:53",
+              "scheduleTime": "2026-11-27 13:35:31"
+            },
+            {
+              "jobName": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / e2e-upstream_pr (0, 9.2.1-910b-ubuntu22.04-py3.12, 1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 7,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 12:25:38",
+              "scheduleTime": "2026-11-27 12:18:38"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 5-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 72.5,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:30:37",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 60.7,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:18:47",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 1-2)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 64.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:22:15",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 4-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 37.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 12:55:12",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 4-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 60.4,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:18:31",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 2-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 67.1,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:25:15",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 6-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 70.5,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:29:06",
+              "scheduleTime": "2026-11-27 12:18:38"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 2-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 76.6,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:35:16",
+              "scheduleTime": "2026-11-27 12:18:39"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 1-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 52.4,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:10:59",
+              "scheduleTime": "2026-11-27 12:18:38"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-4 card-(part 1-1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 38.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 12:56:38",
+              "scheduleTime": "2026-11-27 12:18:29"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 3-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 62.6,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:20:41",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 2-2)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 51.9,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:10:25",
+              "scheduleTime": "2026-11-27 12:18:32"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 54,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:12:06",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-2 card-(part 1-1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 43.1,
+              "pendingMinutes": 1.8,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:02:58",
+              "scheduleTime": "2026-11-27 12:19:53"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 3-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 73.1,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:31:45",
+              "scheduleTime": "2026-11-27 12:18:39"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 5-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 47.7,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:05:47",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 69.8,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:27:53",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 7-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 71.3,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:29:55",
+              "scheduleTime": "2026-11-27 12:18:40"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 3-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 42.2,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:00:36",
+              "scheduleTime": "2026-11-27 12:18:24"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 5-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 55.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:13:17",
+              "scheduleTime": "2026-11-27 12:18:08"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 4-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 76.7,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 12:18:05",
+              "endTime": "2026-11-27 13:35:23",
+              "scheduleTime": "2026-11-27 12:18:39"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 60.2 min（基线 15.4 min，超出 +292%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 60.2 min（基线 15.4 min，超出 +292%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 142.4,
+              "seg": {
+                "build": 60.2,
+                "build_pend": 0.5,
+                "dt": 76.7,
+                "dt_pend": 1.8,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 60.2,
+                  "base": 15.350000000000001,
+                  "soft": 20.35,
+                  "hard": 25.35
+                }
+              ],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45932903472",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 65740,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+                "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-"
+              ],
+              "jobs": [
+                {
+                  "jobName": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+                  "parent": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+                  "jobId": "140290727316",
+                  "gitcodeCostMin": 60.2,
+                  "jobLog": {
+                    "bytes": 7769232,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+                  "parent": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+                  "jobId": "140290727481",
+                  "gitcodeCostMin": 34.1,
+                  "jobLog": {
+                    "bytes": 7768791,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 179.9,
+                "check": 0.0,
+                "oth": 5.8,
+                "total": 142.3,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 3.7
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 60.2
+                  },
+                  {
+                    "name": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 34.1
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1.7
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 7.0
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 77.2
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 23658,
+                    "sec": 180.24,
+                    "hms": "0:03:00"
+                  }
+                ]
+              },
+              "business": "用例范围：实测 pytest 批次 1 个（0:03:00 通过 23658 条）。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：实测 pytest 批次 1 个（0:03:00 通过 23658 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-28 10:39:52"
+            },
+            "ai": {
+              "points": [
+                "整合结论：执行时长 142.4 min",
+                "主因是构建阶段 60.2 min 明显偏离基线 15.4 min（超出 +292%），由构建任务 cpu-ut (vllm@v0.34.0) 执行 60.2 min 构成（同阶段 cpu-ut@c410543 另执行 34.1 min），与资源排队无关（构建排队 0.5 min 达标），日志无阶段重试、非业务耗时为 0。测试阶段 76.7 min、测试排队 1.8 min 均达标",
+                "日志未命中资源 / 镜像 / 下载类基础设施异常",
+                "用例范围为 UT（实测 pytest 批次 1 个，0:03:00 通过 23658 条），非长用例拖长。构建任务自身耗时偏高的原因待补齐"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 66058,
+          "pipelineRunId": "46006845143",
+          "pipelineName": "E2E",
+          "status": "COMPLETED",
+          "startTime": "2026-11-27 21:24:30",
+          "endTime": "2026-11-27 22:29:26",
+          "pickedBy": "未达标随机",
+          "duration": 64.9,
+          "seg": {
+            "build": 9.0,
+            "build_pend": 0.6,
+            "dt": 51.2,
+            "dt_pend": 0.5,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "pre-commit",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 21:24:31",
+              "endTime": "2026-11-27 21:27:40",
+              "scheduleTime": "2026-11-27 21:24:39"
+            },
+            {
+              "jobName": "Recommend tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 21:27:41",
+              "endTime": "2026-11-27 21:28:59",
+              "scheduleTime": "2026-11-27 21:27:49"
+            },
+            {
+              "jobName": "upload-pr-context",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 21:27:41",
+              "endTime": "2026-11-27 21:27:59",
+              "scheduleTime": "2026-11-27 21:27:49"
+            },
+            {
+              "jobName": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 8.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 21:27:41",
+              "endTime": "2026-11-27 21:36:13",
+              "scheduleTime": "2026-11-27 21:27:50"
+            },
+            {
+              "jobName": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 21:27:41",
+              "endTime": "2026-11-27 21:37:18",
+              "scheduleTime": "2026-11-27 21:28:16"
+            },
+            {
+              "jobName": "select-tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.9,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-27 21:28:59",
+              "endTime": "2026-11-27 21:29:53",
+              "scheduleTime": "2026-11-27 21:29:01"
+            },
+            {
+              "jobName": "prepare-csrc-cache / Prepare csrc cache checks",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.9,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-27 21:29:54",
+              "endTime": "2026-11-27 21:31:52",
+              "scheduleTime": "2026-11-27 21:29:56"
+            },
+            {
+              "jobName": "ci-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-27 22:29:00",
+              "endTime": "2026-11-27 22:29:25",
+              "scheduleTime": "2026-11-27 22:29:02"
+            },
+            {
+              "jobName": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / e2e-upstream_pr (0, 9.2.1-910b-ubuntu22.04-py3.12, 1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 6.5,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 21:44:08",
+              "scheduleTime": "2026-11-27 21:37:41"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 1-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 36.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:14:23",
+              "scheduleTime": "2026-11-27 21:37:39"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 4-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 34.1,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:11:47",
+              "scheduleTime": "2026-11-27 21:37:42"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 7-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 31,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:08:37",
+              "scheduleTime": "2026-11-27 21:37:40"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 6-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 32.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:10:24",
+              "scheduleTime": "2026-11-27 21:37:43"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 3-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 39.8,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:17:29",
+              "scheduleTime": "2026-11-27 21:37:40"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 2-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 35.4,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:13:05",
+              "scheduleTime": "2026-11-27 21:37:41"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 27.4,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:05:07",
+              "scheduleTime": "2026-11-27 21:37:44"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 4-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 51.2,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:28:59",
+              "scheduleTime": "2026-11-27 21:37:45"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 40,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:17:42",
+              "scheduleTime": "2026-11-27 21:37:44"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 5-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 37,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:14:40",
+              "scheduleTime": "2026-11-27 21:37:42"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 2-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 25.5,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:03:14",
+              "scheduleTime": "2026-11-27 21:37:44"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 34.7,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:12:21",
+              "scheduleTime": "2026-11-27 21:37:42"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 4-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 36.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:13:58",
+              "scheduleTime": "2026-11-27 21:37:44"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 3-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 33.8,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:11:35",
+              "scheduleTime": "2026-11-27 21:37:45"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 5-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 31.6,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:09:18",
+              "scheduleTime": "2026-11-27 21:37:44"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 5-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 38.7,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:16:26",
+              "scheduleTime": "2026-11-27 21:37:45"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 3-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 24.2,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 21:37:18",
+              "endTime": "2026-11-27 22:01:55",
+              "scheduleTime": "2026-11-27 21:37:46"
+            }
+          ],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "flags": [
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "needAi": true,
+            "ctx": {
+              "dur": 64.9,
+              "seg": {
+                "build": 9.0,
+                "build_pend": 0.6,
+                "dt": 51.2,
+                "dt_pend": 0.5,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "46006845143",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 66058,
+              "deviatingStages": [],
+              "selected": [
+                "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 4-5)",
+                "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 4-5)",
+                  "parent": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 4-5)",
+                  "jobId": "140538322433",
+                  "gitcodeCostMin": 51.2,
+                  "jobLog": {
+                    "bytes": 777403,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)",
+                  "parent": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)",
+                  "jobId": "140538322440",
+                  "gitcodeCostMin": 40.0,
+                  "jobLog": {
+                    "bytes": 721476,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 77.3,
+                "check": 0.0,
+                "oth": 5.5,
+                "total": 64.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 3.0
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 8.4
+                  },
+                  {
+                    "name": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 9.0
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 0.9
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1.9
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 6.5
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 51.3
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 9,
+                    "sec": 774.09,
+                    "hms": "0:12:54"
+                  },
+                  {
+                    "passed": 2,
+                    "sec": 468.57,
+                    "hms": "0:07:48"
+                  },
+                  {
+                    "passed": 2,
+                    "sec": 698.22,
+                    "hms": "0:11:38"
+                  },
+                  {
+                    "passed": 2,
+                    "sec": 756.95,
+                    "hms": "0:12:36"
+                  }
+                ],
+                "testTargets": [
+                  "tests/e2e/pull_request/four_card/model_runner_v2/test_kimi_k3.py",
+                  "tests/e2e/pull_request/four_card/spec_decode/test_mtp_qwen3_next.py",
+                  "tests/e2e/pull_request/four_card/test_deepseek_v4.py",
+                  "tests/e2e/pull_request/four_card/test_qwen_gdn_recoverssm.py"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 4 个：tests/e2e/pull_request/four_card/model_runner_v2/test_kimi_k3.py、tests/e2e/pull_request/four_card/spec_decode/test_mtp_qwen3_next.py、tests/e2e/pull_request/four_card/test_deepseek_v4.py、tests/e2e/pull_request/four_card/test_qwen_gdn_recoverssm.py；实测 pytest 批次 4 个（0:12:54 通过 9 条、0:12:36 通过 2 条、0:11:38 通过 2 条、0:07:48 通过 2 条）。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：本次选中测试目标 4 个：tests/e2e/pull_request/four_card/model_runner_v2/test_kimi_k3.py、tests/e2e/pull_request/four_card/spec_decode/test_mtp_qwen3_next.py、tests/e2e/pull_request/four_card/test_deepseek_v4.py、tests/e2e/pull_request/four_card/test_qwen_gdn_recoverssm.py；实测 pytest 批次 4 个（0:12:54 通过 9 条、0:12:36 通过 2 条、0:11:38 通过 2 条、0:07:48 通过 2 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-28 10:40:11"
+            },
+            "ai": {
+              "points": [
+                "整合结论：执行时长 64.9 min；各阶段单列耗时均达标（构建 9.0 min、测试 51.2 min；构建排队 0.6 min、测试排队 0.5 min），属「指标外型」——三阶段关键路径未覆盖全部时长，超出部分由测试阶段内并行分片任务及未纳入指标的其他任务占用",
+                "用例范围：本次选中 e2e 测试目标 4 个（test_kimi_k3.py、test_mtp_qwen3_next.py、test_deepseek_v4.py、test_qwen_gdn_recoverssm.py），实测 pytest 批次 4 个（0:12:54 / 0:12:36 / 0:11:38 / 0:07:48），属四卡 e2e 用例自身执行耗时",
+                "未命中资源 / 镜像 / 下载类基础设施异常"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 65702,
+          "pipelineRunId": "45926637306",
+          "pipelineName": "E2E",
+          "status": "COMPLETED",
+          "startTime": "2026-11-27 10:09:12",
+          "endTime": "2026-11-27 11:18:45",
+          "pickedBy": "未达标随机",
+          "duration": 69.6,
+          "seg": {
+            "build": 13.9,
+            "build_pend": 0.4,
+            "dt": 48.6,
+            "dt_pend": 0.7,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "pre-commit",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 5.8,
+              "pendingMinutes": 0.1,
+              "startTime": "2026-11-27 10:09:13",
+              "endTime": "2026-11-27 10:15:11",
+              "scheduleTime": "2026-11-27 10:09:21"
+            },
+            {
+              "jobName": "upload-pr-context",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 10:15:11",
+              "endTime": "2026-11-27 10:15:32",
+              "scheduleTime": "2026-11-27 10:15:20"
+            },
+            {
+              "jobName": "Recommend tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 10:15:11",
+              "endTime": "2026-11-27 10:16:20",
+              "scheduleTime": "2026-11-27 10:15:20"
+            },
+            {
+              "jobName": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 13.9,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 10:15:11",
+              "endTime": "2026-11-27 10:29:16",
+              "scheduleTime": "2026-11-27 10:15:21"
+            },
+            {
+              "jobName": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 8.4,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-27 10:15:11",
+              "endTime": "2026-11-27 10:23:52",
+              "scheduleTime": "2026-11-27 10:15:27"
+            },
+            {
+              "jobName": "select-tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 10:16:20",
+              "endTime": "2026-11-27 10:17:16",
+              "scheduleTime": "2026-11-27 10:16:31"
+            },
+            {
+              "jobName": "prepare-csrc-cache / Prepare csrc cache checks",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.2,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 10:17:16",
+              "endTime": "2026-11-27 10:18:51",
+              "scheduleTime": "2026-11-27 10:17:39"
+            },
+            {
+              "jobName": "ci-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 11:18:13",
+              "endTime": "2026-11-27 11:18:45",
+              "scheduleTime": "2026-11-27 11:18:23"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 1-2)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 47.5,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:17:12",
+              "scheduleTime": "2026-11-27 10:29:42"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 2-2)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 48.6,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:18:13",
+              "scheduleTime": "2026-11-27 10:29:39"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 6-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 43,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:12:51",
+              "scheduleTime": "2026-11-27 10:29:53"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 29,
+              "pendingMinutes": 0.5,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 10:58:44",
+              "scheduleTime": "2026-11-27 10:29:44"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 5-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 43.2,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:13:08",
+              "scheduleTime": "2026-11-27 10:29:54"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 7-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 40.4,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:10:20",
+              "scheduleTime": "2026-11-27 10:29:55"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 4-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 41.2,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:11:04",
+              "scheduleTime": "2026-11-27 10:29:55"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 2-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 36,
+              "pendingMinutes": 0.6,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:05:54",
+              "scheduleTime": "2026-11-27 10:29:54"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 1-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 32.6,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:02:29",
+              "scheduleTime": "2026-11-27 10:29:55"
+            },
+            {
+              "jobName": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / e2e-upstream_pr (0, 9.2.1-910b-ubuntu22.04-py3.12, 1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9.6,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 10:39:31",
+              "scheduleTime": "2026-11-27 10:29:55"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 3-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 42.7,
+              "pendingMinutes": 0.7,
+              "startTime": "2026-11-27 10:29:16",
+              "endTime": "2026-11-27 11:12:36",
+              "scheduleTime": "2026-11-27 10:29:55"
+            }
+          ],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "flags": [
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "needAi": true,
+            "ctx": {
+              "dur": 69.6,
+              "seg": {
+                "build": 13.9,
+                "build_pend": 0.4,
+                "dt": 48.6,
+                "dt_pend": 0.7,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45926637306",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 65702,
+              "deviatingStages": [],
+              "selected": [
+                "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 2-2)",
+                "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 1-2)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 2-2)",
+                  "parent": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 2-2)",
+                  "jobId": "140275756341",
+                  "gitcodeCostMin": 48.6,
+                  "jobLog": {
+                    "bytes": 199786,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 1-2)",
+                  "parent": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / 310p-1 card-(part 1-2)",
+                  "jobId": "140275756339",
+                  "gitcodeCostMin": 47.5,
+                  "jobLog": {
+                    "bytes": 190897,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 82.3,
+                "check": 0.0,
+                "oth": 7.6,
+                "total": 69.5,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 5.8
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 1.0
+                  },
+                  {
+                    "name": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 13.9
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 8.4
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 48.6
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 9.6
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 2,
+                    "sec": 697.11,
+                    "hms": "0:11:37"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 260.37,
+                    "hms": "0:04:20"
+                  }
+                ],
+                "testTargets": [
+                  "tests/e2e/pull_request/one_card/_310p/test_qwen35_dense_model_310p.py",
+                  "tests/e2e/pull_request/one_card/_310p/test_vl_model_310p.py"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 2 个：tests/e2e/pull_request/one_card/_310p/test_qwen35_dense_model_310p.py、tests/e2e/pull_request/one_card/_310p/test_vl_model_310p.py；实测 pytest 批次 2 个（0:11:37 通过 2 条、0:04:20 通过 1 条）。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：本次选中测试目标 2 个：tests/e2e/pull_request/one_card/_310p/test_qwen35_dense_model_310p.py、tests/e2e/pull_request/one_card/_310p/test_vl_model_310p.py；实测 pytest 批次 2 个（0:11:37 通过 2 条、0:04:20 通过 1 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-28 10:40:22"
+            },
+            "ai": {
+              "points": [
+                "整合结论：执行时长 69.6 min；各阶段单列耗时均达标（构建 13.9 min、测试 48.6 min；构建排队 0.4 min、测试排队 0.7 min），属「指标外型」——三阶段关键路径未覆盖全部时长，超出部分由测试阶段内并行分片任务及未纳入指标的其他任务占用",
+                "用例范围：本次选中 e2e 测试目标 2 个（one_card/_310p/test_qwen35_dense_model_310p.py、test_vl_model_310p.py），实测 pytest 批次 2 个（0:11:37 / 0:04:20），属单卡 310p e2e 用例自身执行耗时",
+                "未命中资源 / 镜像 / 下载类基础设施异常"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 65958,
+          "pipelineRunId": "45970942109",
+          "pipelineName": "E2E",
+          "status": "COMPLETED",
+          "startTime": "2026-11-27 17:06:32",
+          "endTime": "2026-11-27 18:45:06",
+          "pickedBy": "未达标随机",
+          "duration": 98.6,
+          "seg": {
+            "build": 12.4,
+            "build_pend": 0.3,
+            "dt": 50.0,
+            "dt_pend": 32.7,
+            "check": 0.0
+          },
+          "jobs": [
+            {
+              "jobName": "pre-commit",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 17:06:33",
+              "endTime": "2026-11-27 17:10:14",
+              "scheduleTime": "2026-11-27 17:06:44"
+            },
+            {
+              "jobName": "Recommend tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 17:10:14",
+              "endTime": "2026-11-27 17:12:54",
+              "scheduleTime": "2026-11-27 17:10:26"
+            },
+            {
+              "jobName": "upload-pr-context",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.3,
+              "startTime": "2026-11-27 17:10:14",
+              "endTime": "2026-11-27 17:10:48",
+              "scheduleTime": "2026-11-27 17:10:33"
+            },
+            {
+              "jobName": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 12.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 17:10:14",
+              "endTime": "2026-11-27 17:22:48",
+              "scheduleTime": "2026-11-27 17:10:27"
+            },
+            {
+              "jobName": "cpu-ut (vllm@v0.34.0) / cpu-ut card-",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 10.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 17:10:14",
+              "endTime": "2026-11-27 17:20:47",
+              "scheduleTime": "2026-11-27 17:10:27"
+            },
+            {
+              "jobName": "select-tests",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 17:12:54",
+              "endTime": "2026-11-27 17:14:22",
+              "scheduleTime": "2026-11-27 17:13:03"
+            },
+            {
+              "jobName": "prepare-csrc-cache / Prepare csrc cache checks",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-27 17:14:22",
+              "endTime": "2026-11-27 17:16:10",
+              "scheduleTime": "2026-11-27 17:14:35"
+            },
+            {
+              "jobName": "ci-gate",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0,
+              "startTime": "2026-11-27 18:44:38",
+              "endTime": "2026-11-27 18:45:06",
+              "scheduleTime": "2026-11-27 18:44:40"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 2-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 6.2,
+              "pendingMinutes": 4.9,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 17:33:55",
+              "scheduleTime": "2026-11-27 17:27:43"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 5-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 50,
+              "pendingMinutes": 31.9,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 18:44:38",
+              "scheduleTime": "2026-11-27 17:54:40"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a2-1 card-(part 1-7)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 31,
+              "pendingMinutes": 9.2,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 18:03:00",
+              "scheduleTime": "2026-11-27 17:32:00"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 35.7,
+              "pendingMinutes": 32.7,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 18:31:12",
+              "scheduleTime": "2026-11-27 17:55:33"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 4-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 23.2,
+              "pendingMinutes": 30.6,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 18:16:33",
+              "scheduleTime": "2026-11-27 17:53:22"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 3-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 29,
+              "pendingMinutes": 27.1,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 18:18:56",
+              "scheduleTime": "2026-11-27 17:49:54"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 37.9,
+              "pendingMinutes": 30.7,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 18:31:27",
+              "scheduleTime": "2026-11-27 17:53:32"
+            },
+            {
+              "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-2 card-(part 1-5)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 5.5,
+              "pendingMinutes": 24.8,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 17:53:05",
+              "scheduleTime": "2026-11-27 17:47:38"
+            },
+            {
+              "jobName": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / e2e-upstream_pr (0, 9.2.1-910b-ubuntu22.04-py3.12, 1)",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 6.5,
+              "pendingMinutes": 2.2,
+              "startTime": "2026-11-27 17:22:49",
+              "endTime": "2026-11-27 17:31:29",
+              "scheduleTime": "2026-11-27 17:25:00"
+            }
+          ],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 32.7 min（超 5 min 红线 27.7 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 32.7 min（超 5 min 红线 27.7 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 98.6,
+              "seg": {
+                "build": 12.4,
+                "build_pend": 0.3,
+                "dt": 50.0,
+                "dt_pend": 32.7,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 32.7
+                }
+              ],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "45970942109",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 65958,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 5-5)",
+                "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 5-5)",
+                  "parent": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 5-5)",
+                  "jobId": "140418469831",
+                  "gitcodeCostMin": 50.0,
+                  "jobLog": {
+                    "bytes": 705413,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)",
+                  "parent": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15) / a3-4 card-(part 2-5)",
+                  "jobId": "140418469895",
+                  "gitcodeCostMin": 37.9,
+                  "jobLog": {
+                    "bytes": 662914,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 109.8,
+                "check": 0.0,
+                "oth": 5.7,
+                "total": 98.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 3.5
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 2.5
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "cpu-ut (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 12.3
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 10.3
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 1.3
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1.6
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 76.9
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15)",
+                    "key": "dt",
+                    "disp": 6.5
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 1,
+                    "sec": 614.13,
+                    "hms": "0:10:14"
+                  },
+                  {
+                    "passed": 9,
+                    "sec": 682.79,
+                    "hms": "0:11:22"
+                  },
+                  {
+                    "passed": 2,
+                    "sec": 309.32,
+                    "hms": "0:05:09"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 284.64,
+                    "hms": "0:04:44"
+                  }
+                ],
+                "testTargets": [
+                  "tests/e2e/pull_request/four_card/context_parallel/pool/test_deepseek_v4_pool.py",
+                  "tests/e2e/pull_request/four_card/model_runner_v2/test_kimi_k3.py",
+                  "tests/e2e/pull_request/four_card/rlhf/consistency/batch_invariant/test_qwen.py",
+                  "tests/e2e/pull_request/four_card/test_minimax_m3.py"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 4 个：tests/e2e/pull_request/four_card/context_parallel/pool/test_deepseek_v4_pool.py、tests/e2e/pull_request/four_card/model_runner_v2/test_kimi_k3.py、tests/e2e/pull_request/four_card/rlhf/consistency/batch_invariant/test_qwen.py、tests/e2e/pull_request/four_card/test_minimax_m3.py；实测 pytest 批次 4 个（0:11:22 通过 9 条、0:10:14 通过 1 条、0:05:09 通过 2 条、0:04:44 通过 1 条）。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：本次选中测试目标 4 个：tests/e2e/pull_request/four_card/context_parallel/pool/test_deepseek_v4_pool.py、tests/e2e/pull_request/four_card/model_runner_v2/test_kimi_k3.py、tests/e2e/pull_request/four_card/rlhf/consistency/batch_invariant/test_qwen.py、tests/e2e/pull_request/four_card/test_minimax_m3.py；实测 pytest 批次 4 个（0:11:22 通过 9 条、0:10:14 通过 1 条、0:05:09 通过 2 条、0:04:44 通过 1 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-11-28 10:40:36"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 2,
+          "total": 5,
+          "text": "抽样调查后发现，2 条样本因「构建阶段耗时偏离基线」导致：阶段耗时 60.2 ~ 104.0 min，基线 15.4 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "60.2 ~ 104.0 min"
+        },
+        "specials": [
+          {
+            "code": "⑤",
+            "name": "指标外型",
+            "runNumber": 66058,
+            "text": "属指标外型：任务时间轴各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，需结合日志拆解"
+          },
+          {
+            "code": "⑤",
+            "name": "指标外型",
+            "runNumber": 65702,
+            "text": "属指标外型：任务时间轴各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，需结合日志拆解"
+          },
+          {
+            "code": "①",
+            "name": "资源排队型",
+            "runNumber": 65958,
+            "text": "属资源排队型：测试排队 32.7 min（超 5 min 红线 27.7 min）"
+          }
+        ],
+        "advice": [
+          "① 优先核查 构建 阶段耗时（60.2 ~ 104.0 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。",
+          "③ 另有 3 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              65972,
+              65740
+            ],
+            "text": "构建阶段耗时明显偏离基线：构建阶段 60.2 ~ 104.0 min，偏离基线 15.4 min（超出 +292% ~ +578%），耗时主要由构建任务 cpu-ut (vllm@v0.34.0) 自身长时间执行构成（最长样本中该任务执行 104.0 min，几乎等于整个构建阶段）；构建排队 0.5 ~ 0.7 min 达标，与资源排队无关，日志亦无阶段重试、非业务耗时为 0。构建任务自身耗时偏高的内部环节（编译 / 依赖安装等）日志未取到，待补齐。该构建阶段偏离把相关样本执行时长抬到 142.4 ~ 182.2 min，是本仓当日执行时长超标（P90 80.5 min，超过 60 min 硬红线）的主要共性成因。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 66058,
+            "title": "",
+            "text": "除共性外，本样本属「指标外型」：各阶段单列耗时均达标（构建 9.0 min、测试 51.2 min；构建排队 0.6 min、测试排队 0.5 min），但三阶段关键路径未覆盖全部执行时长（64.9 min），超出部分由测试阶段内并行分片任务及未纳入指标的其他任务占用（无重试、无非业务耗时）。用例范围：本次选中 e2e 测试目标 4 个（test_kimi_k3.py、test_mtp_qwen3_next.py、test_deepseek_v4.py、test_qwen_gdn_recoverssm.py），实测 pytest 批次 4 个（0:12:54 通过 9 条、0:12:36 通过 2 条、0:11:38 通过 2 条、0:07:48 通过 2 条），属四卡 e2e 用例自身执行耗时；未命中资源 / 镜像 / 下载类基础设施异常。"
+          },
+          {
+            "runNumber": 65702,
+            "title": "",
+            "text": "除共性外，本样本属「指标外型」：各阶段单列耗时均达标（构建 13.9 min、测试 48.6 min；构建排队 0.4 min、测试排队 0.7 min），但三阶段关键路径未覆盖全部执行时长（69.6 min），超出部分由测试阶段内并行分片任务及未纳入指标的其他任务占用（无重试、无非业务耗时）。用例范围：本次选中 e2e 测试目标 2 个（one_card/_310p/test_qwen35_dense_model_310p.py、test_vl_model_310p.py），实测 pytest 批次 2 个（0:11:37 通过 2 条、0:04:20 通过 1 条），属单卡 310p e2e 用例自身执行耗时；未命中资源 / 镜像 / 下载类基础设施异常。"
+          }
+        ],
+        "advice": "① 对构建任务 cpu-ut (vllm@v0.34.0) 的长耗时（当日 60.2 ~ 104.0 min，基线 15.4 min）做子步骤级拆解，定位编译 / 依赖安装等耗时集中环节，评估并行化、缓存或增量复用优化。\n② 补齐构建阶段的子任务与日志明细采集，使构建阶段偏离可归因到具体步骤，而非停留在任务级。\n③ 对当日出现的「指标外型」样本补齐阶段内并行任务耗时采集，明确未被构建 / 测试关键路径覆盖的任务构成，减少无法归因的执行时长。\n④ 复核构建任务 cpu-ut 的时长基线（现基线 15.4 min）是否需按实测固有耗时修正，避免同类执行被反复判定为偏离。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-27",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

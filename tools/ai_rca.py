@@ -231,12 +231,232 @@ def normalize_summary(ai):
     return {"commons": out, "specials": specials, "advice": ai.get("advice") or ""}
 
 
+def _align_fix(blk, r):
+    """AI 的标题 / 建议是自由文本，可能仍按旧「空档」口径写成「平台未派发任务的时段」。
+    若该仓样本已有 stageAlign 重试证据，标题再这么说就与正文的「发生重试」自相矛盾，
+    故按执行号逐条核验后改回重试叙说；顺带收敛残留断句标点、清掉被掏空的条目。"""
+    try:
+        import refresh_retry as R
+    except Exception:
+        return 0
+    by_run = {}
+    for s in (r.get("samples") or []):
+        al = ((s.get("cls") or {}).get("logRca") or {}).get("stageAlign")
+        by_run[s.get("runNumber")] = al or []
+    n = R.retext_summary_align(blk, by_run, repo_align=any(by_run.values()))
+    return n + R.drop_empty(blk)
+
+
+CONCL_CUE = (r"(?:判定|整合结论|结论|成因|主因|根因|关键成因|主要偏离|日志取证|日志侧|"
+             r"日志(?:中|里)?未(?:命中|发现|检出|出现)|"
+             r"未见|未检出|未发现|未命中|用例范围|用例[/／·]?改动范围|本次改动|本次命中|并列证据|待补齐)")
+# 结论归类：同一类（同一件事）并成一条，不同类各成一条。顺序敏感（专属词在前）
+CONCL_CATS = [
+    ("none", r"^(?:日志(?:中|里)?未|未见|未检出|未发现|未命中|未取到|无异常|不存在)"),
+    ("scope", r"^(?:用例[/／·]?改动范围|用例范围|用例集|改动范围|本次改动|本次命中|用例)"),
+    ("todo", r"^(?:待补齐|待补|需补齐)"),
+    ("cause", r"^(?:成因|主因|根因|关键成因|日志取证|日志侧|并列证据|证据)"),
+    ("verdict", r"^(?:判定|整合结论|结论|主要偏离)"),
+]
+_CONCL_SEP = re.compile(r"[。；;]\s*(?=" + CONCL_CUE + r")")
+_CONCL_ENUM = re.compile(r"(?=[\u2460-\u2473])")
+_CONCL_HEAD = re.compile(r"^[\s。；;、，,：:\-—\u2460-\u2473]+")
+_CONCL_TAIL = re.compile(r"[\s。；;、，,]+$")
+_CONCL_LABEL = re.compile(r"^(?:整合|结论|判定|分析|汇总)$")
+
+
+def _c_clean(s):
+    return _CONCL_TAIL.sub("", _CONCL_HEAD.sub("", str(s or ""))).strip()
+
+
+def _c_cat(s):
+    t = _CONCL_HEAD.sub("", str(s or ""))
+    for name, pat in CONCL_CATS:
+        if re.match(pat, t):
+            return name
+    return None
+
+
+def _c_join(a, b):
+    a, b = _c_clean(a), _c_clean(b)
+    if not a:
+        return b
+    if not b:
+        return a
+    return a + "；" + b
+
+
+def _c_short(s):
+    return len(s) < 8 and not re.search(r"\d", s)
+
+
+def split_conclusion(text):
+    """结论单段 → 逐点，口径「同一件事归并成一条，不相干的事各成一条」：
+    ① 按「。；」+ 结构引导词（判定 / 成因 / 未见 / 用例·改动范围 / 待补齐）切句；
+    ② 点内 ①②③ 枚举各自成条（引导语并进 ①）；
+    ③ 同一引导词的句子并回同一条，不同类各留一条；
+    ④ 纯标签残句（「整合」「结论」）丢弃，同义重复条目去重。
+    与 out/html/community.html 的 splitConcl 同口径，两处改动需同步。"""
+    t = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not t:
+        return []
+    raw = []
+    for chunk in _CONCL_SEP.split(t):
+        if not chunk.strip():
+            continue
+        items = [x for x in _CONCL_ENUM.split(chunk) if x.strip()]
+        if len(items) > 1:
+            raw.append((_c_cat(chunk), _c_clean(items[0] + items[1]), True))
+            for it in items[2:]:
+                raw.append((None, _c_clean(it), True))
+        else:
+            raw.append((_c_cat(chunk), _c_clean(chunk), False))
+
+    out, seen = [], {}
+    for cat, txt, is_enum in raw:
+        if not txt:
+            continue
+        if is_enum:
+            out.append({"cat": cat, "text": txt})
+            continue
+        if cat and cat in seen:
+            i = seen[cat]
+            out[i]["text"] = _c_join(out[i]["text"], txt)
+        else:
+            out.append({"cat": cat, "text": txt})
+            if cat:
+                seen[cat] = len(out) - 1
+
+    fixed, pend = [], ""
+    for it in out:
+        txt = _c_clean(it["text"])
+        if not txt:
+            continue
+        if pend:
+            txt, pend = _c_join(pend, txt), ""
+        if _c_short(txt) and not it["cat"]:
+            if _CONCL_LABEL.match(txt) or len(txt) <= 3:
+                continue
+            if fixed:
+                fixed[-1]["text"] = _c_join(fixed[-1]["text"], txt)
+            else:
+                pend = _c_join(pend, txt)
+            continue
+        fixed.append({"cat": it["cat"], "text": txt})
+    if pend and fixed:
+        fixed[-1]["text"] = _c_join(fixed[-1]["text"], pend)
+
+    texts = [x["text"] for x in fixed if x["text"]]
+    return [s for i, s in enumerate(texts)
+            if not (len(s) >= 10 and any(j != i and s in o for j, o in enumerate(texts)))]
+
+
+def merge_points(points):
+    """AI 已给多点时只做同义归并（互为包含的近似重复），不重排、不再拆。"""
+    out = []
+    for p in (points or []):
+        p = _c_clean(p)
+        if not p:
+            continue
+        for i, q in enumerate(out):
+            if p in q or q in p:
+                if len(p) > len(q):
+                    out[i] = p
+                break
+        else:
+            out.append(p)
+    return out
+
+
+# ---- 去掉 AI 文案里的内部字段名 ----------------------------------------------
+# 模型看到喂进去的 logs 键名（stageAlign / nonBusiness / business / scopeSummary /
+# logConclusion）后，常把键名原样抄进结论，如「无阶段重试（stageAlign 为空）」
+# 「（nonBusiness、stageAlign 均为空）」。这些是程序字段，读看板的人不该看到，
+# 统一洗成「未见阶段重试 / 无非业务耗时」这类人话。
+_TERM_FIELDS = r"(?:stageAlign|nonBusiness|business|scopeSummary|logConclusion)"
+_TERM_ANY = re.compile(r"stageAlign|nonBusiness|business|scopeSummary|logConclusion")
+_TERM_PAREN = re.compile(r"[（(]([^（）()]{0,160})[）)]")
+_TERM_EMPTY_INLINE = re.compile(
+    r"(?:日志侧|日志取证|日志中|日志)?\s*" + _TERM_FIELDS
+    + r"(?:\s*[、与和/]\s*" + _TERM_FIELDS + r")*\s*(?:均|都)?\s*(?:为|是)?\s*空\s*[，,、；;]?\s*")
+_TERM_EMPTY_WITH_NOTE = re.compile(
+    r"(?:日志侧|日志取证|日志中|日志)?\s*" + _TERM_FIELDS
+    + r"(?:\s*[、与和/]\s*" + _TERM_FIELDS + r")*\s*(?:均|都)?\s*(?:为|是)?\s*空\s*([（(][^（）()]*[）)])")
+_TERM_MAP = [("scopeSummary", "用例与改动范围"), ("logConclusion", "日志结论"),
+             ("nonBusiness", "非业务耗时"), ("stageAlign", "阶段重试"),
+             ("business", "用例与改动范围")]
+_LEAD_WORDS = ("日志取证", "日志侧", "日志中", "日志")
+# 「（日志取证、无重试…）」：字段名删掉后只剩引导词，前面这个顿号也要一并去掉
+_LEAD_CLEAN = re.compile(r"[（(]\s*(?:日志取证|日志侧|日志中|日志)\s*[、，,]\s*")
+
+
+def _term_fix_paren(m):
+    inner = m.group(1)
+    if not _TERM_ANY.search(inner):
+        return m.group(0)
+    keep = []
+    for part in re.split(r"[，,、；;]", inner):
+        if not part.strip():
+            continue
+        q = re.sub(_TERM_FIELDS + r"(?:\s*[、与和/]\s*" + _TERM_FIELDS + r")*", "", part).strip()
+        q = re.sub(r"^(?:均|都)\s*(?:为|是)?\s*", "", q).strip()
+        if not q or re.fullmatch(r"[为是空\s、，,]+", q):
+            continue
+        if q in _LEAD_WORDS:        # 只剩引导词的残段（「日志取证」）直接丢
+            continue
+        keep.append(q)
+    return ("（" + "、".join(keep) + "）") if keep else ""
+
+
+def sanitize_terms(text):
+    """把结论/汇总文案里的内部字段名洗成人话；整句只剩字段的括号直接去掉。"""
+    s = str(text or "")
+    s2 = _LEAD_CLEAN.sub("（", s)     # 已洗过的历史文案里可能残留「（日志取证、」
+    if not _TERM_ANY.search(s) and s2 == s:
+        return s
+    s = s2
+    s = _TERM_PAREN.sub(_term_fix_paren, s)                   # ① 括号里只讲字段的去掉
+    s = _TERM_EMPTY_WITH_NOTE.sub(lambda m: m.group(1), s)    # ② 「stageAlign 为空（未见阶段重试）」→ 保留人话
+    s = _TERM_EMPTY_INLINE.sub("", s)                         # ③ 内联「stageAlign 为空、」删掉
+    for k, v in _TERM_MAP:                                    # ④ 残留键名换中文
+        s = s.replace(k, v)
+    s = re.sub(r"[（(]\s*[）)]", "", s)
+    s = re.sub(r"[，,、；;]\s*[，,、；;]+", lambda m: m.group(0)[0], s)
+    s = re.sub(r"[，,、；;]\s*([。；;])", r"\1", s)
+    s = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return s.strip()
+
+
+def sanitize_summary(blk):
+    """对 aiSummary（commons / specials / advice）逐条洗字段名，返回改动条数。"""
+    n = 0
+    for it in (blk.get("commons") or []):
+        t = sanitize_terms(it.get("text"))
+        if t != (it.get("text") or ""):
+            it["text"] = t
+            n += 1
+    for it in (blk.get("specials") or []):
+        for k in ("title", "text"):
+            t = sanitize_terms(it.get(k))
+            if t != (it.get(k) or ""):
+                it[k] = t
+                n += 1
+    t = sanitize_terms(blk.get("advice"))
+    if t != (blk.get("advice") or ""):
+        blk["advice"] = t
+        n += 1
+    return n
+
+
 def _apply_into(r, res):
     """把单仓 AI 结论应用到该仓节点（不改文件），返回覆盖样本数。"""
     ai = res.get("aiSummary")
     # 跨样本共性（分点）/ 个别问题（带加粗标题）/ 建议
     if ai:
         r["aiSummary"] = normalize_summary(ai)
+        sanitize_summary(r["aiSummary"])
+        _align_fix(r["aiSummary"], r)
     # 单样本整合结论（逐点）
     by_run = {str(s.get("runNumber")): s for s in (res.get("samples") or [])}
     n_ok = 0
@@ -247,8 +467,20 @@ def _apply_into(r, res):
         c = s.setdefault("cls", {})
         pts = a.get("points")
         if not pts and a.get("conclusion"):
+            # 早期只写单段 conclusion 的，按「同一件事归并、不相干拆开」重建逐点
             pts = [a["conclusion"]]
-        c["ai"] = {"points": [p for p in (pts or []) if p], "confidence": a.get("confidence") or "中"}
+        pts = [sanitize_terms(p) for p in (pts or []) if p]
+        if len(pts) == 1:
+            sp = split_conclusion(pts[0])
+            pts = sp if len(sp) > 1 else pts
+        elif len(pts) > 1:
+            pts = merge_points(pts)
+            if len(pts) == 1:
+                # 归并后若只剩一条（原本互为重复），再按结构拆一次
+                sp = split_conclusion(pts[0])
+                if len(sp) > 1:
+                    pts = sp
+        c["ai"] = {"points": pts, "confidence": a.get("confidence") or "中"}
         n_ok += 1
     return n_ok
 
