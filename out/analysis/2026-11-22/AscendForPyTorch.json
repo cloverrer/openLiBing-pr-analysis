@@ -906,9 +906,21 @@
          "retries": 1,
          "basis": "wave",
          "enqueue": "11-22 23:25:58",
-         "nLate": 2,
+         "nLate": 1,
          "delay": 96.9,
          "criticalPath": 69.0,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 89.0,
+         "retried": [
+          {
+           "name": "UT_inductor_03",
+           "olJob": "UT_inductor_03/JOB_UT",
+           "enq": "11-23 01:02:50",
+           "pend": 0.4,
+           "dur": 60.8
+          }
+         ],
          "lateMax": {
           "name": "UT_inductor_03",
           "olJob": "UT_inductor_03/JOB_UT",
@@ -999,7 +1011,7 @@
        "business": "用例/改动范围：命中用例文件 35 个；实测执行用例 48 条，最长 11m18s。",
        "conclusion": {
         "code": "stage_retry",
-        "text": "测试阶段被平台重试 1 次，属非业务耗时；用例/改动范围：命中用例文件 35 个；实测执行用例 48 条，最长 11m18s。",
+        "text": "测试阶段被平台重试 1 次，重试多耗时约 1h 29m 00s，属非业务耗时；用例/改动范围：命中用例文件 35 个；实测执行用例 48 条，最长 11m18s。",
         "needAi": true
        },
        "generatedAt": "2026-11-27 11:48:46"
@@ -1007,7 +1019,7 @@
       "ai": {
        "points": [
         "判定：测试阶段 68.6 min（基线 54.9 min，超出 +25%），为当日该样本唯一明显偏离阶段；构建 5.8 / 构建排队 0.2 / 测试排队 0.4 / 检查 0.7 / 其他 0.9 min 均达标。",
-        "成因：测试阶段关键路径为 UT_inductor 系列分片（最长 UT_inductor_04 68.6 min），分片内单用例耗时过久，最慢用例均为 _inductor/triton_experimental 下的实验用例（test_reduction_shape 11m18s、test_native_batch_norm_saved_stats 11m29s/10m55s）；另本次 UT 阶段被平台重试 1 次，带来额外非业务耗时。",
+        "成因：测试阶段关键路径为 UT_inductor 系列分片（最长 UT_inductor_04 68.6 min），分片内单用例耗时过久，最慢用例均为 _inductor/triton_experimental 下的实验用例（test_reduction_shape 11m18s、test_native_batch_norm_saved_stats 11m29s/10m55s）；另本次 UT 阶段被平台重试 1 次，重试多耗时约 1h 29m 00s，带来额外非业务耗时。",
         "用例范围：命中用例文件 35 个，实测执行用例 48 条，最长 11m18s。未发现资源排队、依赖下载/镜像类异常，也无 ≥180s 长空档。结论：测试阶段偏离由 triton_experimental 实验用例固有耗时主导，叠加一次平台重试，属业务用例与平台重试共同作用，非资源/基础设施异常。"
        ],
        "confidence": "中"
@@ -4842,7 +4854,7 @@
      {
       "runNumber": 8342,
       "title": "UT 阶段被平台重试 1 次",
-      "text": "本次 UT 阶段被平台重试 1 次，最晚入队任务为 UT_inductor_03（11-23 01:02:50 才入队），带来额外非业务耗时；除共性外，该重试是 #8342 测试阶段进一步拉长的原因。"
+      "text": "本次 UT 阶段被平台重试 1 次，重试多耗时约 1h 29m 00s，最晚入队任务为 UT_inductor_03（11-23 01:02:50 才入队），带来额外非业务耗时；除共性外，该重试是 #8342 测试阶段进一步拉长的原因。"
      },
      {
       "runNumber": 8300,

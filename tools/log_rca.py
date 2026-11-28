@@ -25,6 +25,7 @@ import json
 import time
 import subprocess
 import datetime
+from collections import deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -49,6 +50,10 @@ DL_CMD = re.compile(r"\b(wget|curl)\b.*?(https?://\S+)")
 # 平台重试记号：GitCode 把任务重新放回队列执行时会打印一次 `[Manual Retry]` 横幅，
 # 并重新申请一次 runner。出现次数即该任务被平台重试的次数。
 MANUAL_RETRY = re.compile(r"\[Manual Retry\]")
+# 平台「排队超时」：GitCode 任务首轮排队到上限仍未拿到执行机，会打印 `任务排队超时 / Queued timeout`
+# 并被判失败，随后由人工/平台重试。命中该记号即说明本阶段的重试由资源排队（执行机不足）引起，
+# 而非任务自身用例失败重跑——这类重试不能只报一个增量数字，必须直白给出排队→重试的时间线。
+QUEUE_TIMEOUT = re.compile(r"排队超时|Queued timeout")
 # job 级日志文件名：现行 `<jobName>__<id>.job.log`，早期 `<jobName>__<id>.log`；
 # step 日志为 `__<id>__sX_….step.log`（id 后紧跟 `__`，不会被该正则命中）。
 JOBLOG_RE = re.compile(r"__([0-9a-f]{32}|\d+)(?:\.job)?\.log$")
@@ -616,6 +621,9 @@ STAGE_LATE_MIN = 5.0    # 同一原生阶段内任务的入队时间极差 >= �
 RETRY_MIN_DUR = 1.0     # 判定为重试的那个任务执行时长 >= 该值(min) 才认作重试，用于排除流水线
                         # 末尾天然晚入队的收尾标记类小任务（query_pipeline 0.1 / Test_finish
                         # 0.2 / ci-gate 0.4 min），它们入队晚但没有重新执行任何实质工作
+QUEUE_CAUSED_PEND_MIN = 30.0   # 被重试任务自身的排队时长 >= 该值(min)：无日志佐证时，兜底判定为
+                              # 「资源排队导致的重试」（正常失败重跑的排队量级在 1 min 内，30 min
+                              # 只可能来自执行机长时间短缺）
 
 
 def gc_stage_key(name):
@@ -688,7 +696,78 @@ def native_run_retry(run_json):
     return ("GitHub run_attempt=%d（该 workflow 被 Re-run，全部 job 重跑过一次）" % n) if n > 1 else None
 
 
-def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
+def _dur_text(mins):
+    """分钟 → 直白时长（如 12m 18s / 1h 02m 05s / 45s），不带小数。"""
+    s = int(round(abs(mins) * 60))
+    h, r = divmod(s, 3600)
+    m, sec = divmod(r, 60)
+    if h:
+        return "%dh %02dm %02ds" % (h, m, sec)
+    if m:
+        return "%dm %02ds" % (m, sec)
+    return "%ds" % sec
+
+
+def _retry_delta_min(is_gitcode, rows, ent, span):
+    """GitCode 重试增量（仅用于「非排队导致」的重试）：预估值 = 单次执行的「理论关键路径」，
+    增量 = 阶段真实跨度 span − 预估值。
+
+    仅适配 GitCode（只有它落了 depends_on，能识别同阶段串行/并行）。非 GitCode 或缺 span 返回 None。
+    口径（与业务确认一致）：单次执行理论耗时 = 各任务的 max(排队 + 执行)；并行阶段（无依赖）取
+    各节点权重的最大者，串行阶段取依赖 DAG 最长路径之和。「排队导致的重试」不走这里（见
+    stage_alignment 的 queueCaused），直接给时间线文案，不报增量数字。
+    """
+    if not is_gitcode or span is None:
+        return None
+    nodes = {}
+    for r in ent:
+        nodes.setdefault(r["ol"], r)
+    if not nodes:
+        return None
+    w = {ol: (r["olRec"]["dur"] + r["olRec"]["pend"]) for ol, r in nodes.items()}
+    name2ol = {}
+    for r in rows:
+        name2ol.setdefault(str(r.get("name")), r["ol"])
+    adj = {ol: [] for ol in w}
+    indeg = {ol: 0 for ol in w}
+    for ol, r in nodes.items():
+        for d in r.get("dep") or []:
+            pol = name2ol.get(str(d))
+            if pol and pol in w and pol != ol:
+                adj[pol].append(ol)
+                indeg[ol] += 1
+    q = deque([ol for ol in w if indeg[ol] == 0])
+    best = dict(w)
+    seen = 0
+    while q:
+        u = q.popleft()
+        seen += 1
+        for v in adj[u]:
+            if best[u] + w[v] > best[v]:
+                best[v] = best[u] + w[v]
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    pred = max(best.values()) if seen == len(w) else max(w.values())
+    return round(span - pred, 1)
+
+
+def _queue_retry_narr(stage_nm, retried, timeout_evidenced):
+    """「资源排队导致的重试」单句：直白给出任务—入队—排队—执行的时间线，不报增量数字。
+    timeout_evidenced=True（日志命中「排队超时」）时点名「排队超时」，否则只说「资源排队」。"""
+    reason = "排队超时" if timeout_evidenced else "资源排队"
+    names = [r["name"] for r in retried]
+    span_txt = ("%s ~ %s" % (names[0], names[-1])) if len(names) > 1 else names[0]
+    pends = sorted(r["pend"] for r in retried)
+    durs = sorted(r["dur"] for r in retried)
+    def rng(v):
+        return str(v[0]) if v[0] == v[-1] else ("%s ~ %s" % (v[0], v[-1]))
+    return ("%s阶段 %s 共 %d 个任务因%s被平台重试：重试任务于 %s 重新入队、排队 %s min，"
+            "执行 %s min，属非业务耗时"
+            % (stage_nm, span_txt, len(retried), reason, retried[0]["enq"], rng(pends), rng(durs)))
+
+
+def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None, qto_ids=None):
     """原生阶段重试对齐（三平台统一口径）：以平台返回的原生阶段为单位，判定该阶段是否发生
     「任务被平台重新执行」的重试。不再按平台关键字子分组——openLiBing 侧按关键字归类的
     build / test / check 并非流水线真实阶段，据此判定会被误导，一律以前端抓到的原生阶段为准。
@@ -701,10 +780,16 @@ def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
       ③ 日志重试记号：任务 job 日志里出现 >= 1 次 `[Manual Retry]`（次数即重试次数）。
 
     retry_ids: {任务 id: 重试次数}，取自已抓取的 job 日志（②③ 需要用真实阶段跨度 / 日志记号）。
+    qto_ids: {任务 id}，job 日志中命中「排队超时」的任务——用于识别「本阶段的重试由资源排队
+             （执行机不足）引起」，此类重试不给增量数字，改为直白的时间线文案。
     入队时刻取自 openLiBing 任务 startTime（job.startTime = 入队），按 jobName 映射到阶段内任务。
     """
     om = _ol_enq(jobs)
     retry_ids = retry_ids or {}
+    qto_ids = qto_ids or set()
+    # 仅 GitCode 落了 depends_on（作为识别同阶段串行/并行的原生依据），重试增量也只对 GitCode 测算
+    is_gitcode = any("depends_on" in b for st in (run_json.get("stages") or [])
+                     for b in (st.get("jobs") or []))
     out = []
     for st in run_json.get("stages") or []:
         jl = st.get("jobs") or []
@@ -759,16 +844,18 @@ def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
                 if (r["olRec"]["enq"] - e0) / 60.0 >= STAGE_LATE_MIN
                 and r["olRec"]["dur"] >= RETRY_MIN_DUR
                 and not (_serial_dep(r) and not paused)]
-        top, basis = None, None
+        top, basis, retried_rows = None, None, []
         if late:                                              # ① 入队时间错开
+            retried_rows = list(late)
             top, basis = max(late, key=lambda r: r["olRec"]["enq"]), "wave"
         elif key and len(ent) == 1 and len(rows) == 1 and span is not None:   # ② 单任务阶段跨度错配
             r0 = ent[0]
             if span - (r0["olRec"]["pend"] + r0["olRec"]["dur"]) >= STAGE_LATE_MIN:
-                top, basis = r0, "span"
+                top, basis, retried_rows = r0, "span", [r0]
         if top is None:                                       # ③ 日志重试记号
             marked = [r for r in ent if (retry_ids.get(str(r.get("id"))) or 0) > 0]
             if marked:
+                retried_rows = list(marked)
                 top, basis = max(marked, key=lambda r: retry_ids.get(str(r.get("id"))) or 0), "log"
         if top is None:
             continue
@@ -776,14 +863,34 @@ def stage_alignment(run_json, dev_keys, jobs=None, retry_ids=None):
         # 重试次数取该阶段内任务的最大日志记号数（重试过的那个任务即代表本阶段的重试）
         n_retry = max([retry_ids.get(str(r.get("id"))) or 0 for r in ent] + [0])
         occ = round(pen["pend"] + pen["dur"], 1)
+        # 被平台重试的任务清单：同一 openLibing 任务在原生阶段里以「父 job(steps=0)+子 job」两行
+        # 出现（ol 相同），按 ol 去重；并行阶段可能有多个任务各自重试，逐个落盘供页面标注。
+        retried, seen_ol = [], set()
+        for r in sorted(retried_rows, key=lambda r: -(r["olRec"]["enq"])):
+            if r["ol"] in seen_ol:
+                continue
+            seen_ol.add(r["ol"])
+            rec = r["olRec"]
+            retried.append({"name": r["name"], "olJob": r["ol"],
+                            "enq": fmt_hm(rec["enq"]),
+                            "pend": round(rec["pend"], 1), "dur": round(rec["dur"], 1)})
+        # 是否「资源排队导致的重试」：首轮排队超时被平台重试（日志命中「排队超时」），或被重试
+        # 任务自身排队就已超长（无日志佐证时的兜底）。命中则不给增量数字，改为时间线文案。
+        qc_ev = bool(qto_ids and ({str(r.get("id")) for r in retried_rows} & qto_ids))
+        qc = qc_ev or bool(retried and min(x["pend"] for x in retried) >= QUEUE_CAUSED_PEND_MIN)
+        stage_nm = KEY2NAME.get(key, st.get("name"))
         out.append({"stage": st.get("name"), "key": key,
                     "span": span,
                     "waveSpan": round((max(r["end"] for r in rows) - e0) / 60.0, 1),
                     "occ": occ,
                     "retries": n_retry or None, "basis": basis,
-                    "enqueue": fmt_hm(e0), "nLate": len(late),
+                    "enqueue": fmt_hm(e0), "nLate": len(retried),
                     "delay": round((pen["enq"] - e0) / 60.0, 1),
                     "criticalPath": max(r["dur"] for r in rows),
+                    "queueCaused": qc,
+                    "queueNarr": _queue_retry_narr(stage_nm, retried, qc_ev) if qc else None,
+                    "deltaMin": None if qc else _retry_delta_min(is_gitcode, rows, ent, span),
+                    "retried": retried,
                     "lateMax": {"name": top["name"], "olJob": top["ol"],
                                 "enq": fmt_hm(pen["enq"]), "pend": round(pen["pend"], 1),
                                 "dur": round(pen["dur"], 1)},
@@ -963,6 +1070,24 @@ def retry_ids_in(run_dir):
     return ids
 
 
+def queue_timeout_ids(run_dir):
+    """{任务 id}：job 级日志中出现「排队超时 / Queued timeout」的任务集合。
+
+    命中即说明该任务的这轮执行是被「排队超时」判失败后重试的——重试由资源排队引起，
+    不是任务自身失败重跑。与 `retry_ids_in` 一样扫全量已缓存 job 日志，不局限于选中任务。
+    """
+    ids = set()
+    logd = os.path.join(run_dir, "logs")
+    for f in (os.listdir(logd) if os.path.isdir(logd) else []):
+        m = JOBLOG_RE.search(f)
+        if not m:
+            continue
+        if any(r["ts"] and QUEUE_TIMEOUT.search(body(r["raw"]))
+               for r in rows_of(os.path.join(logd, f))):
+            ids.add(m.group(1))
+    return ids
+
+
 def collect_files(run_dir, job_id):
     d = os.path.join(run_dir, "logs")
     if not os.path.isdir(d):
@@ -1074,7 +1199,8 @@ def process_sample(sample, project, run_id, run_number, jobs_per_stage, dry, pla
     for j in res["jobs"]:
         if j.get("jobId"):
             j["retryCount"] = max(j.get("retryCount") or 0, retry_ids.get(str(j["jobId"])) or 0)
-    res["stageAlign"] = stage_alignment(run_json, set(keys), sample.get("jobs"), retry_ids)
+    res["stageAlign"] = stage_alignment(run_json, set(keys), sample.get("jobs"), retry_ids,
+                                        queue_timeout_ids(run_dir))
     for j in res["jobs"]:
         for s in j["signals"]:
             res["nonBusiness"].append(dict(s, job=j["jobName"]))
@@ -1091,12 +1217,17 @@ INFRA_KINDS = {"phase_slow", "gap_slow"}
 
 
 def retry_text(a):
-    """重试阶段单句：只给平台重试次数，不再展示阶段跨度 / 任务执行+等待的对照。"""
+    """重试阶段单句：给出平台重试次数；GitCode 另附「重试多耗时」增量（span − 预估关键路径）。
+    「排队导致的重试」直接给时间线文案（不给增量数字），避免把资源短缺错说成重试开销。"""
+    if a.get("queueNarr"):
+        return a["queueNarr"]
     nm = KEY2NAME.get(a.get("key"), a.get("stage"))
     core = ("%s阶段被平台重试 %d 次" % (nm, a["retries"])) if a.get("retries") \
         else ("%s阶段发生重试" % nm)
+    d = a.get("deltaMin")
+    dtail = ("，重试多耗时约 %s" % _dur_text(d)) if (d is not None and d > 0) else ""
     tail = "（%s 佐证）" % a["nativeRetry"] if a.get("nativeRetry") else ""
-    return core + "，属非业务耗时" + tail
+    return core + dtail + "，属非业务耗时" + tail
 
 
 def conclude(jobs, nbs, align=None, biz=None, runretry=None):

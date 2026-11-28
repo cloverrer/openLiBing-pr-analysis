@@ -624,6 +624,18 @@
          "nLate": 1,
          "delay": 259.2,
          "criticalPath": 6.3,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 259.3,
+         "retried": [
+          {
+           "name": "sca-pr",
+           "olJob": "sca-pr",
+           "enq": "11-24 16:01:43",
+           "pend": 0.2,
+           "dur": 6.3
+          }
+         ],
          "lateMax": {
           "name": "sca-pr",
           "olJob": "sca-pr",
@@ -669,7 +681,7 @@
        "runRetry": null,
        "conclusion": {
         "code": "stage_retry",
-        "text": "检查阶段被平台重试 1 次，属非业务耗时",
+        "text": "检查阶段被平台重试 1 次，重试多耗时约 4h 19m 18s，属非业务耗时",
         "needAi": true
        },
        "generatedAt": "2026-11-27 09:34:04"
@@ -1193,7 +1205,7 @@
       "runs": [
        218
       ],
-      "text": "检查阶段被平台重试 1 次：sca-pr 任务重新入队、入队时间显著偏晚，属非业务耗时。"
+      "text": "检查阶段被平台重试 1 次（重试多耗时约 4h 19m 18s）：sca-pr 任务重新入队、入队时间显著偏晚，属非业务耗时。"
      },
      {
       "runs": [
@@ -1752,9 +1764,28 @@
          "retries": 1,
          "basis": "log",
          "enqueue": "11-25 09:19:40",
-         "nLate": 0,
+         "nLate": 2,
          "delay": 0.0,
          "criticalPath": 16.6,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 666.8,
+         "retried": [
+          {
+           "name": "UT-pool",
+           "olJob": "UT-pool",
+           "enq": "11-25 09:19:40",
+           "pend": 0.4,
+           "dur": 10.8
+          },
+          {
+           "name": "ST_pool",
+           "olJob": "ST_pool",
+           "enq": "11-25 09:19:40",
+           "pend": 0.6,
+           "dur": 16.6
+          }
+         ],
          "lateMax": {
           "name": "UT-pool",
           "olJob": "UT-pool",
@@ -1807,7 +1838,7 @@
       "ai": {
        "points": [
         "判定：执行时长 85.3 min（基线 32.3 min），各阶段耗时与资源排队均在自身基线内（测试 16.6、检查 1.0、其他 2.2 min），属「指标外型」。",
-        "主因：测试阶段被平台重试 1 次，造成测试阶段内长时间无任务执行的等待空档，属非业务耗时；日志未命中资源/镜像/下载类基础设施异常。"
+        "主因：测试阶段被平台重试 1 次，重试多耗时约 11h 06m 48s，造成测试阶段内长时间无任务执行的等待空档，属非业务耗时；日志未命中资源/镜像/下载类基础设施异常。"
        ],
        "confidence": "中"
       }
@@ -3335,7 +3366,7 @@
      {
       "runNumber": 847,
       "title": "测试阶段被平台重试",
-      "text": "各阶段耗时与资源排队均在自身基线内，执行时长 85.3 min 主要来自测试阶段被平台重试 1 次造成的等待空档，属「指标外型」、非业务耗时。"
+      "text": "各阶段耗时与资源排队均在自身基线内，执行时长 85.3 min 主要来自测试阶段被平台重试 1 次（重试多耗时约 11h 06m 48s）造成的等待空档，属「指标外型」、非业务耗时。"
      },
      {
       "runNumber": 840,
@@ -8186,9 +8217,21 @@
          "retries": 2,
          "basis": "span",
          "enqueue": "11-25 09:05:41",
-         "nLate": 0,
+         "nLate": 1,
          "delay": 0.0,
          "criticalPath": 38.4,
+         "queueCaused": true,
+         "queueNarr": "测试阶段 UT-pool 共 1 个任务因资源排队被平台重试：重试任务于 11-25 09:05:41 重新入队、排队 35.3 min，执行 38.4 min，属非业务耗时",
+         "deltaMin": null,
+         "retried": [
+          {
+           "name": "UT-pool",
+           "olJob": "UT-pool",
+           "enq": "11-25 09:05:41",
+           "pend": 35.3,
+           "dur": 38.4
+          }
+         ],
          "lateMax": {
           "name": "UT-pool",
           "olJob": "UT-pool",
@@ -8234,7 +8277,7 @@
        "runRetry": null,
        "conclusion": {
         "code": "stage_retry",
-        "text": "测试阶段被平台重试 2 次，属非业务耗时",
+        "text": "测试阶段 UT-pool 共 1 个任务因资源排队被平台重试：重试任务于 11-25 09:05:41 重新入队、排队 35.3 min，执行 38.4 min，属非业务耗时",
         "needAi": true
        },
        "generatedAt": "2026-11-27 09:34:17"

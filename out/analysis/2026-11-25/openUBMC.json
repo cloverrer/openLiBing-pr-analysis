@@ -1291,6 +1291,18 @@
          "nLate": 1,
          "delay": 27.1,
          "criticalPath": 17.1,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 25.8,
+         "retried": [
+          {
+           "name": "Test_ut",
+           "olJob": "CI门禁/Test_ut",
+           "enq": "11-25 16:14:03",
+           "pend": 1.8,
+           "dur": 11.0
+          }
+         ],
          "lateMax": {
           "name": "Test_ut",
           "olJob": "CI门禁/Test_ut",
@@ -3465,6 +3477,18 @@
          "nLate": 1,
          "delay": 37.0,
          "criticalPath": 17.8,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 39.5,
+         "retried": [
+          {
+           "name": "Test_arm_ut",
+           "olJob": "CI门禁/Test_arm_ut",
+           "enq": "11-25 16:14:13",
+           "pend": 1.8,
+           "dur": 13.4
+          }
+         ],
          "lateMax": {
           "name": "Test_arm_ut",
           "olJob": "CI门禁/Test_arm_ut",
@@ -3507,7 +3531,7 @@
       },
       "ai": {
        "points": [
-        "判定与主因：总时长 39.0 min，最大主因是测试（UT）阶段被平台重试 1 次。",
+        "判定与主因：总时长 39.0 min，最大主因是测试（UT）阶段被平台重试 1 次，重试多耗时约 39m 30s。",
         "其次：测试阶段自身耗时 CI/Test_arm_ut 执行 13.4 min 轻度偏离基线 8.35 min（+60%），属测试任务自身执行耗时；构建 3.8 min、检查 1.1 min 均达标。",
         "用例/改动范围：构建编译单元 2 个（入链接 2）；基础设施：日志侧未命中下载/镜像类基础设施异常。"
        ],
@@ -4077,7 +4101,7 @@
      {
       "runNumber": 128,
       "title": "测试阶段被平台重试 1 次",
-      "text": "测试（UT）阶段被平台重试 1 次，是总时长拉长到 39.0 min 的最大主因。"
+      "text": "测试（UT）阶段被平台重试 1 次，重试多耗时约 39m 30s，是总时长拉长到 39.0 min 的最大主因。"
      }
     ],
     "advice": "① 核查 CI 流水线对测试（UT）阶段任务的自动重试触发条件，定位并压降平台重试（#128）。② 评估测试任务 CI/Test_arm_ut（13.4 min）的耗时构成。"

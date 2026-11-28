@@ -1478,9 +1478,42 @@
          "retries": 1,
          "basis": "wave",
          "enqueue": "11-26 19:39:48",
-         "nLate": 8,
+         "nLate": 4,
          "delay": 106.8,
          "criticalPath": 74.7,
+         "queueCaused": true,
+         "queueNarr": "测试阶段 UT_inductor_01 ~ UT_inductor_04 共 4 个任务因排队超时被平台重试：重试任务于 11-26 21:26:38 重新入队、排队 43.6 ~ 45.3 min，执行 60.3 ~ 74.7 min，属非业务耗时",
+         "deltaMin": null,
+         "retried": [
+          {
+           "name": "UT_inductor_01",
+           "olJob": "UT_inductor_01/JOB_UT",
+           "enq": "11-26 21:26:38",
+           "pend": 45.2,
+           "dur": 62.1
+          },
+          {
+           "name": "UT_inductor_02",
+           "olJob": "UT_inductor_02/JOB_UT",
+           "enq": "11-26 21:26:38",
+           "pend": 45.0,
+           "dur": 74.7
+          },
+          {
+           "name": "UT_inductor_03",
+           "olJob": "UT_inductor_03/JOB_UT",
+           "enq": "11-26 21:26:38",
+           "pend": 45.3,
+           "dur": 60.3
+          },
+          {
+           "name": "UT_inductor_04",
+           "olJob": "UT_inductor_04/JOB_UT",
+           "enq": "11-26 21:26:38",
+           "pend": 43.6,
+           "dur": 64.0
+          }
+         ],
          "lateMax": {
           "name": "UT_inductor_01",
           "olJob": "UT_inductor_01/JOB_UT",
@@ -1577,7 +1610,7 @@
        "business": "用例/改动范围：命中用例文件 41 个；实测执行用例 41 条，最长 14m24s。",
        "conclusion": {
         "code": "stage_retry",
-        "text": "测试阶段被平台重试 1 次，属非业务耗时；用例/改动范围：命中用例文件 41 个；实测执行用例 41 条，最长 14m24s。",
+        "text": "测试阶段 UT_inductor_01 ~ UT_inductor_04 共 4 个任务因排队超时被平台重试：重试任务于 11-26 21:26:38 重新入队、排队 43.6 ~ 45.3 min，执行 60.3 ~ 74.7 min，属非业务耗时；用例/改动范围：命中用例文件 41 个；实测执行用例 41 条，最长 14m24s。",
         "needAi": true
        },
        "generatedAt": "2026-11-27 09:45:41"
@@ -1586,7 +1619,7 @@
        "points": [
         "排队超时：测试排队 45.3 min 明显偏离基线 2.95 min（超 5 min 红线 40.3 min），UT_inductor_01~04 四个测试任务同时排队约 45 min，属测试资源排队。",
         "任务执行超时：测试 74.7 min 明显偏离基线 58.5 min（超出 +28%）；单用例耗时过久 test_reduction_multi_output 15m02s、test_codecache 14m24s，属测试用例集执行耗时本身偏高。",
-        "测试阶段被平台重试 1 次，属非业务耗时。"
+        "测试阶段 UT_inductor_01 ~ UT_inductor_04 共 4 个任务因排队超时被平台重试：重试任务于 11-26 21:26:38 重新入队、排队 43.6 ~ 45.3 min，执行 60.3 ~ 74.7 min，属非业务耗时。"
        ],
        "confidence": "中"
       }
@@ -2789,9 +2822,21 @@
          "retries": 1,
          "basis": "wave",
          "enqueue": "11-26 10:03:31",
-         "nLate": 2,
+         "nLate": 1,
          "delay": 92.2,
          "criticalPath": 78.3,
+         "queueCaused": true,
+         "queueNarr": "测试阶段 UT_inductor_01 共 1 个任务因排队超时被平台重试：重试任务于 11-26 11:35:41 重新入队、排队 0.4 min，执行 55.7 min，属非业务耗时",
+         "deltaMin": null,
+         "retried": [
+          {
+           "name": "UT_inductor_01",
+           "olJob": "UT_inductor_01/JOB_UT",
+           "enq": "11-26 11:35:41",
+           "pend": 0.4,
+           "dur": 55.7
+          }
+         ],
          "lateMax": {
           "name": "UT_inductor_01",
           "olJob": "UT_inductor_01/JOB_UT",
@@ -2878,7 +2923,7 @@
        "business": "用例/改动范围：命中用例文件 31 个；实测执行用例 31 条，最长 10m49s。",
        "conclusion": {
         "code": "stage_retry",
-        "text": "测试阶段被平台重试 1 次，属非业务耗时；用例/改动范围：命中用例文件 31 个；实测执行用例 31 条，最长 10m49s。",
+        "text": "测试阶段 UT_inductor_01 共 1 个任务因排队超时被平台重试：重试任务于 11-26 11:35:41 重新入队、排队 0.4 min，执行 55.7 min，属非业务耗时；用例/改动范围：命中用例文件 31 个；实测执行用例 31 条，最长 10m49s。",
         "needAi": true
        },
        "generatedAt": "2026-11-27 09:46:13"
@@ -2886,7 +2931,7 @@
       "ai": {
        "points": [
         "任务执行超时：测试 77.7 min 明显偏离基线 58.5 min（超出 +33%）；测试排队 2.1 min 达标，与资源排队无关；单用例耗时过久 test_reduction_shape 11m47s、test_bce_logits_backward 11m05s，属测试用例集执行耗时本身偏高。",
-        "测试阶段被平台重试 1 次，属非业务耗时。"
+        "测试阶段 UT_inductor_01 共 1 个任务因排队超时被平台重试：重试任务于 11-26 11:35:41 重新入队、排队 0.4 min，执行 55.7 min，属非业务耗时。"
        ],
        "confidence": "中"
       }
@@ -6205,12 +6250,12 @@
      {
       "runNumber": 9685,
       "title": "测试阶段重试",
-      "text": "测试阶段被平台重试 1 次，属非业务耗时。"
+      "text": "测试阶段 UT_inductor_01 ~ UT_inductor_04 共 4 个任务因排队超时被平台重试：重试任务于 11-26 21:26:38 重新入队、排队 43.6 ~ 45.3 min，执行 60.3 ~ 74.7 min，属非业务耗时。"
      },
      {
       "runNumber": 9552,
       "title": "测试阶段重试",
-      "text": "测试阶段被平台重试 1 次，属非业务耗时。"
+      "text": "测试阶段 UT_inductor_01 共 1 个任务因排队超时被平台重试：重试任务于 11-26 11:35:41 重新入队、排队 0.4 min，执行 55.7 min，属非业务耗时。"
      },
      {
       "runNumber": 9604,
@@ -7074,9 +7119,21 @@
          "retries": null,
          "basis": "wave",
          "enqueue": "11-26 09:28:54",
-         "nLate": 5,
+         "nLate": 1,
          "delay": 403.2,
          "criticalPath": 43.5,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 403.2,
+         "retried": [
+          {
+           "name": "JOB_UT",
+           "olJob": "UT/JOB_UT",
+           "enq": "11-26 16:12:07",
+           "pend": 1.8,
+           "dur": 34.5
+          }
+         ],
          "lateMax": {
           "name": "JOB_UT",
           "olJob": "UT/JOB_UT",

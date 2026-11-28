@@ -319,6 +319,7 @@
   .rc-ev .hot{color:var(--red);font-weight:600;margin-left:6px}
   .rc-ev .ok{color:var(--green);margin-left:6px}
   .rc-ev .pill{margin-left:6px}
+  .rc-ev-task{margin-left:14px;padding-left:14px;text-indent:-14px;line-height:1.75;color:var(--tx)}
   .rc-ev-th{color:var(--tx3);font-size:11.5px;margin-top:2px;line-height:1.6}
   .rc-evtbl{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:12.5px}
   .rc-evtbl th,.rc-evtbl td{padding:6px 9px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
@@ -599,7 +600,8 @@ let byKey = {};
    数据源：out/analysis/<日期>/<组件名>.json（tools/build_analysis_detail.py 生成）
    =================================================================== */
 /* 堆叠条只画四个阶段：构建 / 测试 / 检查 / 其他。
-   每段取该阶段内最长单任务的执行时长；排队不再单独占段宽，改为 hover 段块时展示。 */
+   段值统一取 openLibing 侧归档阶段值（见 rcSegVals）；流水线侧（GitCode 阶段显示时长、任务明细）
+   仅用于重试与证据判定，不再作为阶段值展示。 */
 const RC_STAGES = [["build","构建","s-build"],["dt","测试","s-test"],
                    ["check","检查","s-check"],["oth","其他","s-oth"]];
 const RC_NAME = {}, RC_CLS = {};
@@ -625,38 +627,25 @@ const RC_SEG_JOB = {
   oth:   ["OTHER", "durationMinutes"],
 };
 
-/* 该阶段内「执行时长 + 排队时长」最大的那个任务（无任务明细时返回 null） */
-function rcMaxJob(jobs, type){
-  let hit = null;
-  (jobs || []).forEach(j => {
-    if (!j || j.jobType !== type) return;
-    const v = (Number(j.durationMinutes) || 0) + (Number(j.pendingMinutes) || 0);
-    if (!hit || v > hit.v) hit = { v: v, n: j.jobName || NA };
-  });
-  return hit;
+/* 「其他」段 openLibing 侧取值：优先归档 oth；缺省时按「执行时长 − (构建+排队) − (测试+排队) − 检查」
+   派生（与「其他」基线同口径）。流水线侧任务明细不再参与阶段值。 */
+function rcOthVal(s){
+  const g = (s && s.seg) || {};
+  if (g.oth != null) return g.oth;
+  if (s == null || s.duration == null) return null;
+  return Math.max(0, s.duration - (((g.build || 0) + (g.build_pend || 0))
+    + ((g.dt || 0) + (g.dt_pend || 0)) + (g.check || 0)));
 }
 
-/* 阶段清晰样本（cls.logRca.stageDisp.clear=true）→ 各段直接用 GitCode 阶段「显示时长」
-   （span − pause，与 GitCode 页面一致：扣掉平台重试暂停的净时长）；阶段不清晰时返回 null 回退旧口径。 */
-function rcStageDisp(s){
-  const d = s && s.cls && s.cls.logRca && s.cls.logRca.stageDisp;
-  return (d && d.clear) ? d : null;
-}
-
-/* 各段分钟值：阶段清晰时用 GitCode 阶段显示时长（与总时长同源，四段之和≈执行时长）；
-   否则回退「该阶段内执行+排队最大任务」（其他段取 jobType=OTHER 任务，无任务明细时回退归档阶段值）。 */
+/* 各段分钟值：统一取 openLibing 侧归档阶段值（构建 / 测试 = 执行 + 排队；检查；其他），
+   与「当日基线」行同口径。流水线侧（GitCode 阶段显示时长、任务明细）仅用于重试与证据判定。 */
 function rcSegVals(s){
-  const disp = rcStageDisp(s);
-  if (disp) return {build: disp.build, dt: disp.dt, check: disp.check, oth: disp.oth};
-  const g = s.seg || {};
-  const v = {};
-  RC_STAGES.forEach(st => {
-    const m = RC_SEG_JOB[st[0]];
-    const hit = m ? rcMaxJob(s.jobs, m[0]) : null;
-    v[st[0]] = hit ? hit.v
-      : (st[0] === "oth" ? 0 : (g[st[0]] || 0) + (g[st[0] + "_pend"] || 0));
-  });
-  return v;
+  const g = (s && s.seg) || {};
+  const oth = rcOthVal(s);
+  return {build: (g.build || 0) + (g.build_pend || 0),
+          dt:    (g.dt    || 0) + (g.dt_pend    || 0),
+          check: g.check || 0,
+          oth:   oth == null ? 0 : oth};
 }
 
 /* 分钟值：保留 1 位小数，末尾 .0 省略（与后端 analyze_repo_day.r1 一致） */
@@ -734,11 +723,10 @@ function rcPick(key){
 }
 
 /* 段块 tooltip 内容：标题 + 该阶段下每个任务的执行时长与排队时长（逐条列举） */
-function rcTipList(stageKey, jobs, segVal, dispNote){
+function rcTipList(stageKey, jobs, segVal){
   const m = RC_SEG_JOB[stageKey] || null;
   let h = `<div class="rc-tip-h">${RC_NAME[stageKey]} `
     + `<b>${rcR1(segVal)}</b> min</div>`;
-  if (dispNote) h += `<div class="rc-tip-s">GitCode 阶段显示时长（已扣除平台重试暂停）</div>`;
   const list = m ? (jobs || [])
     .filter(j => j && j.jobType === m[0])
     .map(j => ({ n: j.jobName || NA, v: Number(j[m[1]]) || 0,
@@ -776,7 +764,7 @@ function rcTipBase(stageKey, segVal, bl){
 }
 
 /* 堆叠条：四段（构建 / 测试 / 检查 / 其他）。
-   段值见 rcSegVals（每段 = 该阶段内「执行+排队」最大任务），条宽 = 本条四段之和 / 全样本最长。
+   段值见 rcSegVals（openLibing 侧阶段值），条宽 = 本条四段之和 / 全样本最长。
    opt.seq  样本序号（用于注册段块 tooltip 内容）；opt.jobs 任务明细；
    opt.base 基线行（配 opt.bl 基线字典），有基线行时不再画均值行 */
 function rcBar(vals, scale, opt){
@@ -793,7 +781,7 @@ function rcBar(vals, scale, opt){
     if (opt.seq != null || opt.base){
       const tk = "ct" + (opt.base ? "base" : opt.seq) + "_" + s[0];
       rcTipMap[tk] = opt.base ? rcTipBase(s[0], v, opt.bl)
-        : rcTipList(s[0], opt.jobs, v, opt.disp);
+        : rcTipList(s[0], opt.jobs, v);
       tip = ` data-tip="${tk}"`;
     }
     return `<span class="rc-seg ${RC_CLS[s[0]]}" style="width:${(v / total * 100).toFixed(3)}%"`
@@ -826,14 +814,13 @@ function runCell(res, s){
 function rcEvidence(s, res){
   const seg = s.seg || {}, bl = res.baseline || {}, c = s.cls || {};
   const ctx = c.ctx || {};
-  const sv = rcSegVals(s);
   const num = m => (m || 0).toFixed(1).replace(/\.0$/, "");
   const numOr = m => (m == null ? "—" : num(m));
   const ge = m => (m == null ? "—" : "≥ " + num(m));
   const rows = [];
   [["build","构建",0],["build_pend","构建排队",1],["dt","测试",0],
    ["dt_pend","测试排队",1],["check","检查",0]].forEach(m => {
-    const v = m[2] ? seg[m[0]] : sv[m[0]];   /* 耗时类走 GitCode 显示时长；排队类仍取归档排队值 */
+    const v = seg[m[0]];                     /* 统一取 openLibing 侧归档阶段值（耗时 / 排队同源） */
     if (v == null) return;
     const b = bl[m[0]] || {};
     if (m[2]){                                   // 排队类：5 min 绝对红线 + 与自身基线的偏离分档
@@ -851,13 +838,8 @@ function rcEvidence(s, res){
         `<span class="pill ${lv[1]}">${lv[0]}</span>`, false]);
     }
   });
-  // 「其他」：当前值取 jobType=OTHER 任务的关键路径值（无任务明细时回退派生值）；
-  // 经验值因取不到阶段独立时长，由「执行时长 − max(构建+排队) − max(测试+排队) − 检查」逐日派生后同法算基线。
-  const othHit = rcMaxJob(s.jobs, "OTHER");
-  const othDerived = (s.duration != null)
-    ? Math.max(0, s.duration - (((seg.build||0)+(seg.build_pend||0))
-      + ((seg.dt||0)+(seg.dt_pend||0)) + (seg.check||0))) : null;
-  const othV = rcStageDisp(s) ? rcStageDisp(s).oth : (othHit ? othHit.v : othDerived);
+  // 「其他」：统一取 openLibing 侧（归档 oth，缺省时同「其他」基线口径派生）。
+  const othV = rcOthVal(s);
   const ob = bl.oth || {};
   const lvO = (ob.hard != null && othV != null && othV > ob.hard) ? ["明显偏离", "p-red"]
             : (ob.soft != null && othV != null && othV > ob.soft ? ["轻度偏离", "p-yellow"]
@@ -881,6 +863,16 @@ function rcEvidence(s, res){
       + `<span class="hot">各阶段最长任务均达标</span></div>`;
   }
   out += `<div class="rc-ev muted">命中标记：${(c.flags || []).filter(f => f !== "存在未覆盖耗时").join(" · ") || "无"}</div>`;
+  /* 阶段重试证据：列出该阶段内全部被平台重试的任务（逐条给 入队 / 排队 / 执行），
+     并行阶段常有多个任务各自被重试，需逐条标注而非只给一个代表任务。 */
+  ((c.logRca && c.logRca.stageAlign) || []).filter(a => a.deviating).forEach(a => {
+    const rt = (a.retried && a.retried.length) ? a.retried : (a.lateMax ? [a.lateMax] : []);
+    if (!rt.length) return;
+    const nm = RC_NAME[a.key] || a.stage;
+    out += `<div class="rc-ev"><b>${esc(nm)}阶段重试</b> 被平台重试任务 ${rt.length} 个：`
+      + rt.map(t => `<div class="rc-ev-task">${esc(t.name)}（入队 ${esc(t.enq)} · 排队 ${num(t.pend)} min · 执行 ${num(t.dur)} min）</div>`).join("")
+      + `</div>`;
+  });
   /* 结论：把「规则判定」（cls.points / cls.text）、「日志取证」（cls.logRca.nonBusiness）
      与「GitCode 真阶段重试对齐」（cls.logRca.stageAlign）归纳成一处。 */
   const lr = c.logRca;
@@ -921,11 +913,15 @@ function rcEvidence(s, res){
           return n + " " + (u.length === 1 && grp[n].length > 1 ? u[0] + "×" + grp[n].length : u.join(" / "));
         }).join("；"));
     }
-    // GitCode 真阶段对齐：阶段内任务被平台重新执行（重试），是纯非业务耗时
+    // GitCode 真阶段对齐：阶段内任务被平台重新执行（重试），是纯非业务耗时；GitCode 另带重试增量
+    const durT = v => { const s = Math.round(Math.abs(v) * 60), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+      return h ? `${h}h ${String(m).padStart(2, "0")}m ${String(ss).padStart(2, "0")}s` : (m ? `${m}m ${String(ss).padStart(2, "0")}s` : `${ss}s`); };
     aligns.forEach(a => {
+      if (a.queueNarr){ concl.push(a.queueNarr); return; }   // 资源排队导致的重试：直给时间线
       const nm = RC_NAME[a.key] || a.stage;
       const core = a.retries ? `${nm}阶段被平台重试 ${a.retries} 次` : `${nm}阶段发生重试`;
-      concl.push(core + "，属非业务耗时");
+      const dt = (a.deltaMin != null && a.deltaMin > 0) ? `，重试多耗时约 ${durT(a.deltaMin)}` : "";
+      concl.push(core + dt + "，属非业务耗时");
     });
     if (!hasInfra && !aligns.length){
       // 无基础设施异常 / 无重试：保留规则拆出的「排队超时 / 任务执行超时」两条，补一条「未发现基础设施异常」
@@ -1090,18 +1086,18 @@ function rcHtml(res){
       <s>#${esc(String(lg.runNumber))} · ${esc(lg.startTime || NA)}</s></div>
   </div>`;
 
-  /* 样本对比 · 基线对比（基线行取各阶段基线中位数，与样本条共用同一比例尺） */
+  /* 样本对比 · 基线对比（样本条与基线行同取 openLibing 侧口径，共用同一比例尺） */
   rcTipMap = {};                       /* 段块 tooltip 内容随本次渲染重建 */
-  const sumOf = s => {                 /* 本条四段之和 = 各阶段关键路径之和（其他段取 jobType=OTHER 任务值） */
+  const sumOf = s => {                 /* 本条四段之和 = openLibing 侧各阶段值之和 */
     const v = rcSegVals(s);
     return RC_STAGES.reduce((a, st) => a + Math.max(v[st[0]] || 0, 0), 0);
   };
   const scale = Math.max.apply(null, samp.map(sumOf).concat([0.001]));
   let bars = samp.map(s =>
     `<div class="rc-cmp-row"><span class="rc-cmp-lb"><i>#${esc(String(s.runNumber))}</i></span>`
-    + `<div class="rc-cmp-bar">${rcBar(rcSegVals(s), scale, {seq: s.seq, jobs: s.jobs, disp: !!rcStageDisp(s)})}</div>`
+    + `<div class="rc-cmp-bar">${rcBar(rcSegVals(s), scale, {seq: s.seq, jobs: s.jobs})}</div>`
     + `</div>`).join("");
-  /* 基线行同样口径：构建 / 测试 / 检查 = 该阶段执行基线 + 该阶段排队基线（其他阶段无基线，不画） */
+  /* 基线行同口径：构建 / 测试 / 检查 = 该阶段执行基线 + 该阶段排队基线（其他阶段无基线，不画） */
   const bv = k => (blAll[k] || {}).base || 0;
   const baseVals = {build: bv("build") + bv("build_pend"),
                     dt: bv("dt") + bv("dt_pend"), check: bv("check"), oth: 0};
@@ -1121,7 +1117,6 @@ function rcHtml(res){
                 "测试排队","检查","瓶颈阶段","证据"];
   const rowsHtml = samp.map(s => {
     const seg = s.seg || {};
-    const sv = rcSegVals(s);
     const bnItems = (s.cls || {}).bottleneck || [];
     const bn = bnItems.map(b =>
       `<span class="pill ${b[1] === "排队" ? "p-red" : "p-amber"}">${esc(b[0])}</span>`).join(" ");
@@ -1132,11 +1127,11 @@ function rcHtml(res){
       <td title="${esc(s.pipelineName || "")}">${esc(String(s.pipelineName || NA).replace(/^PR-pipeline_/, "PR:"))}</td>
       <td data-dtip="${esc(String(s.startTime || "") + " → " + String(s.endTime || ""))}">${esc(String(s.startTime || "").slice(5, 16))} → ${esc(String(s.endTime || "").slice(5, 16))}</td>
       <td class="r b">${rcR1(s.duration)}</td>
-      <td class="r">${rcR1(sv.build)}</td>
+      <td class="r">${rcR1(seg.build)}</td>
       <td class="r">${rcR1(seg.build_pend)}</td>
-      <td class="r">${rcR1(sv.dt)}</td>
+      <td class="r">${rcR1(seg.dt)}</td>
       <td class="r">${rcR1(seg.dt_pend)}</td>
-      <td class="r">${rcR1(sv.check)}</td>
+      <td class="r">${rcR1(seg.check)}</td>
       <td${bnText ? ` data-bntip="${esc(bnText)}"` : ""}>${bn || `<span class="muted">${NA}</span>`}</td>
       <td class="ctr"><button class="btn-ev" data-ev="${s.seq}">证据</button></td>
     </tr>`;

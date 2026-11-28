@@ -44,7 +44,8 @@ def main():
                     continue
                 run = json.load(io.open(os.path.join(run_dir, "run.json"), encoding="utf-8"))
                 keys = L.deviating(s)[0]
-                align = L.stage_alignment(run, set(keys), s.get("jobs"), L.retry_ids_in(run_dir))
+                align = L.stage_alignment(run, set(keys), s.get("jobs"),
+                                          L.retry_ids_in(run_dir), L.queue_timeout_ids(run_dir))
                 concl = L.conclude(lr.get("jobs") or [], lr.get("nonBusiness") or [], align,
                                    lr.get("business"), lr.get("runRetry"))
                 if align != (lr.get("stageAlign") or []) or concl != (lr.get("conclusion") or {}):

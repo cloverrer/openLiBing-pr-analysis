@@ -2797,9 +2797,21 @@
          "retries": 1,
          "basis": "wave",
          "enqueue": "11-23 19:04:23",
-         "nLate": 2,
+         "nLate": 1,
          "delay": 19.8,
          "criticalPath": 14.6,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 12.6,
+         "retried": [
+          {
+           "name": "Build_x86_libtorch",
+           "olJob": "Build_x86_libtorch/Compile",
+           "enq": "11-23 19:24:09",
+           "pend": 2.6,
+           "dur": 4.4
+          }
+         ],
          "lateMax": {
           "name": "Build_x86_libtorch",
           "olJob": "Build_x86_libtorch/Compile",
@@ -2820,9 +2832,77 @@
          "retries": 3,
          "basis": "wave",
          "enqueue": "11-23 19:31:11",
-         "nLate": 18,
+         "nLate": 9,
          "delay": 254.9,
          "criticalPath": 68.1,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 204.5,
+         "retried": [
+          {
+           "name": "UT_inductor_02",
+           "olJob": "UT_inductor_02/JOB_UT",
+           "enq": "11-23 23:46:07",
+           "pend": 0.4,
+           "dur": 44.2
+          },
+          {
+           "name": "UT_core_part_1",
+           "olJob": "UT_core_part_1/JOB_UT",
+           "enq": "11-23 20:48:25",
+           "pend": 28.5,
+           "dur": 28.0
+          },
+          {
+           "name": "UT_core_part_2",
+           "olJob": "UT_core_part_2/JOB_UT",
+           "enq": "11-23 20:48:25",
+           "pend": 27.4,
+           "dur": 33.5
+          },
+          {
+           "name": "UT_select_01",
+           "olJob": "UT_select_01/JOB_UT",
+           "enq": "11-23 20:48:25",
+           "pend": 26.9,
+           "dur": 68.1
+          },
+          {
+           "name": "UT_inductor_01",
+           "olJob": "UT_inductor_01/JOB_UT",
+           "enq": "11-23 20:48:25",
+           "pend": 26.2,
+           "dur": 47.5
+          },
+          {
+           "name": "UT_inductor_03",
+           "olJob": "UT_inductor_03/JOB_UT",
+           "enq": "11-23 20:48:25",
+           "pend": 28.3,
+           "dur": 48.8
+          },
+          {
+           "name": "UT_inductor_torch213_1",
+           "olJob": "UT_inductor_torch213_1/JOB_UT",
+           "enq": "11-23 20:48:25",
+           "pend": 27.1,
+           "dur": 45.0
+          },
+          {
+           "name": "UT_distributed_03",
+           "olJob": "UT_distributed_03/JOB_UT",
+           "enq": "11-23 20:48:25",
+           "pend": 26.3,
+           "dur": 63.8
+          },
+          {
+           "name": "UT_distributed_04",
+           "olJob": "UT_distributed_04/JOB_UT",
+           "enq": "11-23 20:48:25",
+           "pend": 26.2,
+           "dur": 41.1
+          }
+         ],
          "lateMax": {
           "name": "UT_inductor_02",
           "olJob": "UT_inductor_02/JOB_UT",
@@ -3000,7 +3080,7 @@
        "business": "用例/改动范围：本次改动 55 个文件（C++ 源码/头文件 48、单测 2、Python/DSL 3、文档/配置 1、其他 1）；构建编译单元 775 个(入链接 0)；命中用例文件 57 个；实测执行用例 57 条，最长 30m21s。",
        "conclusion": {
         "code": "infra_anomaly",
-        "text": "发现基础设施异常：checkout偏慢 3m04s；checkout偏慢 3m41s；checkout偏慢 3m46s；checkout偏慢 6m12s；submodule更新偏慢 6m11s；构建阶段被平台重试 1 次，属非业务耗时；测试阶段被平台重试 3 次，属非业务耗时；用例/改动范围：本次改动 55 个文件（C++ 源码/头文件 48、单测 2、Python/DSL 3、文档/配置 1、其他 1）；构建编译单元 775 个(入链接 0)；命中用例文件 57 个；实测执行用例 57 条，最长 30m21s。",
+        "text": "发现基础设施异常：checkout偏慢 3m04s；checkout偏慢 3m41s；checkout偏慢 3m46s；checkout偏慢 6m12s；submodule更新偏慢 6m11s；构建阶段被平台重试 1 次，重试多耗时约 12m 36s，属非业务耗时；测试阶段被平台重试 3 次，重试多耗时约 3h 24m 30s，属非业务耗时；用例/改动范围：本次改动 55 个文件（C++ 源码/头文件 48、单测 2、Python/DSL 3、文档/配置 1、其他 1）；构建编译单元 775 个(入链接 0)；命中用例文件 57 个；实测执行用例 57 条，最长 30m21s。",
         "needAi": true
        },
        "generatedAt": "2026-11-27 11:49:00"
@@ -3009,7 +3089,7 @@
        "points": [
         "判定：测试阶段 68.1 min（基线 55.8 min，超出 +22%），明显偏离；测试排队 28.5 min 明显偏离（超 5 min 红线 23.5 min）；构建排队 5.7 min 超红线 0.7 min；构建 9.8 / 检查 0.8 / 其他 1.3 min 达标。执行总时长 293.2 min。",
         "成因（测试执行）：测试阶段由 19 个 UT 分片并行构成，关键路径为 UT_select_01（68.1 min）；其中单用例 test_utils 耗时 30m21s（UT_select_01）、test_native_batch_norm_saved_stats 11m11s（UT_inductor_04）、test_linearize_shape 8m14s（UT_inductor_02）为主要耗时点，本次改动 55 个文件触发全量用例（实测 57 条、最长 30m21s）。",
-        "成因（测试排队与重试）：测试阶段被平台重试 3 次、构建阶段被平台重试 1 次，属非业务耗时；测试排队 28.5 min 明显偏离，属测试资源竞争。",
+        "成因（测试排队与重试）：测试阶段被平台重试 3 次（重试多耗时约 3h 24m 30s）、构建阶段被平台重试 1 次，重试多耗时约 12m 36s，属非业务耗时；测试排队 28.5 min 明显偏离，属测试资源竞争。",
         "成因（构建基础准备）：构建阶段 checkout 与 submodule 递归拉取偏慢——Build_arm_libtorch checkout 6m12s、submodule 更新 6m11s，Build_arm checkout 3m41s，Build_x86_libtorch checkout 3m46s（递归拉取 third_party/Tensorpipe 等 15~18 个子模块）。",
         "结论：测试阶段偏离由长耗时用例与平台重试共同造成，构建阶段拉长由 submodule 递归拉取偏慢造成，叠加测试排队超红线，使执行时长达到 293.2 min。"
        ],
@@ -4258,9 +4338,91 @@
          "retries": 2,
          "basis": "wave",
          "enqueue": "11-23 22:21:29",
-         "nLate": 22,
+         "nLate": 11,
          "delay": 790.3,
          "criticalPath": 70.5,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 772.5,
+         "retried": [
+          {
+           "name": "UT_inductor_01",
+           "olJob": "UT_inductor_01/JOB_UT",
+           "enq": "11-24 11:31:48",
+           "pend": 0.4,
+           "dur": 52.9
+          },
+          {
+           "name": "UT_libtorch",
+           "olJob": "UT_libtorch/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 3.4
+          },
+          {
+           "name": "UT_core_part_1",
+           "olJob": "UT_core_part_1/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 25.8
+          },
+          {
+           "name": "UT_core_part_2",
+           "olJob": "UT_core_part_2/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 25.2
+          },
+          {
+           "name": "UT_inductor_02",
+           "olJob": "UT_inductor_02/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 54.0
+          },
+          {
+           "name": "UT_inductor_03",
+           "olJob": "UT_inductor_03/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 49.1
+          },
+          {
+           "name": "UT_inductor_04",
+           "olJob": "UT_inductor_04/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 70.5
+          },
+          {
+           "name": "UT_inductor_torch213_1",
+           "olJob": "UT_inductor_torch213_1/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 45.2
+          },
+          {
+           "name": "UT_inductor_torch213_2",
+           "olJob": "UT_inductor_torch213_2/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 42.0
+          },
+          {
+           "name": "UT_inductor_torch213_3",
+           "olJob": "UT_inductor_torch213_3/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.7,
+           "dur": 33.3
+          },
+          {
+           "name": "UT_inductor_torch213_4",
+           "olJob": "UT_inductor_torch213_4/JOB_UT",
+           "enq": "11-24 08:51:59",
+           "pend": 0.6,
+           "dur": 34.7
+          }
+         ],
          "lateMax": {
           "name": "UT_inductor_01",
           "olJob": "UT_inductor_01/JOB_UT",
@@ -4347,7 +4509,7 @@
        "business": "用例/改动范围：命中用例文件 31 个；实测执行用例 47 条，最长 11m12s。",
        "conclusion": {
         "code": "stage_retry",
-        "text": "测试阶段被平台重试 2 次，属非业务耗时；用例/改动范围：命中用例文件 31 个；实测执行用例 47 条，最长 11m12s。",
+        "text": "测试阶段被平台重试 2 次，重试多耗时约 12h 52m 30s，属非业务耗时；用例/改动范围：命中用例文件 31 个；实测执行用例 47 条，最长 11m12s。",
         "needAi": true
        },
        "generatedAt": "2026-11-27 11:49:00"
@@ -4356,7 +4518,7 @@
        "points": [
         "判定：测试阶段 70.5 min（基线 55.8 min，超出 +26%），明显偏离；测试排队 28.7 min 明显偏离（超 5 min 红线 23.7 min）；构建 5.8 / 构建排队 0.2 / 检查 0.6 / 其他 0.8 min 达标。执行总时长 194.4 min。",
         "成因（测试执行）：测试阶段由多个 UT_inductor 分片并行构成，关键路径为 UT_inductor_04（70.5 min）；长耗时用例 test_reduction_shape 11m31s（UT_inductor_02）、test_native_batch_norm_saved_stats 11m12s（UT_inductor_01）、test_bce_logits_backward 10m49s（UT_inductor_04）为主要耗时点（实测 47 条用例、最长 11m12s）。",
-        "成因（测试排队与重试）：测试阶段被平台重试 2 次，属非业务耗时；测试排队 28.7 min 明显偏离，属测试资源竞争。",
+        "成因（测试排队与重试）：测试阶段被平台重试 2 次，重试多耗时约 12h 52m 30s，属非业务耗时；测试排队 28.7 min 明显偏离，属测试资源竞争。",
         "结论：测试阶段偏离由 UT_inductor 分片内长耗时用例与平台重试共同造成，叠加测试排队超红线，拉长执行时长至 194.4 min。"
        ],
        "confidence": "中"
@@ -6668,7 +6830,7 @@
        8589,
        8692
       ],
-      "text": "平台重试带来非业务耗时：8589 测试阶段被重试 3 次、构建阶段被重试 1 次，8692 测试阶段被重试 2 次。"
+      "text": "平台重试带来非业务耗时：8589 测试阶段被重试 3 次（重试多耗时约 3h 24m 30s）、构建阶段被重试 1 次，重试多耗时约 12m 36s，8692 测试阶段被重试 2 次，重试多耗时约 12h 52m 30s。"
      },
      {
       "runs": [
@@ -8128,9 +8290,21 @@
          "retries": 1,
          "basis": "log",
          "enqueue": "11-23 21:31:28",
-         "nLate": 0,
+         "nLate": 1,
          "delay": 0.1,
          "criticalPath": 46.1,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 666.1,
+         "retried": [
+          {
+           "name": "JOB_UT",
+           "olJob": "UT/JOB_UT",
+           "enq": "11-23 21:31:34",
+           "pend": 4.9,
+           "dur": 31.1
+          }
+         ],
          "lateMax": {
           "name": "JOB_UT",
           "olJob": "UT/JOB_UT",
@@ -8197,7 +8371,7 @@
        "business": "用例/改动范围：本次改动 2 个文件（C++ 源码/头文件 2）；命中用例文件 4 个；实测执行用例 53 条，最长 3m26s。",
        "conclusion": {
         "code": "stage_retry",
-        "text": "测试阶段被平台重试 1 次，属非业务耗时；用例/改动范围：本次改动 2 个文件（C++ 源码/头文件 2）；命中用例文件 4 个；实测执行用例 53 条，最长 3m26s。",
+        "text": "测试阶段被平台重试 1 次，重试多耗时约 11h 06m 06s，属非业务耗时；用例/改动范围：本次改动 2 个文件（C++ 源码/头文件 2）；命中用例文件 4 个；实测执行用例 53 条，最长 3m26s。",
         "needAi": true
        },
        "generatedAt": "2026-11-27 11:49:01"
@@ -10753,9 +10927,21 @@
          "retries": 1,
          "basis": "log",
          "enqueue": "11-24 09:06:39",
-         "nLate": 0,
+         "nLate": 1,
          "delay": 0.0,
          "criticalPath": 12.7,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 626.4,
+         "retried": [
+          {
+           "name": "JOB_ST",
+           "olJob": "ST/JOB_ST",
+           "enq": "11-24 09:06:39",
+           "pend": 0.9,
+           "dur": 12.7
+          }
+         ],
          "lateMax": {
           "name": "JOB_ST",
           "olJob": "ST/JOB_ST",
@@ -11654,9 +11840,21 @@
          "retries": 1,
          "basis": "log",
          "enqueue": "11-23 21:05:30",
-         "nLate": 0,
+         "nLate": 1,
          "delay": 0.0,
          "criticalPath": 12.9,
+         "queueCaused": false,
+         "queueNarr": null,
+         "deltaMin": 27.7,
+         "retried": [
+          {
+           "name": "JOB_ST",
+           "olJob": "ST/JOB_ST",
+           "enq": "11-23 21:05:30",
+           "pend": 3.7,
+           "dur": 12.9
+          }
+         ],
          "lateMax": {
           "name": "JOB_ST",
           "olJob": "ST/JOB_ST",
