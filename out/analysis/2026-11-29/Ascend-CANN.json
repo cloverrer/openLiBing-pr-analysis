@@ -1,0 +1,2935 @@
+{
+  "community": "Ascend-CANN",
+  "date": "2026-11-29",
+  "repos": {
+    "401403": {
+      "community": "Ascend-CANN",
+      "repo": "ascend-transformer-boost",
+      "repoId": "401403",
+      "date": "2026-11-29",
+      "window": {
+        "start": "2026-11-02",
+        "end": "2026-11-29",
+        "days": 28
+      },
+      "counts": {
+        "runs": 7,
+        "samples": 2
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 68.1,
+          "mad": 25.999999999999993,
+          "soft": 81.72,
+          "hard": 95.33999999999999,
+          "activeDays": 25
+        },
+        "build": {
+          "name": "构建",
+          "base": 6.5,
+          "mad": 0.20000000000000018,
+          "soft": 11.5,
+          "hard": 16.5,
+          "activeDays": 25
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 25
+        },
+        "dt": {
+          "name": "测试",
+          "base": 20.2,
+          "mad": 17.0,
+          "soft": 25.2,
+          "hard": 30.2,
+          "activeDays": 25
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 5.6,
+          "mad": 5.3999999999999995,
+          "soft": 10.6,
+          "hard": 15.6,
+          "activeDays": 25
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.7,
+          "mad": 0.10000000000000009,
+          "soft": 6.7,
+          "hard": 11.7,
+          "activeDays": 25
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 25
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "执行时长 P90 68.1 min 超过 60 min 硬红线"
+        ],
+        "durationP90": 68.1,
+        "durationBase": 68.1,
+        "durationSoft": 81.72,
+        "durationHard": 95.33999999999999,
+        "pendP90": {
+          "build_pend": 0.2,
+          "dt_pend": 0.4
+        },
+        "label": "执行时长 P90 68.1 min 超过 60 min 硬红线"
+      },
+      "longest": {
+        "runNumber": 1687,
+        "startTime": "2026-11-29 16:56:01",
+        "duration": 70.0
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1687,
+          "pipelineRunId": "a88de6224a2c46f3ad3881e21ce9d6ca",
+          "pipelineName": "PR-pipeline_ascend-transformer-boost",
+          "status": "COMPLETED",
+          "startTime": "2026-11-29 16:56:01",
+          "endTime": "2026-11-29 18:06:01",
+          "pickedBy": "未达标Top2",
+          "duration": 70.0,
+          "seg": {
+            "build": 6.6,
+            "build_pend": 0.2,
+            "dt": 62.2,
+            "dt_pend": 0.2,
+            "check": 1.7,
+            "oth": 0.9
+          },
+          "jobs": [
+            {
+              "jobName": "JOB_Compile_UT_ARM/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 17:00:40",
+              "scheduleTime": "2026-11-29 16:56:39"
+            },
+            {
+              "jobName": "JOB_Compile_ARM/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 6.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 17:03:16",
+              "scheduleTime": "2026-11-29 16:56:40"
+            },
+            {
+              "jobName": "JOB_Compile_X86/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 17:01:22",
+              "scheduleTime": "2026-11-29 16:56:39"
+            },
+            {
+              "jobName": "JOB_staticcheck_md_check/CodeCheck_staticcheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 16:56:52",
+              "scheduleTime": "2026-11-29 16:56:40"
+            },
+            {
+              "jobName": "JOB_codecheck_action/CodeCheck_precommit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 16:57:22",
+              "scheduleTime": "2026-11-29 16:56:40"
+            },
+            {
+              "jobName": "JOB_codecheck_action/CodeCheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 16:58:20",
+              "scheduleTime": "2026-11-29 16:56:39"
+            },
+            {
+              "jobName": "JOB_codecheck_action/CodeCheck_check_pr",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 16:56:50",
+              "scheduleTime": "2026-11-29 16:56:40"
+            },
+            {
+              "jobName": "JOB_codecheck_action/SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 16:57:07",
+              "scheduleTime": "2026-11-29 16:56:39"
+            },
+            {
+              "jobName": "Test_image",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:05",
+              "endTime": "2026-11-29 16:56:22",
+              "scheduleTime": "2026-11-29 16:56:16"
+            },
+            {
+              "jobName": "JOB_UT_ARM_910B/ut",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 62.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 17:03:16",
+              "endTime": "2026-11-29 18:05:40",
+              "scheduleTime": "2026-11-29 17:03:28"
+            },
+            {
+              "jobName": "JOB_UT_ARM_310P/ut",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 58.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 17:03:16",
+              "endTime": "2026-11-29 18:01:54",
+              "scheduleTime": "2026-11-29 17:03:28"
+            },
+            {
+              "jobName": "JOB_codecheck_action/Antiposion",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:28",
+              "endTime": "2026-11-29 16:57:18",
+              "scheduleTime": "2026-11-29 16:56:39"
+            },
+            {
+              "jobName": "API_Check",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 17:03:16",
+              "endTime": "2026-11-29 17:03:31",
+              "scheduleTime": "2026-11-29 17:03:27"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_upload-scripts",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:05",
+              "endTime": "2026-11-29 16:56:25",
+              "scheduleTime": "2026-11-29 16:56:16"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:05",
+              "endTime": "2026-11-29 16:56:26",
+              "scheduleTime": "2026-11-29 16:56:17"
+            },
+            {
+              "jobName": "job_post/PostBuild",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 18:05:40",
+              "endTime": "2026-11-29 18:06:01",
+              "scheduleTime": "2026-11-29 18:05:52"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_get-pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:56:05",
+              "endTime": "2026-11-29 16:56:27",
+              "scheduleTime": "2026-11-29 16:56:16"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 62.2 min（基线 20.2 min，超出 +208%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 62.2 min（基线 20.2 min，超出 +208%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 70.0,
+              "seg": {
+                "build": 6.6,
+                "build_pend": 0.2,
+                "dt": 62.2,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 62.2,
+                  "base": 20.2,
+                  "soft": 25.2,
+                  "hard": 30.2
+                }
+              ],
+              "gaps": [],
+              "otherVal": 0.9,
+              "otherN": 6
+            },
+            "logRca": {
+              "runId": "a88de6224a2c46f3ad3881e21ce9d6ca",
+              "project": "cann/ascend-transformer-boost",
+              "runNumber": 1687,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT_ARM_910B/ut",
+                "JOB_UT_ARM_310P/ut"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT_ARM_910B/ut",
+                  "parent": "JOB_UT_ARM_910B",
+                  "jobId": "b6487941f02b45d698c5fe05c63cfd7c",
+                  "gitcodeCostMin": 62.2,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "ut__b6487941f02b45d698c5fe05c63cfd7c__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "ut__b6487941f02b45d698c5fe05c63cfd7c__s4_ut.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_ARM_310P/ut",
+                  "parent": "JOB_UT_ARM_310P",
+                  "jobId": "b6487941f02b45d698c5fe05c63cfd7c",
+                  "gitcodeCostMin": 62.2,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "ut__b6487941f02b45d698c5fe05c63cfd7c__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "ut__b6487941f02b45d698c5fe05c63cfd7c__s4_ut.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 62.4,
+                "check": 0.0,
+                "oth": 7.1,
+                "total": 70.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 6.8
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 62.4
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-30 03:03:32"
+            },
+            "ai": {
+              "points": [
+                "判定：测试 62.2 min（基线 20.2 min，超出 42.0 min，+208%），已达严重偏离（阈值 25.2 min、红线 30.2 min）；执行时长 70.0 min，构建 6.6 min、检查 1.7 min 均达标",
+                "成因与证据：「JOB_UT_ARM_910B/ut」62.2 min、「JOB_UT_ARM_310P/ut」58.4 min 两个 UT 任务各自跑满，测试阶段 62.2 min 基本等于这两个任务的执行时间，与排队无关（测试排队 0.2 min，低于 5.6 min 基线）",
+                "未见项：未见资源、镜像、下载类基础设施异常，无阶段重试，日志未命中异常",
+                "待补齐：未取到用例级明细，暂不能区分是单个超长用例还是整体用例量偏多"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1684,
+          "pipelineRunId": "09fb5893290f41af8b828f796dff619c",
+          "pipelineName": "PR-pipeline_ascend-transformer-boost",
+          "status": "COMPLETED",
+          "startTime": "2026-11-29 15:01:49",
+          "endTime": "2026-11-29 16:09:56",
+          "pickedBy": "未达标Top2",
+          "duration": 68.1,
+          "seg": {
+            "build": 6.3,
+            "build_pend": 0.2,
+            "dt": 60.6,
+            "dt_pend": 0.2,
+            "check": 1.7,
+            "oth": 0.9
+          },
+          "jobs": [
+            {
+              "jobName": "JOB_Compile_UT_ARM/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:06:35",
+              "scheduleTime": "2026-11-29 15:02:29"
+            },
+            {
+              "jobName": "JOB_Compile_ARM/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 6.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:08:44",
+              "scheduleTime": "2026-11-29 15:02:27"
+            },
+            {
+              "jobName": "JOB_Compile_X86/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 4.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:07:15",
+              "scheduleTime": "2026-11-29 15:02:27"
+            },
+            {
+              "jobName": "JOB_codecheck_action/SCA",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:02:57",
+              "scheduleTime": "2026-11-29 15:02:28"
+            },
+            {
+              "jobName": "JOB_staticcheck_md_check/CodeCheck_staticcheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:02:38",
+              "scheduleTime": "2026-11-29 15:02:27"
+            },
+            {
+              "jobName": "JOB_codecheck_action/CodeCheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:04:08",
+              "scheduleTime": "2026-11-29 15:02:27"
+            },
+            {
+              "jobName": "JOB_codecheck_action/CodeCheck_check_pr",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:02:39",
+              "scheduleTime": "2026-11-29 15:02:27"
+            },
+            {
+              "jobName": "JOB_codecheck_action/CodeCheck_precommit",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:03:11",
+              "scheduleTime": "2026-11-29 15:02:27"
+            },
+            {
+              "jobName": "Test_image",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:01:52",
+              "endTime": "2026-11-29 15:02:09",
+              "scheduleTime": "2026-11-29 15:02:03"
+            },
+            {
+              "jobName": "JOB_UT_ARM_910B/ut",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 60.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:08:45",
+              "endTime": "2026-11-29 16:09:35",
+              "scheduleTime": "2026-11-29 15:08:57"
+            },
+            {
+              "jobName": "JOB_UT_ARM_310P/ut",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 57.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:08:45",
+              "endTime": "2026-11-29 16:06:15",
+              "scheduleTime": "2026-11-29 15:08:56"
+            },
+            {
+              "jobName": "API_Check",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:08:45",
+              "endTime": "2026-11-29 15:08:59",
+              "scheduleTime": "2026-11-29 15:08:55"
+            },
+            {
+              "jobName": "job_post/PostBuild",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 16:09:36",
+              "endTime": "2026-11-29 16:09:56",
+              "scheduleTime": "2026-11-29 16:09:47"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:01:52",
+              "endTime": "2026-11-29 15:02:13",
+              "scheduleTime": "2026-11-29 15:02:03"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_get-pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:01:52",
+              "endTime": "2026-11-29 15:02:15",
+              "scheduleTime": "2026-11-29 15:02:03"
+            },
+            {
+              "jobName": "JOB_codecheck_action/Antiposion",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:02:16",
+              "endTime": "2026-11-29 15:03:07",
+              "scheduleTime": "2026-11-29 15:02:27"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_upload-scripts",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 15:01:52",
+              "endTime": "2026-11-29 15:02:12",
+              "scheduleTime": "2026-11-29 15:02:03"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 60.6 min（基线 20.2 min，超出 +200%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 60.6 min（基线 20.2 min，超出 +200%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 68.1,
+              "seg": {
+                "build": 6.3,
+                "build_pend": 0.2,
+                "dt": 60.6,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 60.6,
+                  "base": 20.2,
+                  "soft": 25.2,
+                  "hard": 30.2
+                }
+              ],
+              "gaps": [],
+              "otherVal": 0.9,
+              "otherN": 6
+            },
+            "logRca": {
+              "runId": "09fb5893290f41af8b828f796dff619c",
+              "project": "cann/ascend-transformer-boost",
+              "runNumber": 1684,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT_ARM_910B/ut",
+                "JOB_UT_ARM_310P/ut"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT_ARM_910B/ut",
+                  "parent": "JOB_UT_ARM_910B",
+                  "jobId": "9134c8c7ce7d425c88aeb1428e93dc5f",
+                  "gitcodeCostMin": 60.6,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "ut__9134c8c7ce7d425c88aeb1428e93dc5f__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "ut__9134c8c7ce7d425c88aeb1428e93dc5f__s4_ut.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_ARM_310P/ut",
+                  "parent": "JOB_UT_ARM_310P",
+                  "jobId": "9134c8c7ce7d425c88aeb1428e93dc5f",
+                  "gitcodeCostMin": 60.6,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "ut__9134c8c7ce7d425c88aeb1428e93dc5f__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "ut__9134c8c7ce7d425c88aeb1428e93dc5f__s4_ut.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 60.8,
+                "check": 0.0,
+                "oth": 6.8,
+                "total": 68.1,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 6.5
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 60.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-30 03:03:35"
+            },
+            "ai": {
+              "points": [
+                "判定：测试 60.6 min（基线 20.2 min，超出 40.4 min，+200%），已达严重偏离（阈值 25.2 min、红线 30.2 min）；执行时长 68.1 min，构建 6.3 min、检查 1.7 min 均达标",
+                "成因与证据：「JOB_UT_ARM_910B/ut」60.6 min、「JOB_UT_ARM_310P/ut」57.3 min 两个 UT 任务同时跑满，构成测试阶段全部耗时，测试排队 0.2 min 低于基线",
+                "未见项：未见资源、镜像、下载类基础设施异常，无阶段重试，日志未命中异常",
+                "待补齐：未取到用例级明细，无法定位具体长用例"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 2,
+          "total": 2,
+          "text": "抽样调查后发现，2 条样本因「测试阶段耗时偏离基线」导致：阶段耗时 60.6 ~ 62.2 min，基线 20.2 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "60.6 ~ 62.2 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 测试 阶段耗时（60.6 ~ 62.2 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1687,
+              1684
+            ],
+            "text": "两次执行的测试阶段几乎全部由 UT 任务自身跑满：「JOB_UT_ARM_910B/ut」分别耗 62.2 min、60.6 min，「JOB_UT_ARM_310P/ut」分别耗 58.4 min、57.3 min，两套卡型同时跑满，测试阶段耗时基本等于这两个任务的执行时间，与资源排队无关（测试排队均为 0.2 min，低于 5.6 min 基线）。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 1687,
+            "title": "双套 UT 同时跑满",
+            "text": "除共性外无独立问题：构建 6.6 min、检查 1.7 min、其他 0.9 min 均在阈值内，构建排队与测试排队同为 0.2 min。"
+          },
+          {
+            "runNumber": 1684,
+            "title": "构建未超标",
+            "text": "除共性外无独立问题：构建 6.3 min 与检查 1.7 min 均在基线附近，日志未命中异常。"
+          }
+        ],
+        "advice": "按任务拆分「JOB_UT_ARM_910B/ut」与「JOB_UT_ARM_310P/ut」的用例耗时排行，先定位耗时最长的 5~10 个用例；对 UT 阶段接入精准测试，按 PR 改动范围裁剪用例集；把 910B 与 310P 两套 UT 改成按卡型分片并行，目标把单次测试阶段从 60 min 压回 30 min 内。"
+      }
+    },
+    "401405": {
+      "community": "Ascend-CANN",
+      "repo": "catlass",
+      "repoId": "401405",
+      "date": "2026-11-29",
+      "window": {
+        "start": "2026-11-02",
+        "end": "2026-11-29",
+        "days": 28
+      },
+      "counts": {
+        "runs": 12,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 10.4,
+          "mad": 7.2,
+          "soft": 15.4,
+          "hard": 20.4,
+          "activeDays": 27
+        },
+        "build": {
+          "name": "构建",
+          "base": 1.1,
+          "mad": 0.10000000000000009,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 27
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "dt": {
+          "name": "测试",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.8,
+          "mad": 0.10000000000000009,
+          "soft": 6.8,
+          "hard": 11.8,
+          "activeDays": 27
+        },
+        "oth": {
+          "name": "其他",
+          "base": 7.3999999999999995,
+          "mad": 7.3999999999999995,
+          "soft": 12.399999999999999,
+          "hard": 17.4,
+          "activeDays": 27
+        }
+      },
+      "dayVerdict": {
+        "level": "明显偏离",
+        "hits": [
+          "执行时长 P90 32.4 min 明显偏离基线 10.4 min"
+        ],
+        "durationP90": 32.4,
+        "durationBase": 10.4,
+        "durationSoft": 15.4,
+        "durationHard": 20.4,
+        "pendP90": {
+          "build_pend": 0.2,
+          "dt_pend": 0.2
+        },
+        "label": "执行时长 P90 32.4 min 明显偏离基线 10.4 min"
+      },
+      "longest": {
+        "runNumber": 1582,
+        "startTime": "2026-11-29 22:31:56",
+        "duration": 33.1
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1582,
+          "pipelineRunId": "178eb8c475bb408cba91e2b7157712c1",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-29 22:31:56",
+          "endTime": "2026-11-29 23:04:59",
+          "pickedBy": "未达标Top2",
+          "duration": 33.1,
+          "seg": {
+            "build": 9.4,
+            "build_pend": 0.2,
+            "dt": 0.1,
+            "dt_pend": 0.2,
+            "check": 1.7,
+            "oth": 32.2
+          },
+          "jobs": [
+            {
+              "jobName": "JOB_UT_DSL/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:26",
+              "endTime": "2026-11-29 22:32:49",
+              "scheduleTime": "2026-11-29 22:32:37"
+            },
+            {
+              "jobName": "JOB_arm_compile/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:26",
+              "endTime": "2026-11-29 22:42:01",
+              "scheduleTime": "2026-11-29 22:32:38"
+            },
+            {
+              "jobName": "JOB_codecheck_action/codecheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:34:18",
+              "scheduleTime": "2026-11-29 22:32:37"
+            },
+            {
+              "jobName": "JOB_staticcheck_md_check/CodeCheck_staticcheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:26",
+              "endTime": "2026-11-29 22:32:51",
+              "scheduleTime": "2026-11-29 22:32:38"
+            },
+            {
+              "jobName": "JOB_codecheck_action/sca",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:33:06",
+              "scheduleTime": "2026-11-29 22:32:38"
+            },
+            {
+              "jobName": "Test_image",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:59",
+              "endTime": "2026-11-29 22:32:16",
+              "scheduleTime": "2026-11-29 22:32:10"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_catlass",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:35:37",
+              "scheduleTime": "2026-11-29 22:32:38"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_upload-scripts",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:59",
+              "endTime": "2026-11-29 22:32:19",
+              "scheduleTime": "2026-11-29 22:32:10"
+            },
+            {
+              "jobName": "JOB_codecheck_action/antiposion",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:33:17",
+              "scheduleTime": "2026-11-29 22:32:38"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_get-pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:59",
+              "endTime": "2026-11-29 22:32:26",
+              "scheduleTime": "2026-11-29 22:32:11"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_mstuner",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.9,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:33:34",
+              "scheduleTime": "2026-11-29 22:33:18"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_optest",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:51:05",
+              "scheduleTime": "2026-11-29 22:32:38"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_example",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 31.3,
+              "pendingMinutes": 0.9,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 23:04:37",
+              "scheduleTime": "2026-11-29 22:33:18"
+            },
+            {
+              "jobName": "job_post/PostBuild",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 23:04:38",
+              "endTime": "2026-11-29 23:04:59",
+              "scheduleTime": "2026-11-29 23:04:50"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_cppgen",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:32:57",
+              "scheduleTime": "2026-11-29 22:32:39"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:59",
+              "endTime": "2026-11-29 22:32:21",
+              "scheduleTime": "2026-11-29 22:32:11"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_python_extension",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:36:12",
+              "scheduleTime": "2026-11-29 22:32:39"
+            },
+            {
+              "jobName": "JOB_codecheck_action/check_pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:32:48",
+              "scheduleTime": "2026-11-29 22:32:39"
+            },
+            {
+              "jobName": "JOB_codecheck_action/precommit",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:27",
+              "endTime": "2026-11-29 22:33:05",
+              "scheduleTime": "2026-11-29 22:32:38"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 9.4 min（基线 1.1 min，超出 +755%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 9.4 min（基线 1.1 min，超出 +755%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 33.1,
+              "seg": {
+                "build": 9.4,
+                "build_pend": 0.2,
+                "dt": 0.1,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 9.4,
+                  "base": 1.1,
+                  "soft": 6.1,
+                  "hard": 11.1
+                }
+              ],
+              "gaps": [],
+              "otherVal": 32.2,
+              "otherN": 13
+            },
+            "logRca": {
+              "runId": "178eb8c475bb408cba91e2b7157712c1",
+              "project": "cann/catlass",
+              "runNumber": 1582,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "JOB_arm_compile/compile",
+                "JOB_UT_DSL/compile"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_arm_compile/compile",
+                  "parent": "JOB_arm_compile",
+                  "jobId": "75909425fe0d4cd7ae552353018d45b2",
+                  "gitcodeCostMin": 9.4,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__75909425fe0d4cd7ae552353018d45b2__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__75909425fe0d4cd7ae552353018d45b2__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_DSL/compile",
+                  "parent": "JOB_UT_DSL",
+                  "jobId": "75909425fe0d4cd7ae552353018d45b2",
+                  "gitcodeCostMin": 9.4,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__75909425fe0d4cd7ae552353018d45b2__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__75909425fe0d4cd7ae552353018d45b2__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.5,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.5,
+                "total": 33.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 32.2
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-30 03:03:40"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 33.1 min，「其他」段 32.2 min（基线 7.4 min，超出 24.8 min，+335%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 9.4 min 为轻度偏离（基线 1.1 min），检查 1.7 min、测试 0.1 min 达标",
+                "成因与证据：「JOB_arm_pre_smoke/pre_smoke_example」31.3 min 独占「其他」段，另有「pre_smoke_optest」18.5 min、「pre_smoke_python_extension」3.6 min、「pre_smoke_catlass」3.0 min 并行运行，排队均不超过 0.9 min",
+                "未见项：未见资源、镜像、下载类基础设施异常，无阶段重试，日志未命中异常",
+                "待补齐：未取到冒烟任务的用例级耗时，暂不能判断 30 min 内具体哪一段最慢"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1579,
+          "pipelineRunId": "76f7e2217a8644eba3fe3a14c223349d",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-29 22:06:58",
+          "endTime": "2026-11-29 22:39:52",
+          "pickedBy": "未达标Top2",
+          "duration": 32.9,
+          "seg": {
+            "build": 8.9,
+            "build_pend": 0.2,
+            "dt": 0.1,
+            "dt_pend": 0.2,
+            "check": 1.7,
+            "oth": 32.1
+          },
+          "jobs": [
+            {
+              "jobName": "JOB_arm_compile/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 8.9,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:26",
+              "endTime": "2026-11-29 22:16:31",
+              "scheduleTime": "2026-11-29 22:07:37"
+            },
+            {
+              "jobName": "JOB_UT_DSL/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:26",
+              "endTime": "2026-11-29 22:07:50",
+              "scheduleTime": "2026-11-29 22:07:38"
+            },
+            {
+              "jobName": "JOB_staticcheck_md_check/CodeCheck_staticcheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:26",
+              "endTime": "2026-11-29 22:07:49",
+              "scheduleTime": "2026-11-29 22:07:37"
+            },
+            {
+              "jobName": "JOB_codecheck_action/sca",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:26",
+              "endTime": "2026-11-29 22:08:06",
+              "scheduleTime": "2026-11-29 22:07:38"
+            },
+            {
+              "jobName": "JOB_codecheck_action/codecheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:26",
+              "endTime": "2026-11-29 22:09:18",
+              "scheduleTime": "2026-11-29 22:07:37"
+            },
+            {
+              "jobName": "Test_image",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:01",
+              "endTime": "2026-11-29 22:07:17",
+              "scheduleTime": "2026-11-29 22:07:12"
+            },
+            {
+              "jobName": "JOB_codecheck_action/precommit",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:30",
+              "endTime": "2026-11-29 22:08:08",
+              "scheduleTime": "2026-11-29 22:07:41"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_cppgen",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:30",
+              "endTime": "2026-11-29 22:07:57",
+              "scheduleTime": "2026-11-29 22:07:41"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:01",
+              "endTime": "2026-11-29 22:07:23",
+              "scheduleTime": "2026-11-29 22:07:13"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_catlass",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:30",
+              "endTime": "2026-11-29 22:10:28",
+              "scheduleTime": "2026-11-29 22:07:42"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_python_extension",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:30",
+              "endTime": "2026-11-29 22:11:08",
+              "scheduleTime": "2026-11-29 22:07:43"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_upload-scripts",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:01",
+              "endTime": "2026-11-29 22:07:21",
+              "scheduleTime": "2026-11-29 22:07:12"
+            },
+            {
+              "jobName": "JOB_codecheck_action/check_pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:27",
+              "endTime": "2026-11-29 22:07:49",
+              "scheduleTime": "2026-11-29 22:07:39"
+            },
+            {
+              "jobName": "job_post/PostBuild",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:39:32",
+              "endTime": "2026-11-29 22:39:52",
+              "scheduleTime": "2026-11-29 22:39:44"
+            },
+            {
+              "jobName": "JOB_codecheck_action/antiposion",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:30",
+              "endTime": "2026-11-29 22:08:21",
+              "scheduleTime": "2026-11-29 22:07:41"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_get-pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:01",
+              "endTime": "2026-11-29 22:07:25",
+              "scheduleTime": "2026-11-29 22:07:12"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_example",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 31.2,
+              "pendingMinutes": 0.9,
+              "startTime": "2026-11-29 22:07:30",
+              "endTime": "2026-11-29 22:39:31",
+              "scheduleTime": "2026-11-29 22:08:22"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_optest",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:26",
+              "endTime": "2026-11-29 22:26:18",
+              "scheduleTime": "2026-11-29 22:07:37"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_mstuner",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-29 22:07:30",
+              "endTime": "2026-11-29 22:08:08",
+              "scheduleTime": "2026-11-29 22:07:52"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 8.9 min（基线 1.1 min，超出 +709%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 8.9 min（基线 1.1 min，超出 +709%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 32.9,
+              "seg": {
+                "build": 8.9,
+                "build_pend": 0.2,
+                "dt": 0.1,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 8.9,
+                  "base": 1.1,
+                  "soft": 6.1,
+                  "hard": 11.1
+                }
+              ],
+              "gaps": [],
+              "otherVal": 32.1,
+              "otherN": 13
+            },
+            "logRca": {
+              "runId": "76f7e2217a8644eba3fe3a14c223349d",
+              "project": "cann/catlass",
+              "runNumber": 1579,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "JOB_arm_compile/compile",
+                "JOB_UT_DSL/compile"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_arm_compile/compile",
+                  "parent": "JOB_arm_compile",
+                  "jobId": "40257851c71040b4b5b11c3bbd20bd0f",
+                  "gitcodeCostMin": 8.9,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__40257851c71040b4b5b11c3bbd20bd0f__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__40257851c71040b4b5b11c3bbd20bd0f__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_DSL/compile",
+                  "parent": "JOB_UT_DSL",
+                  "jobId": "40257851c71040b4b5b11c3bbd20bd0f",
+                  "gitcodeCostMin": 8.9,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__40257851c71040b4b5b11c3bbd20bd0f__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__40257851c71040b4b5b11c3bbd20bd0f__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.4,
+                "total": 32.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 32.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-30 03:03:44"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 32.9 min，「其他」段 32.1 min（基线 7.4 min，超出 24.7 min，+334%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 8.9 min 为轻度偏离，检查 1.7 min 达标",
+                "成因与证据：「JOB_arm_pre_smoke/pre_smoke_example」31.2 min 独占「其他」段，「pre_smoke_optest」18.7 min 并行，构建侧「JOB_arm_compile/compile」8.9 min",
+                "未见项：未见资源、镜像、下载类基础设施异常，无阶段重试，日志未命中异常",
+                "待补齐：未取到冒烟任务的用例级耗时，暂不能定位具体慢点"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 1580,
+          "pipelineRunId": "09f2f47c69d445c389968abc045e8e65",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-29 22:31:29",
+          "endTime": "2026-11-29 23:03:26",
+          "pickedBy": "未达标随机",
+          "duration": 32.0,
+          "seg": {
+            "build": 9.5,
+            "build_pend": 0.2,
+            "dt": 0.1,
+            "dt_pend": 0.2,
+            "check": 1.7,
+            "oth": 31.1
+          },
+          "jobs": [
+            {
+              "jobName": "JOB_UT_DSL/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:32:21",
+              "scheduleTime": "2026-11-29 22:32:09"
+            },
+            {
+              "jobName": "JOB_arm_compile/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:41:39",
+              "scheduleTime": "2026-11-29 22:32:09"
+            },
+            {
+              "jobName": "JOB_staticcheck_md_check/CodeCheck_staticcheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:32:21",
+              "scheduleTime": "2026-11-29 22:32:09"
+            },
+            {
+              "jobName": "JOB_codecheck_action/codecheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:33:51",
+              "scheduleTime": "2026-11-29 22:32:09"
+            },
+            {
+              "jobName": "JOB_codecheck_action/sca",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:32:37",
+              "scheduleTime": "2026-11-29 22:32:09"
+            },
+            {
+              "jobName": "Test_image",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:31",
+              "endTime": "2026-11-29 22:31:48",
+              "scheduleTime": "2026-11-29 22:31:43"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_optest",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:50:59",
+              "scheduleTime": "2026-11-29 22:32:09"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_get-pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:31",
+              "endTime": "2026-11-29 22:31:57",
+              "scheduleTime": "2026-11-29 22:31:43"
+            },
+            {
+              "jobName": "JOB_codecheck_action/check_pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:32:19",
+              "scheduleTime": "2026-11-29 22:32:09"
+            },
+            {
+              "jobName": "JOB_codecheck_action/antiposion",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:32:51",
+              "scheduleTime": "2026-11-29 22:32:10"
+            },
+            {
+              "jobName": "JOB_codecheck_action/precommit",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:32:36",
+              "scheduleTime": "2026-11-29 22:32:10"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_cppgen",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:32:27",
+              "scheduleTime": "2026-11-29 22:32:10"
+            },
+            {
+              "jobName": "job_post/PostBuild",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 23:03:05",
+              "endTime": "2026-11-29 23:03:26",
+              "scheduleTime": "2026-11-29 23:03:17"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_python_extension",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:35:28",
+              "scheduleTime": "2026-11-29 22:32:10"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_upload-scripts",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:31",
+              "endTime": "2026-11-29 22:31:52",
+              "scheduleTime": "2026-11-29 22:31:42"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_example",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 30.9,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 23:03:05",
+              "scheduleTime": "2026-11-29 22:32:10"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:31:31",
+              "endTime": "2026-11-29 22:31:52",
+              "scheduleTime": "2026-11-29 22:31:43"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_mstuner",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:32:36",
+              "scheduleTime": "2026-11-29 22:32:20"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_catlass",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.9,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-29 22:31:58",
+              "endTime": "2026-11-29 22:35:15",
+              "scheduleTime": "2026-11-29 22:32:19"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 9.5 min（基线 1.1 min，超出 +764%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 9.5 min（基线 1.1 min，超出 +764%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 32.0,
+              "seg": {
+                "build": 9.5,
+                "build_pend": 0.2,
+                "dt": 0.1,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 9.5,
+                  "base": 1.1,
+                  "soft": 6.1,
+                  "hard": 11.1
+                }
+              ],
+              "gaps": [],
+              "otherVal": 31.1,
+              "otherN": 13
+            },
+            "logRca": {
+              "runId": "09f2f47c69d445c389968abc045e8e65",
+              "project": "cann/catlass",
+              "runNumber": 1580,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "JOB_arm_compile/compile",
+                "JOB_UT_DSL/compile"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_arm_compile/compile",
+                  "parent": "JOB_arm_compile",
+                  "jobId": "ecf4fbda752c4cef8be02a592d626f03",
+                  "gitcodeCostMin": 9.5,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__ecf4fbda752c4cef8be02a592d626f03__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__ecf4fbda752c4cef8be02a592d626f03__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_DSL/compile",
+                  "parent": "JOB_UT_DSL",
+                  "jobId": "ecf4fbda752c4cef8be02a592d626f03",
+                  "gitcodeCostMin": 9.5,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__ecf4fbda752c4cef8be02a592d626f03__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__ecf4fbda752c4cef8be02a592d626f03__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.5,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 31.4,
+                "total": 31.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 31.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-30 03:03:49"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 32.0 min，「其他」段 31.1 min（基线 7.4 min，超出 23.7 min，+320%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 9.5 min 为轻度偏离，检查 1.7 min 达标",
+                "成因与证据：「JOB_arm_pre_smoke/pre_smoke_example」30.9 min 独占「其他」段，「pre_smoke_optest」18.8 min 并行，「JOB_arm_compile/compile」9.5 min 为当日最高",
+                "未见项：未见资源、镜像、下载类基础设施异常，无阶段重试，日志未命中异常",
+                "待补齐：未取到冒烟任务的用例级耗时，暂不能定位具体慢点"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 1577,
+          "pipelineRunId": "f35267fbdfdf44acb6a3217f7f41a2b6",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-29 22:06:47",
+          "endTime": "2026-11-29 22:38:52",
+          "pickedBy": "未达标随机",
+          "duration": 32.1,
+          "seg": {
+            "build": 8.8,
+            "build_pend": 0.2,
+            "dt": 0.1,
+            "dt_pend": 0.2,
+            "check": 1.7,
+            "oth": 31.3
+          },
+          "jobs": [
+            {
+              "jobName": "JOB_UT_DSL/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:07:39",
+              "scheduleTime": "2026-11-29 22:07:26"
+            },
+            {
+              "jobName": "JOB_arm_compile/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 8.8,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:16:18",
+              "scheduleTime": "2026-11-29 22:07:28"
+            },
+            {
+              "jobName": "JOB_staticcheck_md_check/CodeCheck_staticcheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:07:40",
+              "scheduleTime": "2026-11-29 22:07:27"
+            },
+            {
+              "jobName": "JOB_codecheck_action/sca",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:07:55",
+              "scheduleTime": "2026-11-29 22:07:27"
+            },
+            {
+              "jobName": "JOB_codecheck_action/codecheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:09:09",
+              "scheduleTime": "2026-11-29 22:07:28"
+            },
+            {
+              "jobName": "Test_image",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:06:50",
+              "endTime": "2026-11-29 22:07:07",
+              "scheduleTime": "2026-11-29 22:07:02"
+            },
+            {
+              "jobName": "JOB_codecheck_action/check_pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:07:37",
+              "scheduleTime": "2026-11-29 22:07:27"
+            },
+            {
+              "jobName": "job_post/PostBuild",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:38:32",
+              "endTime": "2026-11-29 22:38:52",
+              "scheduleTime": "2026-11-29 22:38:43"
+            },
+            {
+              "jobName": "JOB_codecheck_action/precommit",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:07:54",
+              "scheduleTime": "2026-11-29 22:07:28"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:06:50",
+              "endTime": "2026-11-29 22:07:11",
+              "scheduleTime": "2026-11-29 22:07:01"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_upload-scripts",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:06:50",
+              "endTime": "2026-11-29 22:07:11",
+              "scheduleTime": "2026-11-29 22:07:01"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_example",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 31.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:38:31",
+              "scheduleTime": "2026-11-29 22:07:28"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_mstuner",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:07:54",
+              "scheduleTime": "2026-11-29 22:07:38"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_python_extension",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.6,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:11:11",
+              "scheduleTime": "2026-11-29 22:07:38"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_cppgen",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.9,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:08:24",
+              "scheduleTime": "2026-11-29 22:08:08"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_catlass",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 2.9,
+              "pendingMinutes": 0.9,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:11:00",
+              "scheduleTime": "2026-11-29 22:08:09"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_optest",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 18.4,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:25:50",
+              "scheduleTime": "2026-11-29 22:07:28"
+            },
+            {
+              "jobName": "JOB_codecheck_action/antiposion",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:07:16",
+              "endTime": "2026-11-29 22:08:06",
+              "scheduleTime": "2026-11-29 22:07:26"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_get-pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:06:50",
+              "endTime": "2026-11-29 22:07:15",
+              "scheduleTime": "2026-11-29 22:07:01"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 8.8 min（基线 1.1 min，超出 +700%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 8.8 min（基线 1.1 min，超出 +700%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 32.1,
+              "seg": {
+                "build": 8.8,
+                "build_pend": 0.2,
+                "dt": 0.1,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 8.8,
+                  "base": 1.1,
+                  "soft": 6.1,
+                  "hard": 11.1
+                }
+              ],
+              "gaps": [],
+              "otherVal": 31.3,
+              "otherN": 13
+            },
+            "logRca": {
+              "runId": "f35267fbdfdf44acb6a3217f7f41a2b6",
+              "project": "cann/catlass",
+              "runNumber": 1577,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "JOB_arm_compile/compile",
+                "JOB_UT_DSL/compile"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_arm_compile/compile",
+                  "parent": "JOB_arm_compile",
+                  "jobId": "e69578ec100d4fbe8222055e9f2326ea",
+                  "gitcodeCostMin": 8.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__e69578ec100d4fbe8222055e9f2326ea__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__e69578ec100d4fbe8222055e9f2326ea__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_DSL/compile",
+                  "parent": "JOB_UT_DSL",
+                  "jobId": "e69578ec100d4fbe8222055e9f2326ea",
+                  "gitcodeCostMin": 8.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__e69578ec100d4fbe8222055e9f2326ea__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__e69578ec100d4fbe8222055e9f2326ea__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 31.6,
+                "total": 32.1,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 31.3
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-30 03:03:52"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 32.1 min，「其他」段 31.3 min（基线 7.4 min，超出 23.9 min，+323%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 8.8 min 为轻度偏离，检查 1.7 min 达标",
+                "成因与证据：「JOB_arm_pre_smoke/pre_smoke_example」31.1 min 独占「其他」段，「pre_smoke_optest」18.4 min 并行，冒烟子任务「pre_smoke_catlass」「pre_smoke_cppgen」各有 0.9 min 排队",
+                "未见项：未见资源、镜像、下载类基础设施异常，无阶段重试，日志未命中异常",
+                "待补齐：未取到冒烟任务的用例级耗时，暂不能定位具体慢点"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 1583,
+          "pipelineRunId": "0867d4a160a74f8d879fb3103d3f52cd",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-29 22:32:08",
+          "endTime": "2026-11-29 23:03:53",
+          "pickedBy": "未达标随机",
+          "duration": 31.8,
+          "seg": {
+            "build": 9.1,
+            "build_pend": 0.2,
+            "dt": 0.1,
+            "dt_pend": 0.2,
+            "check": 1.7,
+            "oth": 31.0
+          },
+          "jobs": [
+            {
+              "jobName": "JOB_arm_compile/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 9.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:41:52",
+              "scheduleTime": "2026-11-29 22:32:47"
+            },
+            {
+              "jobName": "JOB_UT_DSL/compile",
+              "jobType": "BUILD",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:32:59",
+              "scheduleTime": "2026-11-29 22:32:47"
+            },
+            {
+              "jobName": "JOB_codecheck_action/codecheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 1.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:34:28",
+              "scheduleTime": "2026-11-29 22:32:48"
+            },
+            {
+              "jobName": "JOB_staticcheck_md_check/CodeCheck_staticcheck",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:33:01",
+              "scheduleTime": "2026-11-29 22:32:47"
+            },
+            {
+              "jobName": "JOB_codecheck_action/sca",
+              "jobType": "CHECK",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:33:16",
+              "scheduleTime": "2026-11-29 22:32:48"
+            },
+            {
+              "jobName": "Test_image",
+              "jobType": "DT",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.1,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:11",
+              "endTime": "2026-11-29 22:32:27",
+              "scheduleTime": "2026-11-29 22:32:21"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_upload-scripts",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:11",
+              "endTime": "2026-11-29 22:32:31",
+              "scheduleTime": "2026-11-29 22:32:22"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_pipeline",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:11",
+              "endTime": "2026-11-29 22:32:31",
+              "scheduleTime": "2026-11-29 22:32:21"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_python_extension",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3.6,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:36:21",
+              "scheduleTime": "2026-11-29 22:32:47"
+            },
+            {
+              "jobName": "job_post/PostBuild",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 23:03:32",
+              "endTime": "2026-11-29 23:03:53",
+              "scheduleTime": "2026-11-29 23:03:44"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_example",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 30.6,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 23:03:31",
+              "scheduleTime": "2026-11-29 22:32:57"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_catlass",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 3,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:35:54",
+              "scheduleTime": "2026-11-29 22:32:57"
+            },
+            {
+              "jobName": "JOB_codecheck_action/antiposion",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.7,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:33:29",
+              "scheduleTime": "2026-11-29 22:32:48"
+            },
+            {
+              "jobName": "JOB_codecheck_action/check_pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:32:58",
+              "scheduleTime": "2026-11-29 22:32:48"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_mstuner",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.4,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:33:14",
+              "scheduleTime": "2026-11-29 22:32:58"
+            },
+            {
+              "jobName": "JOB_codecheck_action/precommit",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.5,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:33:14",
+              "scheduleTime": "2026-11-29 22:32:47"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_optest",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 19,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:51:46",
+              "scheduleTime": "2026-11-29 22:32:49"
+            },
+            {
+              "jobName": "JOB_pre/PreBuild_get-pr",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.2,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:11",
+              "endTime": "2026-11-29 22:32:35",
+              "scheduleTime": "2026-11-29 22:32:22"
+            },
+            {
+              "jobName": "JOB_arm_pre_smoke/pre_smoke_cppgen",
+              "jobType": "OTHER",
+              "jobStatus": "COMPLETED",
+              "durationMinutes": 0.3,
+              "pendingMinutes": 0.2,
+              "startTime": "2026-11-29 22:32:36",
+              "endTime": "2026-11-29 22:33:04",
+              "scheduleTime": "2026-11-29 22:32:48"
+            }
+          ],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 9.1 min（基线 1.1 min，超出 +727%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 9.1 min（基线 1.1 min，超出 +727%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 31.8,
+              "seg": {
+                "build": 9.1,
+                "build_pend": 0.2,
+                "dt": 0.1,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 9.1,
+                  "base": 1.1,
+                  "soft": 6.1,
+                  "hard": 11.1
+                }
+              ],
+              "gaps": [],
+              "otherVal": 31.0,
+              "otherN": 13
+            },
+            "logRca": {
+              "runId": "0867d4a160a74f8d879fb3103d3f52cd",
+              "project": "cann/catlass",
+              "runNumber": 1583,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "JOB_arm_compile/compile",
+                "JOB_UT_DSL/compile"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_arm_compile/compile",
+                  "parent": "JOB_arm_compile",
+                  "jobId": "08b9780d24ff4b53aa4ebd6b44b8afe5",
+                  "gitcodeCostMin": 9.1,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__08b9780d24ff4b53aa4ebd6b44b8afe5__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__08b9780d24ff4b53aa4ebd6b44b8afe5__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_DSL/compile",
+                  "parent": "JOB_UT_DSL",
+                  "jobId": "08b9780d24ff4b53aa4ebd6b44b8afe5",
+                  "gitcodeCostMin": 9.1,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "compile__08b9780d24ff4b53aa4ebd6b44b8afe5__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "compile__08b9780d24ff4b53aa4ebd6b44b8afe5__s4_arm_compile_acc.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 31.3,
+                "total": 31.8,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 30.9
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-11-30 03:03:55"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 31.8 min，「其他」段 31.0 min（基线 7.4 min，超出 23.6 min，+319%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 9.1 min 为轻度偏离，检查 1.7 min 达标",
+                "成因与证据：「JOB_arm_pre_smoke/pre_smoke_example」30.6 min 独占「其他」段，「pre_smoke_optest」19.0 min 为当日最长，两者并行构成主要耗时",
+                "未见项：未见资源、镜像、下载类基础设施异常，无阶段重试，日志未命中异常",
+                "待补齐：未取到冒烟任务的用例级耗时，暂不能定位具体慢点"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 5,
+          "total": 5,
+          "text": "抽样调查后发现，5 条样本因「构建阶段耗时偏离基线」导致：阶段耗时 8.8 ~ 9.5 min，基线 1.1 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "8.8 ~ 9.5 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 构建 阶段耗时（8.8 ~ 9.5 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1582,
+              1579,
+              1580,
+              1577,
+              1583
+            ],
+            "text": "每次执行都由「JOB_arm_pre_smoke/pre_smoke_example」跑满：30.6 ~ 31.3 min，占「其他」段 31.0 ~ 32.2 min 的绝大部分，也占单次执行 31.8 ~ 33.1 min 的九成以上；该段基线 7.4 min，每次超出 23 ~ 25 min，排队均不超过 0.9 min，与资源等待无关。"
+          },
+          {
+            "runs": [
+              1582,
+              1579,
+              1580,
+              1577,
+              1583
+            ],
+            "text": "同日每次执行的编译任务「JOB_arm_compile/compile」稳定在 8.8 ~ 9.5 min（基线 1.1 min），属轻度偏离但未触 11.1 min 红线，是第二个固定偏高项。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 1582,
+            "title": "冒烟套件整体最慢",
+            "text": "「JOB_arm_pre_smoke/pre_smoke_optest」18.5 min、「pre_smoke_python_extension」3.6 min、「pre_smoke_catlass」3.0 min 与 example 并行，检查 1.7 min 达标，无额外异常。"
+          },
+          {
+            "runNumber": 1579,
+            "title": "编译略低一档",
+            "text": "「JOB_arm_compile/compile」8.8 min 为当日最低，「pre_smoke_optest」18.7 min，其余冒烟任务均在 3.4 min 以内。"
+          },
+          {
+            "runNumber": 1580,
+            "title": "编译最高一次",
+            "text": "「JOB_arm_compile/compile」9.5 min 为当日最高，仍低于 11.1 min 红线；「pre_smoke_example」排队 0.2 min。"
+          },
+          {
+            "runNumber": 1577,
+            "title": "冒烟子任务排队零散",
+            "text": "「pre_smoke_catlass」与「pre_smoke_cppgen」各出现 0.9 min 排队，均为秒级任务，不影响总时长。"
+          },
+          {
+            "runNumber": 1583,
+            "title": "冒烟套件整体最快",
+            "text": "「pre_smoke_example」30.6 min 为当日最短，「pre_smoke_optest」19.0 min 为当日最长，两者仍是主要耗时来源。"
+          }
+        ],
+        "advice": "对「JOB_arm_pre_smoke/pre_smoke_example」做一次耗时剖析，按用例拆出 30 min 的主要来源，优先并行化或把冒烟范围收到 10 min 内；「JOB_arm_compile/compile」每次 8.8 ~ 9.5 min，检查是否每次全量编译，开启编译缓存与并行编译；将「pre_smoke_optest」等冒烟子任务改为并行调度，避免与 example 串行叠加。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-29",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

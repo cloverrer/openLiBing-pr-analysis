@@ -1,0 +1,927 @@
+{
+ "community": "BeiMing-I",
+ "date": "2026-11-28",
+ "repos": {
+  "409214": {
+   "community": "BeiMing-I",
+   "repo": "memfabric_hybrid",
+   "repoId": "409214",
+   "date": "2026-11-28",
+   "window": {
+    "start": "2026-11-01",
+    "end": "2026-11-28",
+    "days": 28
+   },
+   "counts": {
+    "runs": 30,
+    "samples": 2
+   },
+   "baseline": {
+    "duration": {
+     "name": "执行时长",
+     "base": 12.95,
+     "mad": 0.6499999999999995,
+     "soft": 17.95,
+     "hard": 22.95,
+     "activeDays": 2
+    },
+    "build": {
+     "name": "构建",
+     "base": 1.1,
+     "mad": 0.0,
+     "soft": 6.1,
+     "hard": 11.1,
+     "activeDays": 2
+    },
+    "build_pend": {
+     "name": "构建排队",
+     "base": 1.8,
+     "mad": 1.6,
+     "soft": 6.8,
+     "hard": 11.8,
+     "activeDays": 2
+    },
+    "dt": {
+     "name": "测试",
+     "base": 6.25,
+     "mad": 0.04999999999999982,
+     "soft": 11.25,
+     "hard": 16.25,
+     "activeDays": 2
+    },
+    "dt_pend": {
+     "name": "测试排队",
+     "base": 2.3,
+     "mad": 0.09999999999999987,
+     "soft": 7.3,
+     "hard": 12.3,
+     "activeDays": 2
+    },
+    "check": {
+     "name": "检查",
+     "base": 0.7,
+     "mad": 0.0,
+     "soft": 5.7,
+     "hard": 10.7,
+     "activeDays": 2
+    },
+    "oth": {
+     "name": "其他",
+     "base": 3.0500000000000007,
+     "mad": 0.24999999999999978,
+     "soft": 8.05,
+     "hard": 13.05,
+     "activeDays": 2
+    }
+   },
+   "dayVerdict": {
+    "level": "正常",
+    "hits": [],
+    "durationP90": 13.6,
+    "durationBase": 12.95,
+    "durationSoft": 17.95,
+    "durationHard": 22.95,
+    "pendP90": {
+     "build_pend": 3.4,
+     "dt_pend": 2.4
+    },
+    "label": "各项指标均在基线/红线内，未命中异常"
+   },
+   "longest": {
+    "runNumber": 146,
+    "startTime": "2026-11-28 10:04:45",
+    "duration": 21.9
+   },
+   "sampling": {
+    "topN": 2,
+    "extraN": 3,
+    "maxSamples": 5,
+    "uncoveredShare": 0.1
+   },
+   "samples": [
+    {
+     "seq": 1,
+     "runNumber": 146,
+     "pipelineRunId": "a6d5e3f72a224cf384ec93d63d607b07",
+     "pipelineName": "pr_pipeline_memfabric",
+     "status": "COMPLETED",
+     "startTime": "2026-11-28 10:04:45",
+     "endTime": "2026-11-28 10:26:41",
+     "pickedBy": "未达标Top2",
+     "duration": 21.9,
+     "seg": {
+      "build": 1.1,
+      "build_pend": 0.2,
+      "dt": 6.2,
+      "dt_pend": 8.7,
+      "check": 0.9,
+      "oth": 1.9
+     },
+     "jobs": [
+      {
+       "jobName": "Build",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1.1,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-28 10:06:41",
+       "endTime": "2026-11-28 10:07:55",
+       "scheduleTime": "2026-11-28 10:06:52"
+      },
+      {
+       "jobName": "SCA",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.9,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-28 10:04:47",
+       "endTime": "2026-11-28 10:06:01",
+       "scheduleTime": "2026-11-28 10:05:08"
+      },
+      {
+       "jobName": "Antipoison",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.9,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-28 10:04:47",
+       "endTime": "2026-11-28 10:05:52",
+       "scheduleTime": "2026-11-28 10:04:59"
+      },
+      {
+       "jobName": "Test_memfabric_smoke/Test_memfabric_smoke_a2",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 2.5,
+       "pendingMinutes": 2.6,
+       "startTime": "2026-11-28 10:21:39",
+       "endTime": "2026-11-28 10:26:40",
+       "scheduleTime": "2026-11-28 10:24:12"
+      },
+      {
+       "jobName": "UT",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 6.2,
+       "pendingMinutes": 8.7,
+       "startTime": "2026-11-28 10:06:41",
+       "endTime": "2026-11-28 10:21:38",
+       "scheduleTime": "2026-11-28 10:15:25"
+      },
+      {
+       "jobName": "Test_memfabric_smoke/Test_memfabric_smoke_a3",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 2.4,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-28 10:21:39",
+       "endTime": "2026-11-28 10:24:15",
+       "scheduleTime": "2026-11-28 10:21:50"
+      },
+      {
+       "jobName": "Pre Commit",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1.5,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-28 10:04:47",
+       "endTime": "2026-11-28 10:06:40",
+       "scheduleTime": "2026-11-28 10:05:08"
+      },
+      {
+       "jobName": "Associate Pr Comment",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.1,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-28 10:04:47",
+       "endTime": "2026-11-28 10:05:12",
+       "scheduleTime": "2026-11-28 10:05:08"
+      }
+     ],
+     "cls": {
+      "code": "①",
+      "name": "资源排队型",
+      "flags": [
+       "排队超红线"
+      ],
+      "bottleneck": [
+       [
+        "测试排队",
+        "排队"
+       ]
+      ],
+      "text": "排队超时：测试排队 8.7 min（超 5 min 红线 3.7 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+      "points": [
+       "排队超时：测试排队 8.7 min（超 5 min 红线 3.7 min）"
+      ],
+      "needAi": false,
+      "ctx": {
+       "dur": 21.9,
+       "seg": {
+        "build": 1.1,
+        "build_pend": 0.2,
+        "dt": 6.2,
+        "dt_pend": 8.7,
+        "check": 0.9
+       },
+       "pend_bad": [
+        {
+         "key": "dt_pend",
+         "name": "测试排队",
+         "value": 8.7
+        }
+       ],
+       "stage_bad": [],
+       "gaps": [],
+       "otherVal": 1.9,
+       "otherN": 2
+      },
+      "logRca": {
+       "runId": "a6d5e3f72a224cf384ec93d63d607b07",
+       "project": "Ascend/memfabric_hybrid",
+       "runNumber": 146,
+       "deviatingStages": [
+        "测试"
+       ],
+       "selected": [
+        "UT",
+        "Test_memfabric_smoke/Test_memfabric_smoke_a2"
+       ],
+       "jobs": [
+        {
+         "jobName": "UT",
+         "parent": "UT",
+         "jobId": "9344360cec894026b040c7980b0f2ab0",
+         "gitcodeCostMin": 6.2,
+         "jobLog": {
+          "bytes": 6022,
+          "infra": {
+           "phases": [
+            {
+             "name": "资源申请→就绪",
+             "sec": 523.3,
+             "human": "8m43s",
+             "level": "bad",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "11-28 10:06:41",
+             "start_line": 3,
+             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 5312f3d46a1f45e69690b29c562a25c1, image: swr.cn-north-4.myhuaweicloud.com/memfabric-hybrid/",
+             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 68affd26db5049e68854ab4a4b971311, builtin_id: c1c5858d35b142a380b59df",
+             "image": "swr.cn-north-4.myhuaweicloud.com/memfabric-hybrid/memfabric-hybrid_arm:multi_python_v2"
+            },
+            {
+             "name": "runner就绪→任务分配",
+             "sec": 1.0,
+             "human": "1s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "11-28 10:15:24",
+             "start_line": 9,
+             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 68affd26db5049e68854ab4a4b971311, builtin_id: c1c5858d35b142a380b59df",
+             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 5312f3d46a1f45e69690b29c562a25c1, runner_set_name: arm-cpu-32, runner_group_id: 79f1d5191"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 1,
+             "start": "11-28 10:15:28",
+             "start_line": 29,
+             "start_text": "Start download repository action: checkout",
+             "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 2,
+             "start": "11-28 10:15:28",
+             "start_line": 31,
+             "start_text": "Start download repository action: official_shell",
+             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 3,
+             "start": "11-28 10:15:29",
+             "start_line": 34,
+             "start_text": "Start download repository action: upload-artifact",
+             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
+            }
+           ],
+           "pending": 1,
+           "applyCount": 1
+          }
+         },
+         "steps": [
+          {
+           "file": "UT__9344360cec894026b040c7980b0f2ab0__s1_Checkout Repository.step.log",
+           "bytes": 7433,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [
+            {
+             "name": "git fetch",
+             "sec": 2.4,
+             "human": "2s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "11-28 10:15:31",
+             "start_line": 29,
+             "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+             "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+            },
+            {
+             "name": "checkout",
+             "sec": 0.1,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "11-28 10:15:34",
+             "start_line": 36,
+             "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+             "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+            }
+           ],
+           "errors": [],
+           "failures": []
+          },
+          {
+           "file": "UT__9344360cec894026b040c7980b0f2ab0__s3_Run Unit Tests.step.log",
+           "bytes": 956345,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        },
+        {
+         "jobName": "Test_memfabric_smoke/Test_memfabric_smoke_a2",
+         "parent": "Test_memfabric_smoke",
+         "jobId": "75204daae11a47b78a7beab38d001c46",
+         "gitcodeCostMin": 2.5,
+         "jobLog": {
+          "bytes": 4576,
+          "infra": {
+           "phases": [
+            {
+             "name": "资源申请→就绪",
+             "sec": 151.0,
+             "human": "2m31s",
+             "level": "warn",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "11-28 10:21:39",
+             "start_line": 3,
+             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: f544803eb8314e2792533112c1a88917, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/mindspee",
+             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: c9db567ff14941a7b725379c37c2aa11, builtin_id: 671eddfc36644290929da22",
+             "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/mindspeed-core-nightly"
+            },
+            {
+             "name": "runner就绪→任务分配",
+             "sec": 2.1,
+             "human": "2s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "11-28 10:24:10",
+             "start_line": 8,
+             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: c9db567ff14941a7b725379c37c2aa11, builtin_id: 671eddfc36644290929da22",
+             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: f544803eb8314e2792533112c1a88917, runner_set_name: default-npu-2, runner_group_id: 79f1d5"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 1,
+             "start": "11-28 10:24:13",
+             "start_line": 28,
+             "start_text": "Start download repository action: checkout",
+             "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 2,
+             "start": "11-28 10:24:13",
+             "start_line": 30,
+             "start_text": "Start download repository action: download-artifact",
+             "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 3,
+             "start": "11-28 10:24:14",
+             "start_line": 32,
+             "start_text": "Start download repository action: official_shell",
+             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+            }
+           ],
+           "pending": 1,
+           "applyCount": 1
+          }
+         },
+         "steps": [
+          {
+           "file": "Test_memfabric_smoke_a2__75204daae11a47b78a7beab38d001c46__s4_运行冒烟测试.step.log",
+           "bytes": 143786,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        }
+       ],
+       "nonBusiness": [],
+       "stageAlign": [],
+       "stageDisp": {
+        "build": 14.9,
+        "dt": 0.0,
+        "check": 1.9,
+        "oth": 5.0,
+        "total": 21.9,
+        "clear": false,
+        "stages": [
+         {
+          "name": "Codecheck",
+          "key": "check",
+          "disp": 1.9
+         },
+         {
+          "name": "Build and UT",
+          "key": "build",
+          "disp": 14.9
+         },
+         {
+          "name": "RunSmoke",
+          "key": null,
+          "disp": 5.0
+         }
+        ]
+       },
+       "runRetry": null,
+       "scope": {
+        "buildObjects": 396,
+        "buildLinks": 18
+       },
+       "business": "用例/改动范围：构建编译单元 396 个(入链接 18)。",
+       "conclusion": {
+        "code": "business_scope",
+        "text": "用例/改动范围：构建编译单元 396 个(入链接 18)。",
+        "needAi": false
+       },
+       "generatedAt": "2026-11-29 03:32:41"
+      }
+     }
+    },
+    {
+     "seq": 2,
+     "runNumber": 164,
+     "pipelineRunId": "20f21d02ec2f4cdfb7b2cdf7ed9d1829",
+     "pipelineName": "pr_pipeline_memfabric",
+     "status": "COMPLETED",
+     "startTime": "2026-11-28 16:25:32",
+     "endTime": "2026-11-28 16:37:40",
+     "pickedBy": "未达标Top2",
+     "duration": 12.1,
+     "seg": {
+      "build": 1.0,
+      "build_pend": 5.6,
+      "dt": 6.2,
+      "dt_pend": 2.2,
+      "check": 0.5,
+      "oth": 1.1
+     },
+     "jobs": [
+      {
+       "jobName": "Build",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1,
+       "pendingMinutes": 5.6,
+       "startTime": "2026-11-28 16:26:42",
+       "endTime": "2026-11-28 16:33:16",
+       "scheduleTime": "2026-11-28 16:32:17"
+      },
+      {
+       "jobName": "SCA",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.5,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-28 16:25:33",
+       "endTime": "2026-11-28 16:26:15",
+       "scheduleTime": "2026-11-28 16:25:46"
+      },
+      {
+       "jobName": "Antipoison",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-28 16:25:33",
+       "endTime": "2026-11-28 16:26:06",
+       "scheduleTime": "2026-11-28 16:25:46"
+      },
+      {
+       "jobName": "Test_memfabric_smoke/Test_memfabric_smoke_a2",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 2.3,
+       "pendingMinutes": 2.1,
+       "startTime": "2026-11-28 16:33:17",
+       "endTime": "2026-11-28 16:37:39",
+       "scheduleTime": "2026-11-28 16:35:20"
+      },
+      {
+       "jobName": "Test_memfabric_smoke/Test_memfabric_smoke_a3",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 1.8,
+       "pendingMinutes": 2.2,
+       "startTime": "2026-11-28 16:33:17",
+       "endTime": "2026-11-28 16:37:19",
+       "scheduleTime": "2026-11-28 16:35:29"
+      },
+      {
+       "jobName": "UT",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 6.2,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-28 16:26:42",
+       "endTime": "2026-11-28 16:33:03",
+       "scheduleTime": "2026-11-28 16:26:54"
+      },
+      {
+       "jobName": "Associate Pr Comment",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.1,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-28 16:25:33",
+       "endTime": "2026-11-28 16:25:50",
+       "scheduleTime": "2026-11-28 16:25:46"
+      },
+      {
+       "jobName": "Pre Commit",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.9,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-28 16:25:33",
+       "endTime": "2026-11-28 16:26:41",
+       "scheduleTime": "2026-11-28 16:25:46"
+      }
+     ],
+     "cls": {
+      "code": "①",
+      "name": "资源排队型",
+      "flags": [
+       "排队超红线"
+      ],
+      "bottleneck": [
+       [
+        "构建排队",
+        "排队"
+       ]
+      ],
+      "text": "排队超时：构建排队 5.6 min（超 5 min 红线 0.6 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+      "points": [
+       "排队超时：构建排队 5.6 min（超 5 min 红线 0.6 min）"
+      ],
+      "needAi": false,
+      "ctx": {
+       "dur": 12.1,
+       "seg": {
+        "build": 1.0,
+        "build_pend": 5.6,
+        "dt": 6.2,
+        "dt_pend": 2.2,
+        "check": 0.5
+       },
+       "pend_bad": [
+        {
+         "key": "build_pend",
+         "name": "构建排队",
+         "value": 5.6
+        }
+       ],
+       "stage_bad": [],
+       "gaps": [],
+       "otherVal": 1.1,
+       "otherN": 2
+      },
+      "logRca": {
+       "runId": "20f21d02ec2f4cdfb7b2cdf7ed9d1829",
+       "project": "Ascend/memfabric_hybrid",
+       "runNumber": 164,
+       "deviatingStages": [
+        "构建"
+       ],
+       "selected": [
+        "Build"
+       ],
+       "jobs": [
+        {
+         "jobName": "Build",
+         "parent": "Build",
+         "jobId": "710ab4d800a74a7ba7bc1af00cc64ae0",
+         "gitcodeCostMin": 1.0,
+         "jobLog": {
+          "bytes": 6031,
+          "infra": {
+           "phases": [
+            {
+             "name": "资源申请→就绪",
+             "sec": 332.7,
+             "human": "5m33s",
+             "level": "bad",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "11-28 16:26:42",
+             "start_line": 3,
+             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 5312f3d46a1f45e69690b29c562a25c1, image: swr.cn-north-4.myhuaweicloud.com/memfabric-hybrid/",
+             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 400b06d1b05340a4ab1f54bccc627ad9, builtin_id: dfbed77f34c34c56963a941",
+             "image": "swr.cn-north-4.myhuaweicloud.com/memfabric-hybrid/memfabric-hybrid_arm:memfabric_version_v5"
+            },
+            {
+             "name": "runner就绪→任务分配",
+             "sec": 2.1,
+             "human": "2s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "11-28 16:32:15",
+             "start_line": 9,
+             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 400b06d1b05340a4ab1f54bccc627ad9, builtin_id: dfbed77f34c34c56963a941",
+             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 5312f3d46a1f45e69690b29c562a25c1, runner_set_name: arm-cpu-32, runner_group_id: 79f1d5191"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 1,
+             "start": "11-28 16:32:18",
+             "start_line": 29,
+             "start_text": "Start download repository action: checkout",
+             "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 2,
+             "start": "11-28 16:32:18",
+             "start_line": 31,
+             "start_text": "Start download repository action: official_shell",
+             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 3,
+             "start": "11-28 16:32:19",
+             "start_line": 34,
+             "start_text": "Start download repository action: upload-artifact",
+             "end_text": "Download action repository 'upload-artifact@1.0.17' (SHA:)"
+            }
+           ],
+           "pending": 1,
+           "applyCount": 1
+          }
+         },
+         "steps": [
+          {
+           "file": "Build__710ab4d800a74a7ba7bc1af00cc64ae0__s1_Checkout Repository.step.log",
+           "bytes": 7433,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [
+            {
+             "name": "git fetch",
+             "sec": 0.2,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "11-28 16:32:21",
+             "start_line": 29,
+             "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+             "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+            },
+            {
+             "name": "checkout",
+             "sec": 0.1,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "11-28 16:32:21",
+             "start_line": 36,
+             "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+             "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+            }
+           ],
+           "errors": [],
+           "failures": []
+          },
+          {
+           "file": "Build__710ab4d800a74a7ba7bc1af00cc64ae0__s3_Build.step.log",
+           "bytes": 298132,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        }
+       ],
+       "nonBusiness": [],
+       "stageAlign": [],
+       "stageDisp": {
+        "build": 6.6,
+        "dt": 0.0,
+        "check": 1.1,
+        "oth": 4.4,
+        "total": 12.1,
+        "clear": false,
+        "stages": [
+         {
+          "name": "Codecheck",
+          "key": "check",
+          "disp": 1.1
+         },
+         {
+          "name": "Build and UT",
+          "key": "build",
+          "disp": 6.6
+         },
+         {
+          "name": "RunSmoke",
+          "key": null,
+          "disp": 4.4
+         }
+        ]
+       },
+       "runRetry": null,
+       "scope": {
+        "buildObjects": 158,
+        "buildLinks": 10
+       },
+       "business": "用例/改动范围：构建编译单元 158 个(入链接 10)。",
+       "conclusion": {
+        "code": "business_scope",
+        "text": "用例/改动范围：构建编译单元 158 个(入链接 10)。",
+        "needAi": false
+       },
+       "generatedAt": "2026-11-29 03:33:14"
+      }
+     }
+    }
+   ],
+   "summary": {
+    "common": {
+     "code": "①",
+     "name": "资源排队型",
+     "count": 2,
+     "total": 2,
+     "text": "抽样调查后发现，2 条样本全部因「资源排队超时」导致：构建排队/测试排队 5.6 ~ 8.7 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+     "range": "5.6 ~ 8.7 min"
+    },
+    "specials": [],
+    "advice": [
+     "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队/构建排队；",
+     "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+    ]
+   }
+  }
+ },
+ "jobDetail": {
+  "source": "ops-pr-pipeline-job-detail",
+  "fetchedAt": "2026-11-28",
+  "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+ }
+}

@@ -28,7 +28,7 @@
   .fresh{text-align:right;font-size:12.5px;color:var(--tx2);white-space:nowrap}
   .fresh b{color:var(--tx);font-weight:600}
 
-  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:12px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
   .kpi{padding:12px 14px}
   .kpi i{display:block;font-style:normal;color:var(--tx3);font-size:11.5px}
   .kpi b{font-size:23px;font-weight:600;line-height:1.35}
@@ -65,6 +65,8 @@
   td.r,th.r{text-align:right}
   .nb{display:block;font-weight:400}
   th.ctr,td.ctr{text-align:center}
+  th.w-type,td.w-type{min-width:150px;text-align:center!important}
+  .pill[title]{cursor:help}
   .spark{display:block;margin:0 auto;overflow:visible}
   .spark .halo{visibility:hidden}
   .spark .pt:hover .halo{visibility:visible}
@@ -82,6 +84,7 @@
   .p-blue{color:var(--accent);background:#eaf2fb;border-color:#c3d7ee}
   .tagline{color:var(--tx3);font-size:11.5px}
   .c-red{color:var(--red)}.c-green{color:var(--green)}.c-grey{color:var(--tx3)}
+  .c-amber{color:var(--amber)}.c-yellow{color:var(--yellow)}
   .big{font-size:15px;font-weight:600}
   .two{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:12px}
   .ev-list{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px 12px;align-items:center;padding:12px 16px;font-size:12.5px}
@@ -181,9 +184,8 @@
         <th class="r">PR测试资源排队时长<span class="nb">P90 (min)</span></th>
         <th class="r">PR执行时长基线中位数</th>
         <th class="r">异常仓</th>
-        <th class="r">超阈值仓</th>
         <th class="ctr">近一周<span class="nb">执行时长P90 vs 基线</span></th>
-        <th>状态</th>
+        <th class="w-type">异常类型</th>
       </tr></thead>
       <tbody id="tbody"></tbody>
     </table>
@@ -207,11 +209,11 @@
 /* ===== 数据区：由 tools/build_view_index.py 注入（三个 P90 取上游看板接口；基线取 baseline.json；执行数取自 out/archive），请勿手改 ===== */
 /*<VIEW-DATA>*/
 const DATA = {
- "generatedAt": "2026-11-28 09:41:58",
+ "generatedAt": "2026-11-30 03:01:59",
  "range": {
   "start": "2026-10-25",
-  "end": "2026-11-27",
-  "days": 34
+  "end": "2026-11-29",
+  "days": 36
  },
  "dayList": [
   "2026-10-25",
@@ -247,10 +249,12 @@ const DATA = {
   "2026-11-24",
   "2026-11-25",
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29"
  ],
  "windowDays": 28,
- "defaultDay": "2026-11-27",
+ "defaultDay": "2026-11-29",
  "trendDays": 7,
  "detailPage": "community.html",
  "source": "三个 P90 取上游看板接口（社区级 ops-overview/main）；基线取 baseline.json",
@@ -302,6 +306,8 @@ const DATA = {
     24.0,
     24.2,
     24.43,
+    24.67,
+    24.67,
     24.67
    ],
    "mad": [
@@ -338,6 +344,8 @@ const DATA = {
     2.86,
     2.84,
     2.19,
+    2.24,
+    2.24,
     2.24
    ],
    "runs": [
@@ -374,7 +382,9 @@ const DATA = {
     93,
     67,
     104,
-    66
+    66,
+    79,
+    13
    ],
    "reposWithRuns": [
     2,
@@ -410,7 +420,9 @@ const DATA = {
     9,
     6,
     7,
-    9
+    9,
+    7,
+    5
    ],
    "hitRepos": [
     0,
@@ -446,7 +458,9 @@ const DATA = {
     2,
     2,
     1,
-    3
+    3,
+    1,
+    1
    ],
    "hardRepos": [
     0,
@@ -481,6 +495,8 @@ const DATA = {
     1,
     0,
     0,
+    0,
+    1,
     0,
     1
    ],
@@ -518,7 +534,9 @@ const DATA = {
     2,
     2,
     1,
-    2
+    2,
+    1,
+    0
    ],
    "runP90": [
     12.76,
@@ -554,7 +572,9 @@ const DATA = {
     26.62,
     27.89,
     24.88,
-    32.56
+    32.56,
+    20.19,
+    17.11
    ],
    "buildPendP90": [
     0.79,
@@ -590,7 +610,9 @@ const DATA = {
     1.2,
     1.34,
     1.03,
-    1.82
+    1.82,
+    1.35,
+    4.53
    ],
    "dtPendP90": [
     0.53,
@@ -626,9 +648,13 @@ const DATA = {
     2.53,
     1.85,
     1.53,
-    3.68
+    3.68,
+    2.53,
+    3.6
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -703,7 +729,9 @@ const DATA = {
     70.7,
     70.94,
     71.33,
-    72.6
+    72.6,
+    73.67,
+    74.69
    ],
    "mad": [
     0.0,
@@ -739,7 +767,9 @@ const DATA = {
     11.48,
     11.56,
     11.71,
-    9.82
+    9.82,
+    10.65,
+    12.15
    ],
    "runs": [
     14,
@@ -775,7 +805,9 @@ const DATA = {
     173,
     179,
     181,
-    104
+    104,
+    96,
+    19
    ],
    "reposWithRuns": [
     1,
@@ -807,6 +839,8 @@ const DATA = {
     3,
     3,
     2,
+    3,
+    3,
     3,
     3,
     3,
@@ -847,7 +881,9 @@ const DATA = {
     3,
     2,
     3,
-    1
+    1,
+    3,
+    2
    ],
    "hardRepos": [
     1,
@@ -883,7 +919,9 @@ const DATA = {
     3,
     2,
     3,
-    1
+    1,
+    3,
+    2
    ],
    "softRepos": [
     0,
@@ -913,6 +951,8 @@ const DATA = {
     0,
     1,
     1,
+    0,
+    0,
     0,
     0,
     0,
@@ -955,7 +995,9 @@ const DATA = {
     84.44,
     87.06,
     84.72,
-    96.95
+    96.95,
+    112.38,
+    78.76
    ],
    "buildPendP90": [
     9.29,
@@ -991,7 +1033,9 @@ const DATA = {
     6.94,
     6.05,
     6.25,
-    5.06
+    5.06,
+    5.2,
+    6.45
    ],
    "dtPendP90": [
     0.92,
@@ -1027,9 +1071,13 @@ const DATA = {
     60.17,
     13.59,
     10.1,
-    2.68
+    2.68,
+    3.3,
+    0.73
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -1104,7 +1152,9 @@ const DATA = {
     18.47,
     18.85,
     18.85,
-    19.44
+    19.44,
+    19.64,
+    19.54
    ],
    "mad": [
     0.0,
@@ -1140,7 +1190,9 @@ const DATA = {
     12.63,
     4.76,
     4.76,
-    3.88
+    3.88,
+    3.6,
+    3.99
    ],
    "runs": [
     3,
@@ -1176,7 +1228,9 @@ const DATA = {
     68,
     50,
     23,
-    34
+    34,
+    31,
+    1
    ],
    "reposWithRuns": [
     2,
@@ -1212,7 +1266,9 @@ const DATA = {
     2,
     2,
     2,
-    2
+    2,
+    2,
+    1
    ],
    "hitRepos": [
     0,
@@ -1247,6 +1303,8 @@ const DATA = {
     1,
     0,
     1,
+    0,
+    0,
     0,
     0
    ],
@@ -1284,6 +1342,8 @@ const DATA = {
     0,
     1,
     0,
+    0,
+    0,
     0
    ],
    "softRepos": [
@@ -1313,6 +1373,8 @@ const DATA = {
     0,
     1,
     1,
+    0,
+    0,
     0,
     0,
     0,
@@ -1356,7 +1418,9 @@ const DATA = {
     21.23,
     22.06,
     18.39,
-    19.44
+    19.44,
+    20.88,
+    1.6
    ],
    "buildPendP90": [
     2.55,
@@ -1392,7 +1456,9 @@ const DATA = {
     4.62,
     5.67,
     3.42,
-    4.48
+    4.48,
+    4.9,
+    0.87
    ],
    "dtPendP90": [
     0.19,
@@ -1428,9 +1494,13 @@ const DATA = {
     3.65,
     3.39,
     3.36,
-    2.82
+    2.82,
+    1.37,
+    0.46
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -1505,6 +1575,8 @@ const DATA = {
     23.06,
     23.23,
     23.77,
+    23.77,
+    23.77,
     23.77
    ],
    "mad": [
@@ -1541,6 +1613,8 @@ const DATA = {
     5.24,
     5.34,
     4.78,
+    4.39,
+    4.39,
     4.39
    ],
    "runs": [
@@ -1577,7 +1651,9 @@ const DATA = {
     79,
     39,
     84,
-    77
+    77,
+    81,
+    4
    ],
    "reposWithRuns": [
     2,
@@ -1613,7 +1689,9 @@ const DATA = {
     14,
     11,
     13,
-    17
+    17,
+    12,
+    4
    ],
    "hitRepos": [
     0,
@@ -1649,7 +1727,9 @@ const DATA = {
     6,
     6,
     6,
-    2
+    2,
+    3,
+    1
    ],
    "hardRepos": [
     0,
@@ -1685,7 +1765,9 @@ const DATA = {
     4,
     4,
     5,
-    2
+    2,
+    1,
+    1
    ],
    "softRepos": [
     0,
@@ -1721,6 +1803,8 @@ const DATA = {
     2,
     2,
     1,
+    0,
+    2,
     0
    ],
    "runP90": [
@@ -1757,7 +1841,9 @@ const DATA = {
     23.36,
     32.74,
     24.19,
-    21.54
+    21.54,
+    15.57,
+    16.24
    ],
    "buildPendP90": [
     0.82,
@@ -1793,7 +1879,9 @@ const DATA = {
     2.52,
     2.63,
     1.52,
-    1.48
+    1.48,
+    2.77,
+    0.2
    ],
    "dtPendP90": [
     0.82,
@@ -1829,9 +1917,13 @@ const DATA = {
     5.35,
     13.53,
     6.21,
-    4.7
+    4.7,
+    4.64,
+    4.16
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -1906,7 +1998,9 @@ const DATA = {
     16.54,
     16.32,
     15.84,
-    15.07
+    15.07,
+    14.28,
+    14.28
    ],
    "mad": [
     0.0,
@@ -1942,7 +2036,9 @@ const DATA = {
     5.35,
     4.93,
     4.42,
-    3.83
+    3.83,
+    4.11,
+    4.11
    ],
    "runs": [
     9,
@@ -1978,7 +2074,9 @@ const DATA = {
     43,
     5,
     1,
-    6
+    6,
+    1,
+    0
    ],
    "reposWithRuns": [
     2,
@@ -2014,7 +2112,9 @@ const DATA = {
     7,
     2,
     1,
-    1
+    1,
+    1,
+    0
    ],
    "hitRepos": [
     2,
@@ -2049,6 +2149,8 @@ const DATA = {
     2,
     4,
     1,
+    0,
+    0,
     0,
     0
    ],
@@ -2086,6 +2188,8 @@ const DATA = {
     4,
     1,
     0,
+    0,
+    0,
     0
    ],
    "softRepos": [
@@ -2115,6 +2219,8 @@ const DATA = {
     0,
     0,
     1,
+    0,
+    0,
     0,
     0,
     0,
@@ -2158,7 +2264,9 @@ const DATA = {
     16.73,
     13.66,
     3.9,
-    4.23
+    4.23,
+    3.73,
+    null
    ],
    "buildPendP90": [
     5.23,
@@ -2194,7 +2302,9 @@ const DATA = {
     6.28,
     5.8,
     0.0,
-    6.41
+    6.41,
+    7.7,
+    null
    ],
    "dtPendP90": [
     10.73,
@@ -2230,9 +2340,13 @@ const DATA = {
     7.5,
     4.27,
     0.0,
-    10.42
+    10.42,
+    8.95,
+    null
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -2307,7 +2421,9 @@ const DATA = {
     34.05,
     34.01,
     34.01,
-    33.86
+    33.86,
+    33.86,
+    33.83
    ],
    "mad": [
     0.0,
@@ -2343,7 +2459,9 @@ const DATA = {
     4.34,
     4.84,
     5.52,
-    5.33
+    5.33,
+    6.08,
+    6.07
    ],
    "runs": [
     10,
@@ -2379,7 +2497,9 @@ const DATA = {
     308,
     191,
     148,
-    188
+    188,
+    169,
+    32
    ],
    "reposWithRuns": [
     1,
@@ -2415,7 +2535,9 @@ const DATA = {
     7,
     6,
     7,
-    7
+    7,
+    7,
+    5
    ],
    "hitRepos": [
     0,
@@ -2451,7 +2573,9 @@ const DATA = {
     1,
     1,
     0,
-    1
+    1,
+    1,
+    2
    ],
    "hardRepos": [
     0,
@@ -2487,6 +2611,8 @@ const DATA = {
     0,
     0,
     0,
+    1,
+    1,
     1
    ],
    "softRepos": [
@@ -2523,7 +2649,9 @@ const DATA = {
     1,
     1,
     0,
-    0
+    0,
+    0,
+    1
    ],
    "runP90": [
     12.97,
@@ -2559,7 +2687,9 @@ const DATA = {
     34.12,
     29.58,
     29.25,
-    30.71
+    30.71,
+    28.79,
+    32.85
    ],
    "buildPendP90": [
     0.14,
@@ -2595,6 +2725,8 @@ const DATA = {
     0.22,
     0.22,
     0.23,
+    0.2,
+    0.22,
     0.2
    ],
    "dtPendP90": [
@@ -2631,9 +2763,13 @@ const DATA = {
     0.4,
     0.23,
     0.35,
-    0.22
+    0.22,
+    0.37,
+    0.37
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -2708,7 +2844,9 @@ const DATA = {
     12.46,
     11.41,
     11.03,
-    11.05
+    11.05,
+    11.03,
+    11.03
    ],
    "mad": [
     null,
@@ -2744,7 +2882,9 @@ const DATA = {
     5.49,
     7.01,
     5.3,
-    4.58
+    4.58,
+    4.51,
+    4.51
    ],
    "runs": [
     0,
@@ -2780,6 +2920,8 @@ const DATA = {
     5,
     2,
     3,
+    0,
+    0,
     0
    ],
    "reposWithRuns": [
@@ -2816,6 +2958,8 @@ const DATA = {
     2,
     1,
     1,
+    0,
+    0,
     0
    ],
    "hitRepos": [
@@ -2852,6 +2996,8 @@ const DATA = {
     0,
     0,
     0,
+    0,
+    0,
     0
    ],
    "hardRepos": [
@@ -2860,6 +3006,8 @@ const DATA = {
     0,
     0,
     1,
+    0,
+    0,
     0,
     0,
     0,
@@ -2924,6 +3072,8 @@ const DATA = {
     0,
     0,
     0,
+    0,
+    0,
     0
    ],
    "runP90": [
@@ -2960,6 +3110,8 @@ const DATA = {
     11.78,
     6.99,
     8.05,
+    null,
+    null,
     null
    ],
    "buildPendP90": [
@@ -2996,7 +3148,9 @@ const DATA = {
     0.2,
     null,
     0.83,
-    0.18
+    0.18,
+    null,
+    null
    ],
    "dtPendP90": [
     null,
@@ -3032,9 +3186,13 @@ const DATA = {
     0.2,
     null,
     1.01,
-    0.18
+    0.18,
+    null,
+    null
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -3109,7 +3267,9 @@ const DATA = {
     10.5,
     10.55,
     10.55,
-    10.5
+    10.5,
+    10.43,
+    10.43
    ],
    "mad": [
     null,
@@ -3145,7 +3305,9 @@ const DATA = {
     3.05,
     2.98,
     2.98,
-    3.05
+    3.05,
+    3.53,
+    3.53
    ],
    "runs": [
     0,
@@ -3181,7 +3343,9 @@ const DATA = {
     1,
     1,
     4,
-    3
+    3,
+    1,
+    0
    ],
    "reposWithRuns": [
     0,
@@ -3217,9 +3381,13 @@ const DATA = {
     1,
     1,
     2,
-    3
+    3,
+    1,
+    0
    ],
    "hitRepos": [
+    0,
+    0,
     0,
     0,
     0,
@@ -3289,9 +3457,13 @@ const DATA = {
     0,
     0,
     0,
+    0,
+    0,
     0
    ],
    "softRepos": [
+    0,
+    0,
     0,
     0,
     0,
@@ -3361,7 +3533,9 @@ const DATA = {
     11.53,
     13.08,
     10.91,
-    9.06
+    9.06,
+    2.38,
+    null
    ],
    "buildPendP90": [
     null,
@@ -3397,7 +3571,9 @@ const DATA = {
     0.03,
     0.02,
     0.0,
-    0.03
+    0.03,
+    0.0,
+    null
    ],
    "dtPendP90": [
     null,
@@ -3433,9 +3609,13 @@ const DATA = {
     0.03,
     0.02,
     0.0,
-    0.03
+    0.03,
+    0.0,
+    null
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -3510,7 +3690,9 @@ const DATA = {
     43.53,
     43.97,
     44.86,
-    44.86
+    44.86,
+    46.11,
+    46.11
    ],
    "mad": [
     null,
@@ -3546,7 +3728,9 @@ const DATA = {
     22.08,
     21.61,
     20.41,
-    21.65
+    21.65,
+    19.79,
+    19.79
    ],
    "runs": [
     0,
@@ -3582,7 +3766,9 @@ const DATA = {
     43,
     38,
     46,
-    64
+    64,
+    27,
+    10
    ],
    "reposWithRuns": [
     0,
@@ -3618,7 +3804,9 @@ const DATA = {
     8,
     6,
     9,
-    7
+    7,
+    7,
+    5
    ],
    "hitRepos": [
     0,
@@ -3654,7 +3842,9 @@ const DATA = {
     8,
     5,
     8,
-    2
+    2,
+    4,
+    0
    ],
    "hardRepos": [
     0,
@@ -3690,7 +3880,9 @@ const DATA = {
     8,
     5,
     7,
-    2
+    2,
+    4,
+    0
    ],
    "softRepos": [
     0,
@@ -3726,6 +3918,8 @@ const DATA = {
     0,
     0,
     1,
+    0,
+    0,
     0
    ],
    "runP90": [
@@ -3762,7 +3956,9 @@ const DATA = {
     65.21,
     65.65,
     63.13,
-    27.9
+    27.9,
+    79.72,
+    28.12
    ],
    "buildPendP90": [
     null,
@@ -3798,7 +3994,9 @@ const DATA = {
     3.27,
     2.37,
     4.13,
-    4.87
+    4.87,
+    4.27,
+    5.13
    ],
    "dtPendP90": [
     null,
@@ -3834,9 +4032,13 @@ const DATA = {
     44.91,
     61.26,
     60.28,
-    2.71
+    2.71,
+    60.28,
+    0.57
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -3911,6 +4113,8 @@ const DATA = {
     13.69,
     13.69,
     14.93,
+    14.19,
+    14.84,
     14.19
    ],
    "mad": [
@@ -3947,7 +4151,9 @@ const DATA = {
     0.0,
     0.0,
     1.84,
-    0.74
+    0.74,
+    1.34,
+    1.94
    ],
    "runs": [
     0,
@@ -3983,7 +4189,9 @@ const DATA = {
     37,
     0,
     21,
-    57
+    57,
+    53,
+    3
    ],
    "reposWithRuns": [
     0,
@@ -4019,9 +4227,13 @@ const DATA = {
     5,
     0,
     4,
-    8
+    8,
+    4,
+    1
    ],
    "hitRepos": [
+    0,
+    0,
     0,
     0,
     0,
@@ -4091,9 +4303,13 @@ const DATA = {
     0,
     0,
     0,
+    0,
+    0,
     0
    ],
    "softRepos": [
+    0,
+    0,
     0,
     0,
     0,
@@ -4163,7 +4379,9 @@ const DATA = {
     13.69,
     null,
     16.17,
-    14.19
+    14.19,
+    15.5,
+    10.81
    ],
    "buildPendP90": [
     null,
@@ -4199,7 +4417,9 @@ const DATA = {
     3.73,
     null,
     2.28,
-    2.03
+    2.03,
+    3.26,
+    1.89
    ],
    "dtPendP90": [
     null,
@@ -4235,9 +4455,13 @@ const DATA = {
     0.21,
     null,
     2.07,
-    2.22
+    2.22,
+    1.75,
+    2.2
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -4312,7 +4536,9 @@ const DATA = {
     84.98,
     86.63,
     86.63,
-    86.18
+    86.18,
+    87.47,
+    87.47
    ],
    "mad": [
     0.0,
@@ -4348,7 +4574,9 @@ const DATA = {
     32.84,
     29.43,
     28.23,
-    27.95
+    27.95,
+    28.29,
+    28.29
    ],
    "runs": [
     40,
@@ -4384,9 +4612,13 @@ const DATA = {
     76,
     94,
     72,
-    54
+    54,
+    62,
+    11
    ],
    "reposWithRuns": [
+    1,
+    1,
     1,
     1,
     1,
@@ -4456,6 +4688,8 @@ const DATA = {
     1,
     1,
     1,
+    1,
+    1,
     1
    ],
    "hardRepos": [
@@ -4492,9 +4726,13 @@ const DATA = {
     1,
     1,
     1,
+    1,
+    1,
     1
    ],
    "softRepos": [
+    0,
+    0,
     0,
     0,
     0,
@@ -4564,7 +4802,9 @@ const DATA = {
     94.88,
     84.76,
     94.39,
-    87.6
+    87.6,
+    87.35,
+    94.12
    ],
    "buildPendP90": [
     1.18,
@@ -4600,7 +4840,9 @@ const DATA = {
     0.98,
     0.98,
     0.98,
-    1.0
+    1.0,
+    1.0,
+    0.98
    ],
    "dtPendP90": [
     4.84,
@@ -4636,9 +4878,13 @@ const DATA = {
     56.5,
     65.7,
     45.87,
-    25.42
+    25.42,
+    16.43,
+    6.67
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -4713,7 +4959,9 @@ const DATA = {
     39.61,
     39.63,
     39.65,
-    39.63
+    39.63,
+    39.61,
+    38.8
    ],
    "mad": [
     null,
@@ -4749,7 +4997,9 @@ const DATA = {
     19.57,
     22.45,
     19.63,
-    18.57
+    18.57,
+    17.51,
+    17.34
    ],
    "runs": [
     0,
@@ -4785,7 +5035,9 @@ const DATA = {
     39,
     42,
     44,
-    40
+    40,
+    31,
+    1
    ],
    "reposWithRuns": [
     0,
@@ -4799,6 +5051,8 @@ const DATA = {
     0,
     1,
     0,
+    1,
+    1,
     1,
     1,
     1,
@@ -4857,7 +5111,9 @@ const DATA = {
     1,
     1,
     1,
-    1
+    1,
+    1,
+    0
    ],
    "hardRepos": [
     0,
@@ -4893,7 +5149,9 @@ const DATA = {
     1,
     1,
     1,
-    1
+    1,
+    1,
+    0
    ],
    "softRepos": [
     0,
@@ -4918,6 +5176,8 @@ const DATA = {
     0,
     0,
     1,
+    0,
+    0,
     0,
     0,
     0,
@@ -4965,7 +5225,9 @@ const DATA = {
     68.62,
     66.8,
     42.07,
-    34.3
+    34.3,
+    32.57,
+    23.37
    ],
    "buildPendP90": [
     null,
@@ -4992,6 +5254,8 @@ const DATA = {
     0.05,
     0.2,
     0.07,
+    0.05,
+    0.05,
     0.05,
     0.05,
     0.05,
@@ -5037,9 +5301,13 @@ const DATA = {
     47.63,
     16.33,
     15.78,
-    9.1
+    9.1,
+    9.56,
+    0.43
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -5114,7 +5382,9 @@ const DATA = {
     89.2,
     92.4,
     92.4,
-    92.4
+    92.4,
+    91.98,
+    91.98
    ],
    "mad": [
     null,
@@ -5150,7 +5420,9 @@ const DATA = {
     48.08,
     43.34,
     43.34,
-    43.34
+    43.34,
+    52.98,
+    59.01
    ],
    "runs": [
     0,
@@ -5186,10 +5458,14 @@ const DATA = {
     13,
     28,
     33,
-    18
+    18,
+    21,
+    19
    ],
    "reposWithRuns": [
     0,
+    1,
+    1,
     1,
     1,
     1,
@@ -5258,7 +5534,9 @@ const DATA = {
     1,
     1,
     1,
-    1
+    1,
+    1,
+    0
    ],
    "hardRepos": [
     0,
@@ -5294,9 +5572,13 @@ const DATA = {
     1,
     1,
     1,
-    1
+    1,
+    1,
+    0
    ],
    "softRepos": [
+    0,
+    0,
     0,
     0,
     0,
@@ -5366,7 +5648,9 @@ const DATA = {
     136.82,
     92.89,
     89.83,
-    91.89
+    91.89,
+    4.1,
+    0.79
    ],
    "buildPendP90": [
     0.05,
@@ -5402,7 +5686,9 @@ const DATA = {
     1.46,
     0.07,
     0.07,
-    0.07
+    0.07,
+    0.12,
+    0.05
    ],
    "dtPendP90": [
     4.56,
@@ -5438,9 +5724,13 @@ const DATA = {
     23.58,
     8.76,
     11.33,
-    8.65
+    8.65,
+    13.94,
+    4.18
    ],
    "aiPending": [
+    false,
+    false,
     false,
     false,
     false,
@@ -5879,6 +6169,167 @@ const DATA = {
     {
      "name": "SgLang",
      "evidence": "平台 Re-run（run_attempt=2）导致全部 job 整体重跑，另叠加 extra-c 系列 NPU 测试用例集自身耗时（#188685 / #188352）"
+    }
+   ]
+  },
+  "2026-11-28": {
+   "date": "2026-11-28",
+   "communityCount": 12,
+   "analyzedCommunityCount": 8,
+   "threshold": 0.3,
+   "summary": "当日有 PR 的社区共 12 个，其中有归因结论的 8 个。「资源排队 / 等待拥挤」在 8 个社区（67%）出现，达到 30% 共性门槛，判为跨社区共性环境问题；「网络 / IO 延时」只在 2 个社区（17%）出现，未达门槛。各社区的主干耗时仍以业务侧长用例、单任务独占与用例规模为主，另有 4 个社区叠加了平台整体重试。",
+   "envIssues": [
+    {
+     "key": "resource_queue",
+     "label": "资源排队 / 等待拥挤",
+     "narrative": "构建 / 测试资源排队在全部有归因的 8 个社区同时出现，其中测试排队是主要形式：MindSpeed-LLM 52.3~54.8 min、vllm-ascend 9.2~33.7 min 最严重，Triton_Ascend 5.9~19.2 min 次之，AscendForPyTorch 7.2~8.9 min、BeiMing-I 8.7 min、Ascend-CANN 5.5~5.8 min、MindStudio 5.1~5.6 min、openUBMC 5.4 min 均越过 5 min 红线；AscendForPyTorch 另有构建排队 5.1~9.4 min。排队来自测试 / 构建 runner 资源池容量不足、同一时刻提交的分片多于可用执行位，属共享资源侧的环境性等待，与各社区自身业务耗时无关。",
+     "communities": [
+      {
+       "name": "MindSpeed",
+       "role": "主因",
+       "evidence": "测试排队 52.3~54.8 min（MindSpeed-LLM #325 / #322，红线 5 min），仓级 P90 执行时长 109.1 min 超出硬红线"
+      },
+      {
+       "name": "Triton_Ascend",
+       "role": "主因",
+       "evidence": "测试排队 5.9~19.2 min，5 条样本全部超 5 min 红线（triton-ascend #1422 / #1423 / #1397 / #1382 / #1410），仓级判级为超阈值"
+      },
+      {
+       "name": "vllm-ascend",
+       "role": "主因",
+       "evidence": "测试排队 9.2~33.7 min，4 条样本超红线（vllm-ascend #66416 33.7 min、#66459 12.8 min、#66446 9.9 min、#66263 9.2 min）"
+      },
+      {
+       "name": "AscendForPyTorch",
+       "role": "伴因",
+       "evidence": "测试排队 7.2~8.9 min（pytorch #10163、op-plugin #1623）、构建排队 5.1~9.4 min（4 条样本）；偏离主干是分片内长用例"
+      },
+      {
+       "name": "Ascend-CANN",
+       "role": "伴因",
+       "evidence": "测试排队 5.5~5.8 min、构建排队 5.4 min 超红线，但偏离主干是 UT 任务自身执行（ascend-transformer-boost）"
+      },
+      {
+       "name": "MindStudio",
+       "role": "伴因",
+       "evidence": "测试排队 5.1~5.6 min（msprof #1335 等 3 条样本）略超红线，偏离主干仍是构建 / 测试任务自身耗时"
+      },
+      {
+       "name": "openUBMC",
+       "role": "伴因",
+       "evidence": "测试排队 5.4 min（sensor_mgmt #110）超红线 0.4 min，仓级当日 P90 仍在基线内"
+      },
+      {
+       "name": "BeiMing-I",
+       "role": "伴因",
+       "evidence": "测试排队 8.7 min、构建排队 5.6 min（memfabric_hybrid #146 / #164）超红线，仓级当日判级为正常"
+      }
+     ],
+     "hitCount": 8,
+     "ratio": 0.6667,
+     "common": true,
+     "mainCount": 3,
+     "mainRatio": 0.25,
+     "mainCommon": false
+    },
+    {
+     "key": "net_io",
+     "label": "网络 / IO 延时",
+     "narrative": "网络 / IO 环节的明显延时只在 2 个社区出现——构建产物上传 / 归档长时间停顿（Ascend-CANN，单次 4m22s~4m37s）、测试分片启动时的代码检出与子模块更新偏慢（AscendForPyTorch，各约 6m58s），均属非业务耗时；未形成跨社区共现，暂不判为共性。",
+     "communities": [
+      {
+       "name": "Ascend-CANN",
+       "role": "伴因",
+       "evidence": "产物上传 / 归档停顿 4m22s~4m37s，每次执行出现 3 次、合计约 13.6 min（AscendNPU-IR #9916 / #9896 / #9921 的 Build_x86_llvm_19）"
+      },
+      {
+       "name": "AscendForPyTorch",
+       "role": "伴因",
+       "evidence": "每个 inductor 分片 checkout 6m58s~6m59s、递归更新 11 个 submodule 6m57s~6m58s（pytorch #10160）"
+      }
+     ],
+     "hitCount": 2,
+     "ratio": 0.1667,
+     "common": false,
+     "mainCount": 0,
+     "mainRatio": 0.0,
+     "mainCommon": false
+    }
+   ],
+   "businessExcluded": [
+    {
+     "name": "AscendForPyTorch",
+     "evidence": "分片内分钟级长用例（_inductor/test_codecache 14m33s / 14m43s、test_reduction_shape 11m23s）与 npu/test_fault_mode 11m09s~14m02s 在 UT_0、UT_1 两个分片重复执行；平台对排队超时的测试任务整批重试，两次共多耗约 2h38m 与 229.3 min（pytorch #10058 / #10083 / #10160、op-plugin #1614 / #1620 / #1623）"
+    },
+    {
+     "name": "Ascend-CANN",
+     "evidence": "UT 与冒烟任务固有耗时（ascend-transformer-boost JOB_UT_ARM_910B/ut 53.2~66.1 min）、全量冒烟用例集独占其他阶段（catlass pre_smoke_example 27.4~28.2 min、pre_smoke_optest 18.3~18.5 min）、静态检查单任务 10.4 min，另有 Compile 阶段平台重试一次多耗约 28 min（catlass #1481）"
+    },
+    {
+     "name": "MindSpeed",
+     "evidence": "测试阶段由单个任务独占（MindSpeed-LLM ST_pool 51.4~53.4 min，基线 25.1 min；MindSpeed UT-pool 26.0 min），ST 阶段被平台重试 2 次多耗约 2h01m（#314）"
+    },
+    {
+     "name": "vllm-ascend",
+     "evidence": "分片用例量不均，最重分片 50~84 min；e2e 用例在单分片内按 pytest 批次串行，单批次最长 21m49s"
+    },
+    {
+     "name": "MindStudio",
+     "evidence": "ARM 构建任务自身耗时 21.4 min，是并行 x86 任务 10.9 min 的两倍（mssanitizer #278）"
+    },
+    {
+     "name": "openUBMC",
+     "evidence": "测试阶段任务自身耗时（sensor_mgmt Test_arm_ut 12.9 min），另有 CI 门禁内 build 任务重试一次多耗 4m18s（#110）"
+    }
+   ]
+  },
+  "2026-11-29": {
+   "date": "2026-11-29",
+   "communityCount": 10,
+   "analyzedCommunityCount": 5,
+   "threshold": 0.3,
+   "summary": "当日有 PR 的社区共 10 个，其中有归因结论的 5 个。「资源排队 / 等待拥挤」只在 AscendForPyTorch（构建排队 P90 5.9 min）与 MindStudio（测试排队 P90 5.2 min）两个社区越过 5 min 红线，占 2/10（20%），未达 30% 共性门槛，判为局部容量波动而非跨社区共性环境问题；「网络 / IO 延时」在各社区结论与日志中均无证据，当日未出现。主干耗时集中在业务侧：UT 与测试任务自身跑满、测试分片配平不均、单条 e2e 用例过长。",
+   "envIssues": [
+    {
+     "key": "resource_queue",
+     "label": "资源排队 / 等待拥挤",
+     "narrative": "排队只在两个社区越过 5 min 红线，且方向不同：AscendForPyTorch 是构建排队，torchair 当日 P90 5.9 min、4 条样本 5.6~7.6 min，仓级执行时长 22.4 min 仍在基线内，说明是等构建位而不是自身跑长；MindStudio 是测试排队，mssanitizer 当日 P90 5.2 min、执行时长 19.1 min 低于 21.6 min 基线。其余三个有归因的社区（Ascend-CANN、MindSpeed、vllm-ascend）测试排队均不超过 1.4 min、远低于各自 5~15 min 基线，排队不构成主因。两个社区合计 20%，未达 30% 共性门槛。",
+     "communities": [
+      {
+       "name": "AscendForPyTorch",
+       "role": "主因",
+       "evidence": "torchair 构建排队 P90 5.9 min 超 5 min 红线，4 条样本 5.6~7.6 min；同社区 pytorch 构建排队 2.9 min、测试排队 0.7 min 均在红线内"
+      },
+      {
+       "name": "MindStudio",
+       "role": "主因",
+       "evidence": "mssanitizer 测试排队 P90 5.2 min 超 5 min 红线，执行时长 19.1 min 低于 21.6 min 基线，耗时构成以等卡为主"
+      }
+     ],
+     "hitCount": 2,
+     "ratio": 0.2,
+     "common": false,
+     "mainCount": 2,
+     "mainRatio": 0.2,
+     "mainCommon": false
+    }
+   ],
+   "businessExcluded": [
+    {
+     "name": "Ascend-CANN",
+     "evidence": "双卡型 UT 任务同时跑满（ascend-transformer-boost JOB_UT_ARM_910B/ut 60.6~62.2 min、310P 57.3~58.4 min），排队仅 0.2 min；catlass 全量冒烟用例独占其他阶段（pre_smoke_example 30.6~31.3 min、pre_smoke_optest 18.4~19.0 min），编译 8.8~9.5 min 为第二固定偏高项"
+    },
+    {
+     "name": "AscendForPyTorch",
+     "evidence": "pytorch 12 个 UT 分片中 UT_inductor_02 86.3 min、UT_inductor_04 84.6 min 决定测试阶段，排队不超过 0.6 min，属分片内长用例"
+    },
+    {
+     "name": "MindSpeed",
+     "evidence": "MindSpeed 的 UT-pool 25.4 min 占满测试阶段、ST_pool 仅 4.2 min；MindSpeed-Ops 的 UT_MindSpeed_1 27.9 min 明显长于同批 13.3 / 7.5 / 4.6 min 的三个分片，均为分片负载不均"
+    },
+    {
+     "name": "vllm-ascend",
+     "evidence": "a2-1 机型 7 个分片同时在 66.8~79.8 min、同批最快 310p-4 仅 38.5 min，分片配平未按用例耗时分配；kv_pool 的 A/B 用例单条 pytest 批次 23~25 min，一条用例独占一个分片"
     }
    ]
   }
@@ -6369,6 +6820,168 @@ const DATA = {
      "rank": 5
     }
    ]
+  },
+  "2026-11-28": {
+   "date": "2026-11-28",
+   "topN": 5,
+   "entries": [
+    {
+     "community": "AscendForPyTorch",
+     "repo": "pytorch",
+     "repoId": "401430",
+     "run": 10083,
+     "typeCode": "⑤",
+     "typeName": "指标外型",
+     "severity": "超阈值",
+     "impact": 217.8,
+     "duration": 293.4,
+     "baseline": 75.6,
+     "red": 92.89999999999999,
+     "summary": "判定：总时长 293.4 min，测试段本身只有 36.6 min（基线 59.3 min，达标），但 12:10 至 15:59 有 229.3 min 没有任务运行，属排队超时后的平台重试等待，是本次超时的全部来源",
+     "rank": 1
+    },
+    {
+     "community": "AscendForPyTorch",
+     "repo": "pytorch",
+     "repoId": "401430",
+     "run": 10058,
+     "typeCode": "③",
+     "typeName": "执行型",
+     "severity": "超阈值",
+     "impact": 183.2,
+     "duration": 258.8,
+     "baseline": 75.6,
+     "red": 92.89999999999999,
+     "summary": "判定：测试 85.2 min（基线 59.3 min，超出 25.9 min，+44%），明显偏离；总时长 258.8 min，其中平台重试多耗约 2h38m",
+     "rank": 2
+    },
+    {
+     "community": "MindSpeed",
+     "repo": "MindSpeed-LLM",
+     "repoId": "402336",
+     "run": 314,
+     "typeCode": "③",
+     "typeName": "执行型",
+     "severity": "超阈值",
+     "impact": 171.6,
+     "duration": 176.3,
+     "baseline": 4.75,
+     "red": 14.75,
+     "summary": "判定：总时长 176.3 min，其中测试 51.6 min（基线 25.1 min，超出 26.5 min，+106%）明显偏离，其余约 121 min 来自平台重试",
+     "rank": 3
+    },
+    {
+     "community": "MindSpeed",
+     "repo": "MindSpeed-LLM",
+     "repoId": "402336",
+     "run": 322,
+     "typeCode": "②",
+     "typeName": "混合型",
+     "severity": "超阈值",
+     "impact": 153.8,
+     "duration": 108.8,
+     "baseline": 4.75,
+     "red": 14.75,
+     "summary": "判定：测试 51.4 min（基线 25.1 min，超出 26.3 min，+105%），测试排队 54.8 min（红线 5 min，超出 49.8 min），均为明显偏离；总时长 108.8 min",
+     "rank": 4
+    },
+    {
+     "community": "MindSpeed",
+     "repo": "MindSpeed-LLM",
+     "repoId": "402336",
+     "run": 325,
+     "typeCode": "②",
+     "typeName": "混合型",
+     "severity": "超阈值",
+     "impact": 151.6,
+     "duration": 109.1,
+     "baseline": 4.75,
+     "red": 14.75,
+     "summary": "判定：测试 53.4 min（基线 25.1 min，超出 28.3 min，+113%）明显偏离；测试排队 52.3 min 越过 5 min 红线 47.3 min，总时长 109.1 min",
+     "rank": 5
+    }
+   ]
+  },
+  "2026-11-29": {
+   "date": "2026-11-29",
+   "topN": 5,
+   "entries": [
+    {
+     "community": "Ascend-CANN",
+     "repo": "catlass",
+     "repoId": "401405",
+     "run": 1582,
+     "typeCode": "③",
+     "typeName": "执行型",
+     "severity": "明显偏离",
+     "impact": 22.7,
+     "duration": 33.1,
+     "baseline": 10.4,
+     "red": 20.4,
+     "summary": "判定：执行时长 33.1 min，「其他」段 32.2 min（基线 7.4 min，超出 24.8 min，+335%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 9.4 min 为轻度偏离（基线 1.1 min），检查 1.7 min、测试 0.1 min 达标",
+     "rank": 1
+    },
+    {
+     "community": "Ascend-CANN",
+     "repo": "catlass",
+     "repoId": "401405",
+     "run": 1579,
+     "typeCode": "③",
+     "typeName": "执行型",
+     "severity": "明显偏离",
+     "impact": 22.5,
+     "duration": 32.9,
+     "baseline": 10.4,
+     "red": 20.4,
+     "summary": "判定：执行时长 32.9 min，「其他」段 32.1 min（基线 7.4 min，超出 24.7 min，+334%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 8.9 min 为轻度偏离，检查 1.7 min 达标",
+     "rank": 2
+    },
+    {
+     "community": "Ascend-CANN",
+     "repo": "catlass",
+     "repoId": "401405",
+     "run": 1577,
+     "typeCode": "③",
+     "typeName": "执行型",
+     "severity": "明显偏离",
+     "impact": 21.7,
+     "duration": 32.1,
+     "baseline": 10.4,
+     "red": 20.4,
+     "summary": "判定：执行时长 32.1 min，「其他」段 31.3 min（基线 7.4 min，超出 23.9 min，+323%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 8.8 min 为轻度偏离，检查 1.7 min 达标",
+     "rank": 3
+    },
+    {
+     "community": "Ascend-CANN",
+     "repo": "catlass",
+     "repoId": "401405",
+     "run": 1580,
+     "typeCode": "③",
+     "typeName": "执行型",
+     "severity": "明显偏离",
+     "impact": 21.6,
+     "duration": 32.0,
+     "baseline": 10.4,
+     "red": 20.4,
+     "summary": "判定：执行时长 32.0 min，「其他」段 31.1 min（基线 7.4 min，超出 23.7 min，+320%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 9.5 min 为轻度偏离，检查 1.7 min 达标",
+     "rank": 4
+    },
+    {
+     "community": "Ascend-CANN",
+     "repo": "catlass",
+     "repoId": "401405",
+     "run": 1583,
+     "typeCode": "③",
+     "typeName": "执行型",
+     "severity": "明显偏离",
+     "impact": 21.4,
+     "duration": 31.8,
+     "baseline": 10.4,
+     "red": 20.4,
+     "summary": "判定：执行时长 31.8 min，「其他」段 31.0 min（基线 7.4 min，超出 23.6 min，+319%），已达严重偏离（阈值 12.4 min、红线 17.4 min）；构建 9.1 min 为轻度偏离，检查 1.7 min 达标",
+     "rank": 5
+    }
+   ]
   }
  }
 };
@@ -6387,22 +7000,69 @@ const cell = v => (v == null ? `<span class="muted">${NA}</span>` : min2(v));
 
 /* ---- 「基线+MAD」命中判定（仓级汇总到社区）---- */
 const cntCell = n => (n ? `<b class="c-red">${n}</b>` : `<span class="muted">0</span>`);
-/* 异常仓 / 超阈值仓：当日该社区无执行时一律显示「—」（无执行即不显示异常） */
+/* 异常仓：当日该社区无执行时一律显示「—」（无执行即不显示异常） */
 const cntRuns = (n, runs) => (!runs ? `<span class="muted">${NA}</span>` : cntCell(n));
-const commPill = c => !c.runs
-  ? `<span class="pill p-grey">无执行</span>`
-  : (c.aiPending ? `<span class="pill p-blue">待AI分析</span>`
-                 : (c.hardRepos ? `<span class="pill p-red">异常</span>`
-                                : (c.hitRepos ? `<span class="pill p-amber">关注</span>`
-                                              : `<span class="pill p-green">达标</span>`)));
 
 /* 所选日下标 */
 const DL = D ? (D.dayList || []) : [];
 /* 归因分析起始日：此前的日期无分析数据，不允许在日期组件中选择 */
 const ANALYSIS_START = "2026-11-22";
 const TREND = D ? (D.trendDays || 7) : 7;
-const PEND_HARD = (D && D.judge && D.judge.pendHard) || 5;   /* 构建 / 测试资源排队时长 P90 绝对红线（分钟） */
+const JG = (D && D.judge) || {};
+const K_HARD = JG.kHard || 2, K_SOFT = JG.kSoft || 1;         /* 偏离量 = max(min(k×MAD, 基线×封顶), 绝对下限) */
+const CAP_HARD = JG.capHard || 0.4, CAP_SOFT = JG.capSoft || 0.2;
+const ABS_HARD = JG.absHard || 10, ABS_SOFT = JG.absSoft || 5;
+const PEND_HARD = JG.pendHard || 5;   /* 构建 / 测试资源排队时长 P90 绝对红线（分钟） */
 let sel = DL.length ? DL.length - 1 : -1;
+
+/* ---- 异常类型（五档，与详情页一致）----
+   超阈值 = 执行时长 P90 > 社区 targetMinutes，或构建 / 测试资源排队 P90 > 绝对红线；
+   严重偏离 / 轻度偏离 = 执行时长 P90 相对滚动基线 + MAD 的偏离；
+   无执行 = 当日该社区无流水线执行；无数据 = 有执行但上游当日无 P90。 */
+const ADVERSE = ["超阈值", "明显偏离", "轻度偏离"];
+const LV_NAME = {"明显偏离": "严重偏离"};    /* 展示名（内部口径键仍为「明显偏离」） */
+const LV_PILL = {"超阈值": "p-red", "明显偏离": "p-amber", "轻度偏离": "p-yellow",
+                 "达标": "p-green", "无执行": "p-grey"};
+const lvName = t => (t == null ? NA : (LV_NAME[t] || t));
+
+function classify(v, base, mad, hard, pend){
+  const ph = (pend || []).some(p => p != null && p > PEND_HARD);
+  if (v == null) return ph ? "超阈值" : null;
+  if ((hard != null && v > hard) || ph) return "超阈值";
+  if (base == null) return null;
+  if (v > base + Math.max(Math.min(K_HARD * mad, CAP_HARD * base), ABS_HARD)) return "明显偏离";
+  if (v > base + Math.max(Math.min(K_SOFT * mad, CAP_SOFT * base), ABS_SOFT)) return "轻度偏离";
+  return "达标";
+}
+/* 当日层级：无执行 → 无执行；否则按 classify 判（上游无数据返回 null） */
+function dayLevel(runs, v, base, mad, hard, bp, dp){
+  if (!runs) return "无执行";
+  return classify(v, base, mad == null ? 0 : mad, hard, [bp, dp]);
+}
+/* 异常类型标签：hover 展示超出部分（执行时长 vs 基线 / 红线，排队 vs 绝对红线） */
+function typeCell(r){
+  const lv = r.level;
+  if (lv == null) return `<span class="muted" title="${r.day} · 有执行但上游无 P90 数据">${NA}</span>`;
+  const tips = [r.day + " · " + lvName(lv)];
+  if (r.runP90 != null)
+    tips.push("PR执行时长 P90 " + min2(r.runP90) + " min"
+      + (r.base == null ? "" : " · 基线 " + min2(r.base) + " min"));
+  else if (r.runs) tips.push("PR执行时长 P90 无数据");
+  if (r.base != null && r.runP90 != null){
+    const d = Math.round((r.runP90 - r.base) * 100) / 100;
+    tips.push(d > 0 ? "超出基线 +" + min2(d) + " min（+" + Math.round(d / r.base * 1000) / 10 + "%）"
+                    : "低于基线 " + min2(-d) + " min");
+  }
+  if (r.hardLine != null) tips.push("社区阈值 " + min2(r.hardLine) + " min"
+    + (r.runP90 != null && r.runP90 > r.hardLine ? "（超出 +" + min2(r.runP90 - r.hardLine) + " min）" : ""));
+  (r.pends || []).forEach((p, i) => {
+    if (p == null) return;
+    tips.push((i ? "测试" : "构建") + "资源排队 P90 " + min2(p) + " min"
+      + (p > PEND_HARD ? "（超红线 +" + min2(p - PEND_HARD) + " min）" : ""));
+  });
+  if (r.runs) tips.push("当日执行 " + r.runs + " 次 · 命中仓 " + (r.hitRepos || 0) + " 个");
+  return `<span class="pill ${LV_PILL[lv] || "p-grey"}" title="${tips.join("\n")}">${lvName(lv)}</span>`;
+}
 
 /* 「最近一周」迷你折线（社区级，以所选日结尾）：逐日 P90（蓝实线+圆点）与滚动基线（橙虚线）
    共用同一纵轴；不带坐标轴，每个点位可 hover 查看当日数值 */
@@ -6453,15 +7113,22 @@ function boot(){
 
 /* 取当前所选日的社区视图（把逐日序列按下标拍平为标量） */
 function dayView(){
-  return (D.communities || []).map(c => ({
-    name: c.name, repos: c.repos, hardLine: c.hardLine, arr: c.runP90,
-    runs: c.runs[sel], reposWithRuns: c.reposWithRuns[sel],
-    runP90: c.runP90[sel], buildPendP90: c.buildPendP90[sel], dtPendP90: c.dtPendP90[sel],
-    baselineMedian: c.base[sel], mad: c.mad[sel],
-    hitRepos: c.hitRepos[sel], hardRepos: c.hardRepos[sel], softRepos: c.softRepos[sel],
-    aiPending: c.aiPending ? !!c.aiPending[sel] : false,
-    detail: c.runs[sel] ? (D.detailPage + "?c=" + encodeURIComponent(c.name) + "&d=" + DL[sel]) : null
-  }));
+  return (D.communities || []).map(c => {
+    return {
+      name: c.name, repos: c.repos, hardLine: c.hardLine, arr: c.runP90,
+      runs: c.runs[sel], reposWithRuns: c.reposWithRuns[sel],
+      runP90: c.runP90[sel], buildPendP90: c.buildPendP90[sel], dtPendP90: c.dtPendP90[sel],
+      base: c.base[sel] == null ? null : c.base[sel],
+      baselineMedian: c.base[sel], mad: c.mad[sel],
+      pends: [c.buildPendP90[sel], c.dtPendP90[sel]],
+      level: dayLevel(c.runs[sel], c.runP90[sel], c.base[sel], c.mad[sel], c.hardLine,
+                      c.buildPendP90[sel], c.dtPendP90[sel]),
+      day: DL[sel],
+      hitRepos: c.hitRepos[sel], hardRepos: c.hardRepos[sel], softRepos: c.softRepos[sel],
+      aiPending: c.aiPending ? !!c.aiPending[sel] : false,
+      detail: c.runs[sel] ? (D.detailPage + "?c=" + encodeURIComponent(c.name) + "&d=" + DL[sel]) : null
+    };
+  });
 }
 
 /* ===== 社区共性问题（「进行中」模块 · 跨社区共性环境问题） =====
@@ -6542,8 +7209,7 @@ function render(){
     ["社区",            num(H.communities), "空产品已剔除"],
     ["仓",              num(H.reposTotal),  "其中有执行 " + H.reposWithRuns + " 个"],
     ["当日执行",        num(H.runsToday),   slash(day)],
-    ["异常仓",          num(H.hitRepos),    "命中任一阈值"],
-    ["超阈值仓",        num(H.hardRepos),   `超 targetMinutes / 排队 ${PEND_HARD}min`]
+    ["异常仓",          num(H.hitRepos),    "命中任一阈值（含超阈值）"]
   ];
   $("#kpis").innerHTML = kpis.map(k => `
     <div class="card kpi"><i>${k[0]}</i>
@@ -6566,9 +7232,8 @@ function render(){
       <td class="r">${cell(c.dtPendP90)}</td>
       <td class="r">${cell(c.baselineMedian)}</td>
       <td class="r">${cntRuns(c.hitRepos, c.runs)}</td>
-      <td class="r">${cntRuns(c.hardRepos, c.runs)}</td>
       <td class="ctr">${spark(c.arr, c.baselineMedian, sel)}</td>
-      <td>${commPill(c)}</td>
+      <td class="w-type">${typeCell(c)}</td>
     </tr>`;
   }).join("");
 
@@ -6596,8 +7261,9 @@ function render(){
   $("#foot").innerHTML = `
     <div class="defs">
       <div><b>PR执行时长基线中位数</b>：以所选日为终点、往前 ${D.windowDays || 28} 天的滚动窗口，先算每个有执行日的当日 P90，再对全部活跃日的 P90 取中位数</div>
+      <div><b>异常类型</b>：无执行 / 达标 / 超阈值 / 轻度偏离 / 严重偏离（与社区详情页一致）。超阈值 = 当日执行时长 P90 &gt; 社区 targetMinutes，或构建 / 测试资源排队 P90 &gt; ${nn(J.pendHard, 5)} min；hover 标签可看超出部分</div>
       <div><b>轻度偏离</b>：当日 P90 &gt; PR执行时长基线中位数 + max(min(${nn(J.kSoft, 1)}×MAD, 基线×${Math.round(nn(J.capSoft, 0.2) * 100)}%), ${nn(J.absSoft, 5)} min)</div>
-      <div><b>明显偏离</b>：当日 P90 &gt; PR执行时长基线中位数 + max(min(${nn(J.kHard, 2)}×MAD, 基线×${Math.round(nn(J.capHard, 0.4) * 100)}%), ${nn(J.absHard, 10)} min)</div>
+      <div><b>严重偏离</b>：当日 P90 &gt; PR执行时长基线中位数 + max(min(${nn(J.kHard, 2)}×MAD, 基线×${Math.round(nn(J.capHard, 0.4) * 100)}%), ${nn(J.absHard, 10)} min)</div>
     </div>`;
 }
 if (!D){

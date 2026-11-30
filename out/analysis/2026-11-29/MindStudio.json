@@ -1,0 +1,396 @@
+{
+ "community": "MindStudio",
+ "date": "2026-11-29",
+ "repos": {
+  "401715": {
+   "community": "MindStudio",
+   "repo": "mssanitizer",
+   "repoId": "401715",
+   "date": "2026-11-29",
+   "window": {
+    "start": "2026-11-02",
+    "end": "2026-11-29",
+    "days": 28
+   },
+   "counts": {
+    "runs": 1,
+    "samples": 1
+   },
+   "baseline": {
+    "duration": {
+     "name": "执行时长",
+     "base": 21.6,
+     "mad": 2.599999999999998,
+     "soft": 26.6,
+     "hard": 31.6,
+     "activeDays": 23
+    },
+    "build": {
+     "name": "构建",
+     "base": 14.3,
+     "mad": 1.1999999999999993,
+     "soft": 19.3,
+     "hard": 24.3,
+     "activeDays": 23
+    },
+    "build_pend": {
+     "name": "构建排队",
+     "base": 0.9,
+     "mad": 0.7,
+     "soft": 5.9,
+     "hard": 10.9,
+     "activeDays": 23
+    },
+    "dt": {
+     "name": "测试",
+     "base": 2.0,
+     "mad": 0.30000000000000004,
+     "soft": 7.0,
+     "hard": 12.0,
+     "activeDays": 23
+    },
+    "dt_pend": {
+     "name": "测试排队",
+     "base": 5.7,
+     "mad": 0.5,
+     "soft": 10.7,
+     "hard": 15.7,
+     "activeDays": 23
+    },
+    "check": {
+     "name": "检查",
+     "base": 0.8,
+     "mad": 0.20000000000000007,
+     "soft": 5.8,
+     "hard": 10.8,
+     "activeDays": 23
+    },
+    "oth": {
+     "name": "其他",
+     "base": 0.9000000000000022,
+     "mad": 0.799999999999999,
+     "soft": 5.900000000000002,
+     "hard": 10.900000000000002,
+     "activeDays": 23
+    }
+   },
+   "dayVerdict": {
+    "level": "超阈值",
+    "hits": [
+     "测试排队 P90 5.2 min 超过 5 min 红线"
+    ],
+    "durationP90": 19.1,
+    "durationBase": 21.6,
+    "durationSoft": 26.6,
+    "durationHard": 31.6,
+    "pendP90": {
+     "build_pend": 0.2,
+     "dt_pend": 5.2
+    },
+    "label": "测试排队 P90 5.2 min 超过 5 min 红线"
+   },
+   "longest": {
+    "runNumber": 280,
+    "startTime": "2026-11-29 19:27:59",
+    "duration": 19.1
+   },
+   "sampling": {
+    "topN": 2,
+    "extraN": 3,
+    "maxSamples": 5,
+    "uncoveredShare": 0.1
+   },
+   "samples": [
+    {
+     "seq": 1,
+     "runNumber": 280,
+     "pipelineRunId": "31b458cb53ca4fa2860a551dce206cd0",
+     "pipelineName": "PR-pipeline_mssanitizer",
+     "status": "COMPLETED",
+     "startTime": "2026-11-29 19:27:59",
+     "endTime": "2026-11-29 19:47:03",
+     "pickedBy": "未达标Top2",
+     "duration": 19.1,
+     "seg": {
+      "build": 11.9,
+      "build_pend": 0.2,
+      "dt": 2.4,
+      "dt_pend": 5.2,
+      "check": 0.6,
+      "oth": 0.4
+     },
+     "jobs": [
+      {
+       "jobName": "Build_mssanitizer_x86/JOB_build_mindstudio",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 9.6,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-29 19:29:17",
+       "endTime": "2026-11-29 19:39:03",
+       "scheduleTime": "2026-11-29 19:29:28"
+      },
+      {
+       "jobName": "Build_mssanitizer_arm/JOB_build_mindstudio",
+       "jobType": "BUILD",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 11.9,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-29 19:29:17",
+       "endTime": "2026-11-29 19:41:20",
+       "scheduleTime": "2026-11-29 19:29:28"
+      },
+      {
+       "jobName": "pre-commit",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-29 19:28:28",
+       "endTime": "2026-11-29 19:29:06",
+       "scheduleTime": "2026-11-29 19:28:49"
+      },
+      {
+       "jobName": "SCA",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.6,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-29 19:28:28",
+       "endTime": "2026-11-29 19:29:16",
+       "scheduleTime": "2026-11-29 19:28:39"
+      },
+      {
+       "jobName": "antipoison",
+       "jobType": "CHECK",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.3,
+       "pendingMinutes": 0.4,
+       "startTime": "2026-11-29 19:28:28",
+       "endTime": "2026-11-29 19:29:08",
+       "scheduleTime": "2026-11-29 19:28:49"
+      },
+      {
+       "jobName": "UT_mssanitizer/JOB_UT_mindstudio",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 2.4,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-29 19:41:21",
+       "endTime": "2026-11-29 19:43:53",
+       "scheduleTime": "2026-11-29 19:41:32"
+      },
+      {
+       "jobName": "PreSmoke_mssanitizer/JOB_smoke",
+       "jobType": "DT",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 5.2,
+       "startTime": "2026-11-29 19:41:21",
+       "endTime": "2026-11-29 19:46:43",
+       "scheduleTime": "2026-11-29 19:46:34"
+      },
+      {
+       "jobName": "associate_pr_comment",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-29 19:28:01",
+       "endTime": "2026-11-29 19:28:21",
+       "scheduleTime": "2026-11-29 19:28:12"
+      },
+      {
+       "jobName": "query_pipeline",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.1,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-29 19:46:43",
+       "endTime": "2026-11-29 19:47:02",
+       "scheduleTime": "2026-11-29 19:46:55"
+      },
+      {
+       "jobName": "Detect_file_changes",
+       "jobType": "OTHER",
+       "jobStatus": "COMPLETED",
+       "durationMinutes": 0.2,
+       "pendingMinutes": 0.2,
+       "startTime": "2026-11-29 19:28:01",
+       "endTime": "2026-11-29 19:28:27",
+       "scheduleTime": "2026-11-29 19:28:13"
+      }
+     ],
+     "cls": {
+      "code": "①",
+      "name": "资源排队型",
+      "flags": [
+       "排队超红线"
+      ],
+      "bottleneck": [
+       [
+        "测试排队",
+        "排队"
+       ]
+      ],
+      "text": "排队超时：测试排队 5.2 min（超 5 min 红线 0.2 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+      "points": [
+       "排队超时：测试排队 5.2 min（超 5 min 红线 0.2 min）"
+      ],
+      "needAi": false,
+      "ctx": {
+       "dur": 19.1,
+       "seg": {
+        "build": 11.9,
+        "build_pend": 0.2,
+        "dt": 2.4,
+        "dt_pend": 5.2,
+        "check": 0.6
+       },
+       "pend_bad": [
+        {
+         "key": "dt_pend",
+         "name": "测试排队",
+         "value": 5.2
+        }
+       ],
+       "stage_bad": [],
+       "gaps": [],
+       "otherVal": 0.4,
+       "otherN": 3
+      },
+      "logRca": {
+       "runId": "31b458cb53ca4fa2860a551dce206cd0",
+       "project": "Ascend/mssanitizer",
+       "runNumber": 280,
+       "deviatingStages": [
+        "测试"
+       ],
+       "selected": [
+        "UT_mssanitizer/JOB_UT_mindstudio",
+        "PreSmoke_mssanitizer/JOB_smoke"
+       ],
+       "jobs": [
+        {
+         "jobName": "UT_mssanitizer/JOB_UT_mindstudio",
+         "parent": "UT_mssanitizer",
+         "jobId": "344b7e309ccd44d1b3904fbd1a8f5e02",
+         "gitcodeCostMin": 2.4,
+         "jobLog": {
+          "bytes": 0,
+          "infra": {
+           "phases": [],
+           "pending": 0,
+           "applyCount": 0
+          }
+         },
+         "steps": [
+          {
+           "file": "JOB_UT_mindstudio__344b7e309ccd44d1b3904fbd1a8f5e02__s1_run UT via MindStudio-CI toolkit.step.log",
+           "bytes": 0,
+           "cases": {},
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        },
+        {
+         "jobName": "PreSmoke_mssanitizer/JOB_smoke",
+         "parent": "PreSmoke_mssanitizer",
+         "jobId": "b64184789cb14d5d9528662d18755427",
+         "gitcodeCostMin": 0.1,
+         "jobLog": {
+          "bytes": 0,
+          "infra": {
+           "phases": [],
+           "pending": 0,
+           "applyCount": 0
+          }
+         },
+         "steps": [
+          {
+           "file": "JOB_smoke__b64184789cb14d5d9528662d18755427__s1_PreSmoke.step.log",
+           "bytes": 0,
+           "cases": {},
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        }
+       ],
+       "nonBusiness": [],
+       "stageAlign": [],
+       "stageDisp": {
+        "build": 12.9,
+        "dt": 5.4,
+        "check": 0.4,
+        "oth": 0.3,
+        "total": 19.1,
+        "clear": true,
+        "stages": [
+         {
+          "name": "CodeCheck",
+          "key": "check",
+          "disp": 0.4
+         },
+         {
+          "name": "CodeCheck_Build_Test",
+          "key": "build",
+          "disp": 0.8
+         },
+         {
+          "name": "build",
+          "key": "build",
+          "disp": 12.1
+         },
+         {
+          "name": "UT",
+          "key": "dt",
+          "disp": 5.4
+         },
+         {
+          "name": "后处理阶段",
+          "key": null,
+          "disp": 0.3
+         }
+        ]
+       },
+       "runRetry": null,
+       "conclusion": {
+        "code": "clean",
+        "text": "日志中未命中任何异常"
+       },
+       "generatedAt": "2026-11-30 03:04:00"
+      }
+     }
+    }
+   ],
+   "summary": {
+    "common": {
+     "code": "①",
+     "name": "资源排队型",
+     "count": 1,
+     "total": 1,
+     "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 5.2 ~ 5.2 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+     "range": "5.2 ~ 5.2 min"
+    },
+    "specials": [],
+    "advice": [
+     "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+     "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+    ]
+   }
+  }
+ },
+ "jobDetail": {
+  "source": "ops-pr-pipeline-job-detail",
+  "fetchedAt": "2026-11-29",
+  "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+ }
+}
