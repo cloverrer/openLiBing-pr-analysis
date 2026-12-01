@@ -1,0 +1,326 @@
+{
+  "community": "SgLang",
+  "date": "2026-11-30",
+  "repos": {
+    "406601": {
+      "community": "SgLang",
+      "repo": "sglang",
+      "repoId": "406601",
+      "date": "2026-11-30",
+      "window": {
+        "start": "2026-11-03",
+        "end": "2026-11-30",
+        "days": 28
+      },
+      "counts": {
+        "runs": 19,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 84.44999999999999,
+          "mad": 42.15,
+          "soft": 101.33999999999999,
+          "hard": 118.22999999999999,
+          "activeDays": 28
+        },
+        "build": {
+          "name": "构建",
+          "base": 2.3499999999999996,
+          "mad": 0.40000000000000013,
+          "soft": 7.35,
+          "hard": 12.35,
+          "activeDays": 28
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.1,
+          "mad": 0.0,
+          "soft": 5.1,
+          "hard": 10.1,
+          "activeDays": 28
+        },
+        "dt": {
+          "name": "测试",
+          "base": 37.4,
+          "mad": 5.300000000000004,
+          "soft": 42.7,
+          "hard": 48.00000000000001,
+          "activeDays": 25
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 9.6,
+          "mad": 8.27,
+          "soft": 14.6,
+          "hard": 19.6,
+          "activeDays": 25
+        },
+        "check": {
+          "name": "检查",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "oth": {
+          "name": "其他",
+          "base": 41.050000000000004,
+          "mad": 30.900000000000002,
+          "soft": 49.260000000000005,
+          "hard": 57.470000000000006,
+          "activeDays": 28
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 32.82,
+        "durationBase": 84.44999999999999,
+        "durationSoft": 101.33999999999999,
+        "durationHard": 118.22999999999999,
+        "pendP90": {
+          "build_pend": 0.05,
+          "dt_pend": 1.33
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 190408,
+        "startTime": "2026-11-30 09:46:48",
+        "duration": 79.32
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 190408,
+          "pipelineRunId": "46336882077",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 09:46:48",
+          "endTime": "2026-11-30 11:06:07",
+          "pickedBy": "未达标Top2",
+          "duration": 79.32,
+          "seg": {
+            "build": 4.22,
+            "build_pend": 0.05,
+            "dt": 34.22,
+            "dt_pend": 1.33,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 79.32,
+              "seg": {
+                "build": 4.22,
+                "build_pend": 0.05,
+                "dt": 34.22,
+                "dt_pend": 1.33,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "46336882077",
+              "project": "sgl-project/sglang",
+              "runNumber": 190408,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 155.1,
+                "check": 0.3,
+                "oth": 0.5,
+                "total": 79.5,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "base-a-test-cpu-cov",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 4.2
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 1.9
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 16.1
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 19.2
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 9.4
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 7.5
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 24.4
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 16.8
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 34.2
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 13.4
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 7.9
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": 0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "generatedAt": "2026-12-01 03:20:22"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 79.3 min 低于 84.5 min 基线，构建 4.2 min、测试 34.2 min、测试排队 1.3 min 全部达标，属「指标外型」；仓库当日 P90 32.8 min 无异常",
+                "成因与证据：测试由 20 余个任务并行承担，最长的是 extra-c-acc-test-16-npu-a3（34.2 min），其次 extra-b-test-2-npu-a3（24.4 min）、extra-b-test-16-npu-a3（19.2 min），关键路径由最长并行分支决定",
+                "未见项：未见构建排队与测试排队异常（0.05 min、1.33 min），未见下载、镜像类告警；日志未取到任务级明细",
+                "待补齐：任务级日志未取到，无法给出各并行任务的启动等待与串行段"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "⑤",
+          "name": "指标外型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或平台重试造成的非执行时段。",
+          "range": "未覆盖耗时"
+        },
+        "specials": [],
+        "advice": [
+          "① 抓取对应单次执行的子任务明细，确认是否为未纳入指标的任务类型所致；",
+          "② 建议把该类任务纳入指标体系后再评估。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              190408
+            ],
+            "text": "唯一一次执行由 20 余个 NPU 测试任务并行组成，关键路径由最长的并行分支决定：extra-c-acc-test-16-npu-a3 34.2 min、extra-b-test-2-npu-a3 24.4 min、extra-b-test-16-npu-a3 19.2 min；测试 34.2 min、构建 4.2 min 均在基线内，执行时长 79.3 min 仍低于 84.5 min 基线。"
+          }
+        ],
+        "specials": [],
+        "advice": "按卡数把 extra-* 测试任务再均分，压缩最长的单一并行分支；为 16 卡任务单独设基线，避免被 1~2 卡任务拉平后掩盖真实耗时；补齐任务级日志，用于校验并行任务的启动等待与关键路径。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-30",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

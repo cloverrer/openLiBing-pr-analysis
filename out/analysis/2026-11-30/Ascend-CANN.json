@@ -1,0 +1,1745 @@
+{
+  "community": "Ascend-CANN",
+  "date": "2026-11-30",
+  "repos": {
+    "401405": {
+      "community": "Ascend-CANN",
+      "repo": "catlass",
+      "repoId": "401405",
+      "date": "2026-11-30",
+      "window": {
+        "start": "2026-11-03",
+        "end": "2026-11-30",
+        "days": 28
+      },
+      "counts": {
+        "runs": 46,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 10.4,
+          "mad": 7.2,
+          "soft": 15.4,
+          "hard": 20.4,
+          "activeDays": 27
+        },
+        "build": {
+          "name": "构建",
+          "base": 1.1,
+          "mad": 0.10000000000000009,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 27
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "dt": {
+          "name": "测试",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.8,
+          "mad": 0.10000000000000009,
+          "soft": 6.8,
+          "hard": 11.8,
+          "activeDays": 27
+        },
+        "oth": {
+          "name": "其他",
+          "base": 7.3999999999999995,
+          "mad": 7.3999999999999995,
+          "soft": 12.399999999999999,
+          "hard": 17.4,
+          "activeDays": 27
+        }
+      },
+      "dayVerdict": {
+        "level": "明显偏离",
+        "hits": [
+          "执行时长 P90 32.7 min 明显偏离基线 10.4 min"
+        ],
+        "durationP90": 32.7,
+        "durationBase": 10.4,
+        "durationSoft": 15.4,
+        "durationHard": 20.4,
+        "pendP90": {
+          "build_pend": 0.22,
+          "dt_pend": 0.2
+        },
+        "label": "执行时长 P90 32.7 min 明显偏离基线 10.4 min"
+      },
+      "longest": {
+        "runNumber": 1595,
+        "startTime": "2026-11-30 15:37:07",
+        "duration": 33.17
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1595,
+          "pipelineRunId": "4a7008544f8d4c28bd2a5188c367e2bc",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 15:37:07",
+          "endTime": "2026-11-30 16:10:17",
+          "pickedBy": "未达标Top2",
+          "duration": 33.17,
+          "seg": {
+            "build": 0.87,
+            "build_pend": 0.18,
+            "dt": 0.1,
+            "dt_pend": 0.2,
+            "check": 1.72
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 33.17,
+              "seg": {
+                "build": 0.87,
+                "build_pend": 0.18,
+                "dt": 0.1,
+                "dt_pend": 0.2,
+                "check": 1.72
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "4a7008544f8d4c28bd2a5188c367e2bc",
+              "project": "cann/catlass",
+              "runNumber": 1595,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.6,
+                "total": 33.2,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 32.3
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 33.2 min（基线 10.4 min，超出 22.8 min），已达严重偏离（红线 20.4 min）；构建 0.9 min、测试 0.1 min、检查 1.7 min 均达标",
+                "成因与证据：「Compile」阶段时间轴 32.3 min，占整次执行 97%，构建+测试+检查三段合计不足 3 min，耗时不在被监控的阶段内",
+                "未见项：未见构建排队（0.18 min，基线 0.2 min）、测试排队（0.2 min）与检查超基线",
+                "待补齐：任务级日志未取到，Compile 内部由几个任务构成、是否存在串行编译待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1631,
+          "pipelineRunId": "cd65124aaf8044a39943b2ecf42332de",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 20:25:56",
+          "endTime": "2026-11-30 20:58:55",
+          "pickedBy": "未达标Top2",
+          "duration": 32.98,
+          "seg": {
+            "build": 1.03,
+            "build_pend": 0.22,
+            "dt": 0.1,
+            "dt_pend": 0.2,
+            "check": 1.68
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 32.98,
+              "seg": {
+                "build": 1.03,
+                "build_pend": 0.22,
+                "dt": 0.1,
+                "dt_pend": 0.2,
+                "check": 1.68
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "cd65124aaf8044a39943b2ecf42332de",
+              "project": "cann/catlass",
+              "runNumber": 1631,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.5,
+                "total": 33.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 32.2
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 33.0 min（基线 10.4 min，超出 22.6 min），已达严重偏离（红线 20.4 min）；构建 1.0 min、测试 0.1 min、检查 1.7 min 均达标",
+                "成因与证据：「Compile」阶段时间轴 32.2 min，前处理「PreBuild」只有 0.4 min，耗时几乎全部落在 Compile 内",
+                "未见项：未见构建排队（0.22 min）、测试排队（0.2 min）与检查超基线",
+                "待补齐：任务级日志未取到，Compile 内的任务与编译单元数待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 1599,
+          "pipelineRunId": "c29de88ab54a4dcaac6f551da4882d87",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 15:38:49",
+          "endTime": "2026-11-30 16:11:24",
+          "pickedBy": "未达标随机",
+          "duration": 32.58,
+          "seg": {
+            "build": 1.2,
+            "build_pend": 0.18,
+            "dt": 0.12,
+            "dt_pend": 0.18,
+            "check": 2.2
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 32.58,
+              "seg": {
+                "build": 1.2,
+                "build_pend": 0.18,
+                "dt": 0.12,
+                "dt_pend": 0.18,
+                "check": 2.2
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "c29de88ab54a4dcaac6f551da4882d87",
+              "project": "cann/catlass",
+              "runNumber": 1599,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.5,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.0,
+                "total": 32.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 31.7
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 32.6 min（基线 10.4 min，超出 22.2 min），已达严重偏离（红线 20.4 min）；构建 1.2 min、测试 0.1 min、检查 2.2 min 均达标",
+                "成因与证据：「Compile」阶段时间轴 31.7 min，占整次执行 97%，其余阶段合计不足 4 min",
+                "未见项：未见资源排队异常，构建排队 0.18 min、测试排队 0.18 min 均低于 0.2 min 基线",
+                "待补齐：任务级日志未取到，Compile 阶段的任务构成待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 1641,
+          "pipelineRunId": "7486cb4f828442b0a072517bc0881cdd",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 22:20:35",
+          "endTime": "2026-11-30 22:49:02",
+          "pickedBy": "未达标随机",
+          "duration": 28.45,
+          "seg": {
+            "build": 0.87,
+            "build_pend": 0.2,
+            "dt": 0.08,
+            "dt_pend": 0.22,
+            "check": 1.68
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 28.45,
+              "seg": {
+                "build": 0.87,
+                "build_pend": 0.2,
+                "dt": 0.08,
+                "dt_pend": 0.22,
+                "check": 1.68
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "7486cb4f828442b0a072517bc0881cdd",
+              "project": "cann/catlass",
+              "runNumber": 1641,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 27.9,
+                "total": 28.4,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 27.6
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 28.5 min（基线 10.4 min，超出 18.1 min），已达严重偏离（红线 20.4 min）；构建 0.9 min、测试 0.1 min、检查 1.7 min 均达标",
+                "成因与证据：「Compile」阶段时间轴 27.6 min，为当日最短的一次，耗时结构与其他四次一致，全部集中在该阶段",
+                "未见项：未见资源排队与检查超基线",
+                "待补齐：任务级日志未取到，Compile 内编译单元数待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 1604,
+          "pipelineRunId": "238dd4af0da5479e94b97397602a0fdb",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 15:43:27",
+          "endTime": "2026-11-30 16:16:10",
+          "pickedBy": "未达标随机",
+          "duration": 32.72,
+          "seg": {
+            "build": 4.05,
+            "build_pend": 0.18,
+            "dt": 0.12,
+            "dt_pend": 0.2,
+            "check": 1.72
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 32.72,
+              "seg": {
+                "build": 4.05,
+                "build_pend": 0.18,
+                "dt": 0.12,
+                "dt_pend": 0.2,
+                "check": 1.72
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "238dd4af0da5479e94b97397602a0fdb",
+              "project": "cann/catlass",
+              "runNumber": 1604,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.5,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.1,
+                "total": 32.7,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 31.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 32.7 min（基线 10.4 min，超出 22.3 min），已达严重偏离（红线 20.4 min）；构建 4.1 min 为当日最高但仍低于 6.1 min 阈值",
+                "成因与证据：「Compile」阶段时间轴 31.8 min，构建阶段 4.1 min 相对其它四次（0.9 ~ 1.2 min）明显偏高，但整体耗时仍由 Compile 主导",
+                "未见项：未见构建排队（0.18 min）、测试排队（0.2 min）超基线",
+                "待补齐：任务级日志未取到，构建 4.1 min 与 Compile 31.8 min 是否包含同一批编译单元待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "⑤",
+          "name": "指标外型",
+          "count": 5,
+          "total": 5,
+          "text": "抽样调查后发现，5 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或平台重试造成的非执行时段。",
+          "range": "未覆盖耗时"
+        },
+        "specials": [],
+        "advice": [
+          "① 抓取对应单次执行的子任务明细，确认是否为未纳入指标的任务类型所致；",
+          "② 建议把该类任务纳入指标体系后再评估。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1595,
+              1631,
+              1599,
+              1641,
+              1604
+            ],
+            "text": "五次执行的耗时都集中在「Compile」阶段（27.6 ~ 32.3 min），而构建、测试、检查三段各自只有 0.1 ~ 4.1 min 且全部达标，超出基线的部分来自未被指标口径覆盖的 Compile 任务本身；流水线级 P90 基线 10.4 min 与实测 28.5 ~ 33.2 min 相差约 3 倍。"
+          }
+        ],
+        "specials": [],
+        "advice": "把「Compile」阶段纳入指标口径并按任务拆分计时，先确认 27 ~ 32 min 是单个编译任务还是多个编译任务并行；若为单个任务，评估按编译单元切成多个并行子任务；同时按实测分布重算该仓的耗时基线，避免 P90 长期落在「指标外型」而无法归因。"
+      }
+    },
+    "401497": {
+      "community": "Ascend-CANN",
+      "repo": "AscendNPU-IR",
+      "repoId": "401497",
+      "date": "2026-11-30",
+      "window": {
+        "start": "2026-11-03",
+        "end": "2026-11-30",
+        "days": 28
+      },
+      "counts": {
+        "runs": 68,
+        "samples": 4
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 27.2,
+          "mad": 3.5,
+          "soft": 32.2,
+          "hard": 37.2,
+          "activeDays": 28
+        },
+        "build": {
+          "name": "构建",
+          "base": 26.0,
+          "mad": 3.6499999999999986,
+          "soft": 31.0,
+          "hard": 36.0,
+          "activeDays": 28
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.1,
+          "mad": 0.0,
+          "soft": 5.1,
+          "hard": 10.1,
+          "activeDays": 28
+        },
+        "dt": {
+          "name": "测试",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "check": {
+          "name": "检查",
+          "base": 2.5,
+          "mad": 0.0,
+          "soft": 7.5,
+          "hard": 12.5,
+          "activeDays": 28
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 28
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 30.98,
+        "durationBase": 27.2,
+        "durationSoft": 32.2,
+        "durationHard": 37.2,
+        "pendP90": {
+          "build_pend": 0.12,
+          "dt_pend": null
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 9959,
+        "startTime": "2026-11-30 14:51:15",
+        "duration": 33.58
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 9959,
+          "pipelineRunId": "d20be15a982d4b5b87661857692f711d",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 14:51:15",
+          "endTime": "2026-11-30 15:24:51",
+          "pickedBy": "未达标Top2",
+          "duration": 33.58,
+          "seg": {
+            "build": 32.82,
+            "build_pend": 0.03,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.48
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 32.8 min（基线 26.0 min，超出 +26%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 32.8 min（基线 26.0 min，超出 +26%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 33.58,
+              "seg": {
+                "build": 32.82,
+                "build_pend": 0.03,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.48
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 32.82,
+                  "base": 26.0,
+                  "soft": 31.0,
+                  "hard": 36.0
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "d20be15a982d4b5b87661857692f711d",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 9959,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 33.6,
+                "total": 33.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 32.9
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 32.8 min（基线 26.0 min，超出 6.8 min，+26%），属轻度偏离（阈值 31.0 min）；执行时长 33.6 min，检查 2.5 min 达标",
+                "成因与证据：构建全部耗时在「代码检查编译DT」这一个任务上（时间轴 32.9 min），任务前的「前置任务」只有 0.7 min",
+                "未见项：未见构建排队异常（0.03 min，基线 0.1 min），未见测试阶段与阶段重试",
+                "待补齐：任务级日志未取到，编译单元数与增量命中情况待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 9949,
+          "pipelineRunId": "fe55e99fedaf4b3bafd6c44640760102",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 11:22:51",
+          "endTime": "2026-11-30 11:56:03",
+          "pickedBy": "未达标Top2",
+          "duration": 33.15,
+          "seg": {
+            "build": 32.43,
+            "build_pend": 0.08,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 4.77
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 32.4 min（基线 26.0 min，超出 +25%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 32.4 min（基线 26.0 min，超出 +25%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 33.15,
+              "seg": {
+                "build": 32.43,
+                "build_pend": 0.08,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 4.77
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 32.43,
+                  "base": 26.0,
+                  "soft": 31.0,
+                  "hard": 36.0
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "fe55e99fedaf4b3bafd6c44640760102",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 9949,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 33.1,
+                "total": 33.2,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 32.5
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 32.4 min（基线 26.0 min，超出 6.4 min，+25%），属轻度偏离（阈值 31.0 min）；执行时长 33.2 min，检查 4.8 min 为当日最高但仍达标",
+                "成因与证据：构建耗时集中在「代码检查编译DT」任务（时间轴 32.5 min）",
+                "未见项：未见构建排队（0.08 min）与资源类异常",
+                "待补齐：任务级日志未取到，检查 4.8 min 与编译段的分界待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 9986,
+          "pipelineRunId": "40d551e1685d4b9e936e996d969f1537",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 17:13:04",
+          "endTime": "2026-11-30 17:45:02",
+          "pickedBy": "未达标随机",
+          "duration": 31.93,
+          "seg": {
+            "build": 31.1,
+            "build_pend": 0.08,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.5
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 31.1 min（基线 26.0 min，超出 +20%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 31.1 min（基线 26.0 min，超出 +20%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 31.93,
+              "seg": {
+                "build": 31.1,
+                "build_pend": 0.08,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.5
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 31.1,
+                  "base": 26.0,
+                  "soft": 31.0,
+                  "hard": 36.0
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "40d551e1685d4b9e936e996d969f1537",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 9986,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.0,
+                "total": 32.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 31.2
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 31.1 min（基线 26.0 min，超出 5.1 min，+20%），属轻度偏离（阈值 31.0 min，刚好压线）；执行时长 31.9 min，检查 2.5 min 达标",
+                "成因与证据：构建耗时集中在「代码检查编译DT」任务（时间轴 31.2 min），为当日最短的一次",
+                "未见项：未见构建排队异常与阶段重试",
+                "待补齐：任务级日志未取到，编译单元数待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 10008,
+          "pipelineRunId": "f74cafb6cfae495facdaccafe12cd4e4",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 20:09:00",
+          "endTime": "2026-11-30 20:40:58",
+          "pickedBy": "未达标随机",
+          "duration": 31.95,
+          "seg": {
+            "build": 31.77,
+            "build_pend": 0.08,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.52
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 31.8 min（基线 26.0 min，超出 +22%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 31.8 min（基线 26.0 min，超出 +22%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 31.95,
+              "seg": {
+                "build": 31.77,
+                "build_pend": 0.08,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.52
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 31.77,
+                  "base": 26.0,
+                  "soft": 31.0,
+                  "hard": 36.0
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "f74cafb6cfae495facdaccafe12cd4e4",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 10008,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.0,
+                "total": 32.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 31.9
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 31.8 min（基线 26.0 min，超出 5.8 min，+22%），属轻度偏离（阈值 31.0 min）；执行时长 32.0 min，检查 2.5 min 达标",
+                "成因与证据：构建耗时集中在「代码检查编译DT」任务（时间轴 31.9 min），「前置任务」仅 0.1 min",
+                "未见项：未见资源排队与阶段重试",
+                "待补齐：任务级日志未取到，编译产物缓存命中情况待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 4,
+          "total": 4,
+          "text": "抽样调查后发现，4 条样本因「构建阶段耗时偏离基线」导致：阶段耗时 31.1 ~ 32.8 min，基线 26.0 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "31.1 ~ 32.8 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 构建 阶段耗时（31.1 ~ 32.8 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              9959,
+              9949,
+              9986,
+              10008
+            ],
+            "text": "四次执行的构建阶段都落在同一个「代码检查编译DT」任务上（31.1 ~ 32.8 min，基线 26.0 min），构建排队均不足 0.1 min，超出幅度 20% ~ 26%，说明是该任务自身的编译执行变慢，而不是在等资源。"
+          }
+        ],
+        "specials": [],
+        "advice": "把「代码检查编译DT」拆成代码检查与编译两段分别计时，先确认增量编译是否失效导致每次全量重编；再按编译单元数核对并行度，必要时把编译切成多个并行子任务。"
+      }
+    },
+    "402107": {
+      "community": "Ascend-CANN",
+      "repo": "shmem",
+      "repoId": "402107",
+      "date": "2026-11-30",
+      "window": {
+        "start": "2026-11-03",
+        "end": "2026-11-30",
+        "days": 28
+      },
+      "counts": {
+        "runs": 13,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 34.5,
+          "mad": 0.6000000000000014,
+          "soft": 39.5,
+          "hard": 44.5,
+          "activeDays": 25
+        },
+        "build": {
+          "name": "构建",
+          "base": 8.0,
+          "mad": 0.20000000000000018,
+          "soft": 13.0,
+          "hard": 18.0,
+          "activeDays": 25
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 25
+        },
+        "dt": {
+          "name": "测试",
+          "base": 31.2,
+          "mad": 0.3000000000000007,
+          "soft": 36.2,
+          "hard": 41.2,
+          "activeDays": 25
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.4,
+          "mad": 0.0,
+          "soft": 5.4,
+          "hard": 10.4,
+          "activeDays": 25
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.8,
+          "mad": 0.10000000000000009,
+          "soft": 6.8,
+          "hard": 11.8,
+          "activeDays": 25
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 25
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 35.58,
+        "durationBase": 34.5,
+        "durationSoft": 39.5,
+        "durationHard": 44.5,
+        "pendP90": {
+          "build_pend": 0.2,
+          "dt_pend": 0.4
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 1130,
+        "startTime": "2026-11-30 20:21:47",
+        "duration": 44.0
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1130,
+          "pipelineRunId": "585cac484a4c45f9888201c19a0a093b",
+          "pipelineName": "PR-pipeline_shmem",
+          "status": "COMPLETED",
+          "startTime": "2026-11-30 20:21:47",
+          "endTime": "2026-11-30 21:05:47",
+          "pickedBy": "未达标Top2",
+          "duration": 44.0,
+          "seg": {
+            "build": 28.38,
+            "build_pend": 0.2,
+            "dt": 40.88,
+            "dt_pend": 0.22,
+            "check": 1.78
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 28.4 min（基线 8.0 min，超出 +255%）、测试 40.9 min（基线 31.2 min，超出 +31%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 28.4 min（基线 8.0 min，超出 +255%）、测试 40.9 min（基线 31.2 min，超出 +31%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 44.0,
+              "seg": {
+                "build": 28.38,
+                "build_pend": 0.2,
+                "dt": 40.88,
+                "dt_pend": 0.22,
+                "check": 1.78
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 28.38,
+                  "base": 8.0,
+                  "soft": 13.0,
+                  "hard": 18.0
+                },
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 40.88,
+                  "base": 31.2,
+                  "soft": 36.2,
+                  "hard": 41.2
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "585cac484a4c45f9888201c19a0a093b",
+              "project": "cann/shmem",
+              "runNumber": 1130,
+              "deviatingStages": [
+                "构建",
+                "测试"
+              ],
+              "selected": [
+                "Test",
+                "Test"
+              ],
+              "jobs": [
+                {
+                  "jobName": "Test",
+                  "parent": "Test",
+                  "jobId": "612062400fa040718af81a0b50d70396",
+                  "gitcodeCostMin": 40.9,
+                  "jobLog": {
+                    "bytes": 4336,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.7,
+                          "human": "11s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-30 20:24:19",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 6bef6902cb414174a5207e3edab0d47f, image: swr.cn-north-4.myhuaweicloud.com/hw-ascend/ubuntu:",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 28535f02c06f407f980c7256b3609806, builtin_id: e3c1d297cf454d83a718a42",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/hw-ascend/ubuntu:24.04.CANN900.arm.260730"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 2.0,
+                          "human": "2s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-30 20:24:30",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 28535f02c06f407f980c7256b3609806, builtin_id: e3c1d297cf454d83a718a42",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 6bef6902cb414174a5207e3edab0d47f, runner_set_name: cce_a2_runner_huanan_2p, runner_group_"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-30 20:24:33",
+                          "start_line": 26,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-30 20:24:33",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: huaweicloud-oidc-auth",
+                          "end_text": "Download action repository 'huaweicloud-oidc-auth@1.0.38' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-30 20:24:33",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: obs-download",
+                          "end_text": "Download action repository 'obs-download@1.1.7' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 4,
+                          "start": "11-30 20:24:34",
+                          "start_line": 32,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test__612062400fa040718af81a0b50d70396__s1_Checkout.step.log",
+                      "bytes": 7659,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 1.0,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-30 20:24:37",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.3,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-30 20:24:38",
+                          "start_line": 38,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "Test__612062400fa040718af81a0b50d70396__s4_Test.step.log",
+                      "bytes": 436002,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "Test",
+                  "parent": "Test",
+                  "jobId": "4ae7132413ca4470b248cc1ad371bff5",
+                  "gitcodeCostMin": 40.4,
+                  "jobLog": {
+                    "bytes": 4336,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.6,
+                          "human": "11s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-30 20:24:19",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 6bef6902cb414174a5207e3edab0d47f, image: swr.cn-north-4.myhuaweicloud.com/hw-ascend/ubuntu:",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 245ce0a81138437fb16bb47ed9904ba2, builtin_id: b401e35e30e44434957194c",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/hw-ascend/ubuntu:24.04.CANN900.arm.260730"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.8,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-30 20:24:30",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 245ce0a81138437fb16bb47ed9904ba2, builtin_id: b401e35e30e44434957194c",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 6bef6902cb414174a5207e3edab0d47f, runner_set_name: cce_a2_runner_huanan_2p, runner_group_"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "11-30 20:24:32",
+                          "start_line": 26,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "11-30 20:24:32",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: huaweicloud-oidc-auth",
+                          "end_text": "Download action repository 'huaweicloud-oidc-auth@1.0.38' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "11-30 20:24:32",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: obs-download",
+                          "end_text": "Download action repository 'obs-download@1.1.7' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 4,
+                          "start": "11-30 20:24:33",
+                          "start_line": 32,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test__4ae7132413ca4470b248cc1ad371bff5__s1_Checkout.step.log",
+                      "bytes": 7659,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 0.7,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "11-30 20:24:35",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.3,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "11-30 20:24:36",
+                          "start_line": 38,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "Test__4ae7132413ca4470b248cc1ad371bff5__s4_Test.step.log",
+                      "bytes": 443952,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 41.6,
+                "dt": 0.0,
+                "check": 2.0,
+                "oth": 0.4,
+                "total": 44.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 2.0
+                  },
+                  {
+                    "name": "Build_and_UT",
+                    "key": "build",
+                    "disp": 41.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "scope": {
+                "buildObjects": 257,
+                "buildLinks": 11
+              },
+              "business": "用例/改动范围：构建编译单元 257 个(入链接 11)。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例/改动范围：构建编译单元 257 个(入链接 11)。",
+                "needAi": false
+              },
+              "generatedAt": "2026-12-01 03:25:21"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 28.4 min（基线 8.0 min，超出 20.4 min，+255%）属严重偏离，测试 40.9 min（基线 31.2 min，超出 9.7 min，+31%）属轻度偏离；执行时长 44.0 min 仍在 39.5 min 阈值以内",
+                "成因与证据：构建与测试串在同一个「Build_and_UT」任务里（时间轴 41.1 min），本次改动涉及 257 个编译单元、11 个入链接，编译量本身是基线样本的数十倍量级",
+                "未见项：未见资源排队异常，构建排队 0.2 min、测试排队 0.22 min 均未超基线，检查 1.8 min 达标",
+                "待补齐：任务级日志未取到用例级耗时，257 个编译单元里增量未命中的部分待补"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本因「构建/测试阶段耗时偏离基线」导致：阶段耗时 28.4 ~ 40.9 min，基线 31.2 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "28.4 ~ 40.9 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 构建/测试 阶段耗时（28.4 ~ 40.9 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1130
+            ],
+            "text": "当日唯一一次执行的构建与测试都在同一个「Build_and_UT」任务内串行完成（时间轴 41.1 min），构建 28.4 min 相对 8.0 min 基线偏高 2.5 倍，测试 40.9 min 相对 31.2 min 基线偏高 31%；本次改动涉及 257 个编译单元、11 个入链接，构建量本身远大于基线样本。"
+          }
+        ],
+        "specials": [],
+        "advice": "把「Build_and_UT」拆成构建与测试两个可并行任务，分别设基线；核对 257 个编译单元的缓存命中率，确认是否因缓存未命中导致全量重编；按本次改动规模对测试集做一次裁剪评估，避免整套测试串在构建之后。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-11-30",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}
