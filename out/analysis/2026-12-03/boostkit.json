@@ -1,0 +1,163 @@
+{
+ "community": "boostkit",
+ "date": "2026-12-03",
+ "repos": {
+  "405360": {
+   "community": "boostkit",
+   "repo": "Ultrascan",
+   "repoId": "405360",
+   "date": "2026-12-03",
+   "window": {
+    "start": "2026-11-06",
+    "end": "2026-12-03",
+    "days": 28
+   },
+   "counts": {
+    "runs": 1,
+    "samples": 1
+   },
+   "baseline": {
+    "duration": {
+     "name": "执行时长",
+     "base": 10.95,
+     "mad": 1.5000000000000009,
+     "soft": 15.95,
+     "hard": 20.95,
+     "activeDays": 12
+    },
+    "build": {
+     "name": "构建",
+     "base": 4.7,
+     "mad": 0.09999999999999964,
+     "soft": 9.7,
+     "hard": 14.7,
+     "activeDays": 11
+    },
+    "build_pend": {
+     "name": "构建排队",
+     "base": 0.2,
+     "mad": 0.0,
+     "soft": 5.2,
+     "hard": 10.2,
+     "activeDays": 11
+    },
+    "dt": {
+     "name": "测试",
+     "base": 3.2,
+     "mad": 0.0,
+     "soft": 8.2,
+     "hard": 13.2,
+     "activeDays": 11
+    },
+    "dt_pend": {
+     "name": "测试排队",
+     "base": 0.2,
+     "mad": 0.0,
+     "soft": 5.2,
+     "hard": 10.2,
+     "activeDays": 11
+    },
+    "check": {
+     "name": "检查",
+     "base": 1.9,
+     "mad": 0.25,
+     "soft": 6.9,
+     "hard": 11.9,
+     "activeDays": 12
+    },
+    "oth": {
+     "name": "其他",
+     "base": 0.8000000000000003,
+     "mad": 0.2999999999999997,
+     "soft": 5.800000000000001,
+     "hard": 10.8,
+     "activeDays": 12
+    }
+   },
+   "dayVerdict": {
+    "level": "轻度偏离",
+    "hits": [
+     "执行时长 P90 18.0 min 轻度偏离基线 10.9 min"
+    ],
+    "durationP90": 18.02,
+    "durationBase": 10.95,
+    "durationSoft": 15.95,
+    "durationHard": 20.95,
+    "pendP90": {
+     "build_pend": 0.52,
+     "dt_pend": 0.53
+    },
+    "label": "执行时长 P90 18.0 min 轻度偏离基线 10.9 min"
+   },
+   "longest": {
+    "runNumber": 36,
+    "startTime": "2026-12-03 15:36:11",
+    "duration": 18.02
+   },
+   "sampling": {
+    "topN": 2,
+    "extraN": 3,
+    "maxSamples": 5,
+    "uncoveredShare": 0.1
+   },
+   "samples": [
+    {
+     "seq": 1,
+     "runNumber": 36,
+     "pipelineRunId": "14789010b30f46aa9898f4943065c62f",
+     "pipelineName": "PR-Pipeline_Ultrascan",
+     "status": "COMPLETED",
+     "startTime": "2026-12-03 15:36:11",
+     "endTime": "2026-12-03 15:54:12",
+     "pickedBy": "未达标Top2",
+     "duration": 18.02,
+     "seg": {
+      "build": 4.97,
+      "build_pend": 0.52,
+      "dt": 3.38,
+      "dt_pend": 0.53,
+      "check": 0.75
+     },
+     "jobs": [],
+     "cls": {
+      "code": "④",
+      "name": "正常",
+      "flags": [],
+      "bottleneck": [
+       [
+        "—",
+        null
+       ]
+      ],
+      "text": "各阶段耗时与资源排队均在自身基线范围内，属正常波动，不构成异常，不产出原因。",
+      "needAi": false,
+      "ctx": {
+       "dur": 18.02,
+       "seg": {
+        "build": 4.97,
+        "build_pend": 0.52,
+        "dt": 3.38,
+        "dt_pend": 0.53,
+        "check": 0.75
+       },
+       "pend_bad": [],
+       "stage_bad": []
+      }
+     }
+    }
+   ],
+   "summary": {
+    "common": null,
+    "specials": [],
+    "advice": [
+     "各样本均在基线范围内，无需处置。"
+    ]
+   }
+  }
+ },
+ "jobDetail": {
+  "source": "ops-pr-pipeline-job-detail",
+  "fetchedAt": "2026-12-03",
+  "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+ }
+}

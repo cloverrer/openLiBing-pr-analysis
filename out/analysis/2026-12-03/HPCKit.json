@@ -1,0 +1,490 @@
+{
+  "community": "HPCKit",
+  "date": "2026-12-03",
+  "repos": {
+    "403144": {
+      "community": "HPCKit",
+      "repo": "hmpi",
+      "repoId": "403144",
+      "date": "2026-12-03",
+      "window": {
+        "start": "2026-11-06",
+        "end": "2026-12-03",
+        "days": 28
+      },
+      "counts": {
+        "runs": 1,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 10.9,
+          "mad": 0.20000000000000107,
+          "soft": 15.9,
+          "hard": 20.9,
+          "activeDays": 7
+        },
+        "build": {
+          "name": "构建",
+          "base": 10.7,
+          "mad": 0.1999999999999993,
+          "soft": 15.7,
+          "hard": 20.7,
+          "activeDays": 7
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 7
+        },
+        "dt": {
+          "name": "测试",
+          "base": 10.2,
+          "mad": 0.10000000000000142,
+          "soft": 15.2,
+          "hard": 20.2,
+          "activeDays": 7
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 7
+        },
+        "check": {
+          "name": "检查",
+          "base": 2.68,
+          "mad": 0.08000000000000007,
+          "soft": 7.68,
+          "hard": 12.68,
+          "activeDays": 7
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 7
+        }
+      },
+      "dayVerdict": {
+        "level": "轻度偏离",
+        "hits": [
+          "执行时长 P90 18.7 min 轻度偏离基线 10.9 min"
+        ],
+        "durationP90": 18.7,
+        "durationBase": 10.9,
+        "durationSoft": 15.9,
+        "durationHard": 20.9,
+        "pendP90": {
+          "build_pend": 0.0,
+          "dt_pend": 0.0
+        },
+        "label": "执行时长 P90 18.7 min 轻度偏离基线 10.9 min"
+      },
+      "longest": {
+        "runNumber": 120,
+        "startTime": "2026-12-03 17:28:33",
+        "duration": 18.7
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 120,
+          "pipelineRunId": "7316630191374eb4841212ef7340388c",
+          "pipelineName": "PR-pipeline_hmpi",
+          "status": "COMPLETED",
+          "startTime": "2026-12-03 17:28:33",
+          "endTime": "2026-12-03 17:47:17",
+          "pickedBy": "未达标Top2",
+          "duration": 18.7,
+          "seg": {
+            "build": 18.52,
+            "build_pend": 0.0,
+            "dt": 10.18,
+            "dt_pend": 0.0,
+            "check": 2.68
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 18.5 min（基线 10.7 min，超出 +73%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 18.5 min（基线 10.7 min，超出 +73%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 18.7,
+              "seg": {
+                "build": 18.52,
+                "build_pend": 0.0,
+                "dt": 10.18,
+                "dt_pend": 0.0,
+                "check": 2.68
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 18.52,
+                  "base": 10.7,
+                  "soft": 15.7,
+                  "hard": 20.7
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "7316630191374eb4841212ef7340388c",
+              "project": "kunpengcompute/hmpi",
+              "runNumber": 120,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "Build_bisheng",
+                "UT_hmpi_gcc"
+              ],
+              "jobs": [
+                {
+                  "jobName": "Build_bisheng",
+                  "parent": "Build_bisheng",
+                  "jobId": "7f86e276fd9042b983092a1a955d8391",
+                  "gitcodeCostMin": 18.5,
+                  "jobLog": {
+                    "bytes": 2826739,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "UT_hmpi_gcc",
+                  "parent": "UT_hmpi_gcc",
+                  "jobId": "40dd3ad356534a3dafdc44e83869554c",
+                  "gitcodeCostMin": 10.2,
+                  "jobLog": {
+                    "bytes": 3412709,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 18.5,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 0.2,
+                "total": 18.7,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 18.5
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "scope": {
+                "buildObjects": 114,
+                "buildLinks": 7
+              },
+              "business": "用例/改动范围：构建编译单元 114 个(入链接 7)。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例/改动范围：构建编译单元 114 个(入链接 7)。",
+                "needAi": false
+              },
+              "generatedAt": "2026-12-04 03:29:31"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 18.5 min（基线 10.7 min，超出 +73%），达轻度偏离；构建排队 0 min，与资源排队无关",
+                "成因与证据：构建阶段自身执行耗时偏高，属执行型；当次改动的构建编译单元为 114 个（入链接 7）。当日无阶段重试、无非业务耗时，日志取证仅含用例与改动范围，未见异常",
+                "未见项：未见资源/下载/镜像类基础设施异常，未见阶段重试",
+                "待补齐：未取到任务级明细，构建阶段内部偏高的具体任务无法定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本因「构建阶段耗时偏离基线」导致：阶段耗时 18.5 ~ 18.5 min，基线 10.7 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "18.5 ~ 18.5 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 构建 阶段耗时（18.5 ~ 18.5 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [],
+        "specials": [
+          {
+            "runNumber": 120,
+            "title": "构建阶段执行偏高",
+            "text": "构建 18.5 min、超出基线约 +73%（轻度偏离），与资源排队无关；当次改动构建编译单元 114 个（入链接 7）。当日无阶段重试、无非业务耗时，日志取证仅含用例与改动范围，未见异常。"
+          }
+        ],
+        "advice": "补充构建阶段子任务明细采集，定位构建执行耗时偏高的具体任务；结合编译单元规模（114 个）评估是否存在编译量突增。"
+      }
+    },
+    "403146": {
+      "community": "HPCKit",
+      "repo": "xucg",
+      "repoId": "403146",
+      "date": "2026-12-03",
+      "window": {
+        "start": "2026-11-06",
+        "end": "2026-12-03",
+        "days": 28
+      },
+      "counts": {
+        "runs": 1,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 10.45,
+          "mad": 0.34999999999999964,
+          "soft": 15.45,
+          "hard": 20.45,
+          "activeDays": 4
+        },
+        "build": {
+          "name": "构建",
+          "base": 10.45,
+          "mad": 0.34999999999999964,
+          "soft": 15.45,
+          "hard": 20.45,
+          "activeDays": 4
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 4
+        },
+        "dt": {
+          "name": "测试",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "check": {
+          "name": "检查",
+          "base": 2.25,
+          "mad": 0.04999999999999982,
+          "soft": 7.25,
+          "hard": 12.25,
+          "activeDays": 4
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 4
+        }
+      },
+      "dayVerdict": {
+        "level": "明显偏离",
+        "hits": [
+          "执行时长 P90 20.7 min 明显偏离基线 10.4 min",
+          "构建排队 P90 7.8 min 超过 5 min 红线"
+        ],
+        "durationP90": 20.68,
+        "durationBase": 10.45,
+        "durationSoft": 15.45,
+        "durationHard": 20.45,
+        "pendP90": {
+          "build_pend": 7.77,
+          "dt_pend": null
+        },
+        "label": "执行时长 P90 20.7 min 明显偏离基线 10.4 min、构建排队 P90 7.8 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 65,
+        "startTime": "2026-12-03 17:28:52",
+        "duration": 20.68
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 65,
+          "pipelineRunId": "2c6871160a014fd49372c69e465d3f5d",
+          "pipelineName": "PR-pipeline_xucg",
+          "status": "COMPLETED",
+          "startTime": "2026-12-03 17:28:52",
+          "endTime": "2026-12-03 17:49:34",
+          "pickedBy": "未达标Top2",
+          "duration": 20.68,
+          "seg": {
+            "build": 12.92,
+            "build_pend": 7.77,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.6
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：构建排队 7.8 min（超 5 min 红线 2.8 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：构建排队 7.8 min（超 5 min 红线 2.8 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 20.68,
+              "seg": {
+                "build": 12.92,
+                "build_pend": 7.77,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.6
+              },
+              "pend_bad": [
+                {
+                  "key": "build_pend",
+                  "name": "构建排队",
+                  "value": 7.77
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "2c6871160a014fd49372c69e465d3f5d",
+              "project": "kunpengcompute/xucg",
+              "runNumber": 65,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 20.7,
+                "total": 20.7,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "阶段_1",
+                    "key": null,
+                    "disp": 20.7
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-04 03:29:32"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：构建排队 7.8 ~ 7.8 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "7.8 ~ 7.8 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 构建排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-03",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}
