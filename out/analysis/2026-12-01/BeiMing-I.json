@@ -1,0 +1,1641 @@
+{
+  "community": "BeiMing-I",
+  "date": "2026-12-01",
+  "repos": {
+    "408667": {
+      "community": "BeiMing-I",
+      "repo": "ubs-engine",
+      "repoId": "408667",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 21,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 0.7,
+          "mad": 0.14999999999999997,
+          "soft": 5.7,
+          "hard": 10.7,
+          "activeDays": 6
+        },
+        "build": {
+          "name": "构建",
+          "base": 1.66,
+          "mad": 0.51,
+          "soft": 6.66,
+          "hard": 11.66,
+          "activeDays": 2
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 8.709999999999999,
+          "mad": 8.51,
+          "soft": 13.709999999999999,
+          "hard": 18.71,
+          "activeDays": 2
+        },
+        "dt": {
+          "name": "测试",
+          "base": 12.51,
+          "mad": 0.0600000000000005,
+          "soft": 17.509999999999998,
+          "hard": 22.509999999999998,
+          "activeDays": 2
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 9.135,
+          "mad": 8.935,
+          "soft": 14.135,
+          "hard": 19.134999999999998,
+          "activeDays": 2
+        },
+        "check": {
+          "name": "检查",
+          "base": 0.4,
+          "mad": 0.05000000000000002,
+          "soft": 5.4,
+          "hard": 10.4,
+          "activeDays": 6
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.25,
+          "mad": 0.04999999999999999,
+          "soft": 5.25,
+          "hard": 10.25,
+          "activeDays": 6
+        }
+      },
+      "dayVerdict": {
+        "level": "明显偏离",
+        "hits": [
+          "执行时长 P90 28.7 min 明显偏离基线 0.7 min",
+          "构建排队 P90 17.2 min 超过 5 min 红线",
+          "测试排队 P90 18.1 min 超过 5 min 红线"
+        ],
+        "durationP90": 28.67,
+        "durationBase": 0.7,
+        "durationSoft": 5.7,
+        "durationHard": 10.7,
+        "pendP90": {
+          "build_pend": 17.22,
+          "dt_pend": 18.07
+        },
+        "label": "执行时长 P90 28.7 min 明显偏离基线 0.7 min、构建排队 P90 17.2 min 超过 5 min 红线、测试排队 P90 18.1 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 71,
+        "startTime": "2026-12-01 09:36:58",
+        "duration": 69.96
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 71,
+          "pipelineRunId": "889b7c66c424430e9b20bd6fe62b6d9b",
+          "pipelineName": "PR-pipeline_ubs-engine_pr_ci",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 09:36:58",
+          "endTime": "2026-12-01 11:11:27",
+          "pickedBy": "未达标Top2",
+          "duration": 69.96,
+          "seg": {
+            "build": 0.65,
+            "build_pend": 0.2,
+            "dt": 4.6,
+            "dt_pend": 2.85,
+            "check": 1.13
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 69.96,
+              "seg": {
+                "build": 0.65,
+                "build_pend": 0.2,
+                "dt": 4.6,
+                "dt_pend": 2.85,
+                "check": 1.13
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "889b7c66c424430e9b20bd6fe62b6d9b",
+              "project": "openeuler/ubs-engine",
+              "runNumber": 71,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 69.9,
+                "oth": 0.0,
+                "total": 70.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pr-check",
+                    "key": "check",
+                    "disp": 69.9
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:47"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 70.0 min，构建 0.7 min、测试 4.6 min、检查 1.1 min 与两项排队 3.1 min 全部达标，判级为指标外型",
+                "成因与证据：三段合计 6.4 min 只占执行时长的 9%，其余 60.5 min 落在计时范围之外，来自阶段内并行任务与未纳入指标的任务",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到任务级明细，60.5 min 的缺口无法按任务名归集"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 118,
+          "pipelineRunId": "ba8d93fbf5c94d488ffa30341609615b",
+          "pipelineName": "PR-pipeline_ubs-engine_pr_ci",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 18:58:47",
+          "endTime": "2026-12-01 20:01:04",
+          "pickedBy": "未达标Top2",
+          "duration": 62.28,
+          "seg": {
+            "build": 1.62,
+            "build_pend": 48.27,
+            "dt": 12.53,
+            "dt_pend": 39.23,
+            "check": 0.63
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "构建排队",
+                "排队"
+              ],
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：构建排队 48.3 min（超 5 min 红线 43.3 min）、测试排队 39.2 min（超 5 min 红线 34.2 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：构建排队 48.3 min（超 5 min 红线 43.3 min）、测试排队 39.2 min（超 5 min 红线 34.2 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 62.28,
+              "seg": {
+                "build": 1.62,
+                "build_pend": 48.27,
+                "dt": 12.53,
+                "dt_pend": 39.23,
+                "check": 0.63
+              },
+              "pend_bad": [
+                {
+                  "key": "build_pend",
+                  "name": "构建排队",
+                  "value": 48.27
+                },
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 39.23
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "ba8d93fbf5c94d488ffa30341609615b",
+              "project": "openeuler/ubs-engine",
+              "runNumber": 118,
+              "deviatingStages": [
+                "构建",
+                "测试"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 62.0,
+                "oth": 0.3,
+                "total": 62.3,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pr-check",
+                    "key": "check",
+                    "disp": 62.0
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:47"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 62.3 min，构建排队 48.3 min、测试排队 39.2 min 分别超 5 min 排队红线 43.3 min 与 34.2 min，判级为资源排队型",
+                "成因与证据：构建 1.6 min、测试 12.5 min、检查 0.6 min 都在基线内，三段实际执行合计 14.7 min，拉长几乎全部来自两处排队等待",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到队列快照，87.5 min 的累计等待无法归到具体资源池"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 111,
+          "pipelineRunId": "810350ecc5034377bb03c9e98fdc31ba",
+          "pipelineName": "PR-pipeline_ubs-engine_pr_ci",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 16:59:00",
+          "endTime": "2026-12-01 17:25:56",
+          "pickedBy": "未达标随机",
+          "duration": 26.93,
+          "seg": {
+            "build": 7.35,
+            "build_pend": 9.18,
+            "dt": 12.37,
+            "dt_pend": 6.18,
+            "check": 1.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "②",
+            "name": "混合型",
+            "flags": [
+              "排队超红线",
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建排队",
+                "排队"
+              ],
+              [
+                "测试排队",
+                "排队"
+              ],
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "排队超时：构建排队 9.2 min（超 5 min 红线 4.2 min）、测试排队 6.2 min（超 5 min 红线 1.2 min）；任务执行超时：构建 7.3 min（基线 1.7 min，超出 +343%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "排队超时：构建排队 9.2 min（超 5 min 红线 4.2 min）、测试排队 6.2 min（超 5 min 红线 1.2 min）",
+              "任务执行超时：构建 7.3 min（基线 1.7 min，超出 +343%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 26.93,
+              "seg": {
+                "build": 7.35,
+                "build_pend": 9.18,
+                "dt": 12.37,
+                "dt_pend": 6.18,
+                "check": 1.0
+              },
+              "pend_bad": [
+                {
+                  "key": "build_pend",
+                  "name": "构建排队",
+                  "value": 9.18
+                },
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 6.18
+                }
+              ],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 7.35,
+                  "base": 1.66,
+                  "soft": 6.66,
+                  "hard": 11.66
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "810350ecc5034377bb03c9e98fdc31ba",
+              "project": "openeuler/ubs-engine",
+              "runNumber": 111,
+              "deviatingStages": [
+                "构建",
+                "测试"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 26.6,
+                "oth": 0.3,
+                "total": 26.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pr-check",
+                    "key": "check",
+                    "disp": 26.6
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:48"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 26.9 min，构建 7.3 min 比基线 1.7 min 多 5.6 min（+343%）判级轻度偏离；构建排队 9.2 min、测试排队 6.2 min 分别超 5 min 红线 4.2 min 与 1.2 min，整体判级为混合型",
+                "成因与证据：测试 12.4 min、测试排队 6.2 min、检查 1.0 min 都在基线内，拉长来自构建阶段本身的 5.6 min 增量与两处排队；构建增量与排队并存",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到编译单元级明细，5.6 min 的构建增量无法落到具体编译目标"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 88,
+          "pipelineRunId": "b9390e072eed4c23aed747948ff0a669",
+          "pipelineName": "PR-pipeline_ubs-engine_pr_ci",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 14:09:51",
+          "endTime": "2026-12-01 14:40:26",
+          "pickedBy": "未达标随机",
+          "duration": 18.62,
+          "seg": {
+            "build": 0.0,
+            "build_pend": 0.0,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 0.35
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 18.62,
+              "seg": {
+                "build": 0.0,
+                "build_pend": 0.0,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 0.35
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "b9390e072eed4c23aed747948ff0a669",
+              "project": "openeuler/ubs-engine",
+              "runNumber": 88,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 18.6,
+                "oth": 0.0,
+                "total": 18.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pr-check",
+                    "key": "check",
+                    "disp": 18.6
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:48"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 18.6 min，只有检查阶段有 0.3 min 被计入且达标，构建、测试与两项排队均为 0，判级为指标外型",
+                "成因与证据：18.3 min 落在构建、测试、检查三个阶段的计时范围之外，说明本次执行的工作量主要在其他任务上",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到任务级明细，无法确认 18.3 min 由哪些任务构成"
+              ],
+              "confidence": "低"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 106,
+          "pipelineRunId": "caf1ae52c9ea44c8ace2e2064a25d065",
+          "pipelineName": "PR-pipeline_ubs-engine_pr_ci",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 16:22:09",
+          "endTime": "2026-12-01 17:08:55",
+          "pickedBy": "未达标随机",
+          "duration": 42.87,
+          "seg": {
+            "build": 2.17,
+            "build_pend": 17.22,
+            "dt": 12.57,
+            "dt_pend": 18.07,
+            "check": 0.65
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建排队",
+                "排队"
+              ],
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：构建排队 17.2 min（超 5 min 红线 12.2 min）、测试排队 18.1 min（超 5 min 红线 13.1 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：构建排队 17.2 min（超 5 min 红线 12.2 min）、测试排队 18.1 min（超 5 min 红线 13.1 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 42.87,
+              "seg": {
+                "build": 2.17,
+                "build_pend": 17.22,
+                "dt": 12.57,
+                "dt_pend": 18.07,
+                "check": 0.65
+              },
+              "pend_bad": [
+                {
+                  "key": "build_pend",
+                  "name": "构建排队",
+                  "value": 17.22
+                },
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 18.07
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "caf1ae52c9ea44c8ace2e2064a25d065",
+              "project": "openeuler/ubs-engine",
+              "runNumber": 106,
+              "deviatingStages": [
+                "构建",
+                "测试"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 42.2,
+                "oth": 0.3,
+                "total": 42.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pr-check",
+                    "key": "check",
+                    "disp": 42.2
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:49"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 42.9 min，构建排队 17.2 min、测试排队 18.1 min 分别超 5 min 排队红线 12.2 min 与 13.1 min，判级为资源排队型",
+                "成因与证据：构建 2.2 min、测试 12.6 min、检查 0.7 min 都在基线内，三段实际执行合计 15.5 min，拉长集中在两处排队等待",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到队列快照，35.3 min 的累计等待无法归到具体资源池"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 2,
+          "total": 5,
+          "text": "抽样调查后发现，2 条样本全部因「资源排队超时」导致：构建排队/测试排队 17.2 ~ 48.3 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "17.2 ~ 48.3 min"
+        },
+        "specials": [
+          {
+            "code": "⑤",
+            "name": "指标外型",
+            "runNumber": 71,
+            "text": "属指标外型：任务时间轴各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，需结合日志拆解"
+          },
+          {
+            "code": "②",
+            "name": "混合型",
+            "runNumber": 111,
+            "text": "属混合型：排队超线且 构建 同时偏离基线"
+          },
+          {
+            "code": "⑤",
+            "name": "指标外型",
+            "runNumber": 88,
+            "text": "属指标外型：任务时间轴各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，需结合日志拆解"
+          }
+        ],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 构建排队/测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。",
+          "③ 另有 3 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              118,
+              106,
+              111
+            ],
+            "text": "构建与测试开始前的排队同时偏高：5 次执行中有 3 次两项排队都越过 5 min 红线，构建排队 48.3、17.2、9.2 min，测试排队 39.2、18.1、6.2 min，而对应的构建与测试阶段本身都在基线内。"
+          },
+          {
+            "runs": [
+              71,
+              88
+            ],
+            "text": "三段计时覆盖不到一半的执行时长：构建、测试、检查合计分别只有 6.4 min 与 0.3 min，执行时长却有 70.0 min 与 18.6 min，60.5 min 与 18.3 min 的差额落在阶段内并行任务与未纳入指标的任务上。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 118,
+            "title": "等待算力接近一小时",
+            "text": "执行时长 62.3 min，其中构建排队 48.3 min、测试排队 39.2 min，分别超 5 min 红线 43.3 min 与 34.2 min；构建、测试、检查三段实际执行合计只有 14.7 min。"
+          },
+          {
+            "runNumber": 111,
+            "title": "构建阶段耗时是基线的 4 倍",
+            "text": "构建 7.3 min，基线 1.7 min，多 5.6 min（+343%）；构建排队 9.2 min、测试排队 6.2 min 也越过 5 min 红线，构建阶段的增量发生在排队之外。"
+          }
+        ],
+        "advice": "① 构建与测试排队同时接近一小时的那次执行需核对当日算力池配额与并发上限；② 构建 7.3 min 的增量建议比对本次改动的编译单元数量，确认是否引入新的编译目标；③ 把 53 min 与 18 min 的阶段外耗时按任务名归集，补齐阶段计时口径。"
+      }
+    },
+    "408673": {
+      "community": "BeiMing-I",
+      "repo": "ubturbo",
+      "repoId": "408673",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 4,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 5.8,
+          "mad": 0.7800000000000002,
+          "soft": 10.8,
+          "hard": 15.8,
+          "activeDays": 7
+        },
+        "build": {
+          "name": "构建",
+          "base": 3.4,
+          "mad": 0.029999999999999805,
+          "soft": 8.4,
+          "hard": 13.4,
+          "activeDays": 7
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.03,
+          "mad": 0.16999999999999993,
+          "soft": 6.03,
+          "hard": 11.03,
+          "activeDays": 7
+        },
+        "dt": {
+          "name": "测试",
+          "base": 3.9,
+          "mad": 0.19999999999999973,
+          "soft": 8.9,
+          "hard": 13.9,
+          "activeDays": 7
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 7
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.2,
+          "mad": 0.030000000000000027,
+          "soft": 6.2,
+          "hard": 11.2,
+          "activeDays": 7
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 7
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 5.02,
+        "durationBase": 5.8,
+        "durationSoft": 10.8,
+        "durationHard": 15.8,
+        "pendP90": {
+          "build_pend": 0.2,
+          "dt_pend": 0.18
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 56,
+        "startTime": "2026-12-01 11:50:33",
+        "duration": 28.97
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 56,
+          "pipelineRunId": "4263e318002d47388b77db420a15e944",
+          "pipelineName": "PR-pipeline_gate",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 11:50:33",
+          "endTime": "2026-12-01 12:19:31",
+          "pickedBy": "未达标Top2",
+          "duration": 28.97,
+          "seg": {
+            "build": 3.37,
+            "build_pend": 0.18,
+            "dt": 3.93,
+            "dt_pend": 0.18,
+            "check": 1.23
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 28.97,
+              "seg": {
+                "build": 3.37,
+                "build_pend": 0.18,
+                "dt": 3.93,
+                "dt_pend": 0.18,
+                "check": 1.23
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "4263e318002d47388b77db420a15e944",
+              "project": "openeuler/ubturbo",
+              "runNumber": 56,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 28.9,
+                "total": 29.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "default",
+                    "key": null,
+                    "disp": 28.9
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:49"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 29.0 min，构建 3.4 min、测试 3.9 min、检查 1.2 min 与两项排队 0.4 min 全部达标，判级为指标外型",
+                "成因与证据：三段合计 8.5 min 只占执行时长的 29%，其余 20.5 min 落在计时范围之外，来自阶段内并行任务与未纳入指标的任务",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到任务级明细，20.5 min 的缺口无法按任务名归集"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "⑤",
+          "name": "指标外型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或平台重试造成的非执行时段。",
+          "range": "未覆盖耗时"
+        },
+        "specials": [],
+        "advice": [
+          "① 抓取对应单次执行的子任务明细，确认是否为未纳入指标的任务类型所致；",
+          "② 建议把该类任务纳入指标体系后再评估。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              56
+            ],
+            "text": "三段计时只覆盖执行时长的三成：构建 3.4 min、测试 3.9 min、检查 1.2 min 合计 8.5 min，执行时长 29.0 min，20.5 min 落在计时范围之外，由阶段内并行任务与未纳入指标的任务叠加造成。"
+          }
+        ],
+        "specials": [],
+        "advice": "① 把 20.5 min 的阶段外耗时按任务名归集，确认哪些任务未纳入阶段计时；② 该仓当日 P90 为 5.0 min，仍低于 5.8 min 基线，暂不需要上调基线。"
+      }
+    },
+    "409214": {
+      "community": "BeiMing-I",
+      "repo": "memfabric_hybrid",
+      "repoId": "409214",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 24,
+        "samples": 4
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 13.6,
+          "mad": 1.83,
+          "soft": 18.6,
+          "hard": 23.6,
+          "activeDays": 5
+        },
+        "build": {
+          "name": "构建",
+          "base": 1.1,
+          "mad": 0.029999999999999805,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 5
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 2.7,
+          "mad": 0.6999999999999997,
+          "soft": 7.7,
+          "hard": 12.7,
+          "activeDays": 5
+        },
+        "dt": {
+          "name": "测试",
+          "base": 6.3,
+          "mad": 0.20000000000000018,
+          "soft": 11.3,
+          "hard": 16.3,
+          "activeDays": 5
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 2.32,
+          "mad": 0.11999999999999966,
+          "soft": 7.32,
+          "hard": 12.32,
+          "activeDays": 5
+        },
+        "check": {
+          "name": "检查",
+          "base": 0.7,
+          "mad": 0.06999999999999995,
+          "soft": 5.7,
+          "hard": 10.7,
+          "activeDays": 5
+        },
+        "oth": {
+          "name": "其他",
+          "base": 2.8000000000000007,
+          "mad": 0.5000000000000004,
+          "soft": 7.800000000000001,
+          "hard": 12.8,
+          "activeDays": 5
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "测试排队 P90 7.6 min 超过 5 min 红线"
+        ],
+        "durationP90": 15.73,
+        "durationBase": 13.6,
+        "durationSoft": 18.6,
+        "durationHard": 23.6,
+        "pendP90": {
+          "build_pend": 2.7,
+          "dt_pend": 7.57
+        },
+        "label": "测试排队 P90 7.6 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 273,
+        "startTime": "2026-12-01 17:07:53",
+        "duration": 171.16
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 273,
+          "pipelineRunId": "8c78de38892543b783fb612be1ddee09",
+          "pipelineName": "pr_pipeline_memfabric",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 17:07:53",
+          "endTime": "2026-12-01 21:49:08",
+          "pickedBy": "未达标Top2",
+          "duration": 171.16,
+          "seg": {
+            "build": 1.03,
+            "build_pend": 0.2,
+            "dt": 6.9,
+            "dt_pend": 44.95,
+            "check": 0.48
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 45.0 min（超 5 min 红线 40.0 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 45.0 min（超 5 min 红线 40.0 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 171.16,
+              "seg": {
+                "build": 1.03,
+                "build_pend": 0.2,
+                "dt": 6.9,
+                "dt_pend": 44.95,
+                "check": 0.48
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 44.95
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "8c78de38892543b783fb612be1ddee09",
+              "project": "Ascend/memfabric_hybrid",
+              "runNumber": 273,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "Test_memfabric_smoke_a2",
+                "Test_memfabric_smoke_a3"
+              ],
+              "jobs": [
+                {
+                  "jobName": "Test_memfabric_smoke_a2",
+                  "parent": "Test_memfabric_smoke_a2",
+                  "jobId": "f0fb4b1c1f6c4344a8c645c9f67915f6",
+                  "gitcodeCostMin": 2.6,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test_memfabric_smoke_a2__f0fb4b1c1f6c4344a8c645c9f67915f6__s4_运行冒烟测试.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "Test_memfabric_smoke_a3",
+                  "parent": "Test_memfabric_smoke_a3",
+                  "jobId": "ca4c70e9790c46c3b3d9db615e31bc81",
+                  "gitcodeCostMin": 1.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test_memfabric_smoke_a3__ca4c70e9790c46c3b3d9db615e31bc81__s4_运行冒烟测试.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 1.2,
+                "dt": 168.5,
+                "check": 1.4,
+                "oth": 0.0,
+                "total": 171.2,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "Codecheck",
+                    "key": "check",
+                    "disp": 1.4
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "E2E and UT",
+                    "key": "dt",
+                    "disp": 168.5
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:50"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 293,
+          "pipelineRunId": "dc7b6d2635094b1c9f54764ed289fbb3",
+          "pipelineName": "pr_pipeline_memfabric",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 20:30:43",
+          "endTime": "2026-12-01 20:45:10",
+          "pickedBy": "未达标Top2",
+          "duration": 14.45,
+          "seg": {
+            "build": 0.98,
+            "build_pend": 2.18,
+            "dt": 6.63,
+            "dt_pend": 7.57,
+            "check": 0.45
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 7.6 min（超 5 min 红线 2.6 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 7.6 min（超 5 min 红线 2.6 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 14.45,
+              "seg": {
+                "build": 0.98,
+                "build_pend": 2.18,
+                "dt": 6.63,
+                "dt_pend": 7.57,
+                "check": 0.45
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 7.57
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "dc7b6d2635094b1c9f54764ed289fbb3",
+              "project": "Ascend/memfabric_hybrid",
+              "runNumber": 293,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "Test_memfabric_smoke_a2",
+                "Test_memfabric_smoke_a3"
+              ],
+              "jobs": [
+                {
+                  "jobName": "Test_memfabric_smoke_a2",
+                  "parent": "Test_memfabric_smoke_a2",
+                  "jobId": "d51b25b602ad4bbcb5b732ede41e5a4a",
+                  "gitcodeCostMin": 2.5,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test_memfabric_smoke_a2__d51b25b602ad4bbcb5b732ede41e5a4a__s4_运行冒烟测试.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "Test_memfabric_smoke_a3",
+                  "parent": "Test_memfabric_smoke_a3",
+                  "jobId": "b628ef64116c4efe98e52434e8af3c43",
+                  "gitcodeCostMin": 1.7,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test_memfabric_smoke_a3__b628ef64116c4efe98e52434e8af3c43__s4_运行冒烟测试.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 3.2,
+                "dt": 10.1,
+                "check": 1.1,
+                "oth": 0.0,
+                "total": 14.4,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "Codecheck",
+                    "key": "check",
+                    "disp": 1.1
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 3.2
+                  },
+                  {
+                    "name": "E2E and UT",
+                    "key": "dt",
+                    "disp": 10.1
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:51"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 262,
+          "pipelineRunId": "236f99daaf5b4c5bb98520e41a83e697",
+          "pipelineName": "pr_pipeline_memfabric",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 15:06:47",
+          "endTime": "2026-12-01 15:20:23",
+          "pickedBy": "未达标随机",
+          "duration": 13.6,
+          "seg": {
+            "build": 1.05,
+            "build_pend": 0.2,
+            "dt": 6.07,
+            "dt_pend": 8.92,
+            "check": 0.47
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 8.9 min（超 5 min 红线 3.9 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 8.9 min（超 5 min 红线 3.9 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 13.6,
+              "seg": {
+                "build": 1.05,
+                "build_pend": 0.2,
+                "dt": 6.07,
+                "dt_pend": 8.92,
+                "check": 0.47
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 8.92
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "236f99daaf5b4c5bb98520e41a83e697",
+              "project": "Ascend/memfabric_hybrid",
+              "runNumber": 262,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "Test_memfabric_smoke_a2",
+                "Test_memfabric_smoke_a3"
+              ],
+              "jobs": [
+                {
+                  "jobName": "Test_memfabric_smoke_a2",
+                  "parent": "Test_memfabric_smoke_a2",
+                  "jobId": "a41d80329b434b51ab9d78ae8395cfd9",
+                  "gitcodeCostMin": 2.3,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test_memfabric_smoke_a2__a41d80329b434b51ab9d78ae8395cfd9__s4_运行冒烟测试.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "Test_memfabric_smoke_a3",
+                  "parent": "Test_memfabric_smoke_a3",
+                  "jobId": "cd55ede7da3d4abda388d70334fe1ffc",
+                  "gitcodeCostMin": 2.0,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test_memfabric_smoke_a3__cd55ede7da3d4abda388d70334fe1ffc__s4_运行冒烟测试.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 1.2,
+                "dt": 10.9,
+                "check": 1.4,
+                "oth": 0.0,
+                "total": 13.6,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "Codecheck",
+                    "key": "check",
+                    "disp": 1.4
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "E2E and UT",
+                    "key": "dt",
+                    "disp": 10.9
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:52"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 261,
+          "pipelineRunId": "8507c724ae254c86b1fa9ff7b5f5ed25",
+          "pipelineName": "pr_pipeline_memfabric",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 14:41:16",
+          "endTime": "2026-12-01 14:53:57",
+          "pickedBy": "未达标随机",
+          "duration": 12.68,
+          "seg": {
+            "build": 1.18,
+            "build_pend": 0.2,
+            "dt": 6.35,
+            "dt_pend": 8.3,
+            "check": 0.63
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 8.3 min（超 5 min 红线 3.3 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 8.3 min（超 5 min 红线 3.3 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 12.68,
+              "seg": {
+                "build": 1.18,
+                "build_pend": 0.2,
+                "dt": 6.35,
+                "dt_pend": 8.3,
+                "check": 0.63
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 8.3
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "8507c724ae254c86b1fa9ff7b5f5ed25",
+              "project": "Ascend/memfabric_hybrid",
+              "runNumber": 261,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "Test_memfabric_smoke_a2",
+                "Test_memfabric_smoke_a3"
+              ],
+              "jobs": [
+                {
+                  "jobName": "Test_memfabric_smoke_a2",
+                  "parent": "Test_memfabric_smoke_a2",
+                  "jobId": "730b028b13f74ac0b739169b12c0eab5",
+                  "gitcodeCostMin": 2.4,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test_memfabric_smoke_a2__730b028b13f74ac0b739169b12c0eab5__s4_运行冒烟测试.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "Test_memfabric_smoke_a3",
+                  "parent": "Test_memfabric_smoke_a3",
+                  "jobId": "9b6db06870bf4bc3b081744e14f883d6",
+                  "gitcodeCostMin": 1.9,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test_memfabric_smoke_a3__9b6db06870bf4bc3b081744e14f883d6__s4_运行冒烟测试.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 1.4,
+                "dt": 10.2,
+                "check": 1.1,
+                "oth": 0.0,
+                "total": 12.7,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "Codecheck",
+                    "key": "check",
+                    "disp": 1.1
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 1.4
+                  },
+                  {
+                    "name": "E2E and UT",
+                    "key": "dt",
+                    "disp": 10.2
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:53"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 4,
+          "total": 4,
+          "text": "抽样调查后发现，4 条样本全部因「资源排队超时」导致：测试排队 7.6 ~ 45.0 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "7.6 ~ 45.0 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-01",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

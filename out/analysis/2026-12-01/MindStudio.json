@@ -1,0 +1,2698 @@
+{
+  "community": "MindStudio",
+  "date": "2026-12-01",
+  "repos": {
+    "401629": {
+      "community": "MindStudio",
+      "repo": "msprof-analyze",
+      "repoId": "401629",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 8,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 11.5,
+          "mad": 2.3000000000000007,
+          "soft": 16.5,
+          "hard": 21.5,
+          "activeDays": 19
+        },
+        "build": {
+          "name": "构建",
+          "base": 0.45,
+          "mad": 0.04999999999999999,
+          "soft": 5.45,
+          "hard": 10.45,
+          "activeDays": 17
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.6,
+          "mad": 0.39999999999999997,
+          "soft": 5.6,
+          "hard": 10.6,
+          "activeDays": 17
+        },
+        "dt": {
+          "name": "测试",
+          "base": 5.7,
+          "mad": 0.09999999999999964,
+          "soft": 10.7,
+          "hard": 15.7,
+          "activeDays": 17
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 3.35,
+          "mad": 0.4500000000000002,
+          "soft": 8.35,
+          "hard": 13.35,
+          "activeDays": 17
+        },
+        "check": {
+          "name": "检查",
+          "base": 0.8,
+          "mad": 0.10000000000000009,
+          "soft": 5.8,
+          "hard": 10.8,
+          "activeDays": 17
+        },
+        "oth": {
+          "name": "其他",
+          "base": 1.0000000000000002,
+          "mad": 0.20000000000000018,
+          "soft": 6.0,
+          "hard": 11.0,
+          "activeDays": 19
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 11.72,
+        "durationBase": 11.5,
+        "durationSoft": 16.5,
+        "durationHard": 21.5,
+        "pendP90": {
+          "build_pend": 0.22,
+          "dt_pend": 3.35
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 168,
+        "startTime": "2026-12-01 11:03:02",
+        "duration": 12.33
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 169,
+          "pipelineRunId": "c03b9eb63a4344ffacc4e18912000928",
+          "pipelineName": "PR-pipeline_msprof-analyze",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 13:56:22",
+          "endTime": "2026-12-01 14:08:05",
+          "pickedBy": "未达标Top2",
+          "duration": 11.72,
+          "seg": {
+            "build": 0.15,
+            "build_pend": 0.22,
+            "dt": 3.72,
+            "dt_pend": 5.7,
+            "check": 0.8
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 5.7 min（超 5 min 红线 0.7 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 5.7 min（超 5 min 红线 0.7 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 11.72,
+              "seg": {
+                "build": 0.15,
+                "build_pend": 0.22,
+                "dt": 3.72,
+                "dt_pend": 5.7,
+                "check": 0.8
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 5.7
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "c03b9eb63a4344ffacc4e18912000928",
+              "project": "Ascend/msprof-analyze",
+              "runNumber": 169,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_smoke",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_smoke",
+                  "parent": "JOB_smoke",
+                  "jobId": "ac910a2a93c2440ea9e577901a837071",
+                  "gitcodeCostMin": 3.7,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_smoke__ac910a2a93c2440ea9e577901a837071__s2_PreSmoke.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "289c4653521848f095705e48ced7b67b",
+                  "gitcodeCostMin": 0.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__289c4653521848f095705e48ced7b67b__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__289c4653521848f095705e48ced7b67b__s4_run pre-commit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 1.5,
+                "dt": 9.4,
+                "check": 0.4,
+                "oth": 0.3,
+                "total": 11.7,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.1
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 9.4
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:56"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 5.7 ~ 5.7 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "5.7 ~ 5.7 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    },
+    "401661": {
+      "community": "MindStudio",
+      "repo": "msmodeling",
+      "repoId": "401661",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 31,
+        "samples": 2
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 12.8,
+          "mad": 3.8999999999999986,
+          "soft": 17.8,
+          "hard": 22.8,
+          "activeDays": 27
+        },
+        "build": {
+          "name": "构建",
+          "base": 0.6,
+          "mad": 0.09999999999999998,
+          "soft": 5.6,
+          "hard": 10.6,
+          "activeDays": 27
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.0,
+          "mad": 0.6,
+          "soft": 6.0,
+          "hard": 11.0,
+          "activeDays": 27
+        },
+        "dt": {
+          "name": "测试",
+          "base": 7.8,
+          "mad": 2.5,
+          "soft": 12.8,
+          "hard": 17.8,
+          "activeDays": 27
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.1,
+          "mad": 0.19999999999999996,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 27
+        },
+        "oth": {
+          "name": "其他",
+          "base": 1.2000000000000015,
+          "mad": 0.30000000000000204,
+          "soft": 6.200000000000001,
+          "hard": 11.200000000000001,
+          "activeDays": 27
+        }
+      },
+      "dayVerdict": {
+        "level": "轻度偏离",
+        "hits": [
+          "执行时长 P90 18.1 min 轻度偏离基线 12.8 min"
+        ],
+        "durationP90": 18.05,
+        "durationBase": 12.8,
+        "durationSoft": 17.8,
+        "durationHard": 22.8,
+        "pendP90": {
+          "build_pend": 1.2,
+          "dt_pend": 0.55
+        },
+        "label": "执行时长 P90 18.1 min 轻度偏离基线 12.8 min"
+      },
+      "longest": {
+        "runNumber": 1678,
+        "startTime": "2026-12-01 19:02:12",
+        "duration": 22.47
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1674,
+          "pipelineRunId": "648e27d004a64500be6c737bbbc01f9b",
+          "pipelineName": "PR-pipeline_msmodeling",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 17:36:13",
+          "endTime": "2026-12-01 17:56:41",
+          "pickedBy": "未达标Top2",
+          "duration": 20.47,
+          "seg": {
+            "build": 0.88,
+            "build_pend": 0.22,
+            "dt": 16.55,
+            "dt_pend": 0.53,
+            "check": 1.03
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 16.6 min（基线 7.8 min，超出 +112%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 16.6 min（基线 7.8 min，超出 +112%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 20.47,
+              "seg": {
+                "build": 0.88,
+                "build_pend": 0.22,
+                "dt": 16.55,
+                "dt_pend": 0.53,
+                "check": 1.03
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 16.55,
+                  "base": 7.8,
+                  "soft": 12.8,
+                  "hard": 17.8
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "648e27d004a64500be6c737bbbc01f9b",
+              "project": "Ascend/msmodeling",
+              "runNumber": 1674,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT_mindstudio",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT_mindstudio",
+                  "parent": "JOB_UT_mindstudio",
+                  "jobId": "4041dd9c7bd747b5b55ebccb366b8f7c",
+                  "gitcodeCostMin": 16.6,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__4041dd9c7bd747b5b55ebccb366b8f7c__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "96ff84f4e519474dbfc9953e50425610",
+                  "gitcodeCostMin": 1.0,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__96ff84f4e519474dbfc9953e50425610__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__96ff84f4e519474dbfc9953e50425610__s4_run pre-commit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.3,
+                "dt": 17.1,
+                "check": 0.7,
+                "oth": 0.3,
+                "total": 20.5,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 1.1
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 17.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:57"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 20.5 min，测试 16.6 min 比基线 7.8 min 多 8.8 min（+112%）判级轻度偏离",
+                "成因与证据：构建 0.9 min、测试排队 0.5 min、检查 1.0 min 均达标，资源等待可排除，偏差集中在测试阶段内部",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到用例级明细，8.8 min 的增量无法落到具体用例集"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1697,
+          "pipelineRunId": "40d77d7634b54217b2b760fa8faccebd",
+          "pipelineName": "PR-pipeline_msmodeling",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 20:39:13",
+          "endTime": "2026-12-01 20:57:16",
+          "pickedBy": "未达标Top2",
+          "duration": 18.05,
+          "seg": {
+            "build": 0.45,
+            "build_pend": 0.87,
+            "dt": 14.53,
+            "dt_pend": 0.2,
+            "check": 1.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 14.5 min（基线 7.8 min，超出 +86%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 14.5 min（基线 7.8 min，超出 +86%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 18.05,
+              "seg": {
+                "build": 0.45,
+                "build_pend": 0.87,
+                "dt": 14.53,
+                "dt_pend": 0.2,
+                "check": 1.0
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 14.53,
+                  "base": 7.8,
+                  "soft": 12.8,
+                  "hard": 17.8
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "40d77d7634b54217b2b760fa8faccebd",
+              "project": "Ascend/msmodeling",
+              "runNumber": 1697,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT_mindstudio",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT_mindstudio",
+                  "parent": "JOB_UT_mindstudio",
+                  "jobId": "c68eda58207149748dfe8d34da405c0a",
+                  "gitcodeCostMin": 14.5,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__c68eda58207149748dfe8d34da405c0a__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "ab520ac44a5a4debbd6fce65db6ec6d1",
+                  "gitcodeCostMin": 1.0,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__ab520ac44a5a4debbd6fce65db6ec6d1__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__ab520ac44a5a4debbd6fce65db6ec6d1__s4_run pre-commit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.6,
+                "dt": 14.8,
+                "check": 0.4,
+                "oth": 0.3,
+                "total": 18.1,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.3
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 1.3
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 14.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:59"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 18.1 min，测试 14.5 min 比基线 7.8 min 多 6.7 min（+86%）判级轻度偏离",
+                "成因与证据：构建 0.5 min、测试排队 0.2 min、检查 1.0 min 均达标，资源等待可排除，偏差来自测试阶段内部，形态与同仓另一次执行一致",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到用例级明细，6.7 min 的增量无法落到具体用例集"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 2,
+          "total": 2,
+          "text": "抽样调查后发现，2 条样本因「测试阶段耗时偏离基线」导致：阶段耗时 14.5 ~ 16.6 min，基线 7.8 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "14.5 ~ 16.6 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 测试 阶段耗时（14.5 ~ 16.6 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1674,
+              1697
+            ],
+            "text": "测试阶段耗时是基线的 1.9~2.1 倍：2 次执行分别跑 16.6 min 与 14.5 min，比 7.8 min 基线多 8.8、6.7 min（+86%~+112%），而这两次的测试排队只有 0.2~0.5 min，偏差不在等待。"
+          }
+        ],
+        "specials": [],
+        "advice": "① 测试阶段 6.7~8.8 min 的增量建议按用例集拆分耗时，确认是否引入新的测试集；② 若增量属稳定形态，建议按最近两周同日数据复核 7.8 min 基线。"
+      }
+    },
+    "401705": {
+      "community": "MindStudio",
+      "repo": "msprobe",
+      "repoId": "401705",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 9,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 28.700000000000003,
+          "mad": 5.549999999999999,
+          "soft": 34.25,
+          "hard": 39.8,
+          "activeDays": 20
+        },
+        "build": {
+          "name": "构建",
+          "base": 3.1,
+          "mad": 0.10000000000000009,
+          "soft": 8.1,
+          "hard": 13.1,
+          "activeDays": 19
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.1,
+          "mad": 0.20000000000000007,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 19
+        },
+        "dt": {
+          "name": "测试",
+          "base": 20.5,
+          "mad": 0.5,
+          "soft": 25.5,
+          "hard": 30.5,
+          "activeDays": 19
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 2.7,
+          "mad": 2.17,
+          "soft": 7.7,
+          "hard": 12.7,
+          "activeDays": 19
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.3,
+          "mad": 0.19999999999999996,
+          "soft": 6.3,
+          "hard": 11.3,
+          "activeDays": 19
+        },
+        "oth": {
+          "name": "其他",
+          "base": 1.299999999999999,
+          "mad": 0.2999999999999996,
+          "soft": 6.299999999999999,
+          "hard": 11.299999999999999,
+          "activeDays": 20
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 32.4,
+        "durationBase": 28.700000000000003,
+        "durationSoft": 34.25,
+        "durationHard": 39.8,
+        "pendP90": {
+          "build_pend": 2.05,
+          "dt_pend": 2.58
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 544,
+        "startTime": "2026-12-01 20:02:58",
+        "duration": 41.98
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 544,
+          "pipelineRunId": "f3422ff1595545569d05f2a436b19236",
+          "pipelineName": "PR-pipeline_msprobe",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 20:02:58",
+          "endTime": "2026-12-01 20:44:57",
+          "pickedBy": "未达标Top2",
+          "duration": 41.98,
+          "seg": {
+            "build": 3.22,
+            "build_pend": 0.85,
+            "dt": 17.17,
+            "dt_pend": 18.97,
+            "check": 1.32
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 19.0 min（超 5 min 红线 14.0 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 19.0 min（超 5 min 红线 14.0 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 41.98,
+              "seg": {
+                "build": 3.22,
+                "build_pend": 0.85,
+                "dt": 17.17,
+                "dt_pend": 18.97,
+                "check": 1.32
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 18.97
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "f3422ff1595545569d05f2a436b19236",
+              "project": "Ascend/msprobe",
+              "runNumber": 544,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_smoke",
+                "JOB_UT_mindstudio"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_smoke",
+                  "parent": "JOB_smoke",
+                  "jobId": "2632d187a23b412ab714c00431235736",
+                  "gitcodeCostMin": 17.2,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_smoke__2632d187a23b412ab714c00431235736__s2_PreSmoke.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_mindstudio",
+                  "parent": "JOB_UT_mindstudio",
+                  "jobId": "391973940ea84724aa23ad6894179dfa",
+                  "gitcodeCostMin": 4.6,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__391973940ea84724aa23ad6894179dfa__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 5.0,
+                "dt": 36.1,
+                "check": 0.6,
+                "oth": 0.3,
+                "total": 42.0,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.5
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 3.5
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 36.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:07:00"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 19.0 ~ 19.0 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "19.0 ~ 19.0 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    },
+    "401712": {
+      "community": "MindStudio",
+      "repo": "msdebug",
+      "repoId": "401712",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 5,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 27.4,
+          "mad": 4.700000000000003,
+          "soft": 32.4,
+          "hard": 37.4,
+          "activeDays": 13
+        },
+        "build": {
+          "name": "构建",
+          "base": 7.6,
+          "mad": 0.2999999999999998,
+          "soft": 12.6,
+          "hard": 17.6,
+          "activeDays": 9
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 9
+        },
+        "dt": {
+          "name": "测试",
+          "base": 6.68,
+          "mad": 0.3799999999999999,
+          "soft": 11.68,
+          "hard": 16.68,
+          "activeDays": 9
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.37,
+          "mad": 0.16999999999999998,
+          "soft": 5.37,
+          "hard": 10.37,
+          "activeDays": 9
+        },
+        "check": {
+          "name": "检查",
+          "base": 6.85,
+          "mad": 0.6500000000000004,
+          "soft": 11.85,
+          "hard": 16.85,
+          "activeDays": 9
+        },
+        "oth": {
+          "name": "其他",
+          "base": 6.3,
+          "mad": 0.4999999999999991,
+          "soft": 11.3,
+          "hard": 16.3,
+          "activeDays": 13
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 29.85,
+        "durationBase": 27.4,
+        "durationSoft": 32.4,
+        "durationHard": 37.4,
+        "pendP90": {
+          "build_pend": 0.22,
+          "dt_pend": 0.37
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 103,
+        "startTime": "2026-12-01 19:32:25",
+        "duration": 35.23
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 103,
+          "pipelineRunId": "d03389aaeaa54954a7b6f03f8334b5d8",
+          "pipelineName": "PR-pipeline_msdebug",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 19:32:25",
+          "endTime": "2026-12-01 20:07:39",
+          "pickedBy": "未达标Top2",
+          "duration": 35.23,
+          "seg": {
+            "build": 9.55,
+            "build_pend": 0.2,
+            "dt": 6.68,
+            "dt_pend": 5.23,
+            "check": 8.47
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 5.2 min（超 5 min 红线 0.2 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 5.2 min（超 5 min 红线 0.2 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 35.23,
+              "seg": {
+                "build": 9.55,
+                "build_pend": 0.2,
+                "dt": 6.68,
+                "dt_pend": 5.23,
+                "check": 8.47
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 5.23
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "d03389aaeaa54954a7b6f03f8334b5d8",
+              "project": "Ascend/msdebug",
+              "runNumber": 103,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "pre-commit",
+                "JOB_UT_mindstudio"
+              ],
+              "jobs": [
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "064dc8cbdd6f4bd1be66c1601263365b",
+                  "gitcodeCostMin": 8.5,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__064dc8cbdd6f4bd1be66c1601263365b__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__064dc8cbdd6f4bd1be66c1601263365b__s4_run pre-commit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_mindstudio",
+                  "parent": "JOB_UT_mindstudio",
+                  "jobId": "2b3d0f46c85749aab6425826c12cc63f",
+                  "gitcodeCostMin": 6.7,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__2b3d0f46c85749aab6425826c12cc63f__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 18.5,
+                "dt": 9.0,
+                "check": 7.4,
+                "oth": 0.3,
+                "total": 35.2,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 7.4
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 8.7
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 9.8
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 9.0
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:07:01"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 5.2 ~ 5.2 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "5.2 ~ 5.2 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    },
+    "401715": {
+      "community": "MindStudio",
+      "repo": "mssanitizer",
+      "repoId": "401715",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 6,
+        "samples": 2
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 21.6,
+          "mad": 2.5,
+          "soft": 26.6,
+          "hard": 31.6,
+          "activeDays": 23
+        },
+        "build": {
+          "name": "构建",
+          "base": 14.3,
+          "mad": 1.1999999999999993,
+          "soft": 19.3,
+          "hard": 24.3,
+          "activeDays": 23
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.4,
+          "mad": 0.22000000000000003,
+          "soft": 5.4,
+          "hard": 10.4,
+          "activeDays": 23
+        },
+        "dt": {
+          "name": "测试",
+          "base": 2.1,
+          "mad": 0.2999999999999998,
+          "soft": 7.1,
+          "hard": 12.1,
+          "activeDays": 23
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 5.6,
+          "mad": 0.5,
+          "soft": 10.6,
+          "hard": 15.6,
+          "activeDays": 23
+        },
+        "check": {
+          "name": "检查",
+          "base": 0.7,
+          "mad": 0.10000000000000009,
+          "soft": 5.7,
+          "hard": 10.7,
+          "activeDays": 23
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.9000000000000022,
+          "mad": 0.5999999999999946,
+          "soft": 5.900000000000002,
+          "hard": 10.900000000000002,
+          "activeDays": 23
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "测试排队 P90 5.8 min 超过 5 min 红线"
+        ],
+        "durationP90": 22.12,
+        "durationBase": 21.6,
+        "durationSoft": 26.6,
+        "durationHard": 31.6,
+        "pendP90": {
+          "build_pend": 0.23,
+          "dt_pend": 5.82
+        },
+        "label": "测试排队 P90 5.8 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 288,
+        "startTime": "2026-12-01 19:33:04",
+        "duration": 28.63
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 288,
+          "pipelineRunId": "d9501ea0adf44ab28e2cc19902b66b31",
+          "pipelineName": "PR-pipeline_mssanitizer",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 19:33:04",
+          "endTime": "2026-12-01 20:01:42",
+          "pickedBy": "未达标Top2",
+          "duration": 28.63,
+          "seg": {
+            "build": 19.78,
+            "build_pend": 0.22,
+            "dt": 2.8,
+            "dt_pend": 6.58,
+            "check": 0.72
+          },
+          "jobs": [],
+          "cls": {
+            "code": "②",
+            "name": "混合型",
+            "flags": [
+              "排队超红线",
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ],
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "排队超时：测试排队 6.6 min（超 5 min 红线 1.6 min）；任务执行超时：构建 19.8 min（基线 14.3 min，超出 +38%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "排队超时：测试排队 6.6 min（超 5 min 红线 1.6 min）",
+              "任务执行超时：构建 19.8 min（基线 14.3 min，超出 +38%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 28.63,
+              "seg": {
+                "build": 19.78,
+                "build_pend": 0.22,
+                "dt": 2.8,
+                "dt_pend": 6.58,
+                "check": 0.72
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 6.58
+                }
+              ],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 19.78,
+                  "base": 14.3,
+                  "soft": 19.3,
+                  "hard": 24.3
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "d9501ea0adf44ab28e2cc19902b66b31",
+              "project": "Ascend/mssanitizer",
+              "runNumber": 288,
+              "deviatingStages": [
+                "构建",
+                "测试"
+              ],
+              "selected": [
+                "JOB_build_mindstudio",
+                "JOB_build_mindstudio",
+                "JOB_UT_mindstudio",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_build_mindstudio",
+                  "parent": "JOB_build_mindstudio",
+                  "jobId": "c51e3bddc72c4413acb6b3bfcdd6acaf",
+                  "gitcodeCostMin": 19.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_build_mindstudio__c51e3bddc72c4413acb6b3bfcdd6acaf__s1_build mssanitizer via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_build_mindstudio",
+                  "parent": "JOB_build_mindstudio",
+                  "jobId": "ff82ff25dca04cb4ababa2787fcce086",
+                  "gitcodeCostMin": 18.1,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_build_mindstudio__ff82ff25dca04cb4ababa2787fcce086__s1_build mssanitizer via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "JOB_UT_mindstudio",
+                  "parent": "JOB_UT_mindstudio",
+                  "jobId": "a9fa676f3561458bb1ee0ec041fbe08a",
+                  "gitcodeCostMin": 2.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__a9fa676f3561458bb1ee0ec041fbe08a__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "164180d4497c4584877627a734791a88",
+                  "gitcodeCostMin": 0.7,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__164180d4497c4584877627a734791a88__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__164180d4497c4584877627a734791a88__s4_run pre-commit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 21.1,
+                "dt": 6.8,
+                "check": 0.5,
+                "oth": 0.3,
+                "total": 28.6,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.1
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 20.0
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 6.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:07:02"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 28.6 min，构建 19.8 min 比基线 14.3 min 多 5.5 min（+38%）判级轻度偏离；测试排队 6.6 min 超 5 min 排队红线 1.6 min，整体判级为混合型",
+                "成因与证据：构建排队 0.2 min、测试 2.8 min、检查 0.7 min 均达标，拉长由构建阶段内部的 5.5 min 增量与测试开始前 6.6 min 的排队共同构成",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到编译单元级明细与队列快照，两处增量无法分别归因"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 284,
+          "pipelineRunId": "4d9c52f2d769443b822d03636c4f0c30",
+          "pipelineName": "PR-pipeline_mssanitizer",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 17:22:17",
+          "endTime": "2026-12-01 17:44:24",
+          "pickedBy": "未达标Top2",
+          "duration": 22.12,
+          "seg": {
+            "build": 14.1,
+            "build_pend": 0.23,
+            "dt": 2.83,
+            "dt_pend": 5.82,
+            "check": 0.78
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 5.8 min（超 5 min 红线 0.8 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 5.8 min（超 5 min 红线 0.8 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 22.12,
+              "seg": {
+                "build": 14.1,
+                "build_pend": 0.23,
+                "dt": 2.83,
+                "dt_pend": 5.82,
+                "check": 0.78
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 5.82
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "4d9c52f2d769443b822d03636c4f0c30",
+              "project": "Ascend/mssanitizer",
+              "runNumber": 284,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT_mindstudio",
+                "SCA"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT_mindstudio",
+                  "parent": "JOB_UT_mindstudio",
+                  "jobId": "a1de62a31e2945aa8ea51a2135111508",
+                  "gitcodeCostMin": 2.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__a1de62a31e2945aa8ea51a2135111508__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "SCA",
+                  "parent": "SCA",
+                  "jobId": "fb324972174143e4a4c3421ada78963d",
+                  "gitcodeCostMin": 0.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "SCA__fb324972174143e4a4c3421ada78963d__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "SCA__fb324972174143e4a4c3421ada78963d__s2_Run SCA PR scan.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 15.3,
+                "dt": 6.0,
+                "check": 0.5,
+                "oth": 0.3,
+                "total": 22.1,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.0
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 14.3
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 6.0
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:07:03"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 22.1 min，测试排队 5.8 min 超 5 min 排队红线 0.8 min，判级为资源排队型",
+                "成因与证据：构建 14.1 min、构建排队 0.2 min、测试 2.8 min、检查 0.8 min 均达标，拉长集中在测试开始前的排队等待",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到队列快照，5.8 min 的等待无法归到具体资源池"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 2,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 5.8 ~ 5.8 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "5.8 ~ 5.8 min"
+        },
+        "specials": [
+          {
+            "code": "②",
+            "name": "混合型",
+            "runNumber": 288,
+            "text": "属混合型：排队超线且 构建 同时偏离基线"
+          }
+        ],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。",
+          "③ 另有 1 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              284,
+              288
+            ],
+            "text": "测试开始前排队越过红线：2 次执行分别等待 5.8、6.6 min，超出 5 min 排队红线 0.8、1.6 min，本仓当日排队 P90 因此顶到 5.8 min，而测试阶段本身只有 2.8 min。"
+          },
+          {
+            "runs": [
+              288
+            ],
+            "text": "构建阶段比基线多 5.5 min（+38%）：构建 19.8 min，基线 14.3 min，构建排队只有 0.2 min，偏差来自构建阶段内部。"
+          }
+        ],
+        "specials": [],
+        "advice": "① 构建阶段 5.5 min 的增量需核对本次改动的编译单元与依赖缓存命中情况；② 测试排队 5.8~6.6 min 已连续两次越线，建议核对当日并发配额。"
+      }
+    },
+    "401711": {
+      "community": "MindStudio",
+      "repo": "msopcom",
+      "repoId": "401711",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 12,
+        "samples": 2
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 12.8,
+          "mad": 0.5200000000000014,
+          "soft": 17.8,
+          "hard": 22.8,
+          "activeDays": 7
+        },
+        "build": {
+          "name": "构建",
+          "base": 1.2,
+          "mad": 0.07000000000000006,
+          "soft": 6.2,
+          "hard": 11.2,
+          "activeDays": 7
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.4,
+          "mad": 0.31999999999999984,
+          "soft": 6.4,
+          "hard": 11.4,
+          "activeDays": 7
+        },
+        "dt": {
+          "name": "测试",
+          "base": 7.1,
+          "mad": 0.40000000000000036,
+          "soft": 12.1,
+          "hard": 17.1,
+          "activeDays": 7
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 5.1,
+          "mad": 1.0,
+          "soft": 10.1,
+          "hard": 15.1,
+          "activeDays": 7
+        },
+        "check": {
+          "name": "检查",
+          "base": 0.8,
+          "mad": 0.20000000000000007,
+          "soft": 5.8,
+          "hard": 10.8,
+          "activeDays": 7
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.8999999999999997,
+          "mad": 0.49999999999999933,
+          "soft": 5.8999999999999995,
+          "hard": 10.9,
+          "activeDays": 7
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 12.28,
+        "durationBase": 12.8,
+        "durationSoft": 17.8,
+        "durationHard": 22.8,
+        "pendP90": {
+          "build_pend": 1.7,
+          "dt_pend": 0.88
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 274,
+        "startTime": "2026-12-01 20:27:00",
+        "duration": 15.48
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 275,
+          "pipelineRunId": "71a952433c3740aa995fab5ee7398da9",
+          "pipelineName": "PR-pipeline_msopcom",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 20:29:29",
+          "endTime": "2026-12-01 20:40:30",
+          "pickedBy": "未达标Top2",
+          "duration": 11.02,
+          "seg": {
+            "build": 1.25,
+            "build_pend": 0.2,
+            "dt": 6.82,
+            "dt_pend": 5.7,
+            "check": 1.02
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 5.7 min（超 5 min 红线 0.7 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 5.7 min（超 5 min 红线 0.7 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 11.02,
+              "seg": {
+                "build": 1.25,
+                "build_pend": 0.2,
+                "dt": 6.82,
+                "dt_pend": 5.7,
+                "check": 1.02
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 5.7
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "71a952433c3740aa995fab5ee7398da9",
+              "project": "Ascend/msopcom",
+              "runNumber": 275,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT_mindstudio",
+                "SCA"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT_mindstudio",
+                  "parent": "JOB_UT_mindstudio",
+                  "jobId": "68632f6e0ddd41308bb0e3edbb2f1278",
+                  "gitcodeCostMin": 6.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__68632f6e0ddd41308bb0e3edbb2f1278__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "SCA",
+                  "parent": "SCA",
+                  "jobId": "6c9433a27274437ab6c45bb1b028bb82",
+                  "gitcodeCostMin": 1.0,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "SCA__6c9433a27274437ab6c45bb1b028bb82__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "SCA__6c9433a27274437ab6c45bb1b028bb82__s2_Run SCA PR scan.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.8,
+                "dt": 7.0,
+                "check": 0.8,
+                "oth": 0.3,
+                "total": 11.0,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.4
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 1.4
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 7.0
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:07:04"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 268,
+          "pipelineRunId": "af838d4f5da243429ac1261e3b0bfda3",
+          "pipelineName": "PR-pipeline_msopcom",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 17:43:09",
+          "endTime": "2026-12-01 17:52:57",
+          "pickedBy": "未达标Top2",
+          "duration": 9.8,
+          "seg": {
+            "build": 0.97,
+            "build_pend": 0.2,
+            "dt": 2.97,
+            "dt_pend": 5.92,
+            "check": 1.1
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 5.9 min（超 5 min 红线 0.9 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 5.9 min（超 5 min 红线 0.9 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 9.8,
+              "seg": {
+                "build": 0.97,
+                "build_pend": 0.2,
+                "dt": 2.97,
+                "dt_pend": 5.92,
+                "check": 1.1
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 5.92
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "af838d4f5da243429ac1261e3b0bfda3",
+              "project": "Ascend/msopcom",
+              "runNumber": 268,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT_mindstudio",
+                "SCA"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT_mindstudio",
+                  "parent": "JOB_UT_mindstudio",
+                  "jobId": "e6c5b2dd93da495e9c035b75be69be76",
+                  "gitcodeCostMin": 3.0,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT_mindstudio__e6c5b2dd93da495e9c035b75be69be76__s1_run UT via MindStudio-CI toolkit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "SCA",
+                  "parent": "SCA",
+                  "jobId": "7175d09ec4424ebfa1539d5c7ddc7a00",
+                  "gitcodeCostMin": 1.1,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "SCA__7175d09ec4424ebfa1539d5c7ddc7a00__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "SCA__7175d09ec4424ebfa1539d5c7ddc7a00__s2_Run SCA PR scan.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.5,
+                "dt": 6.1,
+                "check": 0.9,
+                "oth": 0.3,
+                "total": 9.8,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.9
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.3
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 6.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:07:05"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 2,
+          "total": 2,
+          "text": "抽样调查后发现，2 条样本全部因「资源排队超时」导致：测试排队 5.7 ~ 5.9 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "5.7 ~ 5.9 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    },
+    "401708": {
+      "community": "MindStudio",
+      "repo": "msoptuner",
+      "repoId": "401708",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 1,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 10.17,
+          "mad": 0.0,
+          "soft": 15.17,
+          "hard": 20.17,
+          "activeDays": 1
+        },
+        "build": {
+          "name": "构建",
+          "base": 0.13,
+          "mad": 0.0,
+          "soft": 5.13,
+          "hard": 10.13,
+          "activeDays": 1
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.37,
+          "mad": 0.0,
+          "soft": 5.37,
+          "hard": 10.37,
+          "activeDays": 1
+        },
+        "dt": {
+          "name": "测试",
+          "base": 0.23,
+          "mad": 0.0,
+          "soft": 5.23,
+          "hard": 10.23,
+          "activeDays": 1
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 5.25,
+          "mad": 0.0,
+          "soft": 10.25,
+          "hard": 15.25,
+          "activeDays": 1
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.13,
+          "mad": 0.0,
+          "soft": 6.13,
+          "hard": 11.129999999999999,
+          "activeDays": 1
+        },
+        "oth": {
+          "name": "其他",
+          "base": 3.0599999999999996,
+          "mad": 0.0,
+          "soft": 8.059999999999999,
+          "hard": 13.059999999999999,
+          "activeDays": 1
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "测试排队 P90 5.2 min 超过 5 min 红线"
+        ],
+        "durationP90": 10.17,
+        "durationBase": 10.17,
+        "durationSoft": 15.17,
+        "durationHard": 20.17,
+        "pendP90": {
+          "build_pend": 0.37,
+          "dt_pend": 5.25
+        },
+        "label": "测试排队 P90 5.2 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 7,
+        "startTime": "2026-12-01 16:23:44",
+        "duration": 10.17
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 7,
+          "pipelineRunId": "10d4c9485e9247458789b927d11507de",
+          "pipelineName": "PR-pipeline_msoptuner",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 16:23:44",
+          "endTime": "2026-12-01 16:33:54",
+          "pickedBy": "未达标Top2",
+          "duration": 10.17,
+          "seg": {
+            "build": 0.13,
+            "build_pend": 0.37,
+            "dt": 0.23,
+            "dt_pend": 5.25,
+            "check": 1.13
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 5.2 min（超 5 min 红线 0.2 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 5.2 min（超 5 min 红线 0.2 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 10.17,
+              "seg": {
+                "build": 0.13,
+                "build_pend": 0.37,
+                "dt": 0.23,
+                "dt_pend": 5.25,
+                "check": 1.13
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 5.25
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "10d4c9485e9247458789b927d11507de",
+              "project": "Ascend/msoptuner",
+              "runNumber": 7,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "pre-commit",
+                "antipoison"
+              ],
+              "jobs": [
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "3d64b287e1134b81bcbc38ec44e073a6",
+                  "gitcodeCostMin": 1.1,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__3d64b287e1134b81bcbc38ec44e073a6__s1_checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__3d64b287e1134b81bcbc38ec44e073a6__s4_run pre-commit.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "antipoison",
+                  "parent": "antipoison",
+                  "jobId": "653ceeef002f49e9bca9158fb05acf44",
+                  "gitcodeCostMin": 0.3,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "antipoison__653ceeef002f49e9bca9158fb05acf44__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "antipoison__653ceeef002f49e9bca9158fb05acf44__s2_Run malicious code scan.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 1.9,
+                "dt": 5.4,
+                "check": 2.6,
+                "oth": 0.3,
+                "total": 10.2,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 2.6
+                  },
+                  {
+                    "name": "CodeCheck_Build_Test",
+                    "key": "build",
+                    "disp": 1.4
+                  },
+                  {
+                    "name": "build",
+                    "key": "build",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 5.4
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:07:07"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本全部因「资源排队超时」导致：测试排队 5.2 ~ 5.2 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "5.2 ~ 5.2 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+        ]
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-01",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

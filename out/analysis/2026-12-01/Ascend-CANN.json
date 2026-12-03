@@ -1,0 +1,2301 @@
+{
+  "community": "Ascend-CANN",
+  "date": "2026-12-01",
+  "repos": {
+    "401403": {
+      "community": "Ascend-CANN",
+      "repo": "ascend-transformer-boost",
+      "repoId": "401403",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 11,
+        "samples": 4
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 42.1,
+          "mad": 28.700000000000003,
+          "soft": 50.52,
+          "hard": 58.94,
+          "activeDays": 25
+        },
+        "build": {
+          "name": "构建",
+          "base": 6.5,
+          "mad": 0.20000000000000018,
+          "soft": 11.5,
+          "hard": 16.5,
+          "activeDays": 25
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 25
+        },
+        "dt": {
+          "name": "测试",
+          "base": 19.7,
+          "mad": 15.169999999999998,
+          "soft": 24.7,
+          "hard": 29.7,
+          "activeDays": 25
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 4.2,
+          "mad": 4.0,
+          "soft": 9.2,
+          "hard": 14.2,
+          "activeDays": 25
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.7,
+          "mad": 0.10000000000000009,
+          "soft": 6.7,
+          "hard": 11.7,
+          "activeDays": 25
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 25
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 12.78,
+        "durationBase": 42.1,
+        "durationSoft": 50.52,
+        "durationHard": 58.94,
+        "pendP90": {
+          "build_pend": 0.22,
+          "dt_pend": 0.37
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 1755,
+        "startTime": "2026-12-01 20:59:48",
+        "duration": 70.3
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1755,
+          "pipelineRunId": "0e7f2d0c779b425e9d7d49b58ecdfd7b",
+          "pipelineName": "PR-pipeline_ascend-transformer-boost",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 20:59:48",
+          "endTime": "2026-12-01 22:10:06",
+          "pickedBy": "未达标Top2",
+          "duration": 70.3,
+          "seg": {
+            "build": 6.47,
+            "build_pend": 0.23,
+            "dt": 62.6,
+            "dt_pend": 0.2,
+            "check": 1.23
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 62.6 min（基线 19.7 min，超出 +218%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 62.6 min（基线 19.7 min，超出 +218%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 70.3,
+              "seg": {
+                "build": 6.47,
+                "build_pend": 0.23,
+                "dt": 62.6,
+                "dt_pend": 0.2,
+                "check": 1.23
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 62.6,
+                  "base": 19.7,
+                  "soft": 24.7,
+                  "hard": 29.7
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "0e7f2d0c779b425e9d7d49b58ecdfd7b",
+              "project": "cann/ascend-transformer-boost",
+              "runNumber": 1755,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "ut",
+                "ut"
+              ],
+              "jobs": [
+                {
+                  "jobName": "ut",
+                  "parent": "ut",
+                  "jobId": "49097fc5d0d74588b1b67c820e2b00a5",
+                  "gitcodeCostMin": 62.6,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "ut__49097fc5d0d74588b1b67c820e2b00a5__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "ut__49097fc5d0d74588b1b67c820e2b00a5__s4_ut.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "ut",
+                  "parent": "ut",
+                  "jobId": "34b84cbd180d4bfcb921c7b5607f281d",
+                  "gitcodeCostMin": 32.8,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "ut__34b84cbd180d4bfcb921c7b5607f281d__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "ut__34b84cbd180d4bfcb921c7b5607f281d__s4_ut.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 62.8,
+                "check": 0.0,
+                "oth": 7.0,
+                "total": 70.3,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 6.7
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 62.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:37"
+            },
+            "ai": {
+              "points": [
+                "判定：测试 62.6 min，基线 19.7 min，多 42.9 min（+218%），判级严重偏离；测试排队 0.2 min、构建 6.5 min、检查 1.2 min 达标",
+                "成因与证据：测试排队只有 0.2 min，已排除资源等待，偏差来自测试阶段内部；同仓另一次执行的测试同为 50.1 min，为同向偏移",
+                "未见项：日志中未命中异常，无阶段重试、无非业务耗时记录",
+                "待补齐：未取到用例级明细，42.9 min 增量无法落到具体用例"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1753,
+          "pipelineRunId": "d2cb06b26ad64d80ae5463071e0ae306",
+          "pipelineName": "PR-pipeline_ascend-transformer-boost",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 20:25:36",
+          "endTime": "2026-12-01 21:24:12",
+          "pickedBy": "未达标Top2",
+          "duration": 58.6,
+          "seg": {
+            "build": 6.7,
+            "build_pend": 0.2,
+            "dt": 50.07,
+            "dt_pend": 0.22,
+            "check": 1.8
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 50.1 min（基线 19.7 min，超出 +154%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 50.1 min（基线 19.7 min，超出 +154%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 58.6,
+              "seg": {
+                "build": 6.7,
+                "build_pend": 0.2,
+                "dt": 50.07,
+                "dt_pend": 0.22,
+                "check": 1.8
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 50.07,
+                  "base": 19.7,
+                  "soft": 24.7,
+                  "hard": 29.7
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "d2cb06b26ad64d80ae5463071e0ae306",
+              "project": "cann/ascend-transformer-boost",
+              "runNumber": 1753,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "ut",
+                "ut"
+              ],
+              "jobs": [
+                {
+                  "jobName": "ut",
+                  "parent": "ut",
+                  "jobId": "c490d15b14be41e9a114dc5e6e75a36b",
+                  "gitcodeCostMin": 50.1,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "ut__c490d15b14be41e9a114dc5e6e75a36b__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "ut__c490d15b14be41e9a114dc5e6e75a36b__s4_ut.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "ut",
+                  "parent": "ut",
+                  "jobId": "45c97b21896c4270b3fd0f257dfc5f81",
+                  "gitcodeCostMin": 8.2,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "ut__45c97b21896c4270b3fd0f257dfc5f81__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "ut__45c97b21896c4270b3fd0f257dfc5f81__s4_ut.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 50.4,
+                "check": 0.0,
+                "oth": 7.8,
+                "total": 58.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 6.9
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 50.4
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.9
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:38"
+            },
+            "ai": {
+              "points": [
+                "判定：测试 50.1 min，基线 19.7 min，多 30.4 min（+154%），判级严重偏离；测试排队 0.2 min、构建 6.7 min、检查 1.8 min 达标",
+                "成因与证据：测试排队 0.2 min 排除资源等待，属测试阶段自身执行过慢，与同日另一次 62.6 min 的执行同向",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到用例级明细，增量构成待补齐"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 1741,
+          "pipelineRunId": "99a1e0ad289544f2bad64f69bddc90c7",
+          "pipelineName": "PR-pipeline_ascend-transformer-boost",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 00:02:00",
+          "endTime": "2026-12-01 00:11:58",
+          "pickedBy": "未达标随机",
+          "duration": 9.97,
+          "seg": {
+            "build": 6.62,
+            "build_pend": 0.2,
+            "dt": 0.58,
+            "dt_pend": 0.2,
+            "check": 8.23
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "任务执行超时：检查 8.2 min（基线 1.7 min，超出 +384%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：检查 8.2 min（基线 1.7 min，超出 +384%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 9.97,
+              "seg": {
+                "build": 6.62,
+                "build_pend": 0.2,
+                "dt": 0.58,
+                "dt_pend": 0.2,
+                "check": 8.23
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "check",
+                  "name": "检查",
+                  "value": 8.23,
+                  "base": 1.7,
+                  "soft": 6.7,
+                  "hard": 11.7
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "99a1e0ad289544f2bad64f69bddc90c7",
+              "project": "cann/ascend-transformer-boost",
+              "runNumber": 1741,
+              "deviatingStages": [
+                "检查"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.8,
+                "check": 0.0,
+                "oth": 8.7,
+                "total": 10.0,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 8.4
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:39"
+            },
+            "ai": {
+              "points": [
+                "判定：检查 8.2 min，基线 1.7 min，多 6.5 min（+384%），判级轻度偏离；构建 6.6 min、测试 0.6 min、两项排队 0.2 min 达标",
+                "成因与证据：该次执行测试只有 0.6 min，耗时集中在检查阶段；检查排队不在指标口径内且构建排队仅 0.2 min，偏差来自检查阶段自身",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到检查项级明细，6.5 min 增量无法落到具体检查项"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 1742,
+          "pipelineRunId": "c0a58a8d143e4917b53493ded2f51a9a",
+          "pipelineName": "PR-pipeline_ascend-transformer-boost",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 00:03:25",
+          "endTime": "2026-12-01 00:12:09",
+          "pickedBy": "未达标随机",
+          "duration": 8.73,
+          "seg": {
+            "build": 6.52,
+            "build_pend": 0.2,
+            "dt": 0.68,
+            "dt_pend": 0.2,
+            "check": 6.72
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "任务执行超时：检查 6.7 min（基线 1.7 min，超出 +295%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：检查 6.7 min（基线 1.7 min，超出 +295%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 8.73,
+              "seg": {
+                "build": 6.52,
+                "build_pend": 0.2,
+                "dt": 0.68,
+                "dt_pend": 0.2,
+                "check": 6.72
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "check",
+                  "name": "检查",
+                  "value": 6.72,
+                  "base": 1.7,
+                  "soft": 6.7,
+                  "hard": 11.7
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "c0a58a8d143e4917b53493ded2f51a9a",
+              "project": "cann/ascend-transformer-boost",
+              "runNumber": 1742,
+              "deviatingStages": [
+                "检查"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.9,
+                "check": 0.0,
+                "oth": 7.4,
+                "total": 8.7,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 7.1
+                  },
+                  {
+                    "name": "UT",
+                    "key": "dt",
+                    "disp": 0.9
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:39"
+            },
+            "ai": {
+              "points": [
+                "判定：检查 6.7 min，基线 1.7 min，多 5.0 min（+295%），判级轻度偏离；构建 6.5 min、测试 0.7 min、两项排队 0.2 min 达标",
+                "成因与证据：同仓另一次执行的检查同为 8.2 min，两次都远超 1.7 min 基线，属检查阶段同向变慢",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到检查项级明细，增量构成待补齐"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 4,
+          "total": 4,
+          "text": "抽样调查后发现，4 条样本因「测试/检查阶段耗时偏离基线」导致：阶段耗时 6.7 ~ 62.6 min，基线 19.7 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "6.7 ~ 62.6 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 测试/检查 阶段耗时（6.7 ~ 62.6 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1755,
+              1753
+            ],
+            "text": "测试阶段耗时 50.1~62.6 min，为基线 19.7 min 的 2.5~3.2 倍（多 30.4~42.9 min）；测试排队只有 0.2 min、构建 6.5~6.7 min 与基线持平，属测试阶段自身执行过慢。"
+          },
+          {
+            "runs": [
+              1741,
+              1742
+            ],
+            "text": "检查阶段耗时 6.7~8.2 min，为基线 1.7 min 的 3.9~4.8 倍（多 5.0~6.5 min）；两次执行的构建、测试与两项排队都在基线内，属检查阶段自身变慢。"
+          }
+        ],
+        "specials": [],
+        "advice": "① 按用例集拆分当日两次长测试执行的耗时，定位 30.4~42.9 min 的增量集中在哪些用例；② 核对检查阶段 5.0~6.5 min 的增量是否来自新增检查项或检查工具版本变更，若为新增项请同步上调该阶段基线。"
+      }
+    },
+    "401405": {
+      "community": "Ascend-CANN",
+      "repo": "catlass",
+      "repoId": "401405",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 28,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 12.0,
+          "mad": 8.8,
+          "soft": 17.0,
+          "hard": 22.0,
+          "activeDays": 27
+        },
+        "build": {
+          "name": "构建",
+          "base": 1.1,
+          "mad": 0.10000000000000009,
+          "soft": 6.1,
+          "hard": 11.1,
+          "activeDays": 27
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "dt": {
+          "name": "测试",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 27
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.8,
+          "mad": 0.10000000000000009,
+          "soft": 6.8,
+          "hard": 11.8,
+          "activeDays": 27
+        },
+        "oth": {
+          "name": "其他",
+          "base": 9.0,
+          "mad": 9.0,
+          "soft": 14.0,
+          "hard": 19.0,
+          "activeDays": 27
+        }
+      },
+      "dayVerdict": {
+        "level": "明显偏离",
+        "hits": [
+          "执行时长 P90 32.9 min 明显偏离基线 12.0 min"
+        ],
+        "durationP90": 32.85,
+        "durationBase": 12.0,
+        "durationSoft": 17.0,
+        "durationHard": 22.0,
+        "pendP90": {
+          "build_pend": 0.22,
+          "dt_pend": 0.2
+        },
+        "label": "执行时长 P90 32.9 min 明显偏离基线 12.0 min"
+      },
+      "longest": {
+        "runNumber": 1658,
+        "startTime": "2026-12-01 13:08:59",
+        "duration": 33.63
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1658,
+          "pipelineRunId": "50a951e09f624c7b8333c9872465b6e5",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 13:08:59",
+          "endTime": "2026-12-01 13:42:37",
+          "pickedBy": "未达标Top2",
+          "duration": 33.63,
+          "seg": {
+            "build": 1.33,
+            "build_pend": 0.18,
+            "dt": 0.1,
+            "dt_pend": 0.18,
+            "check": 1.67
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 33.63,
+              "seg": {
+                "build": 1.33,
+                "build_pend": 0.18,
+                "dt": 0.1,
+                "dt_pend": 0.18,
+                "check": 1.67
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "50a951e09f624c7b8333c9872465b6e5",
+              "project": "cann/catlass",
+              "runNumber": 1658,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 33.1,
+                "total": 33.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 32.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:40"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 33.6 min，构建 1.3 min、测试 0.1 min、检查 1.7 min 与两项排队 0.2 min 全部达标，判级为指标外型",
+                "成因与证据：三段合计 3.3 min 只占执行时长的 10%，其余 30.3 min 落在计时范围之外，来自阶段内并行任务与其他未纳入计时的任务",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到任务级明细，30.3 min 缺口无法按任务名归集"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1657,
+          "pipelineRunId": "dde2a8a568fd4564aacc8b3b45a597c1",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 13:08:52",
+          "endTime": "2026-12-01 13:42:20",
+          "pickedBy": "未达标Top2",
+          "duration": 33.47,
+          "seg": {
+            "build": 1.52,
+            "build_pend": 0.22,
+            "dt": 0.1,
+            "dt_pend": 0.18,
+            "check": 1.67
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 33.47,
+              "seg": {
+                "build": 1.52,
+                "build_pend": 0.22,
+                "dt": 0.1,
+                "dt_pend": 0.18,
+                "check": 1.67
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "dde2a8a568fd4564aacc8b3b45a597c1",
+              "project": "cann/catlass",
+              "runNumber": 1657,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 33.0,
+                "total": 33.5,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 32.7
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:40"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 33.5 min，构建 1.5 min、测试 0.1 min、检查 1.7 min 与两项排队 0.2 min 全部达标，判级为指标外型",
+                "成因与证据：三段合计 3.5 min，30.0 min 落在计时范围之外，属阶段内并行任务与其他任务叠加，与同仓其余执行同向",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到任务级明细，缺口无法按任务名归集"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 1655,
+          "pipelineRunId": "2886960d8a714864b3572f853e8770ef",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 13:08:33",
+          "endTime": "2026-12-01 13:40:54",
+          "pickedBy": "未达标随机",
+          "duration": 32.35,
+          "seg": {
+            "build": 9.37,
+            "build_pend": 0.2,
+            "dt": 0.1,
+            "dt_pend": 0.2,
+            "check": 1.68
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 9.4 min（基线 1.1 min，超出 +752%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 9.4 min（基线 1.1 min，超出 +752%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 32.35,
+              "seg": {
+                "build": 9.37,
+                "build_pend": 0.2,
+                "dt": 0.1,
+                "dt_pend": 0.2,
+                "check": 1.68
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 9.37,
+                  "base": 1.1,
+                  "soft": 6.1,
+                  "hard": 11.1
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "2886960d8a714864b3572f853e8770ef",
+              "project": "cann/catlass",
+              "runNumber": 1655,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "PreBuild_get-pr",
+                "PreBuild_upload-scripts"
+              ],
+              "jobs": [
+                {
+                  "jobName": "PreBuild_get-pr",
+                  "parent": "PreBuild_get-pr",
+                  "jobId": "8519d84682fb40fba2c2464dbb1f480b",
+                  "gitcodeCostMin": 0.2,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "PreBuild_get-pr__8519d84682fb40fba2c2464dbb1f480b__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "PreBuild_get-pr__8519d84682fb40fba2c2464dbb1f480b__s2_get_pr.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "PreBuild_upload-scripts",
+                  "parent": "PreBuild_upload-scripts",
+                  "jobId": "d30fee70b08a48e998e348a2deb4492b",
+                  "gitcodeCostMin": 0.2,
+                  "jobLog": {
+                    "bytes": 0,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "PreBuild_upload-scripts__d30fee70b08a48e998e348a2deb4492b__s1_Checkout.step.log",
+                      "bytes": 0,
+                      "cases": {},
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 31.8,
+                "total": 32.4,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 31.5
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-02 03:06:41"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 9.4 min，基线 1.1 min，多 8.3 min（+752%），判级轻度偏离；构建排队 0.2 min、测试 0.1 min、检查 1.7 min 达标",
+                "成因与证据：构建排队只有 0.2 min，已排除资源等待，偏差来自构建阶段内部；该次执行其余阶段都在 2 min 以内",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到编译单元级明细，8.3 min 增量无法落到具体编译目标"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 1659,
+          "pipelineRunId": "e5a844b9a32045c08848e3fef8ad6c4c",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 13:09:09",
+          "endTime": "2026-12-01 13:42:00",
+          "pickedBy": "未达标随机",
+          "duration": 32.85,
+          "seg": {
+            "build": 1.4,
+            "build_pend": 0.18,
+            "dt": 0.1,
+            "dt_pend": 0.18,
+            "check": 1.67
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 32.85,
+              "seg": {
+                "build": 1.4,
+                "build_pend": 0.18,
+                "dt": 0.1,
+                "dt_pend": 0.18,
+                "check": 1.67
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "e5a844b9a32045c08848e3fef8ad6c4c",
+              "project": "cann/catlass",
+              "runNumber": 1659,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.4,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.3,
+                "total": 32.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 32.0
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:42"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 32.9 min，构建 1.4 min、测试 0.1 min、检查 1.7 min 与两项排队 0.2 min 全部达标，判级为指标外型",
+                "成因与证据：三段合计 3.4 min，29.5 min 落在计时范围之外，属阶段内并行任务与其他任务叠加",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到任务级明细，缺口无法按任务名归集"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 1662,
+          "pipelineRunId": "7205143171fe4aae8307dddeea50ccd7",
+          "pipelineName": "PR-pipeline_catlass",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 15:13:45",
+          "endTime": "2026-12-01 15:42:24",
+          "pickedBy": "未达标随机",
+          "duration": 28.65,
+          "seg": {
+            "build": 2.3,
+            "build_pend": 0.2,
+            "dt": 0.12,
+            "dt_pend": 0.2,
+            "check": 1.7
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 28.65,
+              "seg": {
+                "build": 2.3,
+                "build_pend": 0.2,
+                "dt": 0.12,
+                "dt_pend": 0.2,
+                "check": 1.7
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "7205143171fe4aae8307dddeea50ccd7",
+              "project": "cann/catlass",
+              "runNumber": 1662,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.5,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 28.1,
+                "total": 28.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "Compile",
+                    "key": null,
+                    "disp": 27.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:42"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 28.6 min，构建 2.3 min、测试 0.1 min、检查 1.7 min 与两项排队 0.2 min 全部达标，判级为指标外型",
+                "成因与证据：三段合计 4.5 min，24.1 min 落在计时范围之外，属阶段内并行任务与其他任务叠加",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到任务级明细，缺口无法按任务名归集"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "⑤",
+          "name": "指标外型",
+          "count": 4,
+          "total": 5,
+          "text": "抽样调查后发现，4 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或平台重试造成的非执行时段。",
+          "range": "未覆盖耗时"
+        },
+        "specials": [
+          {
+            "code": "③",
+            "name": "执行型",
+            "runNumber": 1655,
+            "text": "属执行型：构建 9.4 min（基线 1.1 min）"
+          }
+        ],
+        "advice": [
+          "① 抓取对应单次执行的子任务明细，确认是否为未纳入指标的任务类型所致；",
+          "② 建议把该类任务纳入指标体系后再评估。",
+          "③ 另有 1 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1658,
+              1657,
+              1659,
+              1662
+            ],
+            "text": "构建、测试、检查三段合计只有 3.1~4.5 min（构建 1.3~2.3 min、测试 0.1 min、检查 1.7 min 且全部达标），执行时长却有 28.6~33.6 min，24.1~28.9 min 落在三段之外，由 Compile 等未纳入计时的任务与阶段内并行任务叠加造成。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 1655,
+            "title": "构建阶段单独变慢",
+            "text": "构建 9.4 min，基线 1.1 min，多 8.3 min（+752%），构建排队 0.2 min 已排除资源等待；日志中未命中异常。"
+          }
+        ],
+        "advice": "① 把 24.1~28.9 min 的阶段外耗时按任务名归集，Compile 类任务建议纳入阶段计时口径；② 构建阶段 8.3 min 的增量核对是否新增编译单元或编译缓存未命中，必要时上调该阶段基线。"
+      }
+    },
+    "401497": {
+      "community": "Ascend-CANN",
+      "repo": "AscendNPU-IR",
+      "repoId": "401497",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 59,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 27.25,
+          "mad": 3.5,
+          "soft": 32.25,
+          "hard": 37.25,
+          "activeDays": 28
+        },
+        "build": {
+          "name": "构建",
+          "base": 26.3,
+          "mad": 3.6499999999999986,
+          "soft": 31.3,
+          "hard": 36.3,
+          "activeDays": 28
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.1,
+          "mad": 0.0,
+          "soft": 5.1,
+          "hard": 10.1,
+          "activeDays": 28
+        },
+        "dt": {
+          "name": "测试",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "check": {
+          "name": "检查",
+          "base": 2.5,
+          "mad": 0.0,
+          "soft": 7.5,
+          "hard": 12.5,
+          "activeDays": 28
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 28
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 32.02,
+        "durationBase": 27.25,
+        "durationSoft": 32.25,
+        "durationHard": 37.25,
+        "pendP90": {
+          "build_pend": 0.12,
+          "dt_pend": null
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 10060,
+        "startTime": "2026-12-01 15:37:28",
+        "duration": 33.4
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 10060,
+          "pipelineRunId": "fc4f6b85a3574ad79279574ed1cb532a",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 15:37:28",
+          "endTime": "2026-12-01 16:10:54",
+          "pickedBy": "未达标Top2",
+          "duration": 33.4,
+          "seg": {
+            "build": 32.55,
+            "build_pend": 0.13,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.38
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 32.5 min（基线 26.3 min，超出 +24%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 32.5 min（基线 26.3 min，超出 +24%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 33.4,
+              "seg": {
+                "build": 32.55,
+                "build_pend": 0.13,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.38
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 32.55,
+                  "base": 26.3,
+                  "soft": 31.3,
+                  "hard": 36.3
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "fc4f6b85a3574ad79279574ed1cb532a",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 10060,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 33.4,
+                "total": 33.4,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 32.7
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:43"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 32.5 min，基线 26.3 min，多 6.2 min（+24%），判级轻度偏离；构建排队 0.1 min、检查 2.4 min 达标",
+                "成因与证据：构建排队只有 0.1 min，已排除资源等待，偏差来自构建阶段内部；当日 5 次执行的构建耗时集中在 31.4~32.5 min，为同向偏移",
+                "未见项：日志中未命中异常，无阶段重试、无非业务耗时记录",
+                "待补齐：未取到子任务级耗时明细，6.2 min 增量落在编译还是依赖拉取无法进一步拆分"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 10035,
+          "pipelineRunId": "c0ed9c02d969405a8bcaee62f514ecca",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 09:14:15",
+          "endTime": "2026-12-01 09:47:10",
+          "pickedBy": "未达标Top2",
+          "duration": 32.88,
+          "seg": {
+            "build": 32.17,
+            "build_pend": 0.08,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.5
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 32.2 min（基线 26.3 min，超出 +22%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 32.2 min（基线 26.3 min，超出 +22%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 32.88,
+              "seg": {
+                "build": 32.17,
+                "build_pend": 0.08,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.5
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 32.17,
+                  "base": 26.3,
+                  "soft": 31.3,
+                  "hard": 36.3
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "c0ed9c02d969405a8bcaee62f514ecca",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 10035,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.9,
+                "total": 32.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 32.2
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:44"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 32.2 min，基线 26.3 min，多 5.9 min（+22%），判级轻度偏离；构建排队 0.1 min、检查 2.5 min 达标",
+                "成因与证据：构建排队 0.1 min 排除资源等待，构建阶段内部变慢；与当日其余 4 次执行的 31.4~32.5 min 同向",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到子任务级耗时明细，增量构成待补齐"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 10031,
+          "pipelineRunId": "2b1e2176b24348d5bf7963b496e4ed6f",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 01:32:55",
+          "endTime": "2026-12-01 02:05:42",
+          "pickedBy": "未达标随机",
+          "duration": 32.73,
+          "seg": {
+            "build": 32.0,
+            "build_pend": 0.1,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.33
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 32.0 min（基线 26.3 min，超出 +22%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 32.0 min（基线 26.3 min，超出 +22%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 32.73,
+              "seg": {
+                "build": 32.0,
+                "build_pend": 0.1,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.33
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 32.0,
+                  "base": 26.3,
+                  "soft": 31.3,
+                  "hard": 36.3
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "2b1e2176b24348d5bf7963b496e4ed6f",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 10031,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.7,
+                "total": 32.8,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 32.0
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:44"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 32.0 min，基线 26.3 min，多 5.7 min（+22%），判级轻度偏离；构建排队 0.1 min、检查 2.3 min 达标",
+                "成因与证据：构建排队 0.1 min 排除资源等待，属构建阶段自身执行变慢，与当日其余 4 次执行同向",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到子任务级耗时明细，增量构成待补齐"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 10037,
+          "pipelineRunId": "aab94dbec8e7456284971995a84c084b",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 09:49:57",
+          "endTime": "2026-12-01 10:22:31",
+          "pickedBy": "未达标随机",
+          "duration": 32.53,
+          "seg": {
+            "build": 32.13,
+            "build_pend": 0.05,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.63
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 32.1 min（基线 26.3 min，超出 +22%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 32.1 min（基线 26.3 min，超出 +22%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 32.53,
+              "seg": {
+                "build": 32.13,
+                "build_pend": 0.05,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.63
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 32.13,
+                  "base": 26.3,
+                  "soft": 31.3,
+                  "hard": 36.3
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "aab94dbec8e7456284971995a84c084b",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 10037,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.5,
+                "total": 32.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 32.2
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:45"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 32.1 min，基线 26.3 min，多 5.8 min（+22%），判级轻度偏离；构建排队 0.1 min、检查 2.6 min 达标",
+                "成因与证据：构建排队 0.1 min 排除资源等待，属构建阶段自身执行变慢，与当日其余 4 次执行同向",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到子任务级耗时明细，增量构成待补齐"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 10081,
+          "pipelineRunId": "d6c31633273a4561b14be04d5a54b722",
+          "pipelineName": "PR-pipeline_ascendnpu-ir",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 18:38:43",
+          "endTime": "2026-12-01 19:11:02",
+          "pickedBy": "未达标随机",
+          "duration": 32.28,
+          "seg": {
+            "build": 31.43,
+            "build_pend": 0.08,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 2.35
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 31.4 min（基线 26.3 min，超出 +20%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 31.4 min（基线 26.3 min，超出 +20%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 32.28,
+              "seg": {
+                "build": 31.43,
+                "build_pend": 0.08,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 2.35
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 31.43,
+                  "base": 26.3,
+                  "soft": 31.3,
+                  "hard": 36.3
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "d6c31633273a4561b14be04d5a54b722",
+              "project": "Ascend/AscendNPU-IR",
+              "runNumber": 10081,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 32.3,
+                "total": 32.3,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "前置任务",
+                    "key": null,
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "代码检查编译DT",
+                    "key": null,
+                    "disp": 31.5
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:46"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 31.4 min，基线 26.3 min，多 5.1 min（+20%），判级轻度偏离；构建排队 0.1 min、检查 2.4 min 达标",
+                "成因与证据：构建排队 0.1 min 排除资源等待，属构建阶段自身执行变慢，为当日 5 次执行的最低值但仍在软阈值之上",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到子任务级耗时明细，增量构成待补齐"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 5,
+          "total": 5,
+          "text": "抽样调查后发现，5 条样本因「构建阶段耗时偏离基线」导致：阶段耗时 31.4 ~ 32.5 min，基线 26.3 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "31.4 ~ 32.5 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 构建 阶段耗时（31.4 ~ 32.5 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              10060,
+              10035,
+              10031,
+              10037,
+              10081
+            ],
+            "text": "构建阶段耗时集中在 31.4~32.5 min，比基线 26.3 min 高 20%~24%（多 5.1~6.2 min）；构建排队仅 0.1 min、检查 2.3~2.6 min 都在基线内，属构建阶段自身执行变慢。"
+          }
+        ],
+        "specials": [],
+        "advice": "按构建日志拆分 26.3 min 基线到 31.4~32.5 min 的 5.1~6.2 min 增量：先比对当日与基线的编译单元数量、编译缓存命中情况，定位增量落在编译、依赖拉取还是产物打包，再决定是否调整构建缓存策略或上调该阶段基线。"
+      }
+    },
+    "402107": {
+      "community": "Ascend-CANN",
+      "repo": "shmem",
+      "repoId": "402107",
+      "date": "2026-12-01",
+      "window": {
+        "start": "2026-11-04",
+        "end": "2026-12-01",
+        "days": 28
+      },
+      "counts": {
+        "runs": 10,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 34.5,
+          "mad": 0.6000000000000014,
+          "soft": 39.5,
+          "hard": 44.5,
+          "activeDays": 26
+        },
+        "build": {
+          "name": "构建",
+          "base": 8.05,
+          "mad": 0.2500000000000009,
+          "soft": 13.05,
+          "hard": 18.05,
+          "activeDays": 26
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.2,
+          "mad": 0.0,
+          "soft": 5.2,
+          "hard": 10.2,
+          "activeDays": 26
+        },
+        "dt": {
+          "name": "测试",
+          "base": 31.25,
+          "mad": 0.3500000000000014,
+          "soft": 36.25,
+          "hard": 41.25,
+          "activeDays": 26
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.4,
+          "mad": 0.0,
+          "soft": 5.4,
+          "hard": 10.4,
+          "activeDays": 26
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.75,
+          "mad": 0.06000000000000005,
+          "soft": 6.75,
+          "hard": 11.75,
+          "activeDays": 26
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 26
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 35.5,
+        "durationBase": 34.5,
+        "durationSoft": 39.5,
+        "durationHard": 44.5,
+        "pendP90": {
+          "build_pend": 0.2,
+          "dt_pend": 0.38
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 1158,
+        "startTime": "2026-12-01 20:47:58",
+        "duration": 51.26
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1158,
+          "pipelineRunId": "49652809e03f47b0ae8e10dab30112d4",
+          "pipelineName": "PR-pipeline_shmem",
+          "status": "COMPLETED",
+          "startTime": "2026-12-01 20:47:58",
+          "endTime": "2026-12-01 22:07:40",
+          "pickedBy": "未达标Top2",
+          "duration": 51.26,
+          "seg": {
+            "build": 7.95,
+            "build_pend": 0.2,
+            "dt": 33.85,
+            "dt_pend": 0.22,
+            "check": 1.68
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 51.26,
+              "seg": {
+                "build": 7.95,
+                "build_pend": 0.2,
+                "dt": 33.85,
+                "dt_pend": 0.22,
+                "check": 1.68
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "49652809e03f47b0ae8e10dab30112d4",
+              "project": "cann/shmem",
+              "runNumber": 1158,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 48.5,
+                "dt": 0.0,
+                "check": 1.9,
+                "oth": 0.4,
+                "total": 51.3,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "PreBuild",
+                    "key": "build",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 1.9
+                  },
+                  {
+                    "name": "Build_and_UT",
+                    "key": "build",
+                    "disp": 48.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-02 03:06:46"
+            },
+            "ai": {
+              "points": [
+                "判定：执行时长 51.3 min，测试 33.9 min（基线 31.2 min，软阈值 36.2 min）、构建 8.0 min、检查 1.7 min 全部达标，判级为指标外型；当日 P90 35.5 min 低于基线 34.5 min",
+                "成因与证据：三段合计 43.6 min，另有 7.7 min 落在计时范围之外，来自阶段内并行任务与其他未纳入计时的任务",
+                "未见项：日志中未命中异常，无阶段重试",
+                "待补齐：未取到任务级明细，7.7 min 缺口无法按任务名归集"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "⑤",
+          "name": "指标外型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本各阶段耗时与资源排队均在基线内，执行时长的超出部分无法归属到构建 / 测试 / 检查任一阶段，指向未纳入指标的其他任务或平台重试造成的非执行时段。",
+          "range": "未覆盖耗时"
+        },
+        "specials": [],
+        "advice": [
+          "① 抓取对应单次执行的子任务明细，确认是否为未纳入指标的任务类型所致；",
+          "② 建议把该类任务纳入指标体系后再评估。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [],
+        "specials": [
+          {
+            "runNumber": 1158,
+            "title": "阶段外耗时占主体",
+            "text": "三段合计 43.6 min，执行时长 51.3 min，7.7 min 落在计时范围之外，来自阶段内并行任务与其他未纳入计时的任务。"
+          }
+        ],
+        "advice": "把阶段外并行任务纳入计时口径，避免后续把这类缺口误判为某一阶段变慢。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-01",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}
