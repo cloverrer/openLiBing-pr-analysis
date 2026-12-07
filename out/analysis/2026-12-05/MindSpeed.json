@@ -1,0 +1,163 @@
+{
+ "community": "MindSpeed",
+ "date": "2026-12-05",
+ "repos": {
+  "403151": {
+   "community": "MindSpeed",
+   "repo": "slime-ascend",
+   "repoId": "403151",
+   "date": "2026-12-05",
+   "window": {
+    "start": "2026-11-08",
+    "end": "2026-12-05",
+    "days": 28
+   },
+   "counts": {
+    "runs": 1,
+    "samples": 1
+   },
+   "baseline": {
+    "duration": {
+     "name": "执行时长",
+     "base": 35.215,
+     "mad": 2.1150000000000055,
+     "soft": 40.215,
+     "hard": 45.215,
+     "activeDays": 12
+    },
+    "build": {
+     "name": "构建",
+     "base": null,
+     "mad": null,
+     "soft": null,
+     "hard": null,
+     "activeDays": 0
+    },
+    "build_pend": {
+     "name": "构建排队",
+     "base": null,
+     "mad": null,
+     "soft": null,
+     "hard": null,
+     "activeDays": 0
+    },
+    "dt": {
+     "name": "测试",
+     "base": 32.5,
+     "mad": 0.629999999999999,
+     "soft": 37.5,
+     "hard": 42.5,
+     "activeDays": 11
+    },
+    "dt_pend": {
+     "name": "测试排队",
+     "base": 0.6,
+     "mad": 0.19999999999999996,
+     "soft": 5.6,
+     "hard": 10.6,
+     "activeDays": 11
+    },
+    "check": {
+     "name": "检查",
+     "base": 0.6,
+     "mad": 0.13,
+     "soft": 5.6,
+     "hard": 10.6,
+     "activeDays": 11
+    },
+    "oth": {
+     "name": "其他",
+     "base": 1.1349999999999998,
+     "mad": 0.15499999999999292,
+     "soft": 6.135,
+     "hard": 11.135,
+     "activeDays": 12
+    }
+   },
+   "dayVerdict": {
+    "level": "轻度偏离",
+    "hits": [
+     "执行时长 P90 40.3 min 轻度偏离基线 35.2 min"
+    ],
+    "durationP90": 40.28,
+    "durationBase": 35.215,
+    "durationSoft": 40.215,
+    "durationHard": 45.215,
+    "pendP90": {
+     "build_pend": null,
+     "dt_pend": 4.43
+    },
+    "label": "执行时长 P90 40.3 min 轻度偏离基线 35.2 min"
+   },
+   "longest": {
+    "runNumber": 142,
+    "startTime": "2026-12-05 19:15:43",
+    "duration": 40.28
+   },
+   "sampling": {
+    "topN": 2,
+    "extraN": 3,
+    "maxSamples": 5,
+    "uncoveredShare": 0.1
+   },
+   "samples": [
+    {
+     "seq": 1,
+     "runNumber": 142,
+     "pipelineRunId": "9c03faef932b4f1e87d128ffc267cab0",
+     "pipelineName": "PR-pipeline_slime-ascend",
+     "status": "COMPLETED",
+     "startTime": "2026-12-05 19:15:43",
+     "endTime": "2026-12-05 19:56:00",
+     "pickedBy": "未达标Top2",
+     "duration": 40.28,
+     "seg": {
+      "build": 0.0,
+      "build_pend": 0.0,
+      "dt": 34.37,
+      "dt_pend": 4.43,
+      "check": 0.47
+     },
+     "jobs": [],
+     "cls": {
+      "code": "④",
+      "name": "正常",
+      "flags": [],
+      "bottleneck": [
+       [
+        "—",
+        null
+       ]
+      ],
+      "text": "各阶段耗时与资源排队均在自身基线范围内，属正常波动，不构成异常，不产出原因。",
+      "needAi": false,
+      "ctx": {
+       "dur": 40.28,
+       "seg": {
+        "build": 0.0,
+        "build_pend": 0.0,
+        "dt": 34.37,
+        "dt_pend": 4.43,
+        "check": 0.47
+       },
+       "pend_bad": [],
+       "stage_bad": []
+      }
+     }
+    }
+   ],
+   "summary": {
+    "common": null,
+    "specials": [],
+    "advice": [
+     "各样本均在基线范围内，无需处置。"
+    ]
+   }
+  }
+ },
+ "jobDetail": {
+  "source": "ops-pr-pipeline-job-detail",
+  "fetchedAt": "2026-12-05",
+  "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+ }
+}

@@ -1,0 +1,1455 @@
+{
+  "community": "vllm-ascend",
+  "date": "2026-12-05",
+  "repos": {
+    "405682": {
+      "community": "vllm-ascend",
+      "repo": "vllm-ascend",
+      "repoId": "405682",
+      "date": "2026-12-05",
+      "window": {
+        "start": "2026-11-08",
+        "end": "2026-12-05",
+        "days": 28
+      },
+      "counts": {
+        "runs": 30,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 81.45,
+          "mad": 13.050000000000004,
+          "soft": 94.5,
+          "hard": 107.55000000000001,
+          "activeDays": 28
+        },
+        "build": {
+          "name": "构建",
+          "base": 16.9,
+          "mad": 5.35,
+          "soft": 21.9,
+          "hard": 26.9,
+          "activeDays": 28
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 1.0,
+          "mad": 0.30000000000000004,
+          "soft": 6.0,
+          "hard": 11.0,
+          "activeDays": 28
+        },
+        "dt": {
+          "name": "测试",
+          "base": 75.85,
+          "mad": 14.224999999999998,
+          "soft": 90.07499999999999,
+          "hard": 104.29999999999998,
+          "activeDays": 28
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 14.455,
+          "mad": 11.055,
+          "soft": 19.455,
+          "hard": 24.455,
+          "activeDays": 28
+        },
+        "check": {
+          "name": "检查",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "oth": {
+          "name": "其他",
+          "base": 7.385000000000002,
+          "mad": 1.8700000000000037,
+          "soft": 12.385000000000002,
+          "hard": 17.385,
+          "activeDays": 28
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "执行时长 P90 88.6 min 超过 60 min 硬红线",
+          "测试排队 P90 69.8 min 超过 5 min 红线"
+        ],
+        "durationP90": 88.62,
+        "durationBase": 81.45,
+        "durationSoft": 94.5,
+        "durationHard": 107.55000000000001,
+        "pendP90": {
+          "build_pend": 0.55,
+          "dt_pend": 69.85
+        },
+        "label": "执行时长 P90 88.6 min 超过 60 min 硬红线、测试排队 P90 69.8 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 69490,
+        "startTime": "2026-12-05 16:02:06",
+        "duration": 227.18
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 69490,
+          "pipelineRunId": "47497012425",
+          "pipelineName": "[CI] Add GLM-5.3 Flash A5 P/D functional coverage",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 16:02:06",
+          "endTime": "2026-12-05 19:49:17",
+          "pickedBy": "未达标Top2",
+          "duration": 227.18,
+          "seg": {
+            "build": 20.45,
+            "build_pend": 0.17,
+            "dt": 105.1,
+            "dt_pend": 160.5,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "②",
+            "name": "混合型",
+            "flags": [
+              "排队超红线",
+              "阶段偏离基线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ],
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "排队超时：测试排队 160.5 min（超 5 min 红线 155.5 min）；任务执行超时：测试 105.1 min（基线 75.8 min，超出 +39%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "排队超时：测试排队 160.5 min（超 5 min 红线 155.5 min）",
+              "任务执行超时：测试 105.1 min（基线 75.8 min，超出 +39%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 227.18,
+              "seg": {
+                "build": 20.45,
+                "build_pend": 0.17,
+                "dt": 105.1,
+                "dt_pend": 160.5,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 160.5
+                }
+              ],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 105.1,
+                  "base": 75.85,
+                  "soft": 90.07499999999999,
+                  "hard": 104.29999999999998
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "47497012425",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 69490,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 4-5)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                  "parent": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                  "jobId": "145609213797",
+                  "gitcodeCostMin": 105.1,
+                  "jobLog": {
+                    "bytes": 996084,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 4-5)",
+                  "parent": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 4-5)",
+                  "jobId": "145609213845",
+                  "gitcodeCostMin": 95.4,
+                  "jobLog": {
+                    "bytes": 787057,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 184.9,
+                "check": 0.0,
+                "oth": 4.9,
+                "total": 227.2,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 3.1
+                  },
+                  {
+                    "name": "check-revert-waiver",
+                    "key": "check",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1.2
+                  },
+                  {
+                    "name": "cpu-ut (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 9.8
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 20.4
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 7.2
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 40.5
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 105.4
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 3,
+                    "sec": 650.13,
+                    "hms": "0:10:50"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 193.84,
+                    "hms": "0:03:13"
+                  },
+                  {
+                    "passed": 37,
+                    "sec": 117.27,
+                    "hms": "0:01:57"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 104.29,
+                    "hms": "0:01:44"
+                  },
+                  {
+                    "passed": 8,
+                    "sec": 690.69,
+                    "hms": "0:11:30"
+                  },
+                  {
+                    "passed": 3,
+                    "sec": 1023.6,
+                    "hms": "0:17:03"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 236.17,
+                    "hms": "0:03:56"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 255.05,
+                    "hms": "0:04:15"
+                  },
+                  {
+                    "passed": 2,
+                    "sec": 457.78,
+                    "hms": "0:07:37"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 326.11,
+                    "hms": "0:05:26"
+                  }
+                ],
+                "testTargets": [
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_mamba_hybrid.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8b_dspark_batch_sharded.py",
+                  "tests/e2e/pull_request/two_card/ops/test_chunk_gated_delta_rule_fwd_h_vllm.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_bincount.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_clear_ssm_states.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_kda_state_copy_triton.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_muls_add.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_resample.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_rms_norm.py",
+                  "tests/e2e/pull_request/two_card/pooling/test_qwen3_embedding_mrv2.py",
+                  "tests/e2e/pull_request/two_card/rlhf/consistency/test_moe_routing_replay.py",
+                  "tests/e2e/pull_request/two_card/rlhf/weight_transfer/ipc/test_qwen_ipc.py",
+                  "tests/e2e/pull_request/two_card/spec_decode/test_spec_decode.py",
+                  "tests/e2e/pull_request/two_card/test_eplb_placement_export.py",
+                  "tests/e2e/pull_request/two_card/test_gemma4.py",
+                  "tests/e2e/pull_request/two_card/test_qwen3_8_27b_dense_sp.py",
+                  "tests/e2e/pull_request/two_card/test_qwen3_moe_eplb.py"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 17 个：tests/e2e/pull_request/two_card/model_runner_v2/test_mamba_hybrid.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8b_dspark_batch_sharded.py、tests/e2e/pull_request/two_card/ops/test_chunk_gated_delta_rule_fwd_h_vllm.py、tests/e2e/pull_request/two_card/ops/triton/test_bincount.py、tests/e2e/pull_request/two_card/ops/triton/test_clear_ssm_states.py、tests/e2e/pull_request/two_card/ops/triton/test_kda_state_copy_triton.py…（共 17 个）；实测 pytest 批次 10 个（0:17:03 通过 3 条、0:11:30 通过 8 条、0:10:50 通过 3 条、0:07:37 通过 2 条、0:05:26 通过 1 条、0:04:15 通过 1 条、0:03:56 通过 1 条、0:03:13 通过 1 条）。",
+              "conclusion": {
+                "code": "business_scope",
+                "text": "用例范围：本次选中测试目标 17 个：tests/e2e/pull_request/two_card/model_runner_v2/test_mamba_hybrid.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8b_dspark_batch_sharded.py、tests/e2e/pull_request/two_card/ops/test_chunk_gated_delta_rule_fwd_h_vllm.py、tests/e2e/pull_request/two_card/ops/triton/test_bincount.py、tests/e2e/pull_request/two_card/ops/triton/test_clear_ssm_states.py、tests/e2e/pull_request/two_card/ops/triton/test_kda_state_copy_triton.py…（共 17 个）；实测 pytest 批次 10 个（0:17:03 通过 3 条、0:11:30 通过 8 条、0:10:50 通过 3 条、0:07:37 通过 2 条、0:05:26 通过 1 条、0:04:15 通过 1 条、0:03:56 通过 1 条、0:03:13 通过 1 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-12-07 16:51:12"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 227.2 min；测试 105.1 min（基线 75.8 min，超出 +39%）明显偏离，测试排队 160.5 min 明显偏离（超 5 min 红线 155.5 min）；构建 20.5 min、构建排队 0.17 min 达标",
+                "成因与证据：本次命中测试目标 17 个、实测 pytest 批次 10 个，测试阶段显示耗时 184.9 min，主耗时落在「run-selected-tests」（105.4 min）与「run-selected-tests-a5」（40.5 min）；测试排队 160.5 min 属资源等待",
+                "未见项：日志取证未命中异常（无重跑记录），未见阶段重试与下载/镜像类非业务耗时",
+                "待补齐：未取到任务级明细，测试阶段内部耗时的任务构成无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 69455,
+          "pipelineRunId": "47489678383",
+          "pipelineName": "[BugFix] Submit DeepSeek V4 DSA waits from the capture stream",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 14:59:56",
+          "endTime": "2026-12-05 17:02:27",
+          "pickedBy": "未达标Top2",
+          "duration": 122.52,
+          "seg": {
+            "build": 12.42,
+            "build_pend": 0.17,
+            "dt": 108.67,
+            "dt_pend": 1.97,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 108.7 min（基线 75.8 min，超出 +43%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 108.7 min（基线 75.8 min，超出 +43%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 122.52,
+              "seg": {
+                "build": 12.42,
+                "build_pend": 0.17,
+                "dt": 108.67,
+                "dt_pend": 1.97,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 108.67,
+                  "base": 75.85,
+                  "soft": 90.07499999999999,
+                  "hard": 104.29999999999998
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "47489678383",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 69455,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 3-5)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                  "parent": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                  "jobId": "145589324705",
+                  "gitcodeCostMin": 108.7,
+                  "jobLog": {
+                    "bytes": 996743,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 3-5)",
+                  "parent": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 3-5)",
+                  "jobId": "145589324720",
+                  "gitcodeCostMin": 95.0,
+                  "jobLog": {
+                    "bytes": 825390,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 142.9,
+                "check": 0.0,
+                "oth": 22.5,
+                "total": 147.4,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 12.4
+                  },
+                  {
+                    "name": "check-revert-waiver",
+                    "key": "check",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 18.6
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 1.3
+                  },
+                  {
+                    "name": "cpu-ut (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 10.3
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 1.1
+                  },
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 3.3
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 8.8
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 109.0
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "selectedSource": "gitcode-stage-fallback",
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 1,
+                    "sec": 393.1,
+                    "hms": "0:06:33"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 298.27,
+                    "hms": "0:04:58"
+                  },
+                  {
+                    "passed": 4,
+                    "sec": 784.64,
+                    "hms": "0:13:04"
+                  },
+                  {
+                    "passed": 3,
+                    "sec": 459.03,
+                    "hms": "0:07:39"
+                  },
+                  {
+                    "passed": 2,
+                    "sec": 331.35,
+                    "hms": "0:05:31"
+                  },
+                  {
+                    "passed": 37,
+                    "sec": 64.68,
+                    "hms": "0:01:04"
+                  },
+                  {
+                    "passed": 67,
+                    "sec": 207.24,
+                    "hms": "0:03:27"
+                  },
+                  {
+                    "passed": 12,
+                    "sec": 661.7,
+                    "hms": "0:11:01"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 502.1,
+                    "hms": "0:08:22"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 117.39,
+                    "hms": "0:01:57"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 193.31,
+                    "hms": "0:03:13"
+                  }
+                ],
+                "testTargets": [
+                  "tests/e2e/pull_request/two_card/lora/test_qwen35_4b_multi_lora_mtp_aclgraph.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_dflash.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_mtp.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8_lilicorr.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_spec_decode_data_parallel.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_batch_memcpy.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_compressor_triton.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_compute_token_logprobs.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_dflash_candidate_sampler.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_l2norm.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_min_p.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_rejection_sample_v2.py",
+                  "tests/e2e/pull_request/two_card/rlhf/state_transitions/test_weight_checker.py",
+                  "tests/e2e/pull_request/two_card/rlhf/weight_transfer/ipc/test_deepseek_ipc.py",
+                  "tests/e2e/pull_request/two_card/test_activation.py",
+                  "tests/e2e/pull_request/two_card/test_gpt_oss_distributed.py",
+                  "tests/e2e/pull_request/two_card/test_group_coordinator_destroy_npu.py",
+                  "tests/e2e/pull_request/two_card/test_qwen3_vl_30b_a3b_instruct.py"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 18 个：tests/e2e/pull_request/two_card/lora/test_qwen35_4b_multi_lora_mtp_aclgraph.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_dflash.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_mtp.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8_lilicorr.py、tests/e2e/pull_request/two_card/model_runner_v2/test_spec_decode_data_parallel.py、tests/e2e/pull_request/two_card/ops/triton/test_batch_memcpy.py…（共 18 个）；实测 pytest 批次 11 个（0:13:04 通过 4 条、0:11:01 通过 12 条、0:08:22 通过 1 条、0:07:39 通过 3 条、0:06:33 通过 1 条、0:05:31 通过 2 条、0:04:58 通过 1 条、0:03:27 通过 67 条）。",
+              "conclusion": {
+                "code": "run_retry",
+                "text": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时；用例范围：本次选中测试目标 18 个：tests/e2e/pull_request/two_card/lora/test_qwen35_4b_multi_lora_mtp_aclgraph.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_dflash.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_mtp.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8_lilicorr.py、tests/e2e/pull_request/two_card/model_runner_v2/test_spec_decode_data_parallel.py、tests/e2e/pull_request/two_card/ops/triton/test_batch_memcpy.py…（共 18 个）；实测 pytest 批次 11 个（0:13:04 通过 4 条、0:11:01 通过 12 条、0:08:22 通过 1 条、0:07:39 通过 3 条、0:06:33 通过 1 条、0:05:31 通过 2 条、0:04:58 通过 1 条、0:03:27 通过 67 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-12-07 16:51:52"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本测试 108.7 min（基线 75.8 min，超出 +43%）明显偏离；构建 12.4 min、构建排队 0.17 min、测试排队 2.0 min 达标",
+                "成因与证据：本次命中测试目标 18 个、实测 pytest 批次 11 个，测试阶段显示耗时 142.9 min，主耗时落在「run-selected-tests」（109.0 min）；并命中 workflow 重跑（run_attempt=2），重跑造成的额外执行属非业务耗时",
+                "未见项：未见资源排队与下载/镜像类耗时；重跑属非业务耗时已识别",
+                "待补齐：未取到任务级明细，测试阶段内部耗时来源无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 69218,
+          "pipelineRunId": "47299761027",
+          "pipelineName": "[CI][BugFix] Fail ci-gate when selected E2E tests are cancelled",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 14:40:09",
+          "endTime": "2026-12-05 14:40:48",
+          "pickedBy": "未达标随机",
+          "duration": 0.65,
+          "seg": {
+            "build": 22.62,
+            "build_pend": 0.28,
+            "dt": 103.6,
+            "dt_pend": 70.85,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "②",
+            "name": "混合型",
+            "flags": [
+              "排队超红线",
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ],
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "排队超时：测试排队 70.8 min（超 5 min 红线 65.8 min）；任务执行超时：构建 22.6 min（基线 16.9 min，超出 +34%）、测试 103.6 min（基线 75.8 min，超出 +37%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "排队超时：测试排队 70.8 min（超 5 min 红线 65.8 min）",
+              "任务执行超时：构建 22.6 min（基线 16.9 min，超出 +34%）、测试 103.6 min（基线 75.8 min，超出 +37%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 0.65,
+              "seg": {
+                "build": 22.62,
+                "build_pend": 0.28,
+                "dt": 103.6,
+                "dt_pend": 70.85,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 70.85
+                }
+              ],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 22.62,
+                  "base": 16.9,
+                  "soft": 21.9,
+                  "hard": 26.9
+                },
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 103.6,
+                  "base": 75.85,
+                  "soft": 90.07499999999999,
+                  "hard": 104.29999999999998
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "47299761027",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 69218,
+              "deviatingStages": [
+                "构建",
+                "测试"
+              ],
+              "selected": [
+                "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 3-5)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                  "parent": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                  "jobId": "145580689994",
+                  "gitcodeCostMin": 103.6,
+                  "jobLog": {
+                    "bytes": 993648,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 3-5)",
+                  "parent": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 3-5)",
+                  "jobId": "145580690260",
+                  "gitcodeCostMin": 94.1,
+                  "jobLog": {
+                    "bytes": 830808,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 559.3,
+                "check": 0.0,
+                "oth": 1317.0,
+                "total": 1319.2,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "check-revert-waiver",
+                    "key": "check",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1313.0
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 8.9
+                  },
+                  {
+                    "name": "cpu-ut (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 22.6
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 7.6
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 518.9
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 3.5
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=3（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "selectedSource": "gitcode-stage-fallback",
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 1,
+                    "sec": 417.64,
+                    "hms": "0:06:57"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 300.32,
+                    "hms": "0:05:00"
+                  },
+                  {
+                    "passed": 4,
+                    "sec": 791.58,
+                    "hms": "0:13:11"
+                  },
+                  {
+                    "passed": 3,
+                    "sec": 428.66,
+                    "hms": "0:07:08"
+                  },
+                  {
+                    "passed": 2,
+                    "sec": 339.36,
+                    "hms": "0:05:39"
+                  },
+                  {
+                    "passed": 37,
+                    "sec": 63.16,
+                    "hms": "0:01:03"
+                  },
+                  {
+                    "passed": 67,
+                    "sec": 209.99,
+                    "hms": "0:03:29"
+                  },
+                  {
+                    "passed": 12,
+                    "sec": 672.15,
+                    "hms": "0:11:12"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 466.68,
+                    "hms": "0:07:46"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 109.78,
+                    "hms": "0:01:49"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 167.66,
+                    "hms": "0:02:47"
+                  }
+                ],
+                "testTargets": [
+                  "tests/e2e/pull_request/two_card/lora/test_qwen35_4b_multi_lora_mtp_aclgraph.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_dflash.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_mtp.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8_lilicorr.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_spec_decode_data_parallel.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_batch_memcpy.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_compressor_triton.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_compute_token_logprobs.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_dflash_candidate_sampler.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_l2norm.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_min_p.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_rejection_sample_v2.py",
+                  "tests/e2e/pull_request/two_card/rlhf/state_transitions/test_weight_checker.py",
+                  "tests/e2e/pull_request/two_card/rlhf/weight_transfer/ipc/test_deepseek_ipc.py",
+                  "tests/e2e/pull_request/two_card/test_activation.py",
+                  "tests/e2e/pull_request/two_card/test_gpt_oss_distributed.py",
+                  "tests/e2e/pull_request/two_card/test_group_coordinator_destroy_npu.py",
+                  "tests/e2e/pull_request/two_card/test_qwen3_vl_30b_a3b_instruct.py"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 18 个：tests/e2e/pull_request/two_card/lora/test_qwen35_4b_multi_lora_mtp_aclgraph.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_dflash.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_mtp.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8_lilicorr.py、tests/e2e/pull_request/two_card/model_runner_v2/test_spec_decode_data_parallel.py、tests/e2e/pull_request/two_card/ops/triton/test_batch_memcpy.py…（共 18 个）；实测 pytest 批次 11 个（0:13:11 通过 4 条、0:11:12 通过 12 条、0:07:46 通过 1 条、0:07:08 通过 3 条、0:06:57 通过 1 条、0:05:39 通过 2 条、0:05:00 通过 1 条、0:03:29 通过 67 条）。",
+              "conclusion": {
+                "code": "run_retry",
+                "text": "GitHub run_attempt=3（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时；用例范围：本次选中测试目标 18 个：tests/e2e/pull_request/two_card/lora/test_qwen35_4b_multi_lora_mtp_aclgraph.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_dflash.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_6_mtp.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8_lilicorr.py、tests/e2e/pull_request/two_card/model_runner_v2/test_spec_decode_data_parallel.py、tests/e2e/pull_request/two_card/ops/triton/test_batch_memcpy.py…（共 18 个）；实测 pytest 批次 11 个（0:13:11 通过 4 条、0:11:12 通过 12 条、0:07:46 通过 1 条、0:07:08 通过 3 条、0:06:57 通过 1 条、0:05:39 通过 2 条、0:05:00 通过 1 条、0:03:29 通过 67 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-12-07 16:52:32"
+            },
+            "ai": {
+              "points": [
+                "判定：构建 22.6 min（基线 16.9 min，超出 +34%）轻度偏离、测试 103.6 min（基线 75.8 min，超出 +37%）轻度偏离、测试排队 70.8 min 明显偏离（超 5 min 红线 65.8 min）；构建排队 0.28 min 达标",
+                "成因与证据：本次命中测试目标 18 个、实测 pytest 批次 11 个；并命中 workflow 重跑（run_attempt=3），属非业务耗时；阶段分布出现「prepare-csrc-cache」显示 1313.0 min、「run-selected-tests」518.9 min 的异常量级记录",
+                "未见项：重跑属非业务耗时已识别；未见资源排队类基础设施异常以外的异常",
+                "待补齐：未取到任务级明细，「prepare-csrc-cache」异常量级耗时的真实性无法核实"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 69513,
+          "pipelineRunId": "47502306665",
+          "pipelineName": "[BugFix][Performance][HiSparse] Fit MTP5/MTP7 residency resolution in A3 UB and optimize cold path",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 22:38:06",
+          "endTime": "2026-12-05 22:39:48",
+          "pickedBy": "未达标随机",
+          "duration": 1.7,
+          "seg": {
+            "build": 19.72,
+            "build_pend": 0.17,
+            "dt": 102.8,
+            "dt_pend": 1.3,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 102.8 min（基线 75.8 min，超出 +36%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 102.8 min（基线 75.8 min，超出 +36%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 1.7,
+              "seg": {
+                "build": 19.72,
+                "build_pend": 0.17,
+                "dt": 102.8,
+                "dt_pend": 1.3,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 102.8,
+                  "base": 75.85,
+                  "soft": 90.07499999999999,
+                  "hard": 104.29999999999998
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "47502306665",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 69513,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 4-5)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                  "parent": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 1-5)",
+                  "jobId": "145709919935",
+                  "gitcodeCostMin": 102.8,
+                  "jobLog": {
+                    "bytes": 995925,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 4-5)",
+                  "parent": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82) / a3-2 card-(part 4-5)",
+                  "jobId": "145709920057",
+                  "gitcodeCostMin": 95.0,
+                  "jobLog": {
+                    "bytes": 787444,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 333.7,
+                "check": 0.0,
+                "oth": 332.0,
+                "total": 335.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 3.1
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "cpu-ut (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 19.7
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 2.5
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 8.9
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 327.2
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 271.7
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 30.3
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 1.5
+                  },
+                  {
+                    "name": "check-revert-waiver",
+                    "key": "check",
+                    "disp": 0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=4（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "selectedSource": "gitcode-stage-fallback",
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 3,
+                    "sec": 672.74,
+                    "hms": "0:11:12"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 192.2,
+                    "hms": "0:03:12"
+                  },
+                  {
+                    "passed": 37,
+                    "sec": 116.88,
+                    "hms": "0:01:56"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 102.27,
+                    "hms": "0:01:42"
+                  },
+                  {
+                    "passed": 8,
+                    "sec": 725.51,
+                    "hms": "0:12:05"
+                  },
+                  {
+                    "passed": 3,
+                    "sec": 979.26,
+                    "hms": "0:16:19"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 253.49,
+                    "hms": "0:04:13"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 241.18,
+                    "hms": "0:04:01"
+                  },
+                  {
+                    "passed": 2,
+                    "sec": 443.08,
+                    "hms": "0:07:23"
+                  },
+                  {
+                    "passed": 1,
+                    "sec": 341.02,
+                    "hms": "0:05:41"
+                  }
+                ],
+                "testTargets": [
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_mamba_hybrid.py",
+                  "tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8b_dspark_batch_sharded.py",
+                  "tests/e2e/pull_request/two_card/ops/test_chunk_gated_delta_rule_fwd_h_vllm.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_bincount.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_clear_ssm_states.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_kda_state_copy_triton.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_muls_add.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_resample.py",
+                  "tests/e2e/pull_request/two_card/ops/triton/test_rms_norm.py",
+                  "tests/e2e/pull_request/two_card/pooling/test_qwen3_embedding_mrv2.py",
+                  "tests/e2e/pull_request/two_card/rlhf/consistency/test_moe_routing_replay.py",
+                  "tests/e2e/pull_request/two_card/rlhf/weight_transfer/ipc/test_qwen_ipc.py",
+                  "tests/e2e/pull_request/two_card/spec_decode/test_spec_decode.py",
+                  "tests/e2e/pull_request/two_card/test_eplb_placement_export.py",
+                  "tests/e2e/pull_request/two_card/test_gemma4.py",
+                  "tests/e2e/pull_request/two_card/test_qwen3_8_27b_dense_sp.py",
+                  "tests/e2e/pull_request/two_card/test_qwen3_moe_eplb.py"
+                ]
+              },
+              "business": "用例范围：本次选中测试目标 17 个：tests/e2e/pull_request/two_card/model_runner_v2/test_mamba_hybrid.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8b_dspark_batch_sharded.py、tests/e2e/pull_request/two_card/ops/test_chunk_gated_delta_rule_fwd_h_vllm.py、tests/e2e/pull_request/two_card/ops/triton/test_bincount.py、tests/e2e/pull_request/two_card/ops/triton/test_clear_ssm_states.py、tests/e2e/pull_request/two_card/ops/triton/test_kda_state_copy_triton.py…（共 17 个）；实测 pytest 批次 10 个（0:16:19 通过 3 条、0:12:05 通过 8 条、0:11:12 通过 3 条、0:07:23 通过 2 条、0:05:41 通过 1 条、0:04:13 通过 1 条、0:04:01 通过 1 条、0:03:12 通过 1 条）。",
+              "conclusion": {
+                "code": "run_retry",
+                "text": "GitHub run_attempt=4（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时；用例范围：本次选中测试目标 17 个：tests/e2e/pull_request/two_card/model_runner_v2/test_mamba_hybrid.py、tests/e2e/pull_request/two_card/model_runner_v2/test_qwen3_8b_dspark_batch_sharded.py、tests/e2e/pull_request/two_card/ops/test_chunk_gated_delta_rule_fwd_h_vllm.py、tests/e2e/pull_request/two_card/ops/triton/test_bincount.py、tests/e2e/pull_request/two_card/ops/triton/test_clear_ssm_states.py、tests/e2e/pull_request/two_card/ops/triton/test_kda_state_copy_triton.py…（共 17 个）；实测 pytest 批次 10 个（0:16:19 通过 3 条、0:12:05 通过 8 条、0:11:12 通过 3 条、0:07:23 通过 2 条、0:05:41 通过 1 条、0:04:13 通过 1 条、0:04:01 通过 1 条、0:03:12 通过 1 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-12-07 16:53:00"
+            },
+            "ai": {
+              "points": [
+                "判定：测试 102.8 min（基线 75.8 min，超出 +36%）轻度偏离；构建 19.7 min、构建排队 0.17 min、测试排队 1.3 min 达标",
+                "成因与证据：本次命中测试目标 17 个、实测 pytest 批次 10 个；并命中 workflow 重跑（run_attempt=4），属非业务耗时；阶段分布「prepare-csrc-cache」显示 327.2 min、「run-selected-tests」271.7 min",
+                "未见项：重跑属非业务耗时已识别；未见资源排队类基础设施异常以外的异常",
+                "待补齐：未取到任务级明细，测试执行偏高与 csrc-cache 阶段耗时的真实性无法核实"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 69383,
+          "pipelineRunId": "47390747298",
+          "pipelineName": "[Feature] Support MiniMax M3.1 C8 KV cache with MooncakeConnectorV2",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 01:47:16",
+          "endTime": "2026-12-05 03:23:36",
+          "pickedBy": "未达标随机",
+          "duration": 96.33,
+          "seg": {
+            "build": 20.62,
+            "build_pend": 0.17,
+            "dt": 70.53,
+            "dt_pend": 2.73,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 96.33,
+              "seg": {
+                "build": 20.62,
+                "build_pend": 0.17,
+                "dt": 70.53,
+                "dt_pend": 2.73,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "47390747298",
+              "project": "vllm-project/vllm-ascend",
+              "runNumber": 69383,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 120.0,
+                "check": 0.0,
+                "oth": 4.0,
+                "total": 96.3,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "pre-commit",
+                    "key": null,
+                    "disp": 2.3
+                  },
+                  {
+                    "name": "check-revert-waiver",
+                    "key": "check",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "upload-pr-context",
+                    "key": null,
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "Recommend tests",
+                    "key": "dt",
+                    "disp": 0.5
+                  },
+                  {
+                    "name": "select-tests",
+                    "key": "dt",
+                    "disp": 0.6
+                  },
+                  {
+                    "name": "prepare-csrc-cache",
+                    "key": null,
+                    "disp": 1.1
+                  },
+                  {
+                    "name": "cpu-ut (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 20.4
+                  },
+                  {
+                    "name": "cpu-ut (vllm@v0.34.0)",
+                    "key": "dt",
+                    "disp": 20.6
+                  },
+                  {
+                    "name": "run-selected-tests-upstream (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 7.2
+                  },
+                  {
+                    "name": "run-selected-tests (vllm@65ada0c40e18d1100deee9c3deb351326a309e82)",
+                    "key": "dt",
+                    "disp": 70.7
+                  },
+                  {
+                    "name": "run-selected-tests-a5 (vllm@${{ matrix.vllm_version }})",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "ci-gate",
+                    "key": null,
+                    "disp": 0.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-07 16:53:05"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 96.3 min，各阶段计时（构建 20.6 min、测试 70.5 min）与资源排队均未超各自基线",
+                "成因与证据：关键路径未能覆盖全部执行时长，属指标外型；阶段分布显示测试阶段 120.0 min（含「run-selected-tests」70.7 min、cpu-ut 双版本 20.4 / 20.6 min）",
+                "未见项：日志取证未命中异常，未见资源排队、阶段重试与下载类非业务耗时",
+                "待补齐：未取到任务级明细，叠加耗时的具体任务无法定位"
+              ],
+              "confidence": "低"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "②",
+          "name": "混合型",
+          "count": 2,
+          "total": 5,
+          "text": "抽样调查后发现，2 条样本同时命中「资源排队超时」与「测试/构建阶段耗时偏离基线」：测试排队 70.8 ~ 160.5 min，均超过 5 min 红线；阶段耗时 22.6 ~ 105.1 min，基线 75.8 min。",
+          "range": "22.6 ~ 105.1 min"
+        },
+        "specials": [
+          {
+            "code": "③",
+            "name": "执行型",
+            "runNumber": 69455,
+            "text": "属执行型：测试 108.7 min（基线 75.8 min）"
+          },
+          {
+            "code": "③",
+            "name": "执行型",
+            "runNumber": 69513,
+            "text": "属执行型：测试 102.8 min（基线 75.8 min）"
+          },
+          {
+            "code": "⑤",
+            "name": "指标外型",
+            "runNumber": 69383,
+            "text": "属指标外型：任务时间轴各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，需结合日志拆解"
+          }
+        ],
+        "advice": [
+          "① 先按共性处理资源排队；",
+          "② 再单独排查 测试/构建 阶段自身的耗时偏离。",
+          "③ 另有 3 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              69490,
+              69455,
+              69218,
+              69513
+            ],
+            "text": "四条样本测试执行时长偏离基线（105.1 / 108.7 / 103.6 / 102.8 min，基线 75.85 min，超出 +34%~+43%），耗时集中在「run-selected-tests」（70.7~109.0 min）与「cpu-ut」双版本任务；本次选中测试目标 17~18 个、实测 pytest 批次 10~11 个，任务与批次规模偏大是执行耗时来源。"
+          },
+          {
+            "runs": [
+              69455,
+              69218,
+              69513
+            ],
+            "text": "三条样本命中 workflow 重跑（GitHub run_attempt=2 / 3 / 4），重跑造成的额外执行属非业务耗时。"
+          },
+          {
+            "runs": [
+              69490,
+              69218
+            ],
+            "text": "两条样本测试排队明显偏离（160.5 / 70.85 min，超 5 min 红线），测试资源等待为当日 P90 69.8 min 超红线的来源。"
+          },
+          {
+            "runs": [
+              69218,
+              69513
+            ],
+            "text": "两条样本阶段分布出现「prepare-csrc-cache」异常量级耗时（1313.0 / 327.2 min），属未纳入三项指标的口径外记录，量级明显异常需核实。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 69383,
+            "title": "执行时长偏高属指标外型",
+            "text": "执行号 69383 整体执行 96.3 min，各阶段计时（构建 20.6 min、测试 70.5 min）与资源排队均在自身基线内，关键路径未覆盖全部执行时长，耗时由阶段内并行任务叠加造成，属指标外型；日志取证未命中异常。"
+          }
+        ],
+        "advice": "治理测试排队（当日 P90 69.8 min 超 5 min 红线）；核查 workflow 重跑（run_attempt≥2）导致的非业务耗时与「prepare-csrc-cache」阶段异常量级记录（1313 / 327 min）；收敛选测范围以降低单次测试执行规模（本次命中测试目标 17~18 个、批次 10~11 个）。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-05",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

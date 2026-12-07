@@ -1,0 +1,1227 @@
+{
+  "community": "MindCluster",
+  "date": "2026-12-05",
+  "repos": {
+    "401282": {
+      "community": "MindCluster",
+      "repo": "mind-cluster",
+      "repoId": "401282",
+      "date": "2026-12-05",
+      "window": {
+        "start": "2026-11-08",
+        "end": "2026-12-05",
+        "days": 28
+      },
+      "counts": {
+        "runs": 11,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 15.4,
+          "mad": 2.5,
+          "soft": 20.4,
+          "hard": 25.4,
+          "activeDays": 19
+        },
+        "build": {
+          "name": "构建",
+          "base": 1.08,
+          "mad": 0.18000000000000005,
+          "soft": 6.08,
+          "hard": 11.08,
+          "activeDays": 19
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 2.9,
+          "mad": 0.9700000000000002,
+          "soft": 7.9,
+          "hard": 12.9,
+          "activeDays": 19
+        },
+        "dt": {
+          "name": "测试",
+          "base": 4.9,
+          "mad": 0.8999999999999995,
+          "soft": 9.9,
+          "hard": 14.9,
+          "activeDays": 19
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 6.4,
+          "mad": 1.2000000000000002,
+          "soft": 11.4,
+          "hard": 16.4,
+          "activeDays": 19
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.28,
+          "mad": 0.38,
+          "soft": 6.28,
+          "hard": 11.28,
+          "activeDays": 19
+        },
+        "oth": {
+          "name": "其他",
+          "base": 2.3000000000000003,
+          "mad": 1.0000000000000002,
+          "soft": 7.300000000000001,
+          "hard": 12.3,
+          "activeDays": 19
+        }
+      },
+      "dayVerdict": {
+        "level": "轻度偏离",
+        "hits": [
+          "执行时长 P90 24.1 min 轻度偏离基线 15.4 min"
+        ],
+        "durationP90": 24.08,
+        "durationBase": 15.4,
+        "durationSoft": 20.4,
+        "durationHard": 25.4,
+        "pendP90": {
+          "build_pend": 3.55,
+          "dt_pend": 3.57
+        },
+        "label": "执行时长 P90 24.1 min 轻度偏离基线 15.4 min"
+      },
+      "longest": {
+        "runNumber": 3575,
+        "startTime": "2026-12-05 14:59:03",
+        "duration": 29.8
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 3575,
+          "pipelineRunId": "0a4c2ad690f94865a90cf31691b45ede",
+          "pipelineName": "PR-pipeline_mindcluster",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 14:59:03",
+          "endTime": "2026-12-05 15:28:51",
+          "pickedBy": "未达标Top2",
+          "duration": 29.8,
+          "seg": {
+            "build": 2.82,
+            "build_pend": 4.7,
+            "dt": 17.05,
+            "dt_pend": 4.88,
+            "check": 0.87
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 17.1 min（基线 4.9 min，超出 +248%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 17.1 min（基线 4.9 min，超出 +248%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 29.8,
+              "seg": {
+                "build": 2.82,
+                "build_pend": 4.7,
+                "dt": 17.05,
+                "dt_pend": 4.88,
+                "check": 0.87
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 17.05,
+                  "base": 4.9,
+                  "soft": 9.9,
+                  "hard": 14.9
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "0a4c2ad690f94865a90cf31691b45ede",
+              "project": "Ascend/mind-cluster",
+              "runNumber": 3575,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT",
+                  "parent": "JOB_UT",
+                  "jobId": "35f24de68a3c480398d7604d30819b87",
+                  "gitcodeCostMin": 7.1,
+                  "jobLog": {
+                    "bytes": 2106,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-05 15:21:27",
+                          "start_line": 19,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-05 15:21:27",
+                          "start_line": 21,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
+                        }
+                      ],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT__35f24de68a3c480398d7604d30819b87__s4_execute presmoke.step.log",
+                      "bytes": 155239,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [
+                        {
+                          "kind": "Error",
+                          "at": "15:21:43",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:21:43",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:21:53",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:21:53",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:22:00",
+                          "text": "Error"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:22:16",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        }
+                      ],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 21.9,
+                "dt": 7.1,
+                "check": 0.4,
+                "oth": 0.3,
+                "total": 29.8,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 21.9
+                  },
+                  {
+                    "name": "Test",
+                    "key": "dt",
+                    "disp": 7.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-07 16:46:00"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 29.8 min；测试 17.1 min（基线 4.9 min，超出 +248%）明显偏离，构建 2.8 min、构建排队 4.7 min、测试排队 4.9 min、检查 0.9 min 均达标",
+                "成因与证据：属测试阶段内部执行偏高，与资源排队无关；阶段分布显示 Build 阶段（21.9 min）为主要耗时块，与本地构建计时 2.8 min 不符，提示阶段内部存在未细分耗时；日志取证未命中异常",
+                "未见项：日志取证未命中异常，未见资源/下载/镜像类基础设施异常，无阶段重试",
+                "待补齐：未取到任务级与用例明细，测试执行偏高与 Build 阶段未细分耗时的具体任务无法定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 3570,
+          "pipelineRunId": "b5c12cea14cd4a03aa66542fcc69a541",
+          "pipelineName": "PR-pipeline_mindcluster",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 09:18:19",
+          "endTime": "2026-12-05 09:42:31",
+          "pickedBy": "未达标Top2",
+          "duration": 24.2,
+          "seg": {
+            "build": 2.68,
+            "build_pend": 0.18,
+            "dt": 15.72,
+            "dt_pend": 0.68,
+            "check": 0.98
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 15.7 min（基线 4.9 min，超出 +221%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 15.7 min（基线 4.9 min，超出 +221%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 24.2,
+              "seg": {
+                "build": 2.68,
+                "build_pend": 0.18,
+                "dt": 15.72,
+                "dt_pend": 0.68,
+                "check": 0.98
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 15.72,
+                  "base": 4.9,
+                  "soft": 9.9,
+                  "hard": 14.9
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "b5c12cea14cd4a03aa66542fcc69a541",
+              "project": "Ascend/mind-cluster",
+              "runNumber": 3570,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT",
+                  "parent": "JOB_UT",
+                  "jobId": "fb32ef868c1f4d5986eca17b19bd830d",
+                  "gitcodeCostMin": 7.1,
+                  "jobLog": {
+                    "bytes": 2106,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-05 09:35:05",
+                          "start_line": 19,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-05 09:35:06",
+                          "start_line": 21,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
+                        }
+                      ],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT__fb32ef868c1f4d5986eca17b19bd830d__s4_execute presmoke.step.log",
+                      "bytes": 157608,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [
+                        {
+                          "kind": "Error",
+                          "at": "09:35:24",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "09:35:24",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "09:35:33",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "09:35:33",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "09:35:40",
+                          "text": "Error"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "09:35:56",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        }
+                      ],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 16.2,
+                "dt": 7.2,
+                "check": 0.4,
+                "oth": 0.3,
+                "total": 24.2,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 16.2
+                  },
+                  {
+                    "name": "Test",
+                    "key": "dt",
+                    "disp": 7.2
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-07 16:46:19"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 24.2 min；测试 15.7 min（基线 4.9 min，超出 +221%）明显偏离，构建 2.7 min、构建排队 0.2 min、测试排队 0.7 min、检查 1.0 min 均达标",
+                "成因与证据：属测试阶段内部执行偏高，与资源排队无关；阶段分布显示 Build 阶段（16.2 min）为主要耗时块，与本地构建计时 2.7 min 不符；日志取证未命中异常",
+                "未见项：日志取证未命中异常，未见资源/下载/镜像类基础设施异常，无阶段重试",
+                "待补齐：未取到任务级与用例明细，测试执行偏高的内部原因无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 3574,
+          "pipelineRunId": "ee2ad6976f184050b3da2aed20fdb630",
+          "pipelineName": "PR-pipeline_mindcluster",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 14:58:50",
+          "endTime": "2026-12-05 15:17:09",
+          "pickedBy": "未达标随机",
+          "duration": 18.32,
+          "seg": {
+            "build": 4.55,
+            "build_pend": 1.2,
+            "dt": 12.05,
+            "dt_pend": 1.2,
+            "check": 0.97
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 12.1 min（基线 4.9 min，超出 +146%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 12.1 min（基线 4.9 min，超出 +146%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 18.32,
+              "seg": {
+                "build": 4.55,
+                "build_pend": 1.2,
+                "dt": 12.05,
+                "dt_pend": 1.2,
+                "check": 0.97
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 12.05,
+                  "base": 4.9,
+                  "soft": 9.9,
+                  "hard": 14.9
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "ee2ad6976f184050b3da2aed20fdb630",
+              "project": "Ascend/mind-cluster",
+              "runNumber": 3574,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT",
+                  "parent": "JOB_UT",
+                  "jobId": "ca37706a802347468fdf58fcc13fd869",
+                  "gitcodeCostMin": 12.1,
+                  "jobLog": {
+                    "bytes": 2106,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-05 15:04:37",
+                          "start_line": 19,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-05 15:04:37",
+                          "start_line": 21,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
+                        }
+                      ],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT__ca37706a802347468fdf58fcc13fd869__s4_execute presmoke.step.log",
+                      "bytes": 163120,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [
+                        {
+                          "kind": "Error",
+                          "at": "15:06:15",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:06:15",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:06:26",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:06:26",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:06:33",
+                          "text": "Error"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:06:49",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        }
+                      ],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 5.2,
+                "dt": 12.1,
+                "check": 0.4,
+                "oth": 0.5,
+                "total": 18.3,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 5.2
+                  },
+                  {
+                    "name": "Test",
+                    "key": "dt",
+                    "disp": 12.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.5
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-07 16:46:38"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 18.3 min；测试 12.1 min（基线 4.9 min，超出 +146%）轻度偏离，构建 4.6 min、构建排队 1.2 min、测试排队 1.2 min、检查 1.0 min 均达标",
+                "成因与证据：属测试阶段内部执行偏高，与资源排队无关；阶段分布显示 Test 阶段 12.1 min 为整体主要耗时；日志取证未命中异常",
+                "未见项：日志取证未命中异常，未见资源/下载/镜像类基础设施异常，无阶段重试",
+                "待补齐：未取到任务级与用例明细，测试执行偏高的内部原因无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 3571,
+          "pipelineRunId": "9acd159713784a069f4238874640eb44",
+          "pipelineName": "PR-pipeline_mindcluster",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 09:54:59",
+          "endTime": "2026-12-05 10:12:21",
+          "pickedBy": "未达标随机",
+          "duration": 17.37,
+          "seg": {
+            "build": 4.25,
+            "build_pend": 0.2,
+            "dt": 12.12,
+            "dt_pend": 1.02,
+            "check": 1.18
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 12.1 min（基线 4.9 min，超出 +147%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 12.1 min（基线 4.9 min，超出 +147%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 17.37,
+              "seg": {
+                "build": 4.25,
+                "build_pend": 0.2,
+                "dt": 12.12,
+                "dt_pend": 1.02,
+                "check": 1.18
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 12.12,
+                  "base": 4.9,
+                  "soft": 9.9,
+                  "hard": 14.9
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "9acd159713784a069f4238874640eb44",
+              "project": "Ascend/mind-cluster",
+              "runNumber": 3571,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT",
+                  "parent": "JOB_UT",
+                  "jobId": "b05d3c46eedb44efbc068fb00919c73b",
+                  "gitcodeCostMin": 12.1,
+                  "jobLog": {
+                    "bytes": 2106,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-05 09:59:56",
+                          "start_line": 19,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-05 09:59:56",
+                          "start_line": 21,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
+                        }
+                      ],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT__b05d3c46eedb44efbc068fb00919c73b__s4_execute presmoke.step.log",
+                      "bytes": 163290,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [
+                        {
+                          "kind": "Error",
+                          "at": "10:01:38",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "10:01:38",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "10:01:49",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "10:01:49",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "10:01:56",
+                          "text": "Error"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "10:02:12",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        }
+                      ],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 4.5,
+                "dt": 12.2,
+                "check": 0.4,
+                "oth": 0.3,
+                "total": 17.4,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 4.5
+                  },
+                  {
+                    "name": "Test",
+                    "key": "dt",
+                    "disp": 12.2
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-07 16:46:57"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 17.4 min；测试 12.1 min（基线 4.9 min，超出 +147%）轻度偏离，构建 4.3 min、构建排队 0.2 min、测试排队 1.0 min、检查 1.2 min 均达标",
+                "成因与证据：属测试阶段内部执行偏高，与资源排队无关；阶段分布显示 Test 阶段 12.2 min 为整体主要耗时；日志取证未命中异常",
+                "未见项：日志取证未命中异常，未见资源/下载/镜像类基础设施异常，无阶段重试",
+                "待补齐：未取到任务级与用例明细，测试执行偏高的内部原因无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 3576,
+          "pipelineRunId": "8d10bb37604243cf8368c35653782ce3",
+          "pipelineName": "PR-pipeline_mindcluster",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 15:21:19",
+          "endTime": "2026-12-05 15:45:24",
+          "pickedBy": "未达标随机",
+          "duration": 24.08,
+          "seg": {
+            "build": 2.98,
+            "build_pend": 3.55,
+            "dt": 16.22,
+            "dt_pend": 3.57,
+            "check": 1.18
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "测试",
+                null
+              ]
+            ],
+            "text": "任务执行超时：测试 16.2 min（基线 4.9 min，超出 +231%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：测试 16.2 min（基线 4.9 min，超出 +231%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 24.08,
+              "seg": {
+                "build": 2.98,
+                "build_pend": 3.55,
+                "dt": 16.22,
+                "dt_pend": 3.57,
+                "check": 1.18
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "dt",
+                  "name": "测试",
+                  "value": 16.22,
+                  "base": 4.9,
+                  "soft": 9.9,
+                  "hard": 14.9
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "8d10bb37604243cf8368c35653782ce3",
+              "project": "Ascend/mind-cluster",
+              "runNumber": 3576,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "JOB_UT"
+              ],
+              "jobs": [
+                {
+                  "jobName": "JOB_UT",
+                  "parent": "JOB_UT",
+                  "jobId": "f7c1961c1af542198d5a780bff377e0b",
+                  "gitcodeCostMin": 4.7,
+                  "jobLog": {
+                    "bytes": 2106,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-05 15:40:23",
+                          "start_line": 19,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-05 15:40:23",
+                          "start_line": 21,
+                          "start_text": "Start download repository action: download-artifact",
+                          "end_text": "Download action repository 'download-artifact@1.0.10' (SHA:)"
+                        }
+                      ],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "JOB_UT__f7c1961c1af542198d5a780bff377e0b__s4_execute presmoke.step.log",
+                      "bytes": 139316,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [
+                        {
+                          "kind": "Error",
+                          "at": "15:40:44",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:40:44",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:40:54",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:40:54",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:41:01",
+                          "text": "Error"
+                        },
+                        {
+                          "kind": "Error",
+                          "at": "15:41:17",
+                          "text": "Error from server (NotFound): error when deleting \"/opt/runner_1789460203/runner/workers/***.version/worker_dir/Ascend/mind-cluster/mind-cluster/tests/st/testca"
+                        }
+                      ],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 18.2,
+                "dt": 4.8,
+                "check": 0.7,
+                "oth": 0.3,
+                "total": 24.1,
+                "clear": true,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 18.2
+                  },
+                  {
+                    "name": "Test",
+                    "key": "dt",
+                    "disp": 4.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-07 16:47:12"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 24.1 min；测试 16.2 min（基线 4.9 min，超出 +231%）明显偏离，构建 3.0 min、构建排队 3.6 min、测试排队 3.6 min、检查 1.2 min 均达标",
+                "成因与证据：属测试阶段内部执行偏高，与资源排队无关；阶段分布显示 Build 阶段（18.2 min）为主要耗时块，与本地构建计时 3.0 min 不符；日志取证未命中异常",
+                "未见项：日志取证未命中异常，未见资源/下载/镜像类基础设施异常，无阶段重试",
+                "待补齐：未取到任务级与用例明细，测试执行偏高的内部原因无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 5,
+          "total": 5,
+          "text": "抽样调查后发现，5 条样本因「测试阶段耗时偏离基线」导致：阶段耗时 12.1 ~ 17.1 min，基线 4.9 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "12.1 ~ 17.1 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 测试 阶段耗时（12.1 ~ 17.1 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              3575,
+              3570,
+              3576,
+              3574,
+              3571
+            ],
+            "text": "五条执行型样本测试计时 12.0~17.1 min 明显/轻度偏离基线 4.9 min（超出 +146%~+248%），构建计时 2.7~4.6 min、构建排队 0.2~4.7 min、测试排队 0.7~4.9 min、检查均达标；偏离属测试阶段内部执行偏高，与资源排队无关，日志取证均未命中异常。"
+          },
+          {
+            "runs": [
+              3575,
+              3570,
+              3576
+            ],
+            "text": "三条样本阶段分布显示 Build 阶段 16.2~21.9 min 为主要耗时块，而本地构建计时仅 2.7~3.0 min，两者不一致，提示阶段内部存在未细分的耗时。"
+          }
+        ],
+        "specials": [],
+        "advice": "排查测试阶段内部执行偏高（五条样本测试计时 12.0~17.1 min、无排队叠加）的成因，补齐任务级与用例明细定位；并核查 Build 阶段相对本地构建计时偏大的未细分耗时（16.2~21.9 min）。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-05",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}

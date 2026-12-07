@@ -1,0 +1,232 @@
+{
+  "community": "openUBMC",
+  "date": "2026-12-05",
+  "repos": {
+    "401009": {
+      "community": "openUBMC",
+      "repo": "devmon",
+      "repoId": "401009",
+      "date": "2026-12-05",
+      "window": {
+        "start": "2026-11-08",
+        "end": "2026-12-05",
+        "days": 28
+      },
+      "counts": {
+        "runs": 11,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 23.45,
+          "mad": 1.4499999999999993,
+          "soft": 28.45,
+          "hard": 33.45,
+          "activeDays": 22
+        },
+        "build": {
+          "name": "构建",
+          "base": 3.2649999999999997,
+          "mad": 0.7850000000000001,
+          "soft": 8.265,
+          "hard": 13.265,
+          "activeDays": 22
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.7,
+          "mad": 0.19999999999999996,
+          "soft": 5.7,
+          "hard": 10.7,
+          "activeDays": 22
+        },
+        "dt": {
+          "name": "测试",
+          "base": 21.25,
+          "mad": 1.299999999999999,
+          "soft": 26.25,
+          "hard": 31.25,
+          "activeDays": 22
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 1.19,
+          "mad": 0.49,
+          "soft": 6.1899999999999995,
+          "hard": 11.19,
+          "activeDays": 22
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.0,
+          "mad": 0.15000000000000002,
+          "soft": 6.0,
+          "hard": 11.0,
+          "activeDays": 22
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 22
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 7.7,
+        "durationBase": 23.45,
+        "durationSoft": 28.45,
+        "durationHard": 33.45,
+        "pendP90": {
+          "build_pend": 0.5,
+          "dt_pend": 1.18
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 616,
+        "startTime": "2026-12-05 23:35:25",
+        "duration": 14.45
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 616,
+          "pipelineRunId": "073f737995af4a73b47ece975f0515d4",
+          "pipelineName": "PR-pipeline_devmon",
+          "status": "COMPLETED",
+          "startTime": "2026-12-05 23:35:25",
+          "endTime": "2026-12-05 23:49:52",
+          "pickedBy": "未达标Top2",
+          "duration": 14.45,
+          "seg": {
+            "build": 8.67,
+            "build_pend": 0.35,
+            "dt": 12.52,
+            "dt_pend": 1.03,
+            "check": 0.8
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "任务执行超时：构建 8.7 min（基线 3.3 min，超出 +166%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：构建 8.7 min（基线 3.3 min，超出 +166%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 14.45,
+              "seg": {
+                "build": 8.67,
+                "build_pend": 0.35,
+                "dt": 12.52,
+                "dt_pend": 1.03,
+                "check": 0.8
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 8.67,
+                  "base": 3.2649999999999997,
+                  "soft": 8.265,
+                  "hard": 13.265
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "073f737995af4a73b47ece975f0515d4",
+              "project": "openUBMC/devmon",
+              "runNumber": 616,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.0,
+                "dt": 0.0,
+                "check": 0.0,
+                "oth": 14.4,
+                "total": 14.4,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "CI门禁",
+                    "key": null,
+                    "disp": 14.4
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-07 16:50:43"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 14.4 min；构建 8.7 min（基线 3.3 min，超出 +166%）轻度偏离，构建排队 0.35 min、测试 12.5 min、测试排队 1.0 min、检查 0.8 min 达标",
+                "成因与证据：阶段分布将全部耗时归入「CI门禁」（14.4 min）；构建执行偏高属阶段内部任务规模所致，与资源排队无关",
+                "未见项：日志取证未命中异常，未见资源/下载/镜像类基础设施异常，无阶段重试",
+                "待补齐：未取到任务级与用例明细，构建阶段内部耗时来源无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本因「构建阶段耗时偏离基线」导致：阶段耗时 8.7 ~ 8.7 min，基线 3.3 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "8.7 ~ 8.7 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 构建 阶段耗时（8.7 ~ 8.7 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [],
+        "specials": [
+          {
+            "runNumber": 616,
+            "title": "构建阶段执行偏高（轻度偏离）",
+            "text": "执行号 616 整体执行 14.4 min；构建 8.7 min（基线 3.3 min，超出 +166%）轻度偏离，构建排队 0.35 min、测试 12.5 min、测试排队 1.0 min、检查 0.8 min 达标；阶段分布将全部耗时归入「CI门禁」（14.4 min），构建内部原因需结合任务级明细进一步拆解，日志取证未命中异常。"
+          }
+        ],
+        "advice": "补充「CI门禁」阶段的任务级明细采集，拆解构建 8.7 min（轻度偏离基线 3.3 min）的内部耗时来源；当日仓库执行时长 P90 7.7 min 在基线内，整体无异常。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-05",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}
