@@ -1,0 +1,1328 @@
+{
+  "community": "SgLang",
+  "date": "2026-12-04",
+  "repos": {
+    "406601": {
+      "community": "SgLang",
+      "repo": "sglang",
+      "repoId": "406601",
+      "date": "2026-12-04",
+      "window": {
+        "start": "2026-11-07",
+        "end": "2026-12-04",
+        "days": 28
+      },
+      "counts": {
+        "runs": 36,
+        "samples": 5
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 42.07,
+          "mad": 41.27,
+          "soft": 50.484,
+          "hard": 58.897999999999996,
+          "activeDays": 28
+        },
+        "build": {
+          "name": "构建",
+          "base": 2.3499999999999996,
+          "mad": 0.59,
+          "soft": 7.35,
+          "hard": 12.35,
+          "activeDays": 28
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.1,
+          "mad": 0.0,
+          "soft": 5.1,
+          "hard": 10.1,
+          "activeDays": 28
+        },
+        "dt": {
+          "name": "测试",
+          "base": 37.4,
+          "mad": 7.279999999999998,
+          "soft": 44.67999999999999,
+          "hard": 51.959999999999994,
+          "activeDays": 25
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 9.2,
+          "mad": 7.079999999999999,
+          "soft": 14.2,
+          "hard": 19.2,
+          "activeDays": 25
+        },
+        "check": {
+          "name": "检查",
+          "base": null,
+          "mad": null,
+          "soft": null,
+          "hard": null,
+          "activeDays": 0
+        },
+        "oth": {
+          "name": "其他",
+          "base": 11.415000000000003,
+          "mad": 11.015000000000002,
+          "soft": 16.415000000000003,
+          "hard": 21.415000000000003,
+          "activeDays": 28
+        }
+      },
+      "dayVerdict": {
+        "level": "超阈值",
+        "hits": [
+          "执行时长 P90 93.2 min 超过 60 min 硬红线",
+          "测试排队 P90 62.2 min 超过 5 min 红线"
+        ],
+        "durationP90": 93.25,
+        "durationBase": 42.07,
+        "durationSoft": 50.484,
+        "durationHard": 58.897999999999996,
+        "pendP90": {
+          "build_pend": 0.08,
+          "dt_pend": 62.23
+        },
+        "label": "执行时长 P90 93.2 min 超过 60 min 硬红线、测试排队 P90 62.2 min 超过 5 min 红线"
+      },
+      "longest": {
+        "runNumber": 195308,
+        "startTime": "2026-12-04 12:48:18",
+        "duration": 116.83
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 195308,
+          "pipelineRunId": "47264485338",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-12-04 12:48:18",
+          "endTime": "2026-12-04 14:45:08",
+          "pickedBy": "未达标Top2",
+          "duration": 116.83,
+          "seg": {
+            "build": 0.0,
+            "build_pend": 0.0,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "—",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 116.83,
+              "seg": {
+                "build": 0.0,
+                "build_pend": 0.0,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "47264485338",
+              "project": "sgl-project/sglang",
+              "runNumber": 195308,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 49.5,
+                "check": 0.2,
+                "oth": 0.6,
+                "total": 155.5,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "pr-gate-extra",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 5.3
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 12.0
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 18.3
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 13.1
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": -0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "generatedAt": "2026-12-07 10:43:55"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 116.8 min，各阶段计时（测试 49.5 min、构建 0.2 min、检查 0.2 min）与资源排队均在自身基线内，未命中红线",
+                "成因与证据：三个阶段的关键路径未能覆盖全部执行时长，任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，属「指标外型」；日志取证未命中异常",
+                "未见项：未见资源排队、阶段重试与下载/镜像类非业务耗时",
+                "待补齐：未取到任务级明细，叠加耗时的具体任务无法定位"
+              ],
+              "confidence": "低"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 195465,
+          "pipelineRunId": "47281693692",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-12-04 14:29:58",
+          "endTime": "2026-12-04 16:20:56",
+          "pickedBy": "未达标Top2",
+          "duration": 110.97,
+          "seg": {
+            "build": 5.68,
+            "build_pend": 0.05,
+            "dt": 28.68,
+            "dt_pend": 90.32,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 90.3 min（超 5 min 红线 85.3 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 90.3 min（超 5 min 红线 85.3 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 110.97,
+              "seg": {
+                "build": 5.68,
+                "build_pend": 0.05,
+                "dt": 28.68,
+                "dt_pend": 90.32,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 90.32
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "47281693692",
+              "project": "sgl-project/sglang",
+              "runNumber": 195465,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "multimodal-gen-test-4-npu-a3 (0)",
+                "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (1)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "multimodal-gen-test-4-npu-a3 (0)",
+                  "parent": "multimodal-gen-test-4-npu-a3 (0)",
+                  "jobId": "144871566396",
+                  "gitcodeCostMin": 28.7,
+                  "jobLog": {
+                    "bytes": 2333258,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (1)",
+                  "parent": "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (1)",
+                  "jobId": "144869496810",
+                  "gitcodeCostMin": 27.2,
+                  "jobLog": {
+                    "bytes": 2464503,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 324.9,
+                "check": 0.2,
+                "oth": 0.5,
+                "total": 111.6,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "pr-gate-extra",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 5.7
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 0.9
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 9.3
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 18.4
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 21.0
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 27.2
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 19.3
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3 (0)",
+                    "key": "dt",
+                    "disp": 13.8
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (0)",
+                    "key": "dt",
+                    "disp": 28.7
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3 (1)",
+                    "key": "dt",
+                    "disp": 21.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3 (1)",
+                    "key": "dt",
+                    "disp": 17.9
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 24.7
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 15.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 83.8
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 18.2
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": -0.0
+                  }
+                ]
+              },
+              "runRetry": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次）",
+              "selectedSource": "gitcode-stage-fallback",
+              "scope": {
+                "pytestBatches": [
+                  {
+                    "passed": 4,
+                    "sec": 1389.55,
+                    "hms": "0:23:09"
+                  }
+                ]
+              },
+              "business": "用例范围：实测 pytest 批次 1 个（0:23:09 通过 4 条）。",
+              "conclusion": {
+                "code": "run_retry",
+                "text": "GitHub run_attempt=2（该 workflow 被 Re-run，全部 job 重跑过一次），属非业务耗时；用例范围：实测 pytest 批次 1 个（0:23:09 通过 4 条）。",
+                "needAi": false
+              },
+              "generatedAt": "2026-12-07 10:44:26"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 195296,
+          "pipelineRunId": "47263799038",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-12-04 12:04:19",
+          "endTime": "2026-12-04 13:00:31",
+          "pickedBy": "未达标随机",
+          "duration": 56.2,
+          "seg": {
+            "build": 3.88,
+            "build_pend": 0.05,
+            "dt": 14.25,
+            "dt_pend": 44.4,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "测试排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：测试排队 44.4 min（超 5 min 红线 39.4 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：测试排队 44.4 min（超 5 min 红线 39.4 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 56.2,
+              "seg": {
+                "build": 3.88,
+                "build_pend": 0.05,
+                "dt": 14.25,
+                "dt_pend": 44.4,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 44.4
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "47263799038",
+              "project": "sgl-project/sglang",
+              "runNumber": 195296,
+              "deviatingStages": [
+                "测试"
+              ],
+              "selected": [
+                "extra-b-test-4-npu-a3 / extra-b-test-4-npu-a3 (0)",
+                "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (0)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "extra-b-test-4-npu-a3 / extra-b-test-4-npu-a3 (0)",
+                  "parent": "extra-b-test-4-npu-a3 / extra-b-test-4-npu-a3 (0)",
+                  "jobId": "144810021595",
+                  "gitcodeCostMin": 14.2,
+                  "jobLog": {
+                    "bytes": 2963932,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (0)",
+                  "parent": "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (0)",
+                  "jobId": "144810021766",
+                  "gitcodeCostMin": 11.4,
+                  "jobLog": {
+                    "bytes": 1975479,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 47.8,
+                "check": 0.2,
+                "oth": 0.6,
+                "total": 56.2,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "pr-gate-extra",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 0.9
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 3.9
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 12.0
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 19.5
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 11.4
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": -0.0
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-07 10:45:08"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 195608,
+          "pipelineRunId": "47294781458",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-12-04 16:07:19",
+          "endTime": "2026-12-04 17:24:05",
+          "pickedBy": "未达标随机",
+          "duration": 76.77,
+          "seg": {
+            "build": 8.15,
+            "build_pend": 62.42,
+            "dt": 16.35,
+            "dt_pend": 62.23,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "②",
+            "name": "混合型",
+            "flags": [
+              "排队超红线",
+              "阶段偏离基线",
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "构建排队",
+                "排队"
+              ],
+              [
+                "测试排队",
+                "排队"
+              ],
+              [
+                "构建",
+                null
+              ]
+            ],
+            "text": "排队超时：构建排队 62.4 min（超 5 min 红线 57.4 min）、测试排队 62.2 min（超 5 min 红线 57.2 min）；任务执行超时：构建 8.2 min（基线 2.3 min，超出 +247%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "排队超时：构建排队 62.4 min（超 5 min 红线 57.4 min）、测试排队 62.2 min（超 5 min 红线 57.2 min）",
+              "任务执行超时：构建 8.2 min（基线 2.3 min，超出 +247%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 76.77,
+              "seg": {
+                "build": 8.15,
+                "build_pend": 62.42,
+                "dt": 16.35,
+                "dt_pend": 62.23,
+                "check": 0.0
+              },
+              "pend_bad": [
+                {
+                  "key": "build_pend",
+                  "name": "构建排队",
+                  "value": 62.42
+                },
+                {
+                  "key": "dt_pend",
+                  "name": "测试排队",
+                  "value": 62.23
+                }
+              ],
+              "stage_bad": [
+                {
+                  "key": "build",
+                  "name": "构建",
+                  "value": 8.15,
+                  "base": 2.3499999999999996,
+                  "soft": 7.35,
+                  "hard": 12.35
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "47294781458",
+              "project": "sgl-project/sglang",
+              "runNumber": 195608,
+              "deviatingStages": [
+                "构建",
+                "测试"
+              ],
+              "selected": [
+                "sgl-router-build-aarch64 / Restore sgl-router",
+                "extra-b-test-4-npu-a3 / extra-b-test-4-npu-a3 (0)",
+                "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (0)"
+              ],
+              "jobs": [
+                {
+                  "jobName": "sgl-router-build-aarch64 / Restore sgl-router",
+                  "parent": "sgl-router-build-aarch64 / Restore sgl-router",
+                  "jobId": "144911767304",
+                  "gitcodeCostMin": 0.2,
+                  "jobLog": {
+                    "bytes": 30989,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "extra-b-test-4-npu-a3 / extra-b-test-4-npu-a3 (0)",
+                  "parent": "extra-b-test-4-npu-a3 / extra-b-test-4-npu-a3 (0)",
+                  "jobId": "144912157946",
+                  "gitcodeCostMin": 16.4,
+                  "jobLog": {
+                    "bytes": 2918309,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (0)",
+                  "parent": "extra-b-test-2-npu-a3 / extra-b-test-2-npu-a3 (0)",
+                  "jobId": "144912157958",
+                  "gitcodeCostMin": 12.8,
+                  "jobLog": {
+                    "bytes": 1973515,
+                    "infra": {
+                      "phases": [],
+                      "pending": 0,
+                      "applyCount": 0
+                    }
+                  },
+                  "steps": [],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 45.9,
+                "check": 0.3,
+                "oth": 0.6,
+                "total": 76.8,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "pr-gate-extra",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 5.6
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 0.7
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 9.7
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 13.4
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 16.4
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.3
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": -0.0
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-07 10:45:57"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 76.8 min；构建 8.2 min（基线 2.3 min，超出 +247%）轻度偏离，构建排队 62.4 min、测试排队 62.2 min 明显偏离（均超 5 min 红线），测试 16.4 min 达标",
+                "成因与证据：构建排队与测试排队合计构成整体执行的主要等待；构建执行偏高的内部原因需结合日志进一步拆解，日志取证未命中异常",
+                "未见项：未见资源/下载/镜像类基础设施异常，未见阶段重试",
+                "待补齐：未取到构建任务级明细，构建阶段内部耗时来源无法定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "runNumber": 195380,
+          "pipelineRunId": "47272336393",
+          "pipelineName": "PR Test (NPU)",
+          "status": "COMPLETED",
+          "startTime": "2026-12-04 13:14:02",
+          "endTime": "2026-12-04 14:46:24",
+          "pickedBy": "未达标随机",
+          "duration": 92.37,
+          "seg": {
+            "build": 0.0,
+            "build_pend": 0.0,
+            "dt": 0.0,
+            "dt_pend": 0.0,
+            "check": 0.0
+          },
+          "jobs": [],
+          "cls": {
+            "code": "⑤",
+            "name": "指标外型",
+            "short": "未纳入指标的其他任务",
+            "needAi": true,
+            "flags": [
+              "执行时长明显偏离",
+              "执行时长超阈值"
+            ],
+            "bottleneck": [
+              [
+                "—",
+                null
+              ]
+            ],
+            "text": "各阶段耗时与资源排队均在自身基线内，但三个阶段的关键路径未能覆盖全部执行时长。任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成。结论：属「指标外型」，建议结合日志进一步拆解。",
+            "ctx": {
+              "dur": 92.37,
+              "seg": {
+                "build": 0.0,
+                "build_pend": 0.0,
+                "dt": 0.0,
+                "dt_pend": 0.0,
+                "check": 0.0
+              },
+              "pend_bad": [],
+              "stage_bad": [],
+              "gaps": []
+            },
+            "logRca": {
+              "runId": "47272336393",
+              "project": "sgl-project/sglang",
+              "runNumber": 195380,
+              "deviatingStages": [],
+              "selected": [],
+              "jobs": [],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 0.2,
+                "dt": 45.9,
+                "check": 0.2,
+                "oth": 0.7,
+                "total": 92.4,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "set-image-config",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "check-changes",
+                    "key": "check",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-a-test-npu-cov",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "pr-gate",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "pr-gate-extra",
+                    "key": null,
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "Recommend tests from coverage",
+                    "key": "dt",
+                    "disp": 0.8
+                  },
+                  {
+                    "name": "extra-a-test-npu",
+                    "key": "dt",
+                    "disp": 5.8
+                  },
+                  {
+                    "name": "sgl-router-build-aarch64",
+                    "key": "build",
+                    "disp": 0.2
+                  },
+                  {
+                    "name": "extra-b-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 14.5
+                  },
+                  {
+                    "name": "extra-b-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 15.3
+                  },
+                  {
+                    "name": "extra-b-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 9.4
+                  },
+                  {
+                    "name": "extra-b-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "extra-b-test-8-npu-a3",
+                    "key": "dt",
+                    "disp": -0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-4-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-perf-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "multimodal-gen-test-1-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-perf-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-2-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "extra-c-acc-test-16-npu-a3",
+                    "key": "dt",
+                    "disp": 0.0
+                  },
+                  {
+                    "name": "Analyze failure report",
+                    "key": null,
+                    "disp": 0.4
+                  },
+                  {
+                    "name": "pr-test-npu-finish",
+                    "key": "dt",
+                    "disp": 0.1
+                  },
+                  {
+                    "name": "setup-covstub",
+                    "key": null,
+                    "disp": -0.0
+                  }
+                ]
+              },
+              "runRetry": null,
+              "generatedAt": "2026-12-07 10:46:00"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 92.4 min，各阶段计时（测试 45.9 min、构建 0.2 min、检查 0.2 min）与资源排队均在自身基线内，未命中红线",
+                "成因与证据：三个阶段的关键路径未能覆盖全部执行时长，任务时间轴显示各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，属「指标外型」；日志取证未命中异常",
+                "未见项：未见资源排队、阶段重试与下载/镜像类非业务耗时",
+                "待补齐：未取到任务级明细，叠加耗时的具体任务无法定位"
+              ],
+              "confidence": "低"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "①",
+          "name": "资源排队型",
+          "count": 2,
+          "total": 5,
+          "text": "抽样调查后发现，2 条样本全部因「资源排队超时」导致：测试排队 44.4 ~ 90.3 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+          "range": "44.4 ~ 90.3 min"
+        },
+        "specials": [
+          {
+            "code": "⑤",
+            "name": "指标外型",
+            "runNumber": 195308,
+            "text": "属指标外型：任务时间轴各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，需结合日志拆解"
+          },
+          {
+            "code": "②",
+            "name": "混合型",
+            "runNumber": 195608,
+            "text": "属混合型：排队超线且 构建 同时偏离基线"
+          },
+          {
+            "code": "⑤",
+            "name": "指标外型",
+            "runNumber": 195380,
+            "text": "属指标外型：任务时间轴各时段均有任务在跑，耗时由阶段内并行任务及未纳入指标的其他任务叠加造成，需结合日志拆解"
+          }
+        ],
+        "advice": [
+          "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+          "② 再复核排队是否长期存在，避免演变为常态瓶颈。",
+          "③ 另有 3 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              195308,
+              195380
+            ],
+            "text": "两条指标外型样本（整体执行 116.8 / 92.4 min）各阶段计时与资源排队均在自身基线内，关键路径未能覆盖全部执行时长，耗时由阶段内并行任务与未纳入指标的其他任务叠加造成；日志取证均未命中异常。"
+          },
+          {
+            "runs": [
+              195465,
+              195296,
+              195608
+            ],
+            "text": "三条样本测试排队均明显偏离（90.3 / 44.4 / 62.2 min，超 5 min 红线），测试资源等待是当日执行时长抬升的主要来源；其中一条叠加构建排队偏高。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 195608,
+            "title": "构建执行轻度偏离、构建与测试排队双高",
+            "text": "整体执行 76.8 min；构建 8.2 min 轻度偏离（基线 2.3 min，超出 +247%），构建排队 62.4 min、测试排队 62.2 min 均明显偏离（超 5 min 红线），测试 16.4 min 达标；两类排队为主要等待来源，构建执行偏高的内部原因需结合日志进一步拆解，日志取证未命中异常。"
+          }
+        ],
+        "advice": "扩容与调度：针对测试排队明显偏高（当日 P90 62.2 min，远超 5 min 红线），建议核查该仓测试资源池容量与队列调度，减少测试任务入队等待；采集补齐：为「指标外型」样本补充阶段内并行任务与未纳入三项指标的耗时明细，以定位叠加耗时的具体来源。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-04",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}
