@@ -1,0 +1,2241 @@
+{
+  "community": "MindIE",
+  "date": "2026-12-07",
+  "repos": {
+    "401250": {
+      "community": "MindIE",
+      "repo": "MindIE-SD",
+      "repoId": "401250",
+      "date": "2026-12-07",
+      "window": {
+        "start": "2026-11-10",
+        "end": "2026-12-07",
+        "days": 28
+      },
+      "counts": {
+        "runs": 11,
+        "samples": 1
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 24.585,
+          "mad": 4.085000000000001,
+          "soft": 29.585,
+          "hard": 34.585,
+          "activeDays": 24
+        },
+        "build": {
+          "name": "构建",
+          "base": 11.135,
+          "mad": 0.835,
+          "soft": 16.134999999999998,
+          "hard": 21.134999999999998,
+          "activeDays": 24
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 3.8499999999999996,
+          "mad": 0.6499999999999995,
+          "soft": 8.85,
+          "hard": 13.85,
+          "activeDays": 24
+        },
+        "dt": {
+          "name": "测试",
+          "base": 18.85,
+          "mad": 1.700000000000001,
+          "soft": 23.85,
+          "hard": 28.85,
+          "activeDays": 24
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 0.7,
+          "mad": 0.49999999999999994,
+          "soft": 5.7,
+          "hard": 10.7,
+          "activeDays": 24
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.275,
+          "mad": 0.2849999999999999,
+          "soft": 6.275,
+          "hard": 11.275,
+          "activeDays": 24
+        },
+        "oth": {
+          "name": "其他",
+          "base": 0.0,
+          "mad": 0.0,
+          "soft": 5.0,
+          "hard": 10.0,
+          "activeDays": 24
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 27.72,
+        "durationBase": 24.585,
+        "durationSoft": 29.585,
+        "durationHard": 34.585,
+        "pendP90": {
+          "build_pend": 3.7,
+          "dt_pend": 3.05
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 1145,
+        "startTime": "2026-12-07 15:26:45",
+        "duration": 29.53
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1145,
+          "pipelineRunId": "f8e15226ae754bb18663e9286dd1b880",
+          "pipelineName": "PR-pipeline_mindie-sd",
+          "status": "COMPLETED",
+          "startTime": "2026-12-07 15:26:45",
+          "endTime": "2026-12-07 15:56:17",
+          "pickedBy": "未达标Top2",
+          "duration": 29.53,
+          "seg": {
+            "build": 0.37,
+            "build_pend": 3.07,
+            "dt": 17.77,
+            "dt_pend": 3.05,
+            "check": 6.78
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "任务执行超时：检查 6.8 min（基线 1.3 min，超出 +432%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：检查 6.8 min（基线 1.3 min，超出 +432%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 29.53,
+              "seg": {
+                "build": 0.37,
+                "build_pend": 3.07,
+                "dt": 17.77,
+                "dt_pend": 3.05,
+                "check": 6.78
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "check",
+                  "name": "检查",
+                  "value": 6.78,
+                  "base": 1.275,
+                  "soft": 6.275,
+                  "hard": 11.275
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "f8e15226ae754bb18663e9286dd1b880",
+              "project": "Ascend/MindIE-SD",
+              "runNumber": 1145,
+              "deviatingStages": [
+                "检查"
+              ],
+              "selected": [
+                "sca-pr",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "sca-pr",
+                  "parent": "sca-pr",
+                  "jobId": "b5b38f2ca02c41be8e8f09e445cf4945",
+                  "gitcodeCostMin": 6.8,
+                  "jobLog": {
+                    "bytes": 4207,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 20.5,
+                          "human": "20s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:26:46",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:l",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: db1eaeebcf944c6985c4b3e0f1f8b841, builtin_id: ae9def1e160a4255b4425d3",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:latest"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 2.3,
+                          "human": "2s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:27:07",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: db1eaeebcf944c6985c4b3e0f1f8b841, builtin_id: ae9def1e160a4255b4425d3",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, runner_set_name: x86-cpu-4, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 15:27:10",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "sca-pr__b5b38f2ca02c41be8e8f09e445cf4945__s1_checkout.step.log",
+                      "bytes": 8054,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:27:12",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:27:12",
+                          "start_line": 40,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "sca-pr__b5b38f2ca02c41be8e8f09e445cf4945__s2_Run SCA PR scan.step.log",
+                      "bytes": 17986,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "9f1f23a1c80c45d0a1bb2aac03d0273e",
+                  "gitcodeCostMin": 1.0,
+                  "jobLog": {
+                    "bytes": 4445,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 20.5,
+                          "human": "20s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:26:46",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:l",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: b5d35a646273462b82cd8951ec23d05d, builtin_id: ae9def1e160a4255b4425d3",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:latest"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 1.2,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:27:07",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: b5d35a646273462b82cd8951ec23d05d, builtin_id: ae9def1e160a4255b4425d3",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, runner_set_name: x86-cpu-4, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 15:27:09",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-07 15:27:09",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "12-07 15:27:09",
+                          "start_line": 32,
+                          "start_text": "Start download repository action: openlibing-pre-commit-action",
+                          "end_text": "Download action repository 'openlibing-pre-commit-action@1.0.32' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__9f1f23a1c80c45d0a1bb2aac03d0273e__s1_checkout.step.log",
+                      "bytes": 7395,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 1.4,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:27:15",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:27:16",
+                          "start_line": 36,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__9f1f23a1c80c45d0a1bb2aac03d0273e__s3_pre-commit.step.log",
+                      "bytes": 16928,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 20.8,
+                "dt": 0.0,
+                "check": 7.2,
+                "oth": 1.5,
+                "total": 29.5,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 7.2
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 20.8
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 1.5
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-08 03:23:19"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 29.5 min；检查 6.8 min（基线 1.3 min，超出 +432%）轻度偏离，构建 0.37 min、构建排队 3.07 min、测试 17.77 min、测试排队 3.05 min 均达标",
+                "成因与证据：检查阶段显示 7.2 min（CodeCheck）为偏离项，属检查阶段内部执行偏高，与资源排队无关；阶段分布显示 Build 阶段（20.8 min）为整体主要耗时块，与本地构建计时 0.37 min 不一致，提示阶段内部存在未细分耗时；日志取证未命中异常",
+                "未见项：未见资源排队、阶段重试与下载/镜像类非业务耗时",
+                "待补齐：未取到检查阶段的任务级与用例明细，检查耗时来源与 Build 阶段未细分耗时的具体任务无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 1,
+          "total": 1,
+          "text": "抽样调查后发现，1 条样本因「检查阶段耗时偏离基线」导致：阶段耗时 6.8 ~ 6.8 min，基线 1.3 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "6.8 ~ 6.8 min"
+        },
+        "specials": [],
+        "advice": [
+          "① 优先核查 检查 阶段耗时（6.8 ~ 6.8 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [],
+        "specials": [
+          {
+            "runNumber": 1145,
+            "title": "检查阶段执行轻度偏离，Build 阶段存在未细分耗时",
+            "text": "执行号 1145 整体执行 29.5 min；检查 6.8 min（基线 1.3 min，超出 +432%）轻度偏离，构建 0.37 min、构建排队 3.07 min、测试 17.77 min、测试排队 3.05 min 达标；属检查阶段内部执行偏高，与资源排队无关；阶段分布显示 Build 阶段（20.8 min）为整体主要耗时块，与本地构建计时 0.37 min 不一致，提示阶段内部存在未细分耗时；日志取证未命中异常。"
+          }
+        ],
+        "advice": "补充检查（CodeCheck）阶段的任务级与用例明细采集，定位检查耗时来源；核查 Build 阶段显示 20.8 min 与本地构建计时 0.37 min 之间差异所对应的阶段内部未细分耗时，补齐任务级明细以定位耗时构成。"
+      }
+    },
+    "405549": {
+      "community": "MindIE",
+      "repo": "MindIE-Motor",
+      "repoId": "405549",
+      "date": "2026-12-07",
+      "window": {
+        "start": "2026-11-10",
+        "end": "2026-12-07",
+        "days": 28
+      },
+      "counts": {
+        "runs": 44,
+        "samples": 4
+      },
+      "baseline": {
+        "duration": {
+          "name": "执行时长",
+          "base": 6.73,
+          "mad": 1.1999999999999993,
+          "soft": 11.73,
+          "hard": 16.73,
+          "activeDays": 27
+        },
+        "build": {
+          "name": "构建",
+          "base": 0.95,
+          "mad": 0.135,
+          "soft": 5.95,
+          "hard": 10.95,
+          "activeDays": 4
+        },
+        "build_pend": {
+          "name": "构建排队",
+          "base": 0.62,
+          "mad": 0.33499999999999996,
+          "soft": 5.62,
+          "hard": 10.62,
+          "activeDays": 4
+        },
+        "dt": {
+          "name": "测试",
+          "base": 1.95,
+          "mad": 0.31000000000000005,
+          "soft": 6.95,
+          "hard": 11.95,
+          "activeDays": 26
+        },
+        "dt_pend": {
+          "name": "测试排队",
+          "base": 2.275,
+          "mad": 0.7349999999999999,
+          "soft": 7.275,
+          "hard": 12.275,
+          "activeDays": 26
+        },
+        "check": {
+          "name": "检查",
+          "base": 1.43,
+          "mad": 0.3599999999999999,
+          "soft": 6.43,
+          "hard": 11.43,
+          "activeDays": 27
+        },
+        "oth": {
+          "name": "其他",
+          "base": 1.1000000000000003,
+          "mad": 0.5000000000000007,
+          "soft": 6.1000000000000005,
+          "hard": 11.1,
+          "activeDays": 27
+        }
+      },
+      "dayVerdict": {
+        "level": "正常",
+        "hits": [],
+        "durationP90": 8.77,
+        "durationBase": 6.73,
+        "durationSoft": 11.73,
+        "durationHard": 16.73,
+        "pendP90": {
+          "build_pend": 1.2,
+          "dt_pend": 2.7
+        },
+        "label": "各项指标均在基线/红线内，未命中异常"
+      },
+      "longest": {
+        "runNumber": 1885,
+        "startTime": "2026-12-07 15:19:09",
+        "duration": 17.77
+      },
+      "sampling": {
+        "topN": 2,
+        "extraN": 3,
+        "maxSamples": 5,
+        "uncoveredShare": 0.1
+      },
+      "samples": [
+        {
+          "seq": 1,
+          "runNumber": 1885,
+          "pipelineRunId": "a623724488e34a249508dfdee46b807a",
+          "pipelineName": "PR-pipeline_mindie-motor",
+          "status": "COMPLETED",
+          "startTime": "2026-12-07 15:19:09",
+          "endTime": "2026-12-07 15:36:55",
+          "pickedBy": "未达标Top2",
+          "duration": 17.77,
+          "seg": {
+            "build": 0.95,
+            "build_pend": 0.18,
+            "dt": 1.85,
+            "dt_pend": 0.22,
+            "check": 14.78
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线",
+              "执行时长明显偏离"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "任务执行超时：检查 14.8 min（基线 1.4 min，超出 +934%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：检查 14.8 min（基线 1.4 min，超出 +934%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 17.77,
+              "seg": {
+                "build": 0.95,
+                "build_pend": 0.18,
+                "dt": 1.85,
+                "dt_pend": 0.22,
+                "check": 14.78
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "check",
+                  "name": "检查",
+                  "value": 14.78,
+                  "base": 1.43,
+                  "soft": 6.43,
+                  "hard": 11.43
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "a623724488e34a249508dfdee46b807a",
+              "project": "Ascend/MindIE-Motor",
+              "runNumber": 1885,
+              "deviatingStages": [
+                "检查"
+              ],
+              "selected": [
+                "sca-pr",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "sca-pr",
+                  "parent": "sca-pr",
+                  "jobId": "bdf81d79d972424f82efdba14c395cb5",
+                  "gitcodeCostMin": 14.8,
+                  "jobLog": {
+                    "bytes": 4219,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:10",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:l",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 86e8b8193f3b4b60afbb21dea02f505a, builtin_id: 6e481df5827a48aba717646",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:latest"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.9,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:21",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 86e8b8193f3b4b60afbb21dea02f505a, builtin_id: 6e481df5827a48aba717646",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, runner_set_name: x86-cpu-4, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 15:19:23",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "sca-pr__bdf81d79d972424f82efdba14c395cb5__s1_checkout.step.log",
+                      "bytes": 8093,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 0.3,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:24",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:25",
+                          "start_line": 40,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "sca-pr__bdf81d79d972424f82efdba14c395cb5__s2_Run SCA PR scan.step.log",
+                      "bytes": 37777,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "91945e0af5af428fba690c116603af8e",
+                  "gitcodeCostMin": 1.8,
+                  "jobLog": {
+                    "bytes": 4538,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:10",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:l",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: be7dd97ba5b244cd9c763bc9bf29f114, builtin_id: 6e481df5827a48aba717646",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:latest"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 1.0,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:21",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: be7dd97ba5b244cd9c763bc9bf29f114, builtin_id: 6e481df5827a48aba717646",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, runner_set_name: x86-cpu-4, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 15:19:23",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-07 15:19:23",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "12-07 15:19:24",
+                          "start_line": 33,
+                          "start_text": "Start download repository action: openlibing-pre-commit-action",
+                          "end_text": "Download action repository 'openlibing-pre-commit-action@1.0.32' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__91945e0af5af428fba690c116603af8e__s1_checkout.step.log",
+                      "bytes": 7413,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 1.1,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:25",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:27",
+                          "start_line": 36,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__91945e0af5af428fba690c116603af8e__s4_pre-commit.step.log",
+                      "bytes": 17467,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.1,
+                "dt": 0.0,
+                "check": 15.0,
+                "oth": 0.7,
+                "total": 17.8,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 15.0
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 2.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.7
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-08 03:23:28"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 17.8 min；检查 14.8 min（基线 1.4 min，超出 +934%）明显偏离，构建 0.95 min、构建排队 0.18 min、测试 1.85 min、测试排队 0.22 min 均达标",
+                "成因与证据：检查阶段显示 15.0 min（CodeCheck）为整体主要耗时块，属检查阶段内部执行偏高，与资源排队无关；日志取证未命中异常",
+                "未见项：未见资源排队、阶段重试与下载/镜像类非业务耗时",
+                "待补齐：未取到检查阶段的任务级与用例明细，检查耗时来源无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "runNumber": 1884,
+          "pipelineRunId": "1204cbb72b9f46b09bf49996168cb6b8",
+          "pipelineName": "PR-pipeline_mindie-motor",
+          "status": "COMPLETED",
+          "startTime": "2026-12-07 15:19:05",
+          "endTime": "2026-12-07 15:30:59",
+          "pickedBy": "未达标Top2",
+          "duration": 11.9,
+          "seg": {
+            "build": 0.92,
+            "build_pend": 1.2,
+            "dt": 1.92,
+            "dt_pend": 0.22,
+            "check": 9.03
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "任务执行超时：检查 9.0 min（基线 1.4 min，超出 +531%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：检查 9.0 min（基线 1.4 min，超出 +531%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 11.9,
+              "seg": {
+                "build": 0.92,
+                "build_pend": 1.2,
+                "dt": 1.92,
+                "dt_pend": 0.22,
+                "check": 9.03
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "check",
+                  "name": "检查",
+                  "value": 9.03,
+                  "base": 1.43,
+                  "soft": 6.43,
+                  "hard": 11.43
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "1204cbb72b9f46b09bf49996168cb6b8",
+              "project": "Ascend/MindIE-Motor",
+              "runNumber": 1884,
+              "deviatingStages": [
+                "检查"
+              ],
+              "selected": [
+                "sca-pr",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "sca-pr",
+                  "parent": "sca-pr",
+                  "jobId": "d3c7cf21284d4e19a377cb8958014f32",
+                  "gitcodeCostMin": 9.0,
+                  "jobLog": {
+                    "bytes": 4219,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 20.5,
+                          "human": "20s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:06",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:l",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 9b108c00afc449608d8f5dc5f3b41da2, builtin_id: 0c357b68667e4e55b37a369",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:latest"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 1.7,
+                          "human": "2s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:26",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 9b108c00afc449608d8f5dc5f3b41da2, builtin_id: 0c357b68667e4e55b37a369",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, runner_set_name: x86-cpu-4, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 15:19:29",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "sca-pr__d3c7cf21284d4e19a377cb8958014f32__s1_checkout.step.log",
+                      "bytes": 8093,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:31",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:31",
+                          "start_line": 40,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "sca-pr__d3c7cf21284d4e19a377cb8958014f32__s2_Run SCA PR scan.step.log",
+                      "bytes": 23463,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "492ae6f7f8504d27bf44973fe5ff770b",
+                  "gitcodeCostMin": 1.9,
+                  "jobLog": {
+                    "bytes": 4538,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:06",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:l",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 795cc3877b92404d9cfdbfb747e516fd, builtin_id: 0c357b68667e4e55b37a369",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:latest"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 1.5,
+                          "human": "2s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:16",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 795cc3877b92404d9cfdbfb747e516fd, builtin_id: 0c357b68667e4e55b37a369",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, runner_set_name: x86-cpu-4, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 15:19:19",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-07 15:19:19",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "12-07 15:19:20",
+                          "start_line": 33,
+                          "start_text": "Start download repository action: openlibing-pre-commit-action",
+                          "end_text": "Download action repository 'openlibing-pre-commit-action@1.0.32' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__492ae6f7f8504d27bf44973fe5ff770b__s1_checkout.step.log",
+                      "bytes": 7413,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 5.5,
+                          "human": "6s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:21",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:19:27",
+                          "start_line": 36,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__492ae6f7f8504d27bf44973fe5ff770b__s4_pre-commit.step.log",
+                      "bytes": 17500,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.1,
+                "dt": 0.0,
+                "check": 9.4,
+                "oth": 0.3,
+                "total": 11.9,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 9.4
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 2.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-08 03:23:35"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 11.9 min；检查 9.0 min（基线 1.4 min，超出 +531%）轻度偏离，构建 0.92 min、构建排队 1.2 min、测试 1.92 min、测试排队 0.22 min 均达标",
+                "成因与证据：检查阶段显示 9.4 min（CodeCheck）为整体主要耗时块，属检查阶段内部执行偏高，与资源排队无关；日志取证未命中异常",
+                "未见项：未见资源排队、阶段重试与下载/镜像类非业务耗时",
+                "待补齐：未取到检查阶段的任务级与用例明细，检查耗时来源无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "runNumber": 1889,
+          "pipelineRunId": "35ea46152ce64fa99949802ec2cf8cd8",
+          "pipelineName": "PR-pipeline_mindie-motor",
+          "status": "COMPLETED",
+          "startTime": "2026-12-07 15:44:22",
+          "endTime": "2026-12-07 15:54:32",
+          "pickedBy": "未达标随机",
+          "duration": 10.17,
+          "seg": {
+            "build": 0.98,
+            "build_pend": 0.2,
+            "dt": 2.03,
+            "dt_pend": 0.23,
+            "check": 7.35
+          },
+          "jobs": [],
+          "cls": {
+            "code": "③",
+            "name": "执行型",
+            "flags": [
+              "阶段偏离基线"
+            ],
+            "bottleneck": [
+              [
+                "检查",
+                null
+              ]
+            ],
+            "text": "任务执行超时：检查 7.3 min（基线 1.4 min，超出 +414%），与资源排队无关，需结合日志分析该阶段内部原因（AI）。",
+            "points": [
+              "任务执行超时：检查 7.3 min（基线 1.4 min，超出 +414%），与资源排队无关，需结合日志分析该阶段内部原因（AI）"
+            ],
+            "needAi": true,
+            "ctx": {
+              "dur": 10.17,
+              "seg": {
+                "build": 0.98,
+                "build_pend": 0.2,
+                "dt": 2.03,
+                "dt_pend": 0.23,
+                "check": 7.35
+              },
+              "pend_bad": [],
+              "stage_bad": [
+                {
+                  "key": "check",
+                  "name": "检查",
+                  "value": 7.35,
+                  "base": 1.43,
+                  "soft": 6.43,
+                  "hard": 11.43
+                }
+              ]
+            },
+            "logRca": {
+              "runId": "35ea46152ce64fa99949802ec2cf8cd8",
+              "project": "Ascend/MindIE-Motor",
+              "runNumber": 1889,
+              "deviatingStages": [
+                "检查"
+              ],
+              "selected": [
+                "sca-pr",
+                "pre-commit"
+              ],
+              "jobs": [
+                {
+                  "jobName": "sca-pr",
+                  "parent": "sca-pr",
+                  "jobId": "62d3f3aea31940c7a753f730c02e9489",
+                  "gitcodeCostMin": 7.3,
+                  "jobLog": {
+                    "bytes": 4219,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:44:23",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:l",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: dcb717e9ba334f95b171d96cfe9cd035, builtin_id: 435d52aae6754188b776a7a",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:latest"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.6,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:44:33",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: dcb717e9ba334f95b171d96cfe9cd035, builtin_id: 435d52aae6754188b776a7a",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, runner_set_name: x86-cpu-4, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 15:44:35",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "sca-pr__62d3f3aea31940c7a753f730c02e9489__s1_checkout.step.log",
+                      "bytes": 8093,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 1.1,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:44:37",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:44:38",
+                          "start_line": 40,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "sca-pr__62d3f3aea31940c7a753f730c02e9489__s2_Run SCA PR scan.step.log",
+                      "bytes": 19254,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "pre-commit",
+                  "parent": "pre-commit",
+                  "jobId": "fd6c84d1281f4d9d8d4db583d0afc5c0",
+                  "gitcodeCostMin": 1.5,
+                  "jobLog": {
+                    "bytes": 4538,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:44:23",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, image: swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:l",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: ee54b527c9fd453f9a05fe888f6b4463, builtin_id: 435d52aae6754188b776a7a",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/atlas-ci/common:latest"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 2.3,
+                          "human": "2s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:44:33",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: ee54b527c9fd453f9a05fe888f6b4463, builtin_id: 435d52aae6754188b776a7a",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 4cbd4b7de7b84cef851f890ded3cc461, runner_set_name: x86-cpu-4, runner_group_id: 79f1d51911"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 15:44:37",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-07 15:44:37",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 3,
+                          "start": "12-07 15:44:37",
+                          "start_line": 33,
+                          "start_text": "Start download repository action: openlibing-pre-commit-action",
+                          "end_text": "Download action repository 'openlibing-pre-commit-action@1.0.32' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "pre-commit__fd6c84d1281f4d9d8d4db583d0afc5c0__s1_checkout.step.log",
+                      "bytes": 7413,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 2.6,
+                          "human": "3s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:44:39",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 15:44:42",
+                          "start_line": 36,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "pre-commit__fd6c84d1281f4d9d8d4db583d0afc5c0__s4_pre-commit.step.log",
+                      "bytes": 17326,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 2.3,
+                "dt": 0.0,
+                "check": 7.5,
+                "oth": 0.3,
+                "total": 10.2,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 7.5
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 2.3
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-08 03:23:42"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 10.2 min；检查 7.3 min（基线 1.4 min，超出 +414%）轻度偏离，构建 0.98 min、构建排队 0.2 min、测试 2.03 min、测试排队 0.23 min 均达标",
+                "成因与证据：检查阶段显示 7.5 min（CodeCheck）为整体主要耗时块，属检查阶段内部执行偏高，与资源排队无关；日志取证未命中异常",
+                "未见项：未见资源排队、阶段重试与下载/镜像类非业务耗时",
+                "待补齐：未取到检查阶段的任务级与用例明细，检查耗时来源无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "runNumber": 1848,
+          "pipelineRunId": "cd267427ac5b4f69aa9279a922c07191",
+          "pipelineName": "PR-pipeline_mindie-motor",
+          "status": "COMPLETED",
+          "startTime": "2026-12-07 10:32:10",
+          "endTime": "2026-12-07 10:41:50",
+          "pickedBy": "未达标随机",
+          "duration": 9.67,
+          "seg": {
+            "build": 1.2,
+            "build_pend": 5.92,
+            "dt": 1.68,
+            "dt_pend": 0.18,
+            "check": 1.27
+          },
+          "jobs": [],
+          "cls": {
+            "code": "①",
+            "name": "资源排队型",
+            "flags": [
+              "排队超红线"
+            ],
+            "bottleneck": [
+              [
+                "构建排队",
+                "排队"
+              ]
+            ],
+            "text": "排队超时：构建排队 5.9 min（超 5 min 红线 0.9 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+            "points": [
+              "排队超时：构建排队 5.9 min（超 5 min 红线 0.9 min）"
+            ],
+            "needAi": false,
+            "ctx": {
+              "dur": 9.67,
+              "seg": {
+                "build": 1.2,
+                "build_pend": 5.92,
+                "dt": 1.68,
+                "dt_pend": 0.18,
+                "check": 1.27
+              },
+              "pend_bad": [
+                {
+                  "key": "build_pend",
+                  "name": "构建排队",
+                  "value": 5.92
+                }
+              ],
+              "stage_bad": []
+            },
+            "logRca": {
+              "runId": "cd267427ac5b4f69aa9279a922c07191",
+              "project": "Ascend/MindIE-Motor",
+              "runNumber": 1848,
+              "deviatingStages": [
+                "构建"
+              ],
+              "selected": [
+                "Test",
+                "Compile"
+              ],
+              "jobs": [
+                {
+                  "jobName": "Test",
+                  "parent": "Test",
+                  "jobId": "fa123dfdde064176b81a45591c753db5",
+                  "gitcodeCostMin": 1.7,
+                  "jobLog": {
+                    "bytes": 4287,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 10.5,
+                          "human": "10s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 10:34:23",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, image: swr.cn-north-4.myhuaweicloud.com/inference/mindie_",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0d9dc17096e240a5ab107ae7a8021ce1, builtin_id: 53c19f189a92488f83d4fdc",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/inference/mindie_motor_arm:20261009"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 0.6,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 10:34:34",
+                          "start_line": 8,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 0d9dc17096e240a5ab107ae7a8021ce1, builtin_id: 53c19f189a92488f83d4fdc",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 049b6611ce664a0d91b96a7baa0e097c, runner_set_name: arm-32-ipv4, runner_group_id: 79f1d519"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 10:34:35",
+                          "start_line": 28,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-07 10:34:35",
+                          "start_line": 30,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Test__fa123dfdde064176b81a45591c753db5__s1_Checkout repository with pre merge.step.log",
+                      "bytes": 7413,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 1.3,
+                          "human": "1s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 10:34:37",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.2,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 10:34:38",
+                          "start_line": 36,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "Test__fa123dfdde064176b81a45591c753db5__s2_Execute_shell.step.log",
+                      "bytes": 515777,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                },
+                {
+                  "jobName": "Compile",
+                  "parent": "Compile",
+                  "jobId": "a0688466f41d416bbbee9fba784f5896",
+                  "gitcodeCostMin": 1.2,
+                  "jobLog": {
+                    "bytes": 5814,
+                    "infra": {
+                      "phases": [
+                        {
+                          "name": "资源申请→就绪",
+                          "sec": 352.2,
+                          "human": "5m52s",
+                          "level": "bad",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 10:34:23",
+                          "start_line": 3,
+                          "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, image: swr.cn-north-4.myhuaweicloud.com/inference/mindie_",
+                          "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: bf780b7cf5e24647b03abba45d66b676, builtin_id: 17060aeb6e50442fb6e0fbf",
+                          "image": "swr.cn-north-4.myhuaweicloud.com/inference/mindie_motor_x86:20261009"
+                        },
+                        {
+                          "name": "runner就绪→任务分配",
+                          "sec": 2.4,
+                          "human": "2s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 10:40:15",
+                          "start_line": 9,
+                          "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: bf780b7cf5e24647b03abba45d66b676, builtin_id: 17060aeb6e50442fb6e0fbf",
+                          "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 56422ed8c4b14e07944461cf001afdb2, runner_set_name: x86-cpu-32, runner_group_id: 79f1d5191"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 1,
+                          "start": "12-07 10:40:19",
+                          "start_line": 29,
+                          "start_text": "Start download repository action: checkout",
+                          "end_text": "Download action repository 'checkout@1.0.12' (SHA:)"
+                        },
+                        {
+                          "name": "action下载",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "count": 2,
+                          "start": "12-07 10:40:19",
+                          "start_line": 31,
+                          "start_text": "Start download repository action: official_shell",
+                          "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+                        }
+                      ],
+                      "pending": 1,
+                      "applyCount": 1
+                    }
+                  },
+                  "steps": [
+                    {
+                      "file": "Compile__a0688466f41d416bbbee9fba784f5896__s1_Checkout repository with pre merge.step.log",
+                      "bytes": 8096,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [
+                        {
+                          "name": "git fetch",
+                          "sec": 22.8,
+                          "human": "23s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 120,
+                            "bad": 300
+                          },
+                          "start": "12-07 10:40:24",
+                          "start_line": 29,
+                          "start_text": "Start fetch git repo >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Setting up sparse checkout >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        },
+                        {
+                          "name": "checkout",
+                          "sec": 0.0,
+                          "human": "0s",
+                          "level": "ok",
+                          "threshold": {
+                            "warn": 180,
+                            "bad": 300
+                          },
+                          "start": "12-07 10:40:47",
+                          "start_line": 40,
+                          "start_text": "Checking out the ref >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",
+                          "end_text": "Removing auth >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
+                        }
+                      ],
+                      "errors": [],
+                      "failures": []
+                    },
+                    {
+                      "file": "Compile__a0688466f41d416bbbee9fba784f5896__s3_Execute_shell.step.log",
+                      "bytes": 56469,
+                      "cases": {
+                        "count": 0,
+                        "total_sec": 0,
+                        "max_sec": 0,
+                        "median_sec": 0,
+                        "batch_window_sec": 0,
+                        "dominance": 0,
+                        "fill_ratio": 0
+                      },
+                      "phases": [],
+                      "errors": [],
+                      "failures": []
+                    }
+                  ],
+                  "signals": [],
+                  "retryCount": 0
+                }
+              ],
+              "nonBusiness": [],
+              "stageAlign": [],
+              "stageDisp": {
+                "build": 7.1,
+                "dt": 0.0,
+                "check": 2.2,
+                "oth": 0.3,
+                "total": 9.7,
+                "clear": false,
+                "stages": [
+                  {
+                    "name": "CodeCheck",
+                    "key": "check",
+                    "disp": 2.2
+                  },
+                  {
+                    "name": "Build",
+                    "key": "build",
+                    "disp": 7.1
+                  },
+                  {
+                    "name": "后处理阶段",
+                    "key": null,
+                    "disp": 0.3
+                  }
+                ]
+              },
+              "runRetry": null,
+              "selectedSource": "gitcode-stage-fallback",
+              "conclusion": {
+                "code": "clean",
+                "text": "日志中未命中任何异常"
+              },
+              "generatedAt": "2026-12-08 03:24:29"
+            },
+            "ai": {
+              "points": [
+                "判定：本样本整体执行 9.7 min；构建排队 5.9 min（超 5 min 红线 0.9 min）轻度偏离，构建 1.2 min、测试 1.68 min、测试排队 0.18 min、检查 1.27 min 均达标",
+                "成因与证据：属资源排队型，构建排队为主要抬升来源，构建阶段显示 7.1 min（Build）为整体主要耗时块，构建本地计时 1.2 min 在基线内；日志取证未命中异常",
+                "未见项：未见阶段重试与下载/镜像类非业务耗时",
+                "待补齐：未取到构建排队对应时段的资源与队列明细，排队成因无法进一步定位"
+              ],
+              "confidence": "中"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "common": {
+          "code": "③",
+          "name": "执行型",
+          "count": 3,
+          "total": 4,
+          "text": "抽样调查后发现，3 条样本因「检查阶段耗时偏离基线」导致：阶段耗时 7.3 ~ 14.8 min，基线 1.4 min，均偏离该阶段自身基线，拉高当天执行时长 P90。",
+          "range": "7.3 ~ 14.8 min"
+        },
+        "specials": [
+          {
+            "code": "①",
+            "name": "资源排队型",
+            "runNumber": 1848,
+            "text": "属资源排队型：构建排队 5.9 min（超 5 min 红线 0.9 min）"
+          }
+        ],
+        "advice": [
+          "① 优先核查 检查 阶段耗时（7.3 ~ 14.8 min）；",
+          "② 阶段内部的真实原因（网络 / 镜像 / 缓存 / 依赖）待 AI 阶段接入后定位。",
+          "③ 另有 1 条属其他类型，见「个别问题」。"
+        ]
+      },
+      "aiSummary": {
+        "commons": [
+          {
+            "runs": [
+              1885,
+              1884,
+              1889
+            ],
+            "text": "3 条执行型样本检查阶段计时 7.3~14.8 min，明显/轻度偏离基线 1.4 min（超出 +414%~+934%）；构建计时 0.92~0.98 min、构建排队 0.18~1.2 min、测试 1.85~2.03 min、测试排队 0.22~0.23 min 均达标；偏离属检查阶段内部执行偏高，与资源排队无关，日志取证均未命中异常。"
+          }
+        ],
+        "specials": [
+          {
+            "runNumber": 1848,
+            "title": "构建排队轻度偏离，超 5 min 红线",
+            "text": "执行号 1848 整体执行 9.7 min；构建排队 5.9 min（超 5 min 红线 0.9 min）轻度偏离，构建 1.2 min、测试 1.68 min、测试排队 0.18 min、检查 1.27 min 达标；属资源排队型，构建阶段显示 7.1 min（Build）为整体主要耗时块，构建本地计时 1.2 min 在基线内；日志取证未命中异常。"
+          }
+        ],
+        "advice": "补充检查（CodeCheck）阶段的任务级与用例明细采集，定位单条长用例或长耗时子任务，并评估拆分或并行化以压低该阶段单次执行时长；核查构建排队超 5 min 红线对应时段的构建资源（Runner/编译机）并发与争用。"
+      }
+    }
+  },
+  "jobDetail": {
+    "source": "ops-pr-pipeline-job-detail",
+    "fetchedAt": "2026-12-07",
+    "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+  }
+}
