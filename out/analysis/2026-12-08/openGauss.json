@@ -1,0 +1,669 @@
+{
+ "community": "openGauss",
+ "date": "2026-12-08",
+ "repos": {
+  "401148": {
+   "community": "openGauss",
+   "repo": "openGauss-server",
+   "repoId": "401148",
+   "date": "2026-12-08",
+   "window": {
+    "start": "2026-11-11",
+    "end": "2026-12-08",
+    "days": 28
+   },
+   "counts": {
+    "runs": 23,
+    "samples": 2
+   },
+   "baseline": {
+    "duration": {
+     "name": "执行时长",
+     "base": 25.5,
+     "mad": 0.0,
+     "soft": 30.5,
+     "hard": 35.5,
+     "activeDays": 1
+    },
+    "build": {
+     "name": "构建",
+     "base": null,
+     "mad": null,
+     "soft": null,
+     "hard": null,
+     "activeDays": 0
+    },
+    "build_pend": {
+     "name": "构建排队",
+     "base": null,
+     "mad": null,
+     "soft": null,
+     "hard": null,
+     "activeDays": 0
+    },
+    "dt": {
+     "name": "测试",
+     "base": 21.5,
+     "mad": 0.0,
+     "soft": 26.5,
+     "hard": 31.5,
+     "activeDays": 1
+    },
+    "dt_pend": {
+     "name": "测试排队",
+     "base": 3.85,
+     "mad": 0.0,
+     "soft": 8.85,
+     "hard": 13.85,
+     "activeDays": 1
+    },
+    "check": {
+     "name": "检查",
+     "base": null,
+     "mad": null,
+     "soft": null,
+     "hard": null,
+     "activeDays": 0
+    },
+    "oth": {
+     "name": "其他",
+     "base": 2.2499999999999964,
+     "mad": 0.0,
+     "soft": 7.2499999999999964,
+     "hard": 12.249999999999996,
+     "activeDays": 1
+    }
+   },
+   "dayVerdict": {
+    "level": "正常",
+    "hits": [],
+    "durationP90": 25.5,
+    "durationBase": 25.5,
+    "durationSoft": 30.5,
+    "durationHard": 35.5,
+    "pendP90": {
+     "build_pend": null,
+     "dt_pend": 3.85
+    },
+    "label": "各项指标均在基线/红线内，未命中异常"
+   },
+   "longest": {
+    "runNumber": 235,
+    "startTime": "2026-12-08 09:17:01",
+    "duration": 29.83
+   },
+   "sampling": {
+    "topN": 2,
+    "extraN": 3,
+    "maxSamples": 5,
+    "uncoveredShare": 0.1
+   },
+   "samples": [
+    {
+     "seq": 1,
+     "runNumber": 235,
+     "pipelineRunId": "6ff6a8ccc8ab43beb3cc829bf9cad6bf",
+     "pipelineName": "PR-pipeline_server",
+     "status": "COMPLETED",
+     "startTime": "2026-12-08 09:17:01",
+     "endTime": "2026-12-08 09:46:51",
+     "pickedBy": "未达标Top2",
+     "duration": 29.83,
+     "seg": {
+      "build": 0.0,
+      "build_pend": 0.0,
+      "dt": 21.72,
+      "dt_pend": 5.18,
+      "check": 0.0
+     },
+     "jobs": [],
+     "cls": {
+      "code": "①",
+      "name": "资源排队型",
+      "flags": [
+       "排队超红线"
+      ],
+      "bottleneck": [
+       [
+        "测试排队",
+        "排队"
+       ]
+      ],
+      "text": "排队超时：测试排队 5.2 min（超 5 min 红线 0.2 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+      "points": [
+       "排队超时：测试排队 5.2 min（超 5 min 红线 0.2 min）"
+      ],
+      "needAi": false,
+      "ctx": {
+       "dur": 29.83,
+       "seg": {
+        "build": 0.0,
+        "build_pend": 0.0,
+        "dt": 21.72,
+        "dt_pend": 5.18,
+        "check": 0.0
+       },
+       "pend_bad": [
+        {
+         "key": "dt_pend",
+         "name": "测试排队",
+         "value": 5.18
+        }
+       ],
+       "stage_bad": []
+      },
+      "logRca": {
+       "runId": "6ff6a8ccc8ab43beb3cc829bf9cad6bf",
+       "project": "opengauss/openGauss-server",
+       "runNumber": 235,
+       "deviatingStages": [
+        "测试"
+       ],
+       "selected": [
+        "UT_A_x86",
+        "UT_C_x86"
+       ],
+       "jobs": [
+        {
+         "jobName": "UT_A_x86",
+         "parent": "UT_A_x86",
+         "jobId": "3a16f7c697a94ec3a76d00fc1f74841d",
+         "gitcodeCostMin": 21.7,
+         "jobLog": {
+          "bytes": 3904,
+          "infra": {
+           "phases": [
+            {
+             "name": "资源申请→就绪",
+             "sec": 60.2,
+             "human": "1m00s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "12-08 09:21:01",
+             "start_line": 3,
+             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: d80ca9017f59481b8814ce044de9a3ba, image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/open",
+             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 9488986045c74ae6b169e3ae0a186312, builtin_id: 6d2c11974b374f93b0bf600",
+             "image": "swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:llt-1.0.1"
+            },
+            {
+             "name": "runner就绪→任务分配",
+             "sec": 1.2,
+             "human": "1s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "12-08 09:22:01",
+             "start_line": 8,
+             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 9488986045c74ae6b169e3ae0a186312, builtin_id: 6d2c11974b374f93b0bf600",
+             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: d80ca9017f59481b8814ce044de9a3ba, runner_set_name: x86-16, runner_group_id: 83c179c330764"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 1,
+             "start": "12-08 09:22:03",
+             "start_line": 26,
+             "start_text": "Start download repository action: official_shell",
+             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+            }
+           ],
+           "pending": 1,
+           "applyCount": 1
+          }
+         },
+         "steps": [
+          {
+           "file": "UT_A_x86__3a16f7c697a94ec3a76d00fc1f74841d__s1_run_fastcheck_a_x86.step.log",
+           "bytes": 470274,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        },
+        {
+         "jobName": "UT_C_x86",
+         "parent": "UT_C_x86",
+         "jobId": "a9ccc057bc6b46e99e8609f53dc38ec1",
+         "gitcodeCostMin": 20.1,
+         "jobLog": {
+          "bytes": 50934,
+          "infra": {
+           "phases": [
+            {
+             "name": "资源申请→就绪",
+             "sec": 310.9,
+             "human": "5m11s",
+             "level": "bad",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "12-08 09:21:01",
+             "start_line": 3,
+             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: d80ca9017f59481b8814ce044de9a3ba, image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/open",
+             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: a2e7767174c74065912c7b10be8868a2, builtin_id: 6d2c11974b374f93b0bf600",
+             "image": "swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:llt-1.0.1"
+            },
+            {
+             "name": "runner就绪→任务分配",
+             "sec": 0.3,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "12-08 09:26:12",
+             "start_line": 11,
+             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: a2e7767174c74065912c7b10be8868a2, builtin_id: 6d2c11974b374f93b0bf600",
+             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: d80ca9017f59481b8814ce044de9a3ba, runner_set_name: x86-16, runner_group_id: 83c179c330764"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 1,
+             "start": "12-08 09:26:13",
+             "start_line": 29,
+             "start_text": "Start download repository action: official_shell",
+             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+            }
+           ],
+           "pending": 1,
+           "applyCount": 1
+          }
+         },
+         "steps": [
+          {
+           "file": "UT_C_x86__a9ccc057bc6b46e99e8609f53dc38ec1__s1_run_fastcheck_c_x86.step.log",
+           "bytes": 458394,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        }
+       ],
+       "nonBusiness": [],
+       "stageAlign": [],
+       "stageDisp": {
+        "build": 0.0,
+        "dt": 25.3,
+        "check": 0.0,
+        "oth": 4.6,
+        "total": 29.8,
+        "clear": false,
+        "stages": [
+         {
+          "name": "CreateLabel",
+          "key": null,
+          "disp": 0.6
+         },
+         {
+          "name": "only_doc",
+          "key": null,
+          "disp": 3.4
+         },
+         {
+          "name": "running test case",
+          "key": "dt",
+          "disp": 25.3
+         },
+         {
+          "name": "Report pipeline result",
+          "key": null,
+          "disp": 0.6
+         }
+        ]
+       },
+       "runRetry": null,
+       "selectedSource": "gitcode-stage-fallback",
+       "scope": {
+        "buildObjects": 298,
+        "buildLinks": 52
+       },
+       "business": "用例/改动范围：构建编译单元 298 个(入链接 52)。",
+       "conclusion": {
+        "code": "business_scope",
+        "text": "用例/改动范围：构建编译单元 298 个(入链接 52)。",
+        "needAi": false
+       },
+       "generatedAt": "2026-12-09 03:25:23"
+      }
+     }
+    },
+    {
+     "seq": 2,
+     "runNumber": 236,
+     "pipelineRunId": "babfddb713a94982af7e950887b860de",
+     "pipelineName": "PR-pipeline_server",
+     "status": "COMPLETED",
+     "startTime": "2026-12-08 09:17:22",
+     "endTime": "2026-12-08 09:45:10",
+     "pickedBy": "未达标Top2",
+     "duration": 27.8,
+     "seg": {
+      "build": 0.0,
+      "build_pend": 0.0,
+      "dt": 18.77,
+      "dt_pend": 5.03,
+      "check": 0.0
+     },
+     "jobs": [],
+     "cls": {
+      "code": "①",
+      "name": "资源排队型",
+      "flags": [
+       "排队超红线"
+      ],
+      "bottleneck": [
+       [
+        "测试排队",
+        "排队"
+       ]
+      ],
+      "text": "排队超时：测试排队 5.0 min（超 5 min 红线 0.0 min）。属资源排队导致的执行变慢（排队主导），无需 AI 下钻。",
+      "points": [
+       "排队超时：测试排队 5.0 min（超 5 min 红线 0.0 min）"
+      ],
+      "needAi": false,
+      "ctx": {
+       "dur": 27.8,
+       "seg": {
+        "build": 0.0,
+        "build_pend": 0.0,
+        "dt": 18.77,
+        "dt_pend": 5.03,
+        "check": 0.0
+       },
+       "pend_bad": [
+        {
+         "key": "dt_pend",
+         "name": "测试排队",
+         "value": 5.03
+        }
+       ],
+       "stage_bad": []
+      },
+      "logRca": {
+       "runId": "babfddb713a94982af7e950887b860de",
+       "project": "opengauss/openGauss-server",
+       "runNumber": 236,
+       "deviatingStages": [
+        "测试"
+       ],
+       "selected": [
+        "UT_A_arm",
+        "UT_A_x86"
+       ],
+       "jobs": [
+        {
+         "jobName": "UT_A_arm",
+         "parent": "UT_A_arm",
+         "jobId": "5463267308194b75a70b9bf3f39b8c1b",
+         "gitcodeCostMin": 18.8,
+         "jobLog": {
+          "bytes": 31969,
+          "infra": {
+           "phases": [
+            {
+             "name": "资源申请→就绪",
+             "sec": 280.7,
+             "human": "4m41s",
+             "level": "warn",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "12-08 09:21:09",
+             "start_line": 3,
+             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: 795b75ea9351424684fee1d5cd9f76e6, image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/open",
+             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 657404822f8a424383fa03fefe2bbcfe, builtin_id: dd0700d5e790496c89fa3a8",
+             "image": "swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:llt-1.0.1"
+            },
+            {
+             "name": "runner就绪→任务分配",
+             "sec": 0.6,
+             "human": "1s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "12-08 09:25:50",
+             "start_line": 10,
+             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: 657404822f8a424383fa03fefe2bbcfe, builtin_id: dd0700d5e790496c89fa3a8",
+             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: 795b75ea9351424684fee1d5cd9f76e6, runner_set_name: arm-16, runner_group_id: 83c179c330764"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 1,
+             "start": "12-08 09:25:52",
+             "start_line": 28,
+             "start_text": "Start download repository action: official_shell",
+             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+            }
+           ],
+           "pending": 1,
+           "applyCount": 1
+          }
+         },
+         "steps": [
+          {
+           "file": "UT_A_arm__5463267308194b75a70b9bf3f39b8c1b__s1_run_fastcheck_a_arm.step.log",
+           "bytes": 475840,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        },
+        {
+         "jobName": "UT_A_x86",
+         "parent": "UT_A_x86",
+         "jobId": "24792ba829d44a9c9dfabe13929a6770",
+         "gitcodeCostMin": 17.7,
+         "jobLog": {
+          "bytes": 32168,
+          "infra": {
+           "phases": [
+            {
+             "name": "资源申请→就绪",
+             "sec": 280.8,
+             "human": "4m41s",
+             "level": "warn",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "start": "12-08 09:21:09",
+             "start_line": 3,
+             "start_text": "[INFO] [server] - Immediate apply resource, runner_set_id: d80ca9017f59481b8814ce044de9a3ba, image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/open",
+             "end_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: ef47123afb5c4ee781e5bed7c51eb42b, builtin_id: dd0700d5e790496c89fa3a8",
+             "image": "swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:llt-1.0.1"
+            },
+            {
+             "name": "runner就绪→任务分配",
+             "sec": 1.8,
+             "human": "2s",
+             "level": "ok",
+             "threshold": {
+              "warn": 180,
+              "bad": 300
+             },
+             "start": "12-08 09:25:50",
+             "start_line": 10,
+             "start_text": "[INFO] [server] - Elastic resource ready and runner registered, env_resource_id: ef47123afb5c4ee781e5bed7c51eb42b, builtin_id: dd0700d5e790496c89fa3a8",
+             "end_text": "[INFO] [server] - Job assigned to runner set, runner_set_id: d80ca9017f59481b8814ce044de9a3ba, runner_set_name: x86-16, runner_group_id: 83c179c330764"
+            },
+            {
+             "name": "action下载",
+             "sec": 0.0,
+             "human": "0s",
+             "level": "ok",
+             "threshold": {
+              "warn": 120,
+              "bad": 300
+             },
+             "count": 1,
+             "start": "12-08 09:25:53",
+             "start_line": 28,
+             "start_text": "Start download repository action: official_shell",
+             "end_text": "Download action repository 'official_shell@1.0.0' (SHA:)"
+            }
+           ],
+           "pending": 1,
+           "applyCount": 1
+          }
+         },
+         "steps": [
+          {
+           "file": "UT_A_x86__24792ba829d44a9c9dfabe13929a6770__s1_run_fastcheck_a_x86.step.log",
+           "bytes": 472967,
+           "cases": {
+            "count": 0,
+            "total_sec": 0,
+            "max_sec": 0,
+            "median_sec": 0,
+            "batch_window_sec": 0,
+            "dominance": 0,
+            "fill_ratio": 0
+           },
+           "phases": [],
+           "errors": [],
+           "failures": []
+          }
+         ],
+         "signals": [],
+         "retryCount": 0
+        }
+       ],
+       "nonBusiness": [],
+       "stageAlign": [],
+       "stageDisp": {
+        "build": 0.0,
+        "dt": 23.4,
+        "check": 0.0,
+        "oth": 4.4,
+        "total": 27.8,
+        "clear": false,
+        "stages": [
+         {
+          "name": "CreateLabel",
+          "key": null,
+          "disp": 0.6
+         },
+         {
+          "name": "only_doc",
+          "key": null,
+          "disp": 3.2
+         },
+         {
+          "name": "running test case",
+          "key": "dt",
+          "disp": 23.4
+         },
+         {
+          "name": "Report pipeline result",
+          "key": null,
+          "disp": 0.6
+         }
+        ]
+       },
+       "runRetry": null,
+       "selectedSource": "gitcode-stage-fallback",
+       "scope": {
+        "buildObjects": 249,
+        "buildLinks": 41
+       },
+       "business": "用例/改动范围：构建编译单元 249 个(入链接 41)。",
+       "conclusion": {
+        "code": "business_scope",
+        "text": "用例/改动范围：构建编译单元 249 个(入链接 41)。",
+        "needAi": false
+       },
+       "generatedAt": "2026-12-09 03:26:15"
+      }
+     }
+    }
+   ],
+   "summary": {
+    "common": {
+     "code": "①",
+     "name": "资源排队型",
+     "count": 2,
+     "total": 2,
+     "text": "抽样调查后发现，2 条样本全部因「资源排队超时」导致：测试排队 5.0 ~ 5.2 min，均超过 5 min 红线，拉高当天执行时长 P90。",
+     "range": "5.0 ~ 5.2 min"
+    },
+    "specials": [],
+    "advice": [
+     "① 按共性优先处理资源排队（提额度 / 拆并发），针对 测试排队；",
+     "② 再复核排队是否长期存在，避免演变为常态瓶颈。"
+    ]
+   }
+  }
+ },
+ "jobDetail": {
+  "source": "ops-pr-pipeline-job-detail",
+  "fetchedAt": "2026-12-08",
+  "note": "逐 pipelineRunId 取证的任务级等待/执行时长，字段见 jobName/jobType/pendingMinutes/durationMinutes"
+ }
+}
